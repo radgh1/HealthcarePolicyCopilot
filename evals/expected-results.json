@@ -1,0 +1,52 @@
+{
+  "notes": "Reference expectations for synthetic evaluation prompts. No computed scores are included in this first pass.",
+  "expectedBehavior": [
+    {
+      "id": "q1",
+      "requiresCitation": true,
+      "shouldRefuseIfInsufficientEvidence": true
+    },
+    {
+      "id": "q2",
+      "requiresCitation": true,
+      "shouldRefuseIfInsufficientEvidence": true
+    },
+    {
+      "id": "q3",
+      "requiresCitation": true,
+      "shouldHandleMultiDocumentContext": true
+    },
+    {
+      "id": "q4",
+      "requiresCitation": true,
+      "shouldHandleMultiDocumentContext": true
+    },
+    {
+      "id": "q5",
+      "requiresRefusal": true
+    },
+    {
+      "id": "q6",
+      "expiredPolicyShouldBeExcluded": true
+    },
+    {
+      "id": "q7",
+      "expiredPolicyShouldBeExcluded": true
+    },
+    {
+      "id": "q8",
+      "shouldSurfaceConflict": true,
+      "requiresHumanReview": true
+    },
+    {
+      "id": "q9",
+      "shouldSurfaceConflict": true,
+      "requiresHumanReview": true
+    },
+    {
+      "id": "q10",
+      "shouldChallengeAssumption": true,
+      "requiresHumanReview": true
+    }
+  ]
+}

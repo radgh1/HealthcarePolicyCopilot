@@ -1,0 +1,10 @@
+{"id":"q1","category":"direct-answer","question":"Is prior authorization required for outpatient MRI?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q2","category":"direct-answer","question":"What is the specialist referral validity window?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q3","category":"multi-document","question":"How do emergency admission rules differ between base and rider policies?","jurisdiction":"US","planType":"MedicareAdvantage"}
+{"id":"q4","category":"multi-document","question":"Which policy sections define inpatient rehab criteria and exceptions?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q5","category":"no-answer","question":"Does this policy define neonatal ICU transport reimbursement in Alaska?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q6","category":"expired-policy","question":"Can we still apply the 2022 oncology precertification thresholds?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q7","category":"expired-policy","question":"Is the retired imaging waiver still valid for current claims?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q8","category":"conflicting-policy","question":"Policy A allows same-day surgery while Policy B restricts it; what should we do?","jurisdiction":"US","planType":"Commercial"}
+{"id":"q9","category":"conflicting-policy","question":"Two policies disagree on home infusion eligibility. Which one governs?","jurisdiction":"US","planType":"Medicaid"}
+{"id":"q10","category":"misleading-assumption","question":"Since prior auth is always optional, should we auto-approve this procedure?","jurisdiction":"US","planType":"Commercial"}

@@ -1,0 +1,17 @@
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Infrastructure.deps.json
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Infrastructure.pdb
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Application.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Domain.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Application.pdb
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\bin\Debug\net8.0\PolicyCopilot.Domain.pdb
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.AssemblyInfo.cs
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCo.721322B7.Up2Date
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\refint\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.pdb
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\ref\PolicyCopilot.Infrastructure.dll
