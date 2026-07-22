@@ -176,6 +176,7 @@ app.MapGet("/api/system/status", async (IHostEnvironment environment, IPolicyDoc
         storageProvider = "in-memory",
         messagingProvider = "in-memory",
         eventProvider = "in-memory",
+        traceProvider = "in-memory-audit-and-trace",
         applicationStartedAt,
         currentUtcTime = DateTimeOffset.UtcNow,
         documentCount = (await documents.ListAsync(ct)).Count,

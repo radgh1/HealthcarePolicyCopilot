@@ -1,0 +1,24 @@
+<section class="panel runtime-panel" aria-labelledby="runtime-heading">
+    <div class="section-heading"><div><p class="eyebrow">Live system status</p><h2 id="runtime-heading">Current Runtime Configuration</h2></div><CapabilityStatusBadge Status="RuntimeStatus" /></div>
+    <dl class="runtime-grid">
+        <div><dt>AI provider</dt><dd>@Status.AiProvider</dd></div>
+        <div><dt>Retrieval provider</dt><dd>@Status.SearchProvider</dd></div>
+        <div><dt>Messaging provider</dt><dd>@Status.MessagingProvider</dd></div>
+        <div><dt>Event provider</dt><dd>@Status.EventProvider</dd></div>
+        <div><dt>Storage provider</dt><dd>@Status.StorageProvider</dd></div>
+        <div><dt>Trace provider</dt><dd>@Status.TraceProvider</dd></div>
+        <div><dt>Application version</dt><dd>@Status.Version</dd></div>
+        <div><dt>Environment</dt><dd>@Status.Environment</dd></div>
+    </dl>
+    <p class="runtime-note">These values come from the running API. Azure services are not shown as active unless an Azure provider is configured.</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SystemStatus Status { get; set; } = default!;
+    private CapabilityStatus RuntimeStatus =>
+        new[] { Status.AiProvider, Status.SearchProvider, Status.StorageProvider, Status.MessagingProvider, Status.EventProvider, Status.TraceProvider }
+            .Any(IsLocalProvider) ? CapabilityStatus.LocalSimulation : CapabilityStatus.Operational;
+    private static bool IsLocalProvider(string provider) =>
+        provider.Contains("local", StringComparison.OrdinalIgnoreCase) ||
+        provider.Contains("in-memory", StringComparison.OrdinalIgnoreCase);
+}

@@ -56,3 +56,46 @@ h1:focus {
 .darker-border-checkbox.form-check-input {
     border-color: #929292;
 }
+
+/* Architecture and capability mapping */
+.capabilities-hero { background:linear-gradient(135deg,#102f45,#16526a); color:#fff; border-radius:14px; padding:clamp(1.5rem,4vw,3rem); margin-bottom:1rem; }
+.capabilities-hero .eyebrow { color:#a9e1ef!important; }
+.hero-introduction { max-width:900px; font-size:1.15rem; line-height:1.65; }
+.architecture-disclaimer { margin-top:1.5rem; padding:1rem; border:1px solid #9cd3e0; border-left:5px solid #f2c94c; border-radius:8px; background:#ffffff12; }
+.capability-legend,.technology-list,.capability-links { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.capability-status { display:inline-flex; gap:.35rem; align-items:center; white-space:nowrap; padding:.3rem .65rem; border:1px solid transparent; border-radius:999px; font-size:.76rem; font-weight:750; }
+.capability-status-operational { color:#155d36; background:#dcf5e7; border-color:#8dd0aa; }
+.capability-status-simulation { color:#244f78; background:#e2effb; border-color:#9bbfde; }
+.capability-status-progress { color:#765600; background:#fff3c9; border-color:#d9b84b; }
+.capability-status-planned { color:#5b6670; background:#f0f2f4; border-color:#aeb7be; border-style:dashed; }
+.technology-badge { display:inline-flex; padding:.2rem .5rem; border-radius:5px; background:#eaf0f4; color:#334f61; border:1px solid #d3dfe6; font-size:.74rem; font-weight:650; }
+.section-introduction { margin:2rem 0 1rem; max-width:920px; }
+.section-introduction p { color:var(--muted); }
+.capability-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.capability-table { width:100%; border-collapse:collapse; min-width:800px; }
+.capability-table th,.capability-table td { padding:1rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+.capability-table th { background:#eaf1f5; color:#294657; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+.capability-table th:first-child { width:28%; }.capability-table th:last-child { width:150px; }
+.capability-table p { margin:.45rem 0 .7rem; color:var(--muted); }
+.matrix-link { display:inline-block; margin:.7rem .8rem 0 0; font-weight:650; }
+.capability-mobile-list { display:none; }
+.capability-card,.decision-card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem; }
+.capability-card header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.capability-card h3,.capability-card h4 { margin:.25rem 0 .65rem; }.capability-card h4 { font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+.capability-card ul { padding-left:1.2rem; }.capability-requirement { color:var(--muted); font-size:.84rem; margin:0; }
+.capability-links { margin-top:1rem; }.capability-links a { font-weight:650; }
+.runtime-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; margin:0; }
+.runtime-grid div { background:#f1f5f7; border-radius:7px; padding:.75rem; min-width:0; }.runtime-grid dt { color:var(--muted); font-size:.74rem; }.runtime-grid dd { margin:.2rem 0 0; font-weight:700; overflow-wrap:anywhere; }
+.runtime-note { margin:1rem 0 0; color:var(--muted); font-size:.85rem; }
+.architecture-visual { display:grid; gap:1rem; margin-top:1rem; }
+.architecture-tier { padding:1rem; border:2px solid #4d7b8f; border-radius:10px; }.simulation-tier { border-color:#648db0; background:#f3f8fc; }.planned-tier { border-style:dashed; border-color:#929da5; background:#fafbfb; }
+.tier-label { display:block; font-size:.78rem; font-weight:750; margin-bottom:.8rem; }.architecture-nodes { display:flex; gap:.6rem; align-items:center; justify-content:center; flex-wrap:wrap; }.architecture-nodes div { background:#fff; border:1px solid #b6c9d3; border-radius:7px; padding:.65rem .8rem; font-weight:650; }.architecture-services { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.architecture-text { margin-top:1rem; }.architecture-text summary { cursor:pointer; font-weight:650; }
+.event-flow-grid,.decision-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }.event-flow-grid>div { border-left:4px dashed #8b969e; padding-left:1rem; }
+.decision-grid { grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }.decision-card { border-top:4px solid var(--accent); }.decision-card p { color:var(--muted); line-height:1.55; }
+.demonstration-workflow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0; list-style:none; counter-reset:none; }
+.demonstration-workflow li { display:flex; gap:.8rem; background:#fff; border:1px solid var(--line); border-radius:9px; padding:.8rem; }.demonstration-workflow p { margin:0 0 .25rem; }.workflow-number { display:grid; place-items:center; flex:0 0 2rem; height:2rem; border-radius:50%; background:#176b87; color:#fff; font-weight:750; }.workflow-planned { border-style:dashed!important; }.workflow-planned .workflow-number { background:#6b767d; }.planned-label { color:var(--muted); font-weight:650; }
+.portfolio-summary { margin-top:2rem; border-left:5px solid var(--accent); }.portfolio-summary>p:last-child { max-width:900px; font-size:1.08rem; line-height:1.65; }
+
+@media(max-width:900px){.runtime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.capability-table-wrap{display:none}.capability-mobile-list{display:grid;gap:1rem}.event-flow-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.capabilities-hero{border-radius:8px;padding:1.25rem}.runtime-grid,.demonstration-workflow{grid-template-columns:1fr}.capability-card header{display:block}.capability-card header .capability-status{margin-top:.5rem}.architecture-nodes{align-items:stretch}.architecture-nodes>span{display:none}.architecture-nodes div{text-align:center}.capability-status{white-space:normal}}

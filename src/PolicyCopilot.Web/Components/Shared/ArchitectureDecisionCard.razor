@@ -1,0 +1,8 @@
+<article class="decision-card">
+    <h3>@Decision.Title</h3>
+    <p>@Decision.Description</p>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public ArchitectureDecision Decision { get; set; } = default!;
+}

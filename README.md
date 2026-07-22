@@ -114,6 +114,27 @@ A future Azure implementation can replace the interfaces with managed document s
 
 The planned roadmap may introduce Azure Storage, Azure AI Search, Azure OpenAI, managed messaging, identity, and monitoring behind the existing interfaces. None of those Azure providers are implemented or required by the current UI.
 
+## Target Role Alignment
+
+The **Architecture & Capabilities** page at `/capabilities` maps this reference application to a senior Microsoft .NET architect role and labels every capability by its actual maturity.
+
+| Area | Current maturity | Project evidence or target |
+|---|---|---|
+| .NET architecture | Operational | Clean Architecture boundaries, ASP.NET Core APIs, Blazor, dependency injection, typed contracts, OpenAPI, and automated tests |
+| Azure architecture | Planned | Provider abstractions target Container Apps, Azure OpenAI, Azure AI Search, Blob Storage, Key Vault, and Application Insights |
+| Generative AI | Local Simulation | Deterministic grounded-answer provider with structured responses, evidence refusal, model metadata, prompt versioning, usage, and cost estimates; Azure OpenAI is planned |
+| Retrieval-augmented generation | Local Simulation | Upload, extraction, chunking, metadata filters, lexical ranking, grounded context, citation validation, and insufficient-evidence handling; embeddings and hybrid/vector search are planned |
+| Semantic Kernel | Planned | Policy, eligibility, recommendation, and review plugins with structured tool invocation traces are planned and not active |
+| Agentic workflows | Local Simulation | Controlled multi-stage policy analysis separates retrieval, evidence assessment, recommendation drafting, validation, risk detection, and human authority |
+| Human review | Operational | Role-validated approval and rejection, reviewer identity and comments, immutable decisions, audits, and correlation IDs |
+| Event-driven integration | Planned | Application messaging interfaces and local publishers exist; Azure Service Bus, Event Grid, and durable workers are not implemented |
+| Observability | Local Simulation | Safe local AI traces include retrieval, model metadata, validation, latency, tokens, estimated cost, and audit events; OpenTelemetry/Application Insights export is planned |
+| Evaluation | Local Simulation | Synthetic deterministic cases report pass rate, evidence accuracy, citation accuracy, retrieval hit rate, latency, and estimated cost |
+| Infrastructure as code | Planned | Bicep modules and Azure environment parameters have not been implemented |
+| CI/CD | Planned | GitHub Actions for build, test, container publishing, workload-identity authentication, deployment, and health verification have not been implemented |
+
+The application intentionally runs without cloud credentials. Planned Azure providers can replace local adapters through configuration without moving final healthcare decision authority away from an authorized human reviewer.
+
 ## Safety and data disclaimer
 
 This MVP is HIPAA-aligned architecture, not a claim of HIPAA compliance. It drafts recommendations but never makes final care approvals or denials. Consequential outcomes require explicit human review and reviewer identity capture. Use only the fictional, de-identified content under `samples`; never use patient information, production policy data, or secrets in local development.

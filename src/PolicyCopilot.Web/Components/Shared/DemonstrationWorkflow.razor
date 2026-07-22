@@ -1,0 +1,13 @@
+<ol class="demonstration-workflow">
+    @foreach (var step in Steps)
+    {
+        <li class="@(step.Implemented ? "workflow-operational" : "workflow-planned")">
+            <span class="workflow-number" aria-hidden="true">@step.Number</span>
+            <div><p>@step.Description</p>@if(step.Link is not null){<a href="@step.Link.Route">@step.Link.Label</a>}else{<span class="planned-label">Planned</span>}</div>
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<DemonstrationStep> Steps { get; set; } = [];
+}

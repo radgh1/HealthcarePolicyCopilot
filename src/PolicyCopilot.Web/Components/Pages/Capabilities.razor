@@ -1,0 +1,84 @@
+@page "/capabilities"
+@rendermode InteractiveServer
+@inject IPolicyCopilotApiClient Api
+
+<PageTitle>Architecture &amp; Capabilities | Policy Copilot</PageTitle>
+
+<header class="capabilities-hero">
+    <p class="eyebrow">Enterprise AI reference architecture</p>
+    <h1>Architecture &amp; Capabilities</h1>
+    <p class="hero-introduction">Healthcare Policy Copilot is an enterprise AI reference application built with .NET and Azure-ready architecture. It demonstrates grounded generative AI, retrieval-augmented generation, human oversight, observability, evaluation, event-driven processing and automated cloud deployment.</p>
+    <div class="architecture-disclaimer" role="note"><strong>Demonstration use only.</strong> This application uses synthetic healthcare-policy content and is intended for architecture demonstration and software evaluation only. It does not provide medical advice or final coverage determinations.</div>
+</header>
+
+<section class="panel" aria-labelledby="legend-heading">
+    <h2 id="legend-heading">Capability maturity</h2>
+    <p>Status labels distinguish working features from local substitutes and future architecture.</p>
+    <div class="capability-legend">
+        @foreach (var maturity in Enum.GetValues<CapabilityStatus>())
+        {
+            <CapabilityStatusBadge Status="maturity" />
+        }
+    </div>
+</section>
+
+<UiComponents Loading="loading" Error="@error" />
+@if (runtime is not null)
+{
+    <RuntimeConfigurationPanel Status="runtime" />
+
+    <section aria-labelledby="mapping-heading">
+        <div class="section-introduction"><p class="eyebrow">Requirement mapping</p><h2 id="mapping-heading">Senior .NET Architect capability matrix</h2><p>Each row connects a target-role responsibility to implementation evidence and an explicit maturity level.</p></div>
+        <RequirementMappingTable Capabilities="capabilities" />
+    </section>
+
+    <section class="panel architecture-section" aria-labelledby="architecture-heading">
+        <div class="section-introduction"><p class="eyebrow">Provider-aware design</p><h2 id="architecture-heading">Application and Azure target architecture</h2><p>Solid borders represent the running local application. Dashed borders represent optional or planned Azure providers.</p></div>
+        <div class="architecture-visual" role="img" aria-label="Blazor Web calls the ASP.NET Core API, which calls application services for ingestion, retrieval, AI orchestration, review, evaluation, audit and trace. Application provider interfaces can later connect to planned Azure OpenAI, AI Search, Blob Storage, Service Bus, Event Grid, Application Insights and Key Vault services.">
+            <div class="architecture-tier current-tier"><span class="tier-label">Current application · Operational</span><div class="architecture-nodes"><div>Blazor Web</div><span aria-hidden="true">→</span><div>ASP.NET Core API</div><span aria-hidden="true">→</span><div>Application Services</div></div></div>
+            <div class="architecture-tier simulation-tier"><span class="tier-label">Current local providers · Local Simulation</span><div class="architecture-nodes architecture-services"><div>Document Ingestion</div><div>Lexical Retrieval</div><div>Deterministic AI</div><div>Human Review</div><div>Evaluation</div><div>Audit &amp; Trace</div></div></div>
+            <div class="architecture-tier planned-tier"><span class="tier-label">Optional Azure providers · Planned</span><div class="architecture-nodes architecture-services"><div>Azure OpenAI</div><div>Azure AI Search</div><div>Blob Storage</div><div>Service Bus</div><div>Event Grid</div><div>Application Insights</div><div>Key Vault</div></div></div>
+        </div>
+        <details class="architecture-text"><summary>Architecture text equivalent</summary><p>Blazor Web sends requests to the ASP.NET Core API. The API invokes application services for document ingestion, retrieval, AI orchestration, human review, evaluation, audit and trace. Current interfaces use local deterministic providers. Optional future providers target Azure OpenAI, Azure AI Search, Blob Storage, Service Bus, Event Grid, Application Insights and Key Vault.</p></details>
+    </section>
+
+    <section class="panel" aria-labelledby="events-heading">
+        <p class="eyebrow">Planned integration</p><h2 id="events-heading">Event-driven processing target</h2>
+        <div class="event-flow-grid"><div><h3>Document ingestion</h3><p>Document uploaded → Event Grid → ingestion worker → embedding generation → Azure AI Search indexing</p></div><div><h3>Policy analysis</h3><p>Question submitted → Service Bus → policy analysis worker → recommendation generated → review event published</p></div></div>
+        <CapabilityStatusBadge Status="CapabilityStatus.Planned" />
+    </section>
+
+    <section aria-labelledby="workflow-heading">
+        <div class="section-introduction"><p class="eyebrow">Working scenario</p><h2 id="workflow-heading">End-to-End Demonstration</h2><p>The first eleven steps run locally today; Azure infrastructure deployment remains planned.</p></div>
+        <DemonstrationWorkflow Steps="CapabilityCatalog.Workflow" />
+    </section>
+
+    <section aria-labelledby="decisions-heading">
+        <div class="section-introduction"><p class="eyebrow">Interview talking points</p><h2 id="decisions-heading">Architecture Decisions</h2></div>
+        <div class="decision-grid">@foreach(var decision in CapabilityCatalog.Decisions){<ArchitectureDecisionCard Decision="decision" />}</div>
+    </section>
+
+    <section class="panel portfolio-summary" aria-labelledby="portfolio-heading">
+        <p class="eyebrow">Portfolio summary</p><h2 id="portfolio-heading">Controlled enterprise generative AI</h2>
+        <p>This project demonstrates how a senior .NET architect can turn generative AI into a controlled enterprise workflow. It combines a clean .NET architecture, retrieval-augmented generation, citations, human approval, observability, evaluation and an Azure-ready deployment model.</p>
+    </section>
+}
+
+@code {
+    private bool loading = true;
+    private string? error;
+    private SystemStatus? runtime;
+    private IReadOnlyList<SystemCapability> capabilities = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Api.SystemStatusAsync();
+        runtime = result.Value;
+        error = result.Error;
+        if (runtime is not null)
+        {
+            capabilities = CapabilityCatalog.Create(runtime);
+        }
+        loading = false;
+    }
+}

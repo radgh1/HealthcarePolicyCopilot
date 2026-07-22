@@ -1,0 +1,36 @@
+<article class="capability-card" data-capability-id="@Capability.Id">
+    <header>
+        <div>
+            <p class="capability-requirement">@Capability.JobRequirement</p>
+            <h3>@Capability.ProjectCapability</h3>
+        </div>
+        <CapabilityStatusBadge Status="Capability.Status" />
+    </header>
+    <p>@Capability.Description</p>
+    <h4>Evidence</h4>
+    <ul>
+        @foreach (var item in Capability.Evidence)
+        {
+            <li>@item</li>
+        }
+    </ul>
+    <div class="technology-list" aria-label="Technologies">
+        @foreach (var technology in Capability.Technologies)
+        {
+            <TechnologyBadge Name="technology" />
+        }
+    </div>
+    @if (Capability.Links.Count > 0)
+    {
+        <nav class="capability-links" aria-label="@Capability.ProjectCapability links">
+            @foreach (var link in Capability.Links)
+            {
+                <a href="@link.Route">@link.Label</a>
+            }
+        </nav>
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public SystemCapability Capability { get; set; } = default!;
+}

@@ -1,0 +1,26 @@
+<span class="capability-status capability-status-@CssName" aria-label="Capability status: @Label">
+    <span aria-hidden="true">@Symbol</span> @Label
+</span>
+
+@code {
+    [Parameter, EditorRequired] public CapabilityStatus Status { get; set; }
+    private string Label => Status switch
+    {
+        CapabilityStatus.LocalSimulation => "Local Simulation",
+        CapabilityStatus.InProgress => "In Progress",
+        _ => Status.ToString()
+    };
+    private string CssName => Status switch
+    {
+        CapabilityStatus.LocalSimulation => "simulation",
+        CapabilityStatus.InProgress => "progress",
+        _ => Status.ToString().ToLowerInvariant()
+    };
+    private string Symbol => Status switch
+    {
+        CapabilityStatus.Operational => "✓",
+        CapabilityStatus.LocalSimulation => "◆",
+        CapabilityStatus.InProgress => "◐",
+        _ => "○"
+    };
+}

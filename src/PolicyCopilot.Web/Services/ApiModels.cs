@@ -30,5 +30,5 @@ public sealed record EvaluationSummary(int TotalCases, int PassedCases, double P
     double CitationAccuracy, double RetrievalHitRate, double AverageLatency, decimal AverageEstimatedCost);
 public sealed record EvaluationEnvelope(JsonElement[] Cases, EvaluationSummary Summary);
 public sealed record SystemStatus(string Version, string Environment, string ApiHealth, string AiProvider, string SearchProvider,
-    string StorageProvider, string MessagingProvider, string EventProvider, DateTimeOffset ApplicationStartedAt,
+    string StorageProvider, string MessagingProvider, string EventProvider, string TraceProvider, DateTimeOffset ApplicationStartedAt,
     DateTimeOffset CurrentUtcTime, int DocumentCount, int QuestionCount, int PendingReviewCount);

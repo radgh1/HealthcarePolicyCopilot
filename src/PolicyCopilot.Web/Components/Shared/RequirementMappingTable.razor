@@ -1,0 +1,26 @@
+<div class="capability-table-wrap">
+    <table class="capability-table">
+        <caption class="visually-hidden">Target role requirements mapped to project capabilities and current maturity</caption>
+        <thead><tr><th scope="col">Job requirement</th><th scope="col">Project capability and evidence</th><th scope="col">Maturity</th></tr></thead>
+        <tbody>
+            @foreach (var capability in Capabilities)
+            {
+                <tr>
+                    <td>@capability.JobRequirement</td>
+                    <td><strong>@capability.ProjectCapability</strong><p>@capability.Description</p><div class="technology-list">@foreach (var technology in capability.Technologies){<TechnologyBadge Name="technology" />}</div>@foreach(var link in capability.Links){<a class="matrix-link" href="@link.Route">@link.Label</a>}</td>
+                    <td><CapabilityStatusBadge Status="capability.Status" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="capability-mobile-list">
+    @foreach (var capability in Capabilities)
+    {
+        <CapabilityCard Capability="capability" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SystemCapability> Capabilities { get; set; } = [];
+}
