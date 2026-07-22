@@ -1,6 +1,6 @@
 @page "/questions/{Id:guid}"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
-<PageTitle>Question detail | Policy Copilot</PageTitle><p><a href="ask">← Ask Policy</a></p><h1>Question details</h1><UiComponents Loading="loading" Error="error" />
+<PageTitle>Question detail | Policy Copilot</PageTitle><p><a href="ask">← Ask Policy</a></p><h1>Question details</h1><UiComponents Loading="loading" Error="@error" />
 @if(data.ValueKind!=System.Text.Json.JsonValueKind.Undefined){var q=data.GetProperty("question");var r=data.GetProperty("response");<section class="panel"><p class="eyebrow">Submitted @q.GetProperty("submittedAt").GetDateTimeOffset().LocalDateTime.ToString("g")</p><h2>@q.GetProperty("question").GetString()</h2><p>@r.GetProperty("answer").GetString()</p><p><StatusBadge Text="@(r.GetProperty("sufficientEvidence").GetBoolean()?"Sufficient":"Insufficient")" /> <StatusBadge Text="@(r.GetProperty("confidence").GetString()??"Unknown")" /></p></section><section class="panel"><h2>Evidence and metadata</h2><p>@r.GetProperty("citations").GetArrayLength() citation(s) · correlation <code>@r.GetProperty("correlationId").GetString()</code></p><a href="traces/@Id">Open full trace and audit timeline</a></section>}
 @code{[Parameter]public Guid Id{get;set;}bool loading=true;string? error;System.Text.Json.JsonElement data;protected override async Task OnParametersSetAsync(){var r=await Api.QuestionAsync(Id);data=r.Value;error=r.Error;loading=false;}}

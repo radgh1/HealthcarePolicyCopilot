@@ -28,6 +28,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseAntiforgery();
 
+app.MapGet("/favicon.ico", () => Results.Redirect("/favicon.png"));
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

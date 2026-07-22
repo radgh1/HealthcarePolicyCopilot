@@ -1,6 +1,80 @@
 @page "/documents/{Id:guid}"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
-<PageTitle>Document detail | Policy Copilot</PageTitle><p><a href="documents">← Documents</a></p><h1>Document detail</h1><UiComponents Loading="loading" Error="error" />
-@if(data.ValueKind!=System.Text.Json.JsonValueKind.Undefined){var doc=data.GetProperty("document");<section class="panel"><h2>@doc.GetProperty("title").GetString()</h2><dl class="metadata"><dt>Status</dt><dd>@doc.GetProperty("status")</dd><dt>Jurisdiction</dt><dd>@doc.GetProperty("jurisdiction").GetString()</dd><dt>Plan type</dt><dd>@doc.GetProperty("planType").GetString()</dd><dt>Chunks</dt><dd>@data.GetProperty("chunkCount")</dd></dl></section><section class="panel"><h2>Searchable chunks</h2>@foreach(var chunk in data.GetProperty("chunks").EnumerateArray()){<details class="citation-card"><summary>Chunk @chunk.GetProperty("chunkIndex") · @chunk.GetProperty("section").GetString()</summary><p>@chunk.GetProperty("content").GetString()</p></details>}</section><section class="panel"><h2>Ingestion audit</h2>@foreach(var audit in data.GetProperty("auditEvents").EnumerateArray()){<div class="timeline-item"><strong>@audit.GetProperty("action").GetString()</strong><span>@audit.GetProperty("timestamp").GetDateTimeOffset().LocalDateTime.ToString("g")</span><p>@audit.GetProperty("details").GetString()</p></div>}</section>}
-@code { [Parameter] public Guid Id{get;set;} bool loading=true;string? error;System.Text.Json.JsonElement data;protected override async Task OnParametersSetAsync(){var r=await Api.DocumentAsync(Id);data=r.Value;error=r.Error;loading=false;} }
+<PageTitle>Document detail | Policy Copilot</PageTitle>
+<p><a href="documents">← Documents</a></p>
+<h1>Document detail</h1>
+<UiComponents Loading="loading" Error="@error" />
+@if (!string.IsNullOrWhiteSpace(error))
+{
+    <section class="panel"><p class="error">@error</p></section>
+}
+else if (!loading && data.ValueKind == System.Text.Json.JsonValueKind.Object && data.TryGetProperty("document", out var doc))
+{
+    <section class="panel">
+        <h2>@doc.GetProperty("title").GetString()</h2>
+        <dl class="metadata">
+            <dt>Status</dt>
+            <dd>@StatusLabel(doc.GetProperty("status"))</dd>
+            <dt>Jurisdiction</dt>
+            <dd>@doc.GetProperty("jurisdiction").GetString()</dd>
+            <dt>Plan type</dt>
+            <dd>@doc.GetProperty("planType").GetString()</dd>
+            <dt>Chunks</dt>
+            <dd>@data.GetProperty("chunkCount").GetInt32()</dd>
+        </dl>
+    </section>
+    <section class="panel">
+        <h2>Searchable chunks</h2>
+        @foreach (var chunk in data.GetProperty("chunks").EnumerateArray())
+        {
+            <details class="citation-card">
+                <summary>Chunk @chunk.GetProperty("chunkIndex") · @chunk.GetProperty("section").GetString()</summary>
+                <p>@chunk.GetProperty("content").GetString()</p>
+            </details>
+        }
+    </section>
+    <section class="panel">
+        <h2>Ingestion audit</h2>
+        @foreach (var audit in data.GetProperty("auditEvents").EnumerateArray())
+        {
+            <div class="timeline-item">
+                <strong>@audit.GetProperty("action").GetString()</strong>
+                <span>@audit.GetProperty("occurredAt").GetDateTimeOffset().LocalDateTime.ToString("g")</span>
+                <p>@audit.GetProperty("details").GetString()</p>
+            </div>
+        }
+    </section>
+}
+else if (!loading)
+{
+    <section class="panel"><p class="error">Document not found or the API response did not contain expected data.</p></section>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    bool loading = true;
+    string? error;
+    System.Text.Json.JsonElement data;
+
+    private static string StatusLabel(System.Text.Json.JsonElement status) => status.ValueKind switch
+    {
+        System.Text.Json.JsonValueKind.String => status.GetString() ?? "Unknown",
+        System.Text.Json.JsonValueKind.Number when status.TryGetInt32(out var value) => value switch
+        {
+            0 => "Pending",
+            1 => "Indexed",
+            2 => "Failed",
+            _ => $"Unknown ({value})"
+        },
+        _ => "Unknown"
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var r = await Api.DocumentAsync(Id);
+        data = r.Value;
+        error = r.Error;
+        loading = false;
+    }
+}

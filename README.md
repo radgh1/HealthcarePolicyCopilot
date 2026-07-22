@@ -48,9 +48,29 @@ flowchart LR
 dotnet format HealthcarePolicyCopilot.sln
 dotnet build HealthcarePolicyCopilot.sln
 dotnet test HealthcarePolicyCopilot.sln
+```
+
+## Startup
+
+1. Start the API first:
+
+```powershell
 dotnet run --project src/PolicyCopilot.Api --urls http://localhost:5080
+```
+
+1. Start the Web UI next:
+
+```powershell
 dotnet run --project src/PolicyCopilot.Web --urls http://localhost:5180
 ```
+
+1. Open the Web UI in your browser:
+
+- `http://localhost:5180/dashboard`
+
+1. If you prefer Swagger for API exploration:
+
+- `http://localhost:5080/swagger`
 
 For the documented development configuration, run the API on `http://localhost:5143` and the Web UI on any available local port, then open `/dashboard`. Change `PolicyCopilotApi:BaseUrl` when the API uses a different address.
 
