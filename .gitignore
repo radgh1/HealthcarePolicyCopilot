@@ -1,6 +1,33 @@
+# Build outputs
 **/bin/
 **/obj/
+
+# Visual Studio and editor files
 .vs/
-TestResults/
+.vscode/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+
+# Test results
+TestResults/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Logs and temp files
+*.log
+*.vsconfig
+*.dbmdl
+*.DS_Store
+*.cache
+
+# OS generated files
+Thumbs.db
+Desktop.ini
