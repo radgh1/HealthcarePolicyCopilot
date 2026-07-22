@@ -1,0 +1,18 @@
+<aside class="review-guidance" aria-labelledby="@HeadingId">
+    <h3 id="@HeadingId">When does a question need human review?</h3>
+    <p>A question creates a draft in <strong>Pending attention</strong> when it contains a decision or coverage term:</p>
+    <p class="trigger-terms"><code>approve</code>, <code>deny</code>, <code>authorization</code>, <code>eligible</code>, <code>eligibility</code>, <code>covered</code>, <code>coverage</code>, <code>qualifies</code>, <code>qualification</code>, <code>recommendation</code>, or <code>medical necessity</code>.</p>
+    <p>This rule applies even when retrieved evidence is insufficient. The item remains pending until an authorized Reviewer or Administrator approves or rejects the draft. The AI never makes the final decision.</p>
+    @if (ShowExamples)
+    {
+        <div class="review-examples">
+            <p><strong>Creates pending review:</strong> “Should this MRI authorization be approved?”</p>
+            <p><strong>Does not create pending review:</strong> “What conservative treatment does the policy require?”</p>
+        </div>
+    }
+</aside>
+
+@code {
+    [Parameter] public bool ShowExamples { get; set; } = true;
+    private string HeadingId { get; } = $"review-guidance-{Guid.NewGuid():N}";
+}

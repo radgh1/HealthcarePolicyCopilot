@@ -1,0 +1,60 @@
+@page "/help"
+
+<PageTitle>Help | Policy Copilot</PageTitle>
+
+<header class="page-heading help-heading">
+    <div>
+        <p class="eyebrow">Application guide</p>
+        <h1>How Policy Copilot Works</h1>
+        <p>Learn what the application does, how documents are searched, and how a policy question moves through retrieval, grounded answering, and human review.</p>
+    </div>
+</header>
+
+<section class="panel help-overview" aria-labelledby="purpose-heading">
+    <h2 id="purpose-heading">What the application does</h2>
+    <p>Healthcare Policy Copilot indexes synthetic healthcare-policy documents and answers questions using evidence retrieved from those documents. Answers include citations, evidence status, missing information, processing latency, and estimated usage.</p>
+    <div class="architecture-disclaimer" role="note"><strong>Important:</strong> The application drafts policy answers and recommendations for demonstration purposes. It does not provide medical advice or make final care approvals or denials.</div>
+</section>
+
+<section class="panel" aria-labelledby="corpus-heading">
+    <h2 id="corpus-heading">How uploaded policies are organized</h2>
+    <p>Each upload creates a separate policy document with its own title, jurisdiction, plan type, effective dates, and searchable chunks. Together, the uploaded documents form one policy corpus.</p>
+    <div class="help-corpus" role="img" aria-label="Several separate policy documents are stored in one shared policy corpus. Ask Policy searches matching documents in that corpus and returns citations identifying the source documents.">
+        <div><strong>Policy corpus</strong><span>Multiple uploaded documents</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>Ask Policy</strong><span>Filters and ranks matching chunks</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>Grounded answer</strong><span>Citations identify source policies</span></div>
+    </div>
+    <p><strong>Ask Policy searches all eligible uploaded documents.</strong> It does not currently let you select one document directly. Jurisdiction and plan type narrow the search, and retrieval ranks the best matching chunks across the remaining documents.</p>
+</section>
+
+<section aria-labelledby="sequence-heading">
+    <div class="section-introduction"><p class="eyebrow">Step sequence</p><h2 id="sequence-heading">End-to-end application workflow</h2><p>Follow these steps for a complete demonstration.</p></div>
+    <ol class="help-workflow">
+        <li><span>1</span><div><h3>Upload a synthetic policy</h3><p>Open <a href="/documents">Documents</a>, select a plain-text sample, and enter its title, jurisdiction, plan type, and optional dates.</p></div></li>
+        <li><span>2</span><div><h3>Normalize and index the document</h3><p>The API validates the file, normalizes its text, divides it into overlapping searchable chunks, stores them in memory, and records ingestion audit events.</p></div></li>
+        <li><span>3</span><div><h3>Ask a policy question</h3><p>Open <a href="/ask">Ask Policy</a> and enter a question with jurisdiction and plan-type filters.</p></div></li>
+        <li><span>4</span><div><h3>Retrieve relevant evidence</h3><p>The retrieval service filters eligible documents and ranks matching chunks across the policy corpus.</p></div></li>
+        <li><span>5</span><div><h3>Generate a grounded answer</h3><p>The local deterministic AI provider composes an answer using retrieved evidence only. When evidence is inadequate, it refuses to make an unsupported claim.</p></div></li>
+        <li><span>6</span><div><h3>Validate citations and missing information</h3><p>The application verifies that every citation came from retrieval and reports any information needed to answer safely.</p></div></li>
+        <li><span>7</span><div><h3>Create a draft recommendation when triggered</h3><p>A question containing a configured decision or coverage term creates a pending draft, even if evidence is insufficient. The AI cannot approve or reject its own recommendation.</p></div></li>
+        <li><span>8</span><div><h3>Complete human review</h3><p>An authorized Reviewer or Administrator uses <a href="/reviews">Reviews</a> to approve or reject the draft with identity and comments. The decision becomes immutable.</p></div></li>
+        <li><span>9</span><div><h3>Inspect trace and audit evidence</h3><p>Open <a href="/traces">AI Traces</a> to inspect retrieval, model metadata, citation validation, tokens, latency, estimated cost, and audit events.</p></div></li>
+        <li><span>10</span><div><h3>Measure quality</h3><p>Run synthetic cases under <a href="/evaluations">Evaluations</a> to review evidence accuracy, citation accuracy, retrieval hit rate, latency, cost, and pass rate.</p></div></li>
+    </ol>
+</section>
+
+<PendingReviewGuidance />
+
+<section class="content-grid help-reference" aria-label="Application reference">
+    <article class="panel"><h2>Current local behavior</h2><ul><li>Supports multiple uploaded policy documents.</li><li>Searches all documents matching jurisdiction and plan type.</li><li>Uses deterministic lexical retrieval and answer generation.</li><li>Stores documents, questions, reviews, traces, and audits in memory.</li><li>Uses synthetic, de-identified demonstration content only.</li></ul></article>
+    <article class="panel"><h2>Current limitations</h2><ul><li>No specific-document selector on Ask Policy.</li><li>Uploaded data is lost when the API restarts.</li><li>Only plain-text policy files are supported.</li><li>Azure OpenAI, vector search, Semantic Kernel, and Azure messaging are planned rather than active.</li><li>This architecture demonstration is not a production clinical or coverage decision system.</li></ul></article>
+</section>
+
+<section class="panel help-next" aria-labelledby="next-heading">
+    <h2 id="next-heading">Where should I start?</h2>
+    <p>For the shortest demonstration, upload the MRI sample, ask whether conservative treatment is required before authorization, inspect its citations, and open the generated AI trace.</p>
+    <a class="btn btn-primary" href="/documents">Start with Documents</a>
+    <a class="btn btn-outline-primary" href="/capabilities">View Architecture &amp; Capabilities</a>
+</section>

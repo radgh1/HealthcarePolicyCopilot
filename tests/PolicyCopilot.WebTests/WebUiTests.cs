@@ -69,6 +69,21 @@ public sealed class WebUiTests : TestContext
     }
 
     [Fact]
+    public void AskAndDashboard_ExplainWhenPendingAttentionIsCreatedAndCleared()
+    {
+        Services.AddSingleton<IPolicyCopilotApiClient>(new StubApi());
+
+        var ask = RenderComponent<Ask>();
+        ask.Markup.Should().ContainAll("When does a question need human review?", "authorization",
+            "even when retrieved evidence is insufficient", "Should this MRI authorization be approved?");
+
+        var dashboard = RenderComponent<Dashboard>();
+        dashboard.WaitForAssertion(() => dashboard.Markup.Should().ContainAll(
+            "Draft recommendations waiting for an authorized human decision",
+            "until an authorized Reviewer or Administrator approves or rejects"));
+    }
+
+    [Fact]
     public void TracePage_DisplaysRetrievalUsageLatencyAndAudit()
     {
         Services.AddSingleton<IPolicyCopilotApiClient>(new StubApi());
@@ -148,6 +163,22 @@ public sealed class WebUiTests : TestContext
             cut.Markup.Should().NotContain("HIPAA compliant");
             cut.Markup.Should().NotContainAny("connection string", "client secret", "API key", "credential=");
         });
+    }
+
+    [Fact]
+    public void HelpPage_ExplainsPurposePolicyCorpusWorkflowAndLimitations()
+    {
+        var cut = RenderComponent<Help>();
+
+        cut.Markup.Should().ContainAll("What the application does", "How uploaded policies are organized",
+            "Ask Policy searches all eligible uploaded documents", "End-to-end application workflow",
+            "Complete human review", "Current local behavior", "Current limitations");
+        cut.FindAll(".help-workflow > li").Count.Should().Be(10);
+        cut.FindAll("a[href='/documents']").Should().NotBeEmpty();
+        cut.FindAll("a[href='/ask']").Should().NotBeEmpty();
+        cut.FindAll("a[href='/reviews']").Should().NotBeEmpty();
+        cut.FindAll("a[href='/traces']").Should().NotBeEmpty();
+        cut.FindAll("a[href='/evaluations']").Should().NotBeEmpty();
     }
 }
 
