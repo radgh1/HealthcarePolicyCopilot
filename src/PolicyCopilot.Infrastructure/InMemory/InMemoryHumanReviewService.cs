@@ -28,6 +28,7 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
             ReviewStatus = ReviewStatus.Pending,
             ReviewedAt = null,
             ReviewerId = null,
+            ReviewerRole = null,
             ReviewerComments = null
         };
 
@@ -53,21 +54,19 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         Guid recommendationId,
         string reviewerId,
         string reviewerRole,
-        string comments,
-        string correlationId,
+        string? comments,
+        string? correlationId,
         CancellationToken cancellationToken)
     {
-        if (string.Equals(reviewerRole, "AI", StringComparison.OrdinalIgnoreCase))
-        {
-            throw new DomainRuleViolationException("AI services cannot approve consequential care recommendations.");
-        }
-
+        ValidateReviewer(reviewerId, reviewerRole);
         var recommendation = await GetRequiredAsync(recommendationId);
+        EnsurePending(recommendation);
         var updated = recommendation with
         {
             ReviewStatus = ReviewStatus.Approved,
             ReviewedAt = _clock.UtcNow,
             ReviewerId = reviewerId,
+            ReviewerRole = reviewerRole,
             ReviewerComments = comments
         };
 
@@ -76,9 +75,12 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         await _auditService.RecordAsync(
             new AuditEntry(
                 Guid.NewGuid(),
-                correlationId,
+                string.IsNullOrWhiteSpace(correlationId) ? Guid.NewGuid().ToString("N") : correlationId,
                 "RecommendationApproved",
+                "AuthorizationRecommendation",
+                recommendationId.ToString(),
                 reviewerId,
+                reviewerRole,
                 _clock.UtcNow,
                 $"Recommendation {recommendationId} approved."),
             cancellationToken);
@@ -90,21 +92,19 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         Guid recommendationId,
         string reviewerId,
         string reviewerRole,
-        string comments,
-        string correlationId,
+        string? comments,
+        string? correlationId,
         CancellationToken cancellationToken)
     {
-        if (string.Equals(reviewerRole, "AI", StringComparison.OrdinalIgnoreCase))
-        {
-            throw new DomainRuleViolationException("AI services cannot reject consequential care recommendations.");
-        }
-
+        ValidateReviewer(reviewerId, reviewerRole);
         var recommendation = await GetRequiredAsync(recommendationId);
+        EnsurePending(recommendation);
         var updated = recommendation with
         {
             ReviewStatus = ReviewStatus.Rejected,
             ReviewedAt = _clock.UtcNow,
             ReviewerId = reviewerId,
+            ReviewerRole = reviewerRole,
             ReviewerComments = comments
         };
 
@@ -113,9 +113,12 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         await _auditService.RecordAsync(
             new AuditEntry(
                 Guid.NewGuid(),
-                correlationId,
+                string.IsNullOrWhiteSpace(correlationId) ? Guid.NewGuid().ToString("N") : correlationId,
                 "RecommendationRejected",
+                "AuthorizationRecommendation",
+                recommendationId.ToString(),
                 reviewerId,
+                reviewerRole,
                 _clock.UtcNow,
                 $"Recommendation {recommendationId} rejected."),
             cancellationToken);
@@ -131,5 +134,19 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         }
 
         throw new KeyNotFoundException($"Review recommendation '{recommendationId}' was not found.");
+    }
+
+    private static void ValidateReviewer(string reviewerId, string reviewerRole)
+    {
+        if (string.IsNullOrWhiteSpace(reviewerId)) throw new DomainRuleViolationException("Reviewer ID is required.");
+        if (!string.Equals(reviewerRole, "Reviewer", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(reviewerRole, "Administrator", StringComparison.OrdinalIgnoreCase))
+            throw new DomainRuleViolationException("Reviewer role must be Reviewer or Administrator; AI services cannot decide reviews.");
+    }
+
+    private static void EnsurePending(AuthorizationRecommendation recommendation)
+    {
+        if (recommendation.ReviewStatus != ReviewStatus.Pending)
+            throw new DomainRuleViolationException("An already decided review cannot be decided again.");
     }
 }

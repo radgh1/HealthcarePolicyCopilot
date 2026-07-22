@@ -1,0 +1,20 @@
+using PolicyCopilot.Application.Models;
+using PolicyCopilot.Domain.Models;
+
+namespace PolicyCopilot.Api.Contracts;
+
+public sealed record QuestionResponse(Guid QuestionId, string Answer, bool SufficientEvidence, string Confidence,
+    IReadOnlyList<Citation> Citations, IReadOnlyList<string> MissingInformation, Guid? ReviewId, ModelResponse Model,
+    UsageResponse Usage, LatencyResponse Latency, string CorrelationId)
+{
+    public static QuestionResponse From(EvaluatePolicyQuestionResult result) => new(result.Question.Id,
+        result.GroundedAnswer.Answer, result.GroundedAnswer.SufficientEvidence, result.GroundedAnswer.Confidence,
+        result.GroundedAnswer.Citations, result.GroundedAnswer.MissingInformation, result.Recommendation?.Id,
+        new(result.GroundedAnswer.ModelName, result.GroundedAnswer.ModelVersion, result.GroundedAnswer.PromptVersion),
+        new(result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, result.GroundedAnswer.EstimatedCost),
+        new(result.GroundedAnswer.RetrievalLatencyMilliseconds, result.GroundedAnswer.ModelLatencyMilliseconds,
+            result.GroundedAnswer.TotalLatencyMilliseconds), result.UsageTelemetry.CorrelationId);
+}
+public sealed record ModelResponse(string Name, string Version, string PromptVersion);
+public sealed record UsageResponse(int InputTokens, int OutputTokens, decimal EstimatedCost);
+public sealed record LatencyResponse(long RetrievalMilliseconds, long ModelMilliseconds, long TotalMilliseconds);

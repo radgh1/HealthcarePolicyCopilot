@@ -13,4 +13,5 @@ public sealed record UsageTelemetry(
     long RetrievalLatencyMilliseconds,
     long ModelLatencyMilliseconds,
     long TotalLatencyMilliseconds,
-    bool HumanReviewRequired);
+    bool HumanReviewRequired,
+    bool SufficientEvidence);

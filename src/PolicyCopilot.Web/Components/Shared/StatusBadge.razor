@@ -1,0 +1,2 @@
+<span class="status-badge @Css">@Text</span>
+@code { [Parameter, EditorRequired] public string Text { get; set; } = string.Empty; private string Css => Text.ToLowerInvariant() switch { "pending" or "medium" => "status-warning", "approved" or "active" or "high" or "sufficient" or "healthy" => "status-success", "rejected" or "insufficient" => "status-danger", _ => "status-neutral" }; }

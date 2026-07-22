@@ -1,0 +1,2 @@
+<details class="citation-card"><summary><strong>@Citation.DocumentTitle</strong> · chunk @Citation.ChunkIndex · @Citation.Section</summary><blockquote>@Citation.QuotedText</blockquote><dl class="metadata"><dt>Document ID</dt><dd>@Citation.PolicyDocumentId</dd><dt>Chunk ID</dt><dd>@Citation.ChunkId</dd>@if (Citation.PageNumber > 0) { <dt>Page</dt><dd>@Citation.PageNumber</dd> }</dl></details>
+@code { [Parameter, EditorRequired] public CitationItem Citation { get; set; } = default!; }

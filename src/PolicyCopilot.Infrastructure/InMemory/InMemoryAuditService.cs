@@ -15,4 +15,7 @@ public sealed class InMemoryAuditService : IAuditService
     }
 
     public IReadOnlyList<AuditEntry> Entries => _entries.ToArray();
+
+    public Task<IReadOnlyList<AuditEntry>> ListAsync(CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<AuditEntry>>(_entries.ToArray());
 }

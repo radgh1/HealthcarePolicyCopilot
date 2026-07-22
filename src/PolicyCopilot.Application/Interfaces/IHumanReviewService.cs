@@ -17,15 +17,15 @@ public interface IHumanReviewService
         Guid recommendationId,
         string reviewerId,
         string reviewerRole,
-        string comments,
-        string correlationId,
+        string? comments,
+        string? correlationId,
         CancellationToken cancellationToken);
 
     Task<AuthorizationRecommendation> RejectAsync(
         Guid recommendationId,
         string reviewerId,
         string reviewerRole,
-        string comments,
-        string correlationId,
+        string? comments,
+        string? correlationId,
         CancellationToken cancellationToken);
 }

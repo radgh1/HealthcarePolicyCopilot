@@ -6,6 +6,7 @@ public interface IDocumentChunker
 {
     IReadOnlyList<PolicyChunk> Chunk(
         Guid policyDocumentId,
+        string documentTitle,
         string text,
         string jurisdiction,
         string planType,

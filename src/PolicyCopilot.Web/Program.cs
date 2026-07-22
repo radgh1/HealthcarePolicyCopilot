@@ -1,10 +1,17 @@
 using PolicyCopilot.Web.Components;
+using PolicyCopilot.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddHttpClient<IPolicyCopilotApiClient, PolicyCopilotApiClient>(client =>
+{
+    var baseUrl = builder.Configuration["PolicyCopilotApi:BaseUrl"] ?? "http://localhost:5143";
+    client.BaseAddress = new Uri(baseUrl);
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 
 var app = builder.Build();
 

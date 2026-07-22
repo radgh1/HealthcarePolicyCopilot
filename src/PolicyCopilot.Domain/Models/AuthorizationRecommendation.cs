@@ -14,4 +14,5 @@ public sealed record AuthorizationRecommendation(
     DateTimeOffset CreatedAt,
     DateTimeOffset? ReviewedAt,
     string? ReviewerId,
+    string? ReviewerRole,
     string? ReviewerComments);

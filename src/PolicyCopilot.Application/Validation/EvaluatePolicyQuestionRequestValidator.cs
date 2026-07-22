@@ -15,8 +15,6 @@ public sealed class EvaluatePolicyQuestionRequestValidator : AbstractValidator<E
             .NotEmpty()
             .MaximumLength(200);
 
-        RuleFor(x => x.CorrelationId)
-            .NotEmpty()
-            .MaximumLength(100);
+        RuleFor(x => x.CorrelationId).MaximumLength(100);
     }
 }

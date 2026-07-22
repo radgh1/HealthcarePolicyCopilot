@@ -1,0 +1,16 @@
+Specialty Medication Policy
+Effective Date: January 1, 2026
+Jurisdiction: GA
+Plan Type: Commercial
+
+Coverage Criteria
+The fictional medication Lumetriva may be covered for adults with a documented fictional QX-2 condition after an inadequate response to one preferred therapy for at least thirty days.
+
+Exclusion Criteria
+Use for an undocumented diagnosis, concurrent use with another QX-2 biologic, and missing baseline laboratory results are excluded.
+
+Required Documentation
+Submit diagnosis confirmation, preferred-therapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.
+
+Review Requirements
+Authorization recommendations require final review by an identified human Reviewer or Administrator.

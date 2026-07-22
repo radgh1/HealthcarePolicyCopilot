@@ -1,0 +1,7 @@
+@if (Loading)
+{ <div class="state-panel" role="status"><span class="spinner-border spinner-border-sm"></span> Loading…</div> }
+else if (!string.IsNullOrWhiteSpace(Error))
+{ <div class="alert alert-danger" role="alert"><strong>Unable to load.</strong> @Error</div> }
+else if (Empty)
+{ <div class="state-panel empty-state">@EmptyMessage</div> }
+@code { [Parameter] public bool Loading { get; set; } [Parameter] public string? Error { get; set; } [Parameter] public bool Empty { get; set; } [Parameter] public string EmptyMessage { get; set; } = "No records are available."; }

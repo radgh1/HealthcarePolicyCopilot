@@ -1,0 +1,16 @@
+Physical Therapy Coverage Policy
+Effective Date: January 1, 2026
+Jurisdiction: GA
+Plan Type: Commercial
+
+Coverage Criteria
+Physical therapy is covered when a fictional member has a documented functional limitation and a measurable treatment plan. An initial course may include up to twelve visits in eight weeks.
+
+Exclusion Criteria
+Maintenance exercise without measurable functional goals and services solely for general fitness are excluded.
+
+Required Documentation
+Records must include the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.
+
+Review Requirements
+Continuation beyond the initial course requires updated functional measures and human review. The copilot cannot approve or deny care.

@@ -6,4 +6,5 @@ public sealed record Citation(
     string Section,
     int PageNumber,
     string ChunkId,
+    int ChunkIndex,
     string QuotedText);

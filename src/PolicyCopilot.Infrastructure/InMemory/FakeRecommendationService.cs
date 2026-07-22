@@ -13,15 +13,16 @@ public sealed class FakeRecommendationService : IRecommendationService
         var recommendation = new AuthorizationRecommendation(
             Guid.NewGuid(),
             question.Id,
-            "Draft recommendation generated from grounded policy evidence.",
+            "Draft recommendation generated from grounded policy evidence; human review is required.",
             answer.SufficientEvidence
-                ? "Proceed to human reviewer for final decision."
-                : "Insufficient evidence. Collect additional documentation.",
+                ? "DRAFT ONLY — submit the cited evidence to an authorized human reviewer for a final decision."
+                : "DRAFT ONLY — do not decide; collect additional documentation and obtain human review.",
             answer.Citations,
             answer.MissingInformation,
             answer.SufficientEvidence ? [] : ["InsufficientEvidence"],
             Domain.Enums.ReviewStatus.Pending,
             DateTimeOffset.UtcNow,
+            null,
             null,
             null,
             null);

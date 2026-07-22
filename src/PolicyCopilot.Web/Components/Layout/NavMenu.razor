@@ -1,30 +1,13 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">PolicyCopilot.Web</a>
-    </div>
-</div>
-
+<div class="top-row ps-3 navbar navbar-dark"><div class="container-fluid"><a class="navbar-brand" href="dashboard">Policy Copilot</a></div></div>
 <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
+ <nav class="flex-column" aria-label="Primary navigation">
+  <div class="nav-item px-3"><NavLink class="nav-link" href="dashboard"><span>▦</span> Dashboard</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="documents"><span>▤</span> Documents</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="ask"><span>?</span> Ask Policy</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="reviews"><span>✓</span> Reviews</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="traces"><span>⌁</span> AI Traces</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="evaluations"><span>◫</span> Evaluations</NavLink></div>
+  <div class="nav-item px-3"><NavLink class="nav-link" href="system"><span>●</span> System Status</NavLink></div>
+ </nav>
 </div>
-

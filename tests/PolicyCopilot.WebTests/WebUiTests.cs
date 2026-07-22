@@ -1,0 +1,87 @@
+using System.Net;
+using System.Text;
+using Bunit;
+using FluentAssertions;
+using Microsoft.Extensions.DependencyInjection;
+using PolicyCopilot.Web.Components.Pages;
+using PolicyCopilot.Web.Components.Shared;
+using PolicyCopilot.Web.Services;
+using Xunit;
+
+namespace PolicyCopilot.WebTests;
+
+public sealed class WebUiTests : TestContext
+{
+    [Fact]
+    public void StateComponent_DisplaysLoadingEmptyAndErrorStates()
+    {
+        RenderComponent<UiComponents>(ComponentParameter.CreateParameter(nameof(UiComponents.Loading), true)).Markup.Should().Contain("Loading");
+        RenderComponent<UiComponents>(ComponentParameter.CreateParameter(nameof(UiComponents.Empty), true)).Markup.Should().Contain("No records");
+        RenderComponent<UiComponents>(ComponentParameter.CreateParameter(nameof(UiComponents.Error), "Network unavailable")).Markup.Should().Contain("Network unavailable");
+    }
+
+    [Theory]
+    [InlineData(true, "Grounded policy answer", "MRI Policy", true)]
+    [InlineData(false, "The indexed policy documents do not contain sufficient evidence", null, false)]
+    public void AskPage_DisplaysAnswerEvidenceCitationsAndReviewLink(bool sufficient, string answer, string? citationTitle, bool review)
+    {
+        Services.AddSingleton<IPolicyCopilotApiClient>(new StubApi(sufficient, answer, citationTitle, review));
+        var cut = RenderComponent<Ask>();
+        cut.Find("textarea").Change("Should MRI authorization be approved?");
+        cut.Find("[data-testid='ask-submit']").Click();
+        cut.WaitForAssertion(() => cut.Markup.Should().Contain(answer));
+        if (citationTitle is not null) cut.Markup.Should().Contain(citationTitle);
+        if (review) cut.Markup.Should().Contain("Open review");
+    }
+
+    [Fact]
+    public void ReviewApproval_RequiresReviewerInformationAndConfirmation()
+    {
+        Services.AddSingleton<IPolicyCopilotApiClient>(new StubApi());
+        var cut = RenderComponent<ReviewDetail>(ComponentParameter.CreateParameter(nameof(ReviewDetail.Id), Guid.NewGuid()));
+        cut.WaitForAssertion(() => cut.FindAll("button").Should().Contain(x => x.TextContent.Contains("Approve") && x.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void TracePage_DisplaysRetrievalUsageLatencyAndAudit()
+    {
+        Services.AddSingleton<IPolicyCopilotApiClient>(new StubApi());
+        var cut = RenderComponent<TraceDetail>(ComponentParameter.CreateParameter(nameof(TraceDetail.Id), Guid.NewGuid()));
+        cut.WaitForAssertion(() => cut.Markup.Should().ContainAll("Retrieval", "Usage &amp; latency", "Audit timeline", "MRI Policy"));
+    }
+
+    [Fact]
+    public void EvaluationSummary_CalculatesPassRate()
+    {
+        var summary = new EvaluationSummary(4, 3, 3d / 4, 1, 1, 1, 2, 0.1m);
+        summary.PassRate.Should().Be(0.75);
+    }
+}
+
+public sealed class ApiClientTests
+{
+    [Fact]
+    public async Task HandlesSuccessfulDocumentListing() =>
+        (await Client(HttpStatusCode.OK, "[]").DocumentsAsync()).IsSuccess.Should().BeTrue();
+    [Fact]
+    public async Task HandlesValidationProblem() =>
+        (await Client(HttpStatusCode.BadRequest, "{\"title\":\"Title is required\"}").DocumentsAsync()).Error.Should().Be("Title is required");
+    [Fact]
+    public async Task HandlesNetworkFailure()
+    {
+        var client = new PolicyCopilotApiClient(new HttpClient(new ThrowingHandler()) { BaseAddress = new("http://local") });
+        (await client.DocumentsAsync()).Error.Should().StartWith("The API is unavailable");
+    }
+    private static PolicyCopilotApiClient Client(HttpStatusCode code, string body) => new(new HttpClient(new ResponseHandler(code, body)) { BaseAddress = new("http://local") });
+    private sealed class ResponseHandler(HttpStatusCode code, string body) : HttpMessageHandler { protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) => Task.FromResult(new HttpResponseMessage(code) { Content = new StringContent(body, Encoding.UTF8, "application/json") }); }
+    private sealed class ThrowingHandler : HttpMessageHandler { protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) => throw new HttpRequestException("offline"); }
+}
+
+file sealed class StubApi(bool sufficient = true, string answer = "Grounded policy answer", string? citationTitle = "MRI Policy", bool review = false) : IPolicyCopilotApiClient
+{
+    private readonly Guid id = Guid.NewGuid();
+    public Task<ApiResult<QuestionResponse>> AskAsync(AskRequest request, CancellationToken ct = default) { CitationItem[] c = citationTitle is null ? [] : [new CitationItem(Guid.NewGuid(), citationTitle, "Coverage", 1, "chunk", 0, "Six weeks required")]; return Task.FromResult(ApiResult<QuestionResponse>.Success(new(id, answer, sufficient, "High", c, [], review ? Guid.NewGuid() : null, new("local", "1", "v1"), new(1, 1, 0), new(1, 1, 2), "c"))); }
+    public Task<ApiResult<ReviewItem>> ReviewAsync(Guid x, CancellationToken ct = default) => Task.FromResult(ApiResult<ReviewItem>.Success(new(x, id, "Review MRI", "DRAFT ONLY", [], [], [], 0, DateTimeOffset.UtcNow, null, null, null, null)));
+    public Task<ApiResult<System.Text.Json.JsonElement>> TraceAsync(Guid x, CancellationToken ct = default) => Task.FromResult(ApiResult<System.Text.Json.JsonElement>.Success(System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>("""{"summary":{"question":"MRI?","correlationId":"c"},"pipeline":["Request received"],"request":{"userId":"u"},"retrieval":{"provider":"local","results":[{"rank":1,"documentTitle":"MRI Policy","contentPreview":"criteria"}]},"model":{"name":"local"},"validation":{"sufficientEvidence":true},"usage":{"totalLatency":2},"audit":[]}""")));
+    public Task<ApiResult<System.Text.Json.JsonElement>> HealthAsync(CancellationToken ct = default) => Fail<System.Text.Json.JsonElement>(); public Task<ApiResult<DashboardSummary>> DashboardAsync(CancellationToken ct = default) => Fail<DashboardSummary>(); public Task<ApiResult<DocumentItem[]>> DocumentsAsync(CancellationToken ct = default) => Fail<DocumentItem[]>(); public Task<ApiResult<System.Text.Json.JsonElement>> DocumentAsync(Guid id, CancellationToken ct = default) => Fail<System.Text.Json.JsonElement>(); public Task<ApiResult<UploadResult>> UploadAsync(Stream f, string n, string t, string j, string p, DateOnly? e, DateOnly? ex, string c, CancellationToken ct = default) => Fail<UploadResult>(); public Task<ApiResult<System.Text.Json.JsonElement>> QuestionAsync(Guid x, CancellationToken ct = default) => Fail<System.Text.Json.JsonElement>(); public Task<ApiResult<ReviewItem[]>> ReviewsAsync(CancellationToken ct = default) => Task.FromResult(ApiResult<ReviewItem[]>.Success([])); public Task<ApiResult<ReviewItem>> DecideAsync(Guid i, bool a, ReviewDecision d, CancellationToken ct = default) => Fail<ReviewItem>(); public Task<ApiResult<TraceSummary[]>> TracesAsync(CancellationToken ct = default) => Fail<TraceSummary[]>(); public Task<ApiResult<EvaluationEnvelope>> EvaluationsAsync(CancellationToken ct = default) => Fail<EvaluationEnvelope>(); public Task<ApiResult<System.Text.Json.JsonElement>> RunEvaluationsAsync(string? i = null, CancellationToken ct = default) => Fail<System.Text.Json.JsonElement>(); public Task<ApiResult<SystemStatus>> SystemStatusAsync(CancellationToken ct = default) => Fail<SystemStatus>(); static Task<ApiResult<T>> Fail<T>() => Task.FromResult(ApiResult<T>.Failure("unused"));
+}

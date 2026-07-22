@@ -9,151 +9,75 @@ namespace PolicyCopilot.Application.UseCases;
 
 public sealed class PolicyQuestionService
 {
-    private const string NoAnswerText = "I do not have sufficient policy evidence to answer this question safely.";
-
+    private const string Refusal = "The indexed policy documents do not contain sufficient evidence to answer this question.";
+    private static readonly string[] DecisionTerms = ["approve", "deny", "authorization", "eligible", "eligibility", "covered", "coverage", "qualifies", "qualification", "recommendation", "medical necessity"];
     private readonly IValidator<EvaluatePolicyQuestionRequest> _validator;
-    private readonly IPolicySearchService _policySearchService;
-    private readonly ILanguageModelService _languageModelService;
-    private readonly IPolicyDocumentRepository _documentRepository;
-    private readonly IRecommendationService _recommendationService;
-    private readonly IHumanReviewService _humanReviewService;
-    private readonly IQuestionResultRepository _resultRepository;
-    private readonly IUsageCostCalculator _usageCostCalculator;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPolicySearchService _search;
+    private readonly ILanguageModelService _model;
+    private readonly IRecommendationService _recommendations;
+    private readonly IHumanReviewService _reviews;
+    private readonly IQuestionResultRepository _results;
+    private readonly IUsageCostCalculator _costs;
+    private readonly IAuditService _audit;
     private readonly IClock _clock;
 
-    public PolicyQuestionService(
-        IValidator<EvaluatePolicyQuestionRequest> validator,
-        IPolicySearchService policySearchService,
-        ILanguageModelService languageModelService,
-        IPolicyDocumentRepository documentRepository,
-        IRecommendationService recommendationService,
-        IHumanReviewService humanReviewService,
-        IQuestionResultRepository resultRepository,
-        IUsageCostCalculator usageCostCalculator,
-        IEventPublisher eventPublisher,
-        IClock clock)
-    {
-        _validator = validator;
-        _policySearchService = policySearchService;
-        _languageModelService = languageModelService;
-        _documentRepository = documentRepository;
-        _recommendationService = recommendationService;
-        _humanReviewService = humanReviewService;
-        _resultRepository = resultRepository;
-        _usageCostCalculator = usageCostCalculator;
-        _eventPublisher = eventPublisher;
-        _clock = clock;
-    }
+    public PolicyQuestionService(IValidator<EvaluatePolicyQuestionRequest> validator, IPolicySearchService search,
+        ILanguageModelService model, IRecommendationService recommendations, IHumanReviewService reviews,
+        IQuestionResultRepository results, IUsageCostCalculator costs, IAuditService audit, IClock clock)
+    { _validator = validator; _search = search; _model = model; _recommendations = recommendations; _reviews = reviews; _results = results; _costs = costs; _audit = audit; _clock = clock; }
 
-    public async Task<EvaluatePolicyQuestionResult> EvaluateAsync(
-        EvaluatePolicyQuestionRequest request,
-        CancellationToken cancellationToken)
+    public async Task<EvaluatePolicyQuestionResult> EvaluateAsync(EvaluatePolicyQuestionRequest request, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(request, cancellationToken);
+        var correlationId = string.IsNullOrWhiteSpace(request.CorrelationId) ? Guid.NewGuid().ToString("N") : request.CorrelationId;
+        var total = Stopwatch.StartNew();
+        var question = new PolicyQuestion(Guid.NewGuid(), request.Question.Trim(), _clock.UtcNow, request.UserId, correlationId);
+        await AuditAsync("QuestionSubmitted", "PolicyQuestion", question.Id, request.UserId, "User", "Question accepted for evaluation.", correlationId, cancellationToken);
 
-        var totalStopwatch = Stopwatch.StartNew();
+        var retrieval = Stopwatch.StartNew();
+        var searchResults = await _search.SearchAsync(new PolicySearchRequest(question.Question, request.Jurisdiction, request.PlanType, 5), cancellationToken);
+        retrieval.Stop();
+        await AuditAsync("RetrievalCompleted", "PolicyQuestion", question.Id, "local-search", "System", $"RetrievedChunkCount={searchResults.Count}", correlationId, cancellationToken);
 
-        var question = new PolicyQuestion(
-            Guid.NewGuid(),
-            request.Question,
-            _clock.UtcNow,
-            request.UserId,
-            request.CorrelationId);
+        var modelTimer = Stopwatch.StartNew();
+        var response = await _model.GenerateGroundedResponseAsync(question.Question, searchResults, cancellationToken);
+        modelTimer.Stop();
+        var lookup = searchResults.ToDictionary(x => x.Chunk.Id, StringComparer.Ordinal);
+        if (response.CitationChunkIds.Any(id => !lookup.ContainsKey(id)))
+            throw new InvalidOperationException("The model returned a citation that was not present in the retrieval results.");
+        var citations = response.CitationChunkIds.Distinct(StringComparer.Ordinal).Select(id => lookup[id].Chunk)
+            .Select(c => new Citation(c.PolicyDocumentId, c.DocumentTitle, c.Section, c.PageNumber, c.Id, c.ChunkIndex, c.Content)).ToList();
+        var sufficient = response.SufficientEvidence && citations.Count > 0;
+        if (response.SufficientEvidence && citations.Count == 0)
+            throw new InvalidOperationException("A sufficient-evidence answer must contain at least one valid citation.");
+        var answerText = sufficient ? response.Answer : Refusal;
+        var missing = sufficient ? response.MissingInformation : response.MissingInformation.Count > 0 ? response.MissingInformation : ["Additional policy evidence is required."];
+        var estimatedCost = _costs.EstimateCost(response.ModelName, response.InputTokens, response.OutputTokens);
+        total.Stop();
+        var answer = new GroundedAnswer(question.Id, answerText, citations, response.Confidence, sufficient, missing,
+            response.ModelName, response.ModelVersion, response.PromptVersion, response.InputTokens, response.OutputTokens,
+            estimatedCost, retrieval.ElapsedMilliseconds, modelTimer.ElapsedMilliseconds, total.ElapsedMilliseconds);
+        await AuditAsync(sufficient ? "GroundedAnswerCreated" : "InsufficientEvidenceReturned", "GroundedAnswer", question.Id,
+            "local-deterministic-rag", "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
 
-        var retrievalStopwatch = Stopwatch.StartNew();
-        var chunks = await _policySearchService.SearchAsync(
-            new PolicySearchRequest(request.Question, request.Jurisdiction, request.PlanType, 5),
-            cancellationToken);
-        retrievalStopwatch.Stop();
+        AuthorizationRecommendation? review = null;
+        if (DecisionTerms.Any(term => question.Question.Contains(term, StringComparison.OrdinalIgnoreCase)))
+        {
+            var draft = await _recommendations.DraftAsync(question, answer, cancellationToken);
+            review = await _reviews.CreatePendingReviewAsync(draft with { ReviewStatus = ReviewStatus.Pending }, correlationId, cancellationToken);
+            await AuditAsync("RecommendationCreated", "AuthorizationRecommendation", review.Id, "local-deterministic-rag", "System",
+                "Draft recommendation created; human review required.", correlationId, cancellationToken);
+        }
 
-        var modelStopwatch = Stopwatch.StartNew();
-        var modelResponse = await _languageModelService.GenerateGroundedResponseAsync(request.Question, chunks, cancellationToken);
-        modelStopwatch.Stop();
-
-        var documentTitles = (await _documentRepository.ListAsync(cancellationToken))
-            .ToDictionary(x => x.Id, x => x.Title);
-
-        var citationLookup = chunks.ToDictionary(x => x.Id, x => x);
-        var citations = modelResponse.CitationChunkIds
-            .Where(citationLookup.ContainsKey)
-            .Select(chunkId =>
-            {
-                var chunk = citationLookup[chunkId];
-                documentTitles.TryGetValue(chunk.PolicyDocumentId, out var documentTitle);
-
-                return new Citation(
-                    chunk.PolicyDocumentId,
-                    documentTitle ?? "Unknown Document",
-                    chunk.Section,
-                    chunk.PageNumber,
-                    chunk.Id,
-                    chunk.Content);
-            })
-            .ToList();
-
-        var hasSufficientEvidence = modelResponse.SufficientEvidence && citations.Count > 0;
-        var answerText = hasSufficientEvidence ? modelResponse.Answer : NoAnswerText;
-        var missingInformation = hasSufficientEvidence
-            ? modelResponse.MissingInformation
-            : modelResponse.MissingInformation.Count > 0
-                ? modelResponse.MissingInformation
-                : new[] { "Additional policy evidence is required." };
-
-        var estimatedCost = _usageCostCalculator.EstimateCost(
-            modelResponse.ModelName,
-            modelResponse.InputTokens,
-            modelResponse.OutputTokens);
-
-        totalStopwatch.Stop();
-
-        var groundedAnswer = new GroundedAnswer(
-            question.Id,
-            answerText,
-            citations,
-            modelResponse.Confidence,
-            hasSufficientEvidence,
-            missingInformation,
-            modelResponse.ModelName,
-            modelResponse.ModelVersion,
-            modelResponse.PromptVersion,
-            modelResponse.InputTokens,
-            modelResponse.OutputTokens,
-            estimatedCost,
-            retrievalStopwatch.ElapsedMilliseconds,
-            modelStopwatch.ElapsedMilliseconds,
-            totalStopwatch.ElapsedMilliseconds);
-
-        var draftRecommendation = await _recommendationService.DraftAsync(question, groundedAnswer, cancellationToken);
-        var pendingReview = await _humanReviewService.CreatePendingReviewAsync(
-            draftRecommendation with { ReviewStatus = ReviewStatus.Pending },
-            request.CorrelationId,
-            cancellationToken);
-
-        var telemetry = new UsageTelemetry(
-            request.CorrelationId,
-            Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString("N"),
-            groundedAnswer.ModelName,
-            groundedAnswer.ModelVersion,
-            groundedAnswer.PromptVersion,
-            groundedAnswer.InputTokens,
-            groundedAnswer.OutputTokens,
-            groundedAnswer.EstimatedCost,
-            groundedAnswer.Citations.Count,
-            groundedAnswer.RetrievalLatencyMilliseconds,
-            groundedAnswer.ModelLatencyMilliseconds,
-            groundedAnswer.TotalLatencyMilliseconds,
-            true);
-
-        var result = new EvaluatePolicyQuestionResult(question, groundedAnswer, pendingReview, telemetry);
-        await _resultRepository.SaveAsync(result, cancellationToken);
-
-        await _eventPublisher.PublishEventAsync(
-            new Messaging.RecommendationCreated(pendingReview.Id, request.CorrelationId, Guid.NewGuid().ToString("N")),
-            request.CorrelationId,
-            Guid.NewGuid().ToString("N"),
-            cancellationToken);
-
+        var telemetry = new UsageTelemetry(correlationId, Activity.Current?.TraceId.ToString() ?? correlationId,
+            answer.ModelName, answer.ModelVersion, answer.PromptVersion, answer.InputTokens, answer.OutputTokens, answer.EstimatedCost,
+            searchResults.Count, answer.RetrievalLatencyMilliseconds, answer.ModelLatencyMilliseconds, answer.TotalLatencyMilliseconds,
+            review is not null, sufficient);
+        var result = new EvaluatePolicyQuestionResult(question, answer, review, telemetry);
+        await _results.SaveAsync(result, cancellationToken);
         return result;
     }
+
+    private Task AuditAsync(string action, string type, Guid id, string actor, string role, string details, string correlationId, CancellationToken ct) =>
+        _audit.RecordAsync(new AuditEntry(Guid.NewGuid(), correlationId, action, type, id.ToString(), actor, role, _clock.UtcNow, details), ct);
 }
