@@ -15,3 +15,12 @@ C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infra
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\refint\PolicyCopilot.Infrastructure.dll
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\PolicyCopilot.Infrastructure.pdb
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Infrastructure\obj\Debug\net8.0\ref\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\PolicyCopilot.Infrastructure.deps.json
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\PolicyCopilot.Infrastructure.pdb
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\unit\PolicyCopilot.Infrastructure.deps.json
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\unit\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\unit\PolicyCopilot.Infrastructure.pdb
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\architecture\PolicyCopilot.Infrastructure.deps.json
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\architecture\PolicyCopilot.Infrastructure.dll
+C:\Users\idten\AppData\Local\Temp\HealthcarePolicyCopilot-endpoint-verification\architecture\PolicyCopilot.Infrastructure.pdb

@@ -24,16 +24,60 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Ask.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBc2sucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/DocumentDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEb2N1bWVudERldGFpbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Documents.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEb2N1bWVudHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Evaluations.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFdmFsdWF0aW9ucy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/QuestionDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xRdWVzdGlvbkRldGFpbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/ReviewDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZXZpZXdEZXRhaWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Reviews.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZXZpZXdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/SystemStatusPage.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTeXN0ZW1TdGF0dXNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/TraceDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xUcmFjZURldGFpbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Traces.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xUcmFjZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Pages/Weather.razor]
@@ -42,6 +86,22 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Routes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Shared/CitationCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2l0YXRpb25DYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Shared/Metric.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcTWV0cmljLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Shared/StatusBadge.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcU3RhdHVzQmFkZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/Shared/UiComponents.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcVWlDb21wb25lbnRzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/idten/Dev/repos/ChatGPT/HealthcarePolicyCopilot/src/PolicyCopilot.Web/Components/_Imports.razor]

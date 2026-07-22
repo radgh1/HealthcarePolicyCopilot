@@ -53,10 +53,6 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
-            "Azure.Monitor.OpenTelemetry.AspNetCore": {
-              "target": "Package",
-              "version": "[1.5.0, )"
-            },
             "FluentValidation": {
               "target": "Package",
               "version": "[12.1.1, )"
@@ -64,18 +60,6 @@
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[8.0.29, )"
-            },
-            "OpenTelemetry.Extensions.Hosting": {
-              "target": "Package",
-              "version": "[1.17.0, )"
-            },
-            "OpenTelemetry.Instrumentation.AspNetCore": {
-              "target": "Package",
-              "version": "[1.17.0, )"
-            },
-            "OpenTelemetry.Instrumentation.Http": {
-              "target": "Package",
-              "version": "[1.17.0, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
@@ -285,16 +269,6 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
-          "dependencies": {
-            "Azure.Identity": {
-              "target": "Package",
-              "version": "[1.21.0, )"
-            },
-            "Microsoft.SemanticKernel": {
-              "target": "Package",
-              "version": "[1.78.0, )"
-            }
-          },
           "imports": [
             "net461",
             "net462",
@@ -307,6 +281,9 @@
           "assetTargetFallback": true,
           "warn": true,
           "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }

@@ -2,7 +2,6 @@ C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\b
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\appsettings.json
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.staticwebassets.runtime.json
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.staticwebassets.endpoints.json
-C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.exe
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.deps.json
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.runtimeconfig.json
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.dll
@@ -29,3 +28,4 @@ C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\o
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\obj\Debug\net8.0\PolicyCopilot.Web.pdb
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\obj\Debug\net8.0\PolicyCopilot.Web.genruntimeconfig.cache
 C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\obj\Debug\net8.0\ref\PolicyCopilot.Web.dll
+C:\Users\idten\Dev\repos\ChatGPT\HealthcarePolicyCopilot\src\PolicyCopilot.Web\bin\Debug\net8.0\PolicyCopilot.Web.exe
