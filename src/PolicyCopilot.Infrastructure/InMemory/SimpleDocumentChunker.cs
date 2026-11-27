@@ -15,29 +15,67 @@ public sealed partial class SimpleDocumentChunker : IDocumentChunker
     public IReadOnlyList<PolicyChunk> Chunk(Guid policyDocumentId, string documentTitle, string text,
         string jurisdiction, string planType, DateOnly? effectiveDate, DateOnly? expirationDate)
     {
+        var target = _options.TargetChunkCharacters;
+        if (target <= 0)
+            throw new ArgumentOutOfRangeException(nameof(LocalRagOptions.TargetChunkCharacters));
+
+        const string separator = "\n\n";
         var normalized = WhitespaceWithinLines().Replace(text.Replace("\r\n", "\n", StringComparison.Ordinal).Trim(), " ");
-        var paragraphs = ParagraphBreak().Split(normalized).Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+        normalized = ParagraphBreak().Replace(normalized, separator);
+        var overlapLimit = Math.Clamp(_options.ChunkOverlapCharacters, 0, target - 1);
         var contents = new List<string>();
-        var current = string.Empty;
+        var position = 0;
+        var paragraphEnd = 0;
+        var nextParagraphEnd = 0;
 
-        foreach (var paragraph in paragraphs)
+        while (position < normalized.Length)
         {
-            foreach (var part in SplitLongText(paragraph, _options.TargetChunkCharacters))
-            {
-                if (current.Length > 0 && current.Length + 2 + part.Length > _options.TargetChunkCharacters)
-                {
-                    contents.Add(current.Trim());
-                    var overlap = Tail(current, _options.ChunkOverlapCharacters);
-                    current = string.IsNullOrEmpty(overlap) ? part : $"{overlap} {part}";
-                }
-                else
-                {
-                    current = current.Length == 0 ? part : $"{current}\n\n{part}";
-                }
-            }
-        }
+            var firstText = position;
+            while (firstText < normalized.Length && char.IsWhiteSpace(normalized[firstText]))
+                firstText++;
+            if (firstText == normalized.Length)
+                break;
 
-        if (!string.IsNullOrWhiteSpace(current)) contents.Add(current.Trim());
+            // Reserve enough space for the leading separator and at least one new text character.
+            if (overlapLimit == 0 || firstText - position >= target)
+                position = firstText;
+
+            var previous = contents.Count == 0 ? string.Empty : contents[^1];
+            var overlap = Math.Min(Math.Min(overlapLimit, previous.Length), target - (firstText - position) - 1);
+            var limit = position + Math.Min(target - overlap, normalized.Length - position);
+
+            if (firstText >= paragraphEnd)
+            {
+                paragraphEnd = nextParagraphEnd > firstText
+                    ? nextParagraphEnd
+                    : FindParagraphEnd(normalized, firstText, separator);
+                nextParagraphEnd = paragraphEnd;
+            }
+
+            int end;
+            if (paragraphEnd > limit)
+            {
+                end = FindSplit(normalized, firstText, limit);
+            }
+            else
+            {
+                // Append another paragraph only when its separator and all its text fit.
+                while (paragraphEnd < normalized.Length)
+                {
+                    if (nextParagraphEnd == paragraphEnd)
+                        nextParagraphEnd = FindParagraphEnd(normalized, paragraphEnd + separator.Length, separator);
+                    if (nextParagraphEnd > limit)
+                        break;
+                    paragraphEnd = nextParagraphEnd;
+                }
+                end = paragraphEnd;
+            }
+
+            var freshText = normalized[position..end];
+            var content = overlapLimit == 0 ? freshText.TrimEnd() : previous[(previous.Length - overlap)..] + freshText;
+            contents.Add(content);
+            position = end;
+        }
 
         return contents.Select((content, index) => new PolicyChunk(
             $"{policyDocumentId:N}-{index:D4}", policyDocumentId, documentTitle, content,
@@ -45,29 +83,24 @@ public sealed partial class SimpleDocumentChunker : IDocumentChunker
             jurisdiction, planType)).ToList();
     }
 
-    private static IEnumerable<string> SplitLongText(string text, int target)
+    private static int FindParagraphEnd(string text, int start, string separator)
     {
-        var remaining = text.Trim();
-        while (remaining.Length > target)
-        {
-            var cut = remaining.LastIndexOfAny(['.', ';', ' '], target - 1, target);
-            if (cut < target / 2) cut = target;
-            yield return remaining[..(cut + (remaining[cut] == '.' ? 1 : 0))].Trim();
-            remaining = remaining[(cut + 1)..].Trim();
-        }
-        if (remaining.Length > 0) yield return remaining;
+        var boundary = text.IndexOf(separator, start, StringComparison.Ordinal);
+        return boundary < 0 ? text.Length : boundary;
     }
 
-    private static string Tail(string text, int length)
+    private static int FindSplit(string text, int start, int limit)
     {
-        if (length <= 0) return string.Empty;
-        var start = Math.Max(0, text.Length - length);
-        if (start > 0)
+        var earliest = start + (limit - start) / 2;
+        for (var index = limit - 1; index >= earliest; index--)
         {
-            var space = text.IndexOf(' ', start);
-            if (space >= 0) start = space + 1;
+            if (text[index] is '.' or ';')
+                return index + 1;
+            if (char.IsWhiteSpace(text[index]))
+                return index;
         }
-        return text[start..].Trim();
+
+        return limit;
     }
 
     private static string DetectSection(string content, int index)
