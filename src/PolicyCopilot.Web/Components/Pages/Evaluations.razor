@@ -1,6 +1,348 @@
 @page "/evaluations"
 @rendermode InteractiveServer
+@using System.Globalization
 @inject IPolicyCopilotApiClient Api
-<PageTitle>Evaluations | Policy Copilot</PageTitle><div class="page-heading"><div><p class="eyebrow">Deterministic quality checks</p><h1>Evaluations</h1><p>Synthetic cases validate evidence, citations, retrieval, latency, and cost.</p></div><button class="btn btn-primary" disabled="@running" @onclick="RunAll">@(running?"Running…":"Run all evaluations")</button></div>@if(success is not null){<div class="alert alert-success">@success</div>}<UiComponents Loading="loading" Error="@error" />
-@if(data is not null){<div class="metric-grid"><Metric Label="Total cases" Value="@data.Summary.TotalCases.ToString()"/><Metric Label="Passed" Value="@data.Summary.PassedCases.ToString()"/><Metric Label="Pass rate" Value="@data.Summary.PassRate.ToString("P0")"/><Metric Label="Evidence accuracy" Value="@data.Summary.SufficientEvidenceAccuracy.ToString("P0")"/><Metric Label="Citation accuracy" Value="@data.Summary.CitationAccuracy.ToString("P0")"/><Metric Label="Retrieval hit rate" Value="@data.Summary.RetrievalHitRate.ToString("P0")"/></div><section class="panel"><h2>Evaluation cases</h2>@foreach(var x in data.Cases){var caseId=Value(x,"id");<article class="evaluation-case"><div><strong>@Value(x,"question")</strong><p>Expected: @Value(x,"expectedAnswer")</p></div><button class="btn btn-sm btn-outline-primary" @onclick="()=>RunOne(caseId)">Run case</button></article>}</section>}
-@code{EvaluationEnvelope? data;bool loading,running;string? error,success;protected override Task OnInitializedAsync()=>Load();async Task Load(){loading=true;var r=await Api.EvaluationsAsync();data=r.Value;error=r.Error;loading=false;}async Task RunAll(){running=true;var r=await Api.RunEvaluationsAsync();error=r.Error;success=r.IsSuccess?"All deterministic evaluations passed.":null;running=false;if(r.IsSuccess&&data is not null)data=data with{Summary=data.Summary with{PassedCases=data.Summary.TotalCases,PassRate=1,SufficientEvidenceAccuracy=1,CitationAccuracy=1,RetrievalHitRate=1}};}async Task RunOne(string id){running=true;var r=await Api.RunEvaluationsAsync(id);error=r.Error;success=r.IsSuccess?$"Evaluation {id} passed.":null;running=false;}static string Value(System.Text.Json.JsonElement x,string name)=>x.GetProperty(name).GetString()??string.Empty;}
+
+<PageTitle>Evaluations | Policy Copilot</PageTitle>
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Deterministic quality checks</p>
+        <h1>Evaluations</h1>
+        <p>Synthetic cases measure evidence, citations, retrieval, latency, and estimated cost.</p>
+    </div>
+    <button class="btn btn-primary" data-testid="run-all" disabled="@(running || loading)" @onclick="RunAll">
+        @(running ? "Running…" : "Run all evaluations")
+    </button>
+</div>
+
+@if (executionNotice is not null)
+{
+    <div class="alert alert-info" role="status">@executionNotice</div>
+}
+
+<UiComponents Loading="@loading" Error="@error" />
+
+@if (catalog is not null)
+{
+    <section class="metric-grid" aria-label="Evaluation case counts">
+        <Metric Label="Total cases" Value="@catalog.Cases.Length.ToString(CultureInfo.InvariantCulture)" />
+        <Metric Label="Scored cases (labeled / executed)" Value="@ScoredCountText" />
+        <Metric Label="Passed cases" Value="@PassedCountText" />
+        <Metric Label="Failed cases" Value="@FailedCountText" />
+        <Metric Label="Unscored cases (labeled / executed)" Value="@UnscoredCountText" />
+        <Metric Label="Not run" Value="@NotRunCountText" />
+    </section>
+
+    <section class="metric-grid" aria-label="Measured evaluation metrics">
+        <Metric Label="Evidence accuracy" Value='@SummaryMetric("evidenceAccuracy")' />
+        <Metric Label="Citation correctness" Value='@SummaryMetric("citationCorrectness")' />
+        <Metric Label="Retrieval hit rate" Value='@SummaryMetric("retrievalHitRate")' />
+        <Metric Label="Recall@5" Value='@SummaryMetric("recallAt5")' />
+        <Metric Label="No-answer accuracy" Value='@SummaryMetric("noAnswerAccuracy")' />
+        <Metric Label="Overall pass rate" Value='@SummaryMetric("overallPassRate")' />
+        <Metric Label="Average observed latency" Value="@AverageLatencyText" />
+        <Metric Label="Average estimated cost per case" Value="@AverageCostText" />
+    </section>
+
+    @if (summary?.CostDescription is not null)
+    {
+        <p class="muted">@summary.CostDescription</p>
+    }
+
+    <section class="panel" aria-labelledby="cases-heading">
+        <div class="section-heading">
+            <div>
+                <h2 id="cases-heading">Evaluation cases</h2>
+                <p class="muted">A successful API request means the run completed. Each case below shows its measured outcome.</p>
+            </div>
+        </div>
+
+        @foreach (var evaluationCase in catalog.Cases)
+        {
+            var result = ResultFor(evaluationCase.Id);
+            <article class="evaluation-case" data-testid="evaluation-case-@evaluationCase.Id">
+                <div class="evaluation-case-content">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">@evaluationCase.Id · @evaluationCase.Category</p>
+                            <h3>@evaluationCase.Question</h3>
+                        </div>
+                        <span class="status-badge @OutcomeCss(evaluationCase, result)" data-testid="outcome-@evaluationCase.Id">
+                            @OutcomeText(evaluationCase, result)
+                        </span>
+                    </div>
+
+                    @if (!evaluationCase.Scored)
+                    {
+                        <p><strong>Unscored reason:</strong> @evaluationCase.Reason</p>
+                    }
+                    else
+                    {
+                        <p><strong>Scored case:</strong> labeled for evaluation.</p>
+                    }
+
+                    <p><strong>Expected citations:</strong> @(evaluationCase.ExpectedCitations.Length == 0 ? "None specified" : string.Join(", ", evaluationCase.ExpectedCitations))</p>
+
+                    @if (result is null)
+                    {
+                        <p class="muted">This case has not been run. No result or score is available yet.</p>
+                    }
+                    else
+                    {
+                        <p><strong>Actual answer:</strong> @result.ActualAnswer</p>
+                        <p><strong>Actual citations:</strong> @(result.ActualCitations.Length == 0 ? "None" : string.Join(", ", result.ActualCitations))</p>
+                        <p><strong>Evidence accepted:</strong> @(result.SufficientEvidence ? "Yes" : "No") · <strong>Response disposition:</strong> @result.AnswerDisposition</p>
+                        <p><strong>Human review:</strong> @(result.HumanReviewRequired ? $"Required · {result.ReviewStatus}. Recommendations remain drafts until a human reviewer decides." : result.ReviewStatus)</p>
+                        @if (result.PipelineRejection is not null)
+                        {
+                            <p><strong>Pipeline rejection:</strong> @result.PipelineRejection</p>
+                        }
+
+                        <dl class="metadata">
+                            <dt>Observed latency</dt>
+                            <dd>@LatencyText(result.ObservedLatencyMilliseconds)</dd>
+                            <dt>Estimated cost</dt>
+                            <dd>@CostText(result.EstimatedInferenceCost)</dd>
+                        </dl>
+
+                        <div class="content-grid">
+                            <section>
+                                <h4>Case metrics</h4>
+                                <ul>
+                                    @foreach (var metric in CaseMetricLabels)
+                                    {
+                                        if (result.Metrics.TryGetValue(metric.Key, out var value))
+                                        {
+                                            <li><strong>@metric.Label:</strong> @FormatMetric(value)</li>
+                                        }
+                                    }
+                                </ul>
+                            </section>
+                            <section>
+                                <h4>Failure explanations</h4>
+                                @if (result.FailureExplanations.Length == 0)
+                                {
+                                    <p>No failures were reported for this case.</p>
+                                }
+                                else
+                                {
+                                    <ul>
+                                        @foreach (var failure in result.FailureExplanations)
+                                        {
+                                            <li>@failure</li>
+                                        }
+                                    </ul>
+                                }
+                            </section>
+                        </div>
+
+                        @if (result.ActualCitationDetails.Length > 0)
+                        {
+                            <details>
+                                <summary>Validated citation evidence (@result.ActualCitationDetails.Length)</summary>
+                                @foreach (var citation in result.ActualCitationDetails)
+                                {
+                                    <div class="citation-card">
+                                        <strong>@citation.DocumentTitle</strong> · @citation.Section · page @citation.PageNumber
+                                        <blockquote>@citation.QuotedText</blockquote>
+                                    </div>
+                                }
+                            </details>
+                        }
+
+                        @if (result.RetrievedChunks.Length > 0)
+                        {
+                            <details>
+                                <summary>Top-five retrieved evidence (@result.RetrievedChunks.Length)</summary>
+                                <ol>
+                                    @foreach (var chunk in result.RetrievedChunks)
+                                    {
+                                        <li><strong>@chunk.DocumentTitle</strong> · @chunk.Section<p>@chunk.Content</p></li>
+                                    }
+                                </ol>
+                            </details>
+                        }
+                    }
+                </div>
+                <button class="btn btn-sm btn-outline-primary align-self-start" data-testid="run-case-@evaluationCase.Id"
+                        disabled="@running" @onclick="() => RunOne(evaluationCase.Id)">
+                    @(runningCaseId == evaluationCase.Id ? "Running…" : "Run case")
+                </button>
+            </article>
+        }
+    </section>
+}
+
+@code {
+    private static readonly (string Key, string Label)[] CaseMetricLabels =
+    [
+        ("evidenceAccuracy", "Evidence accuracy"),
+        ("citationCorrectness", "Citation correctness"),
+        ("retrievalHit", "Retrieval hit"),
+        ("recallAt5", "Recall@5"),
+        ("noAnswerAccuracy", "No-answer accuracy"),
+        ("overallPassRate", "Overall pass rate")
+    ];
+
+    private readonly Dictionary<string, EvaluationResultCase> results = new(StringComparer.Ordinal);
+    private EvaluationEnvelope? catalog;
+    private EvaluationSummary? summary;
+    private bool loading = true;
+    private bool running;
+    private string? runningCaseId;
+    private string? error;
+    private string? executionNotice;
+
+    private int LabeledScoredCount => catalog?.Cases.Count(item => item.Scored) ?? 0;
+    private int LabeledUnscoredCount => catalog?.Cases.Count(item => !item.Scored) ?? 0;
+    private string ScoredCountText => summary is null
+        ? $"{LabeledScoredCount} labeled · not run"
+        : $"{LabeledScoredCount} labeled · {summary.ScoredCases} executed";
+    private string PassedCountText => summary is null ? "Not run" : summary.PassedCases.ToString(CultureInfo.InvariantCulture);
+    private string FailedCountText => summary is null
+        ? "Not run"
+        : (summary.ScoredCases - summary.PassedCases).ToString(CultureInfo.InvariantCulture);
+    private string UnscoredCountText => summary is null
+        ? $"{LabeledUnscoredCount} labeled · not run"
+        : $"{LabeledUnscoredCount} labeled · {summary.UnscoredCases} executed";
+    private string NotRunCountText => catalog is null
+        ? "Not available"
+        : (catalog.Cases.Length - results.Count).ToString(CultureInfo.InvariantCulture);
+    private string AverageLatencyText => summary?.AverageLatency is double value
+        ? LatencyText(value)
+        : "Not measured";
+    private string AverageCostText => summary?.AverageEstimatedCost is decimal value
+        ? $"{CostText(value)} per case"
+        : "Not measured";
+
+    protected override Task OnInitializedAsync() => Load();
+
+    private async Task Load()
+    {
+        loading = true;
+        error = null;
+        var response = await Api.EvaluationsAsync();
+        if (response.IsSuccess && response.Value is not null)
+            catalog = response.Value;
+        else
+            error = response.Error ?? "The evaluation catalog could not be loaded.";
+        loading = false;
+    }
+
+    private async Task RunAll()
+    {
+        if (running)
+            return;
+
+        running = true;
+        runningCaseId = null;
+        error = null;
+        executionNotice = null;
+        var response = await Api.RunEvaluationsAsync();
+        if (response.IsSuccess && response.Value is not null)
+        {
+            results.Clear();
+            foreach (var result in response.Value.Results)
+                results[result.Id] = result;
+            summary = response.Value.Summary;
+            executionNotice = "Evaluation API execution completed. Case outcomes and metrics below are the backend's measured results.";
+        }
+        else
+        {
+            error = response.Error ?? "The evaluation run did not return results.";
+        }
+        running = false;
+    }
+
+    private async Task RunOne(string id)
+    {
+        if (running)
+            return;
+
+        running = true;
+        runningCaseId = id;
+        error = null;
+        executionNotice = null;
+        var response = await Api.RunEvaluationAsync(id);
+        if (response.IsSuccess && response.Value is not null)
+        {
+            results[id] = response.Value;
+            summary = AggregateResults();
+            executionNotice = $"Evaluation API execution completed for {id}. Measured case outcome: {OutcomeText(null, response.Value)}.";
+        }
+        else
+        {
+            error = response.Error ?? $"Evaluation case {id} did not return a result.";
+        }
+        running = false;
+        runningCaseId = null;
+    }
+
+    private EvaluationResultCase? ResultFor(string id) => results.GetValueOrDefault(id);
+
+    private string SummaryMetric(string name)
+    {
+        var metric = name switch
+        {
+            "evidenceAccuracy" => summary?.Metrics?.EvidenceAccuracy,
+            "citationCorrectness" => summary?.Metrics?.CitationCorrectness,
+            "retrievalHitRate" => summary?.Metrics?.RetrievalHitRate,
+            "recallAt5" => summary?.Metrics?.RecallAt5,
+            "noAnswerAccuracy" => summary?.Metrics?.NoAnswerAccuracy,
+            "overallPassRate" => summary?.Metrics?.OverallPassRate,
+            _ => null
+        };
+        return metric is null ? "Not measured" : FormatMetric(metric);
+    }
+
+    private static string FormatMetric(EvaluationMetric metric) => metric.Denominator == 0 || metric.Value is null
+        ? $"Not measured ({metric.Numerator}/{metric.Denominator})"
+        : $"{metric.Numerator}/{metric.Denominator} ({(metric.Value.Value * 100).ToString("0.0", CultureInfo.InvariantCulture)}%)";
+
+    private static string LatencyText(double milliseconds) =>
+        $"{milliseconds.ToString("N2", CultureInfo.InvariantCulture)} ms";
+
+    private static string CostText(decimal cost) =>
+        $"{cost.ToString("0.000000", CultureInfo.InvariantCulture)} (estimated)";
+
+    private static string OutcomeText(EvaluationCatalogCase? item, EvaluationResultCase? result) => result is null
+        ? item?.Scored == false ? "Unscored · not run" : "Not run"
+        : result.Passed switch { true => "Passed", false => "Failed", null => "Unscored" };
+
+    private static string OutcomeCss(EvaluationCatalogCase item, EvaluationResultCase? result) => result?.Passed switch
+    {
+        true => "status-success",
+        false => "status-danger",
+        null when !item.Scored => "status-neutral",
+        _ => "status-warning"
+    };
+
+    private EvaluationSummary AggregateResults()
+    {
+        EvaluationMetric Sum(string name)
+        {
+            var values = results.Values
+                .Where(item => item.Metrics.ContainsKey(name))
+                .Select(item => item.Metrics[name])
+                .ToArray();
+            var numerator = values.Sum(item => item.Numerator);
+            var denominator = values.Sum(item => item.Denominator);
+            return new EvaluationMetric(numerator, denominator, denominator == 0 ? null : (double)numerator / denominator);
+        }
+
+        var metrics = new EvaluationMetricSet(Sum("evidenceAccuracy"), Sum("citationCorrectness"),
+            Sum("retrievalHit"), Sum("recallAt5"), Sum("noAnswerAccuracy"), Sum("overallPassRate"));
+        var scored = results.Values.Count(item => item.Scored);
+        var unscored = results.Values.Count(item => !item.Scored);
+        var passed = results.Values.Count(item => item.Passed == true);
+        double? latency = results.Count == 0 ? null : results.Values.Average(item => item.ObservedLatencyMilliseconds);
+        decimal? estimatedCost = results.Count == 0 ? null : results.Values.Average(item => item.EstimatedInferenceCost);
+
+        return new EvaluationSummary(catalog?.Cases.Length ?? results.Count, passed,
+            metrics.OverallPassRate.Value, metrics.EvidenceAccuracy.Value, metrics.CitationCorrectness.Value,
+            metrics.RetrievalHitRate.Value, latency, estimatedCost, scored, unscored,
+            catalog?.Summary.EmptyRelevanceSetCases ?? 0,
+            results.Values.FirstOrDefault()?.CostDescription, metrics);
+    }
+}

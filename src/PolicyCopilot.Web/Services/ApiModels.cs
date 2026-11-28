@@ -26,9 +26,32 @@ public sealed record DashboardSummary(int TotalDocuments, int TotalChunks, int T
     JsonElement[] RecentDocuments, ReviewItem[] PendingReviewItems, JsonElement Providers);
 public sealed record TraceSummary(Guid QuestionId, string Question, string CorrelationId, DateTimeOffset Timestamp,
     bool SufficientEvidence, int RetrievalResultCount, string Model, long TotalLatency, decimal EstimatedCost, string ReviewStatus);
-public sealed record EvaluationSummary(int TotalCases, int PassedCases, double PassRate, double SufficientEvidenceAccuracy,
-    double CitationAccuracy, double RetrievalHitRate, double AverageLatency, decimal AverageEstimatedCost);
-public sealed record EvaluationEnvelope(JsonElement[] Cases, EvaluationSummary Summary);
+public sealed record EvaluationMetric(int Numerator, int Denominator, double? Value);
+public sealed record EvaluationMetricSet(EvaluationMetric EvidenceAccuracy, EvaluationMetric CitationCorrectness,
+    EvaluationMetric RetrievalHitRate, EvaluationMetric RecallAt5, EvaluationMetric NoAnswerAccuracy,
+    EvaluationMetric OverallPassRate);
+public sealed record EvaluationSummary(int TotalCases, int PassedCases, double? PassRate,
+    double? SufficientEvidenceAccuracy, double? CitationAccuracy, double? RetrievalHitRate,
+    double? AverageLatency, decimal? AverageEstimatedCost, int ScoredCases = 0, int UnscoredCases = 0,
+    int EmptyRelevanceSetCases = 0, string? CostDescription = null, EvaluationMetricSet? Metrics = null);
+public sealed record EvaluationCatalogCase(string Id, string Question, string Category, string Jurisdiction,
+    string PlanType, JsonElement ExpectedBehavior, bool Scored, string? Reason, string[] ExpectedCitations,
+    bool? ExpectedSufficientEvidence);
+public sealed record EvaluationEnvelope(EvaluationCatalogCase[] Cases, EvaluationSummary Summary,
+    string? EvaluationClock = null);
+public sealed record EvaluationExecutionEnvelope(string EvaluationClock, EvaluationResultCase[] Results,
+    EvaluationSummary Summary);
+public sealed record EvaluationRetrievedChunk(int Rank, string ChunkId, string DocumentTitle, string Section,
+    string Content, double Score, string[] MatchedTerms);
+public sealed record EvaluationCitation(string DocumentTitle, string Section, int PageNumber, string ChunkId,
+    int ChunkIndex, string QuotedText);
+public sealed record EvaluationResultCase(string Id, string Question, bool Scored, string? Reason, bool? Passed,
+    string ActualAnswer, string[] ActualCitations, bool SufficientEvidence, string[] RetrievedChunkIds,
+    EvaluationRetrievedChunk[] RetrievedChunks, string ReviewStatus, bool HumanReviewRequired,
+    double ObservedLatencyMilliseconds, decimal EstimatedInferenceCost, string CostDescription,
+    Dictionary<string, EvaluationMetric> Metrics, string[] FailureExplanations, string[] ExpectedCitations,
+    EvaluationCitation[] ActualCitationDetails, string[] ModelCitationChunkIds,
+    bool ModelClaimedSufficientEvidence, string AnswerDisposition, string? PipelineRejection);
 public sealed record SystemStatus(string Version, string Environment, string ApiHealth, string AiProvider, string SearchProvider,
     string StorageProvider, string MessagingProvider, string EventProvider, string TraceProvider, DateTimeOffset ApplicationStartedAt,
     DateTimeOffset CurrentUtcTime, int DocumentCount, int QuestionCount, int PendingReviewCount);

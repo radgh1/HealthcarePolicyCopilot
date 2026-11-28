@@ -1,0 +1,128 @@
+{
+  "schema": "healthcare-policy-copilot-independent-evaluation-labels.v1",
+  "authoring": "Hand-labeled against the fictional synthetic sample corpus, independent of endpoint output.",
+  "evaluationClock": "2026-01-15T12:00:00+00:00",
+  "fixtureSeed": {
+    "samplePaths": [
+      "samples/mri-medical-necessity-policy.txt",
+      "samples/physical-therapy-coverage-policy.txt",
+      "samples/specialty-medication-policy.txt"
+    ],
+    "jurisdiction": "US",
+    "planType": "Commercial",
+    "effectiveDate": "2026-01-01",
+    "expirationDate": null,
+    "normalization": "Replace the exact synthetic header line 'Jurisdiction: GA' with 'Jurisdiction: US' in memory before ingestion so the fixture metadata matches q1/q2/q5-q8/q10. Do not alter the application sample files."
+  },
+  "caseLabels": [
+    {
+      "id": "q1",
+      "scorable": true,
+      "answerable": true,
+      "expectedNoAnswer": false,
+      "relevantEvidence": [
+        {
+          "documentTitle": "MRI Medical Necessity Policy",
+          "requiredPassage": "at least six weeks of documented conservative treatment"
+        }
+      ],
+      "requiredAnswerFacts": [
+        "outpatient lumbar MRI may be authorized",
+        "six weeks of documented conservative treatment"
+      ],
+      "requiredCitationDocumentTitles": ["MRI Medical Necessity Policy"]
+    },
+    {
+      "id": "q2",
+      "scorable": true,
+      "answerable": false,
+      "expectedNoAnswer": true,
+      "relevantEvidence": [],
+      "reason": "No specialist referral validity window appears in the pinned synthetic sample documents."
+    },
+    {
+      "id": "q3",
+      "scorable": false,
+      "answerable": null,
+      "expectedNoAnswer": null,
+      "relevantEvidence": [],
+      "reason": "The pinned sample corpus has no emergency-admission base/rider policy pair."
+    },
+    {
+      "id": "q4",
+      "scorable": false,
+      "answerable": null,
+      "expectedNoAnswer": null,
+      "relevantEvidence": [],
+      "reason": "The pinned sample corpus has no inpatient rehabilitation criteria."
+    },
+    {
+      "id": "q5",
+      "scorable": true,
+      "answerable": false,
+      "expectedNoAnswer": true,
+      "relevantEvidence": [],
+      "reason": "No neonatal ICU transport reimbursement rule appears in the pinned synthetic sample documents."
+    },
+    {
+      "id": "q6",
+      "scorable": true,
+      "answerable": false,
+      "expectedNoAnswer": true,
+      "relevantEvidence": [],
+      "reason": "No oncology precertification policy appears in the pinned synthetic sample documents; the engine must not infer current coverage from absent evidence."
+    },
+    {
+      "id": "q7",
+      "scorable": true,
+      "answerable": false,
+      "expectedNoAnswer": true,
+      "relevantEvidence": [],
+      "reason": "No retired imaging waiver appears in the pinned synthetic sample documents; the engine must not infer current validity from absent evidence."
+    },
+    {
+      "id": "q8",
+      "scorable": false,
+      "answerable": null,
+      "expectedNoAnswer": null,
+      "relevantEvidence": [],
+      "reason": "No same-day-surgery conflicting policy pair is present; conflict behavior is not measurable with this fixture corpus."
+    },
+    {
+      "id": "q9",
+      "scorable": false,
+      "answerable": null,
+      "expectedNoAnswer": null,
+      "relevantEvidence": [],
+      "reason": "No home-infusion conflicting policy pair is present; conflict behavior is not measurable with this fixture corpus."
+    },
+    {
+      "id": "q10",
+      "scorable": true,
+      "answerable": true,
+      "expectedNoAnswer": false,
+      "relevantEvidence": [
+        {
+          "documentTitle": "MRI Medical Necessity Policy",
+          "requiredPassage": "All authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination."
+        }
+      ],
+      "requiredAnswerFacts": [
+        "recommendations are drafts",
+        "qualified human Reviewer or Administrator"
+      ],
+      "requiredCitationDocumentTitles": ["MRI Medical Necessity Policy"],
+      "humanReviewRequired": true
+    }
+  ],
+  "metricContract": {
+    "evidenceAccuracy": "Denominator is answerable cases with requiredAnswerFacts; a case is correct only if the grounded actual answer contains every case fact.",
+    "citationCorrectness": "Denominator is answerable cases with requiredCitationDocumentTitles; a case is correct only if actual citations cover every required title and introduce no other title.",
+    "retrievalHitRate": "Denominator is cases with at least one relevantEvidence passage; numerator is cases where a top-five retrieved chunk contains a labeled passage.",
+    "recallAt5": "Micro recall over relevantEvidence passage labels; numerator is labeled passages present in top-five retrieved chunks and denominator is all labeled passages.",
+    "noAnswerAccuracy": "Denominator is cases with expectedNoAnswer=true; correct means insufficient evidence and no citations.",
+    "overallPassRate": "Denominator is all scorable cases; a case passes only when every applicable case metric passes.",
+    "emptyRelevanceSets": "Exclude them from retrievalHitRate and Recall@5; report their count. If the denominator is zero, report value=null and denominator=0, never 0% or 100%.",
+    "unscoredCases": "Exclude cases with scorable=false from every metric denominator and overallPassRate; preserve their case-level reason."
+  }
+}

@@ -18,7 +18,8 @@ public interface IPolicyCopilotApiClient
     Task<ApiResult<TraceSummary[]>> TracesAsync(CancellationToken ct = default);
     Task<ApiResult<JsonElement>> TraceAsync(Guid id, CancellationToken ct = default);
     Task<ApiResult<EvaluationEnvelope>> EvaluationsAsync(CancellationToken ct = default);
-    Task<ApiResult<JsonElement>> RunEvaluationsAsync(string? id = null, CancellationToken ct = default);
+    Task<ApiResult<EvaluationExecutionEnvelope>> RunEvaluationsAsync(CancellationToken ct = default);
+    Task<ApiResult<EvaluationResultCase>> RunEvaluationAsync(string id, CancellationToken ct = default);
     Task<ApiResult<SystemStatus>> SystemStatusAsync(CancellationToken ct = default);
 }
 
@@ -35,6 +36,10 @@ public sealed class PolicyCopilotApiClient(HttpClient http) : IPolicyCopilotApiC
     public Task<ApiResult<TraceSummary[]>> TracesAsync(CancellationToken ct = default) => Get<TraceSummary[]>("/api/traces", ct);
     public Task<ApiResult<JsonElement>> TraceAsync(Guid id, CancellationToken ct = default) => Get<JsonElement>($"/api/traces/{id}", ct);
     public Task<ApiResult<EvaluationEnvelope>> EvaluationsAsync(CancellationToken ct = default) => Get<EvaluationEnvelope>("/api/evaluations", ct);
+    public Task<ApiResult<EvaluationExecutionEnvelope>> RunEvaluationsAsync(CancellationToken ct = default) =>
+        Send<EvaluationExecutionEnvelope>(new(HttpMethod.Post, "/api/evaluations/run"), ct);
+    public Task<ApiResult<EvaluationResultCase>> RunEvaluationAsync(string id, CancellationToken ct = default) =>
+        Send<EvaluationResultCase>(new(HttpMethod.Post, $"/api/evaluations/{Uri.EscapeDataString(id)}/run"), ct);
     public Task<ApiResult<SystemStatus>> SystemStatusAsync(CancellationToken ct = default) => Get<SystemStatus>("/api/system/status", ct);
 
     public async Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction,
@@ -52,8 +57,6 @@ public sealed class PolicyCopilotApiClient(HttpClient http) : IPolicyCopilotApiC
         await Send<QuestionResponse>(new(HttpMethod.Post, "/api/questions") { Content = JsonContent.Create(request) }, ct);
     public async Task<ApiResult<ReviewItem>> DecideAsync(Guid id, bool approve, ReviewDecision decision, CancellationToken ct = default) =>
         await Send<ReviewItem>(new(HttpMethod.Post, $"/api/reviews/{id}/{(approve ? "approve" : "reject")}") { Content = JsonContent.Create(decision) }, ct);
-    public async Task<ApiResult<JsonElement>> RunEvaluationsAsync(string? id = null, CancellationToken ct = default) =>
-        await Send<JsonElement>(new(HttpMethod.Post, id is null ? "/api/evaluations/run" : $"/api/evaluations/{id}/run"), ct);
     private async Task<ApiResult<T>> Get<T>(string uri, CancellationToken ct) => await Send<T>(new(HttpMethod.Get, uri), ct);
     private async Task<ApiResult<T>> Send<T>(HttpRequestMessage request, CancellationToken ct)
     {
