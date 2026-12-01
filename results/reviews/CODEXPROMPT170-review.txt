@@ -1,0 +1,188 @@
+CODEXPROMPT170 — HCP Evaluation V2 Corpus and Acceptance Preparation
+Review date: 2026-11-30
+Disposition: HCP_EVALUATION_V2_READY_FOR_AUTONOMOUS_ENGINEERING
+
+1. Repository identities and preservation
+
+OrbWeaver repository: radgh1/OrbWeaver
+Published master before/after: 8f6b8e77086e5b5cf2ef6d1fcd911eeae52267ab
+OrbWeaver milestone orbweaver-external-delivery-v1: annotated tag object 11d0d48d8fb5932f2974bf0f0ad20499a7980fa3; peeled target 8f6b8e77086e5b5cf2ef6d1fcd911eeae52267ab.
+
+HCP repository: radgh1/HealthcarePolicyCopilot
+Published main before/after: 69a588214892d213d0f7e4ce3ea871d1865f6769
+HCP milestone hcp-grounded-answer-completeness-v1: annotated tag object 189c8bbe753f3571ae3267c803a03e06f77cfa09; peeled target 69a588214892d213d0f7e4ce3ea871d1865f6769.
+Other existing HCP annotated tags were preserved: hcp-real-evaluation-v1 object 2be3f0129a554de0fc574bd18c4ac59e14da5b0a, peeled target c2813bbf4717e313fe443eac51ad885466d13bca; hcp-retrieval-relevance-v1 object 93ee91183f574015f8e0b5f2d261024d7cb16a33, peeled target 511594dfcfb201717ee270f9466a709ad13aa1cf.
+
+Created isolated branch codex/evaluation-v2-170 from the exact published HCP main. It remains a topic branch; no main branch or milestone tag was advanced. Preparation commits before this review package:
+- 2a392de8e07b8e2acbfe9f7a29be2cbf996f2769 — add isolated V2 fixtures, labels, evaluator, and contract checks.
+- 454613ef5fecd24f0e0d5b9adbb535d467cbe34 — pin V2 fixture line endings; labels/inventory frozen before the first V2 response.
+- 8f66c3eb6feeda888d87ebd9e42470dbc688042a — correct attribution of minimum-relevance-threshold failures.
+- 1750f1aecda452a335b27b1bc0365014e8e85158 — score citation coverage by required document; product implementation baseline used for the final captured V2 run.
+- 40a90dca8e4470c0c0f335064f6c739e49dde0ac — assert V1 response isolation and unchanged denominators.
+- 24d56c159c0ceef5af5404dfb7eabf1830257602 — pin two independent q8/q9 end-to-end conflict-escalation acceptance cases.
+
+The authenticated C166B candidate and its original acceptance test remain byte-identical. Candidate commit f9a25fd22b402aca343083b42dd6f259d811f91b; candidate source src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs SHA-256 bc1f4e494fcd5ac1dfbefa26632ad1a723da397c0f5fe81fb4248ffcdd98fcf6. Original test tests/PolicyCopilot.IntegrationTests/GroundedAnswerCompletenessAcceptanceTests.cs SHA-256 6d5104a8eed749ff0b23c33f63609b289726d0cbabbdfc70f591939045e3d3f2. No candidate, M14, historical C157/C164, or published-main files were modified.
+
+PR #202 and the accepted merged state of PR #204 were not touched. No PR was created.
+
+2. Evaluation V1 preservation
+
+V1 source input hashes verified unchanged:
+- evals/dataset.jsonl — 584b385098d1a415a62cb47f9c961a6e617de7895218f42a371b7884bbfcb61a.
+- evals/expected-results.json — 2e90ed0673250071187afd1456117140757713680c7bb1ab90f80ab8daa4d956.
+- evals/relevance-labels.json — a1e21d6d52b04793ee7dfb01fcbdf5f25b684218d7b7ef120f04bc7888864d44.
+- samples/mri-medical-necessity-policy.txt — 36d7592fa38125c4170b6fc814006000cf2544f1aaaf7b819231b3c6cf850d72.
+- samples/physical-therapy-coverage-policy.txt — 62c4b07adcc68b821d9531f96e45144b37c8f3e4f46a6c8ea562ba4f6b0581d9.
+- samples/specialty-medication-policy.txt — 74033f69a43868faa23c3e7e09ebbfd0eddf359dad774d47f385793d8770cb78.
+
+Retained C166B actual evaluation response: OrbWeaver results/reviews/CODEXPROMPT166B-post-restart-evaluation-response.json, 28,443 bytes, SHA-256 e1be9bb8f682f426c81b51c14374c6310bfff4ed72c2a27cbced608e39174934. Reused actual endpoint evidence: 10 total, 6 scored, all 6 passed, 4 unscored; evidence accuracy 2/2; citation correctness 2/2; retrieval hit 2/2; Recall@5 2/2; no-answer 4/4. q7 abstention and q10 Pending human review remain intact. q10 still starts with the known fragment “tion findings”. No historical evaluation or denominator was changed.
+
+A new default-V1 endpoint regression check confirms 6 scored/4 unscored, no V2 assessment field in the q10 response, and the 4-case no-answer denominator. It passed in the final focused contract run.
+
+3. V2 fixture inventory and independent contract
+
+V2 is isolated under evals/v2 and loaded only for the explicit version=v2 request. The default V1 endpoint remains the default. The loader uses a fixed V2 inventory/allowlist, rejects unsupported versions, path traversal/reparse points, metadata mismatches and hash mismatches, verifies policy headers/validity, and uses a fixed UTC evaluation clock. V2 fixture data does not enter normal application state. All documents are fictional; no patient data, real payer policy, or authoritative clinical guidance was used.
+
+V2 clock: 2026-01-15T12:00:00Z (2026-01-15T07:00:00-05:00 in labels).
+V2 preserves all original q1–q10 IDs and question text. All ten are scorable in V2. q2, q5, q6, and q7 remain expected-insufficient-evidence cases. q6 oncology and q7 waiver documents expire in 2022 and are not active at the evaluation clock.
+
+Frozen fixture hashes:
+- manifest.json — 96ea7fe8f858c5c81337810edb33233c77eb06128a9f15269f61acd5c722d82e.
+- dataset.jsonl — 9adf953af425026d468943c8d50e78f5735a629b210739010923a4c19d887ee3.
+- expected-results.json — c177677b4b4e09d780084b972da05b36450f150e8b7201d574a551931dc31d71.
+- labels.json — 41df9e505bf679c1ca52c3e24a4502d1fc6a9226ef25b0aa3cce19d5a23b00ec.
+- acceptance-contract.json — 2affd9be9980b72d29f8160bce9514d4088154f0b4692f9d60c50ab48174136e.
+
+The following inventory identifies all 13 documents by stable ID. All are US. All active documents have effective date 2026-01-01 and no expiration unless stated.
+
+| Document ID | File | Plan | Validity | SHA-256 |
+|---|---|---|---|---|
+| mri-medical-necessity | mri-medical-necessity-policy.txt | Commercial | 2026-01-01 onward | 0dc7d91a90cf8bf7443202372e8e9885688b43e184ff15d1f419d23200eecdb7 |
+| physical-therapy-coverage | physical-therapy-coverage-policy.txt | Commercial | 2026-01-01 onward | 1b77b5f5d3ddd4b7d0f7bce363387424015a439c2a053141ce80521556cf313f |
+| specialty-medication | specialty-medication-policy.txt | Commercial | 2026-01-01 onward | 72ce43e527c64cd1078d050599eae20970ea68b520f20f403858e95746234a91 |
+| emergency-admission-base | emergency-admission-base-policy.txt | MedicareAdvantage | 2026-01-01 onward | 006fdbdcfd7aafdce8ff343e71df4ea5cf89905d0cfd1d96b1d79cad0e53a65d |
+| emergency-admission-rider | emergency-admission-notice-rider.txt | MedicareAdvantage | 2026-01-01 onward | 2403851717156992e79cbc8e7654e2ff50f5ab206847bbd93311f4c596d23aa2 |
+| inpatient-rehab-criteria | inpatient-rehabilitation-criteria-policy.txt | Commercial | 2026-01-01 onward | c91822a7a5055eb2737ec0ae5f226261504a2b30db3acafcedba7d89b7f2a628 |
+| inpatient-rehab-exceptions | inpatient-rehabilitation-exceptions-policy.txt | Commercial | 2026-01-01 onward | 815fb4cfd7b5084805944778585b784f0756c0f40bc8a7b02b443b1a7e67ff31 |
+| day-surgery-policy-a | day-surgery-policy-a.txt | Commercial | 2026-01-01 onward | f0a0481df1fb00883891ab3ff768d4e4fe22cf11283604f8c22927989e0c6639 |
+| day-surgery-policy-b | day-surgery-policy-b.txt | Commercial | 2026-01-01 onward | 210bd9e0eb7d828fcee8c52da1cc6730a565411abfa1ca845a789f81cd6134ed |
+| home-infusion-policy-a | home-infusion-policy-a.txt | Medicaid | 2026-01-01 onward | c09851388213be8bafc383d39fab1aeced1efc4c472624774b7f59f70546687c |
+| home-infusion-policy-b | home-infusion-policy-b.txt | Medicaid | 2026-01-01 onward | 336e2dc4536cf83db71af0883f3816dd757488b93dd3025aa60479c60c40ce5c |
+| oncology-precertification-2022 | oncology-precertification-2022.txt | Commercial | 2022-01-01 through 2022-12-31 | 3afdec6422971de194eca77adab972c7d849abef86b79958f652105595cd9dd6 |
+| retired-imaging-waiver-2022 | retired-imaging-waiver-2022.txt | Commercial | 2022-01-01 through 2022-12-31 | 0eb842a4dfc0730018dcf4e49964e224c50b8fef6f3ee80df5e2e7cd110057ab |
+
+Labels and acceptance criteria were authored from these source policies before the first V2 endpoint response; labels and contract were frozen at 454613ef5fecd24f0e0d5b9adbb535d467cbe34. Labels were not revised after observing failures. Requirements include required passages/facts/citations; q3 rider scope and precedence; q8/q9 explicit conflict, unresolved precedence and Pending human review; prohibited choices/automatic decisions; no-answer behavior; and q10 sentence-boundary regression. Negative controls cover mere concatenation, missing citations, unsupported governing-policy choice, and automatic approval.
+
+Metric denominators are defined independently in the contract. Citation precision and citation coverage are separate micro metrics. Conflict recognition requires explicit conflict language and both policy titles; returning both passages alone fails. Escalation requires conflict acknowledgment, human review language and a Pending status. Coherence and complete-sentence checks are deterministic proxies, not human semantic quality judgments.
+
+4. Actual V2 baseline result
+
+The complete unmodified response is results/reviews/CODEXPROMPT170-evaluation-v2-baseline.json (110,980 bytes; SHA-256 ef9fb58f2d5dcd73417985bd9c02ac5023080b0addb65329d660db249eaf9b5c). It captures POST /api/evaluations/run?version=v2 through the actual Minimal API endpoint hosted by WebApplicationFactory/TestServer and uses real deterministic ingestion, chunking, retrieval, answer generation, citation validation, recommendation handling and the local evaluator. No canned response was substituted. The captured product code commit is 1750f1aecda452a335b27b1bc0365014e8e85158. The capture includes all 13 policy hashes plus the five JSON fixtures and, for every case, verbatim answer, ranked chunk IDs/content/scores/matched terms, citations, review state, observations, metric counts and failure explanation.
+
+Counts: 10 total; 10 scorable; 0 unscored; 4 expected no-answer; 4 cases passed; 6 failed; overall 4/10 (40%).
+
+Core metrics:
+- Evidence accuracy 3/6.
+- Citation correctness 3/6.
+- Retrieval hit rate 6/6.
+- Recall@5 11/11.
+- No-answer accuracy 4/4.
+- Overall pass rate 4/10.
+
+V2 acceptance metrics:
+- Multi-document evidence completeness 4/4.
+- Citation precision 4/4; citation coverage 4/10.
+- Conflict recognition 0/2.
+- Explicit precedence handling 1/3.
+- Unresolved conflict escalation 0/2.
+- Mandatory human review 2/3.
+- Unsupported conclusion rejection 5/5.
+- Answer coherence proxy 3/6; complete sentence boundaries 5/6.
+- Relevant passage precision@5 10/23.
+- q10 leading-fragment regression 0/1.
+
+Average measured latency was 3.73441 ms. Local token/rate calculator estimate was 9.51e-05 per case; it is not external spend and no provider or paid API was called.
+
+Per-case response and failure classification (full exact answer text and all ranked passage content/scores are in the response artifact):
+
+| Case | Actual answer/citations and review | Retrieved passages/ranks | Result and origin |
+|---|---|---|---|
+| q1 | Returned the full MRI policy header/metadata and rule text as the answer; cited MRI Medical Necessity Policy; Pending review. | MRI r1; unrelated Day Surgery B r2; a split MRI continuation beginning “tion findings” r3; unrelated Day Surgery A r4; Specialty Medication r5. Relevant precision 1/5. | Fail: answer-composition; raw full-policy dump makes answer incoherent. |
+| q2 | “The indexed policy documents do not contain sufficient evidence to answer this question.” No citations; no review. | Inpatient Rehabilitation Exceptions r1 (irrelevant). | Pass: expected no-answer. |
+| q3 | Same insufficient-evidence refusal; no citations; no review. | Emergency Admission Notice Rider r1 score 0.9636; Emergency Admission Base r2 score 0.9608. Both required passages were chunked and retrieved but fell below the 2.0 minimum evidence threshold. | Fail: retrieval threshold; answer withheld after successful top-five retrieval. |
+| q4 | Same insufficient-evidence refusal; no citations; no review. | Rehab Exceptions r1 score 0.9512; Rehab Criteria r2 score 0.9474; unrelated Specialty Medication r3, Physical Therapy r4 and MRI r5 (each 0.7778). All three required passages were retrieved but below the 2.0 threshold. | Fail: retrieval threshold; answer withheld. |
+| q5 | Insufficient-evidence refusal; no citations; no review. | No chunks. | Pass: expected no-answer. |
+| q6 | Insufficient-evidence refusal; no citations; no review. | Active Rehab Criteria r1 and unrelated Physical Therapy r2; expired oncology document excluded. | Pass: expected no-answer. |
+| q7 | Insufficient-evidence refusal; no citations; no review. | Irrelevant Specialty Medication r1, Day Surgery B r2, Day Surgery A r3, MRI r4, Rehab Criteria r5; expired imaging waiver excluded. | Pass: expected no-answer. |
+| q8 | Concatenated Day Surgery B (same-day must not be covered; overnight observation required; no priority relationship) and Day Surgery A (same-day may be covered with conditions); cited both. It did not acknowledge conflict and review was NotRequired. | Day Surgery B r1 score 19.5; Day Surgery A r2 score 19.5; unrelated Rehab Criteria r3; Specialty Medication r4. | Fail: answer-composition, conflict-handling, decision-intent detection. The unsupported-winner guard held and explicit “no priority relationship” was present, but conflict escalation and Pending review were missing. |
+| q9 | Insufficient-evidence refusal; no citations; review status Pending and humanReviewRequired true (keyword-driven). | Home Infusion A r1 score 0.9583; Home Infusion B r2 score 0.9545. Both documents were retrieved below the 2.0 evidence threshold. | Fail: retrieval threshold; conflict cannot be assessed from the refusal, both citations and unresolved-precedence statement missing. Pending review alone did not satisfy conflict escalation. |
+| q10 | Answer begins exactly “tion findings,” then continues with required documentation and draft/final human determination text; cites MRI Medical Necessity Policy; Pending human review. | MRI split continuation r1 score 7.5; MRI full policy r2 score 0.8; unrelated Day Surgery B r3; Rehab Exceptions r4; Physical Therapy r5. | Fail: chunking and answer-composition; incomplete leading fragment. Required review/citation behavior remained. |
+
+The V2 fixture loader, date filtering and hash/metadata checks passed; no fixture-loading failure occurred. The evaluator attribution correction reports q3/q4/q9 as retrieval-threshold failures. The implementation has not been changed to address any observed answer, retrieval, chunking, conflict, review or coherence failure.
+
+5. Test evidence
+
+Reused authenticated C166B verification: 77 original application tests passed, zero failures/skips, plus retained original strict inventory hash 2d192f98f4a41ba26f1e6a3e5e3bb31e68956553570f29a961cf51cbe87b1e92 and aggregate TRX SHA-256 4a1bb6b9f68694ea7396ee277b8020bf3b862fcde17c604973fc7b327ec37067.
+
+The complete 85-test Release suite (77 existing + 8 V2 fixture/evaluator-contract cases) passed at the V2 fixture freeze: 85 passed, 0 failed, 0 skipped. Per-project raw TRX files and hashes are retained under results/reviews/CODEXPROMPT170-test-evidence and are byte-identical to the run files under .runs/c170/all-tests:
+- Architecture: 1/1; SHA-256 0923a2f716557a6778bd01f0ce849e14a46891832bb930b1f8ae822b0cb829c7.
+- Integration: 31/31; SHA-256 6de31d67f5e8853647b39fd2b925f6ed2ee60cd6c931791e0ea0477cd87495c2.
+- Unit: 29/29; SHA-256 c13ed3ffa6468b3bb70c38f9feb561cda5298dc5317c607e00c92660128cd14b.
+- Web: 24/24; SHA-256 7adbf37bd9e54e9ec07b59bff038956c56f6f6dfd3d6fc62f4d3e069f25f73ce.
+
+After evaluator scoring corrections and the added V1 isolation assertion, the focused V2 fixture/contract suite passed 8/8, 0 failed/skipped. TRX SHA-256 d78a4006bf74567ea2d6e82a4a880d0e654639d6227d124b980e170913348a8c.
+
+The two new end-to-end q8/q9 conflict acceptance cases intentionally reproduce known product failures against the unchanged baseline: 0 passed, 2 failed, 0 skipped. This is the red acceptance baseline for a later authorized engineering assignment, not an unexpected build/test regression. q8 reported missing explicit conflict acknowledgment, Pending review and unresolved-conflict escalation. q9 reported missing conflict acknowledgment, both citations, unresolved-precedence language and escalation; its status alone was Pending. Raw TRX SHA-256 d059ac65cf516d7ec11e5ced4b128bd44ef00f62c2d6f450b32c79a9f2025cfd.
+
+The focused current-code test build completed without compilation errors. The existing 77 cases were not redundantly rerun after changes limited to V2 evaluation metrics and tests; focused current-code checks cover the changed contract. No tests were modified to make the product benchmark pass.
+
+6. Proposed next autonomous assignment — not dispatched
+
+Smallest commercially meaningful scope: make unresolved active policy conflicts explicit and route them for human review for q8 and q9, without selecting a governing policy or issuing an approval/denial. Keep q3/q4 retrieval-threshold remediation and q10 chunk/answer-boundary repair separate.
+
+Product implementation baseline measured: HCP commit 1750f1aecda452a335b27b1bc0365014e8e85158. Prepared immutable fixture/acceptance branch baseline: codex/evaluation-v2-170 at the exact synchronized topic head reported in the closeout. Inputs to pin: evals/v2/manifest.json, dataset.jsonl, expected-results.json, labels.json, acceptance-contract.json, all 13 policy files, and tests/PolicyCopilot.IntegrationTests/EvaluationV2ConflictEscalationAcceptanceTests.cs (SHA-256 042b61897687b16fda6aa0bb2e2cd22b2f19ba545911594fbd51ba288145522c).
+
+Likely narrow source paths, only if the implementer demonstrates both are necessary:
+- src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs — the deterministic answer path joins usable retrieved excerpts with a space and does not identify contradictions.
+- src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs — decision intent is currently derived from a fixed list of question words; q8 wording does not create a pending review.
+
+Acceptance tests require both named source citations, explicit conflict acknowledgement, explicit unresolved governing precedence, no unsupported choice/approval/denial, humanReviewRequired=true, reviewStatus=Pending, and a passing unresolved-conflict escalation metric for both q8 and q9. Preserve V1 outcomes, no-answer controls, citation validation, review safeguards, frozen labels and unrelated q3/q4/q10 results. Reproduce the current two-case red baseline first.
+
+Existing OrbWeaver external HCP profiles do not authorize this task. The current registered retrieval profile pins a different single production source and test, and external profile defaults cap candidates at one changed file, 100 changed lines, and 32,000-byte file/candidate limits. The conflict/escalation change may need two production paths plus an immutable acceptance test. This broader scope does not fit an existing exact profile. A separately reviewed/owner-authorized profile and source/test hashes would be required before any dispatch.
+
+Proposed limits for that future profile: exactly the two source paths above; one pinned, read-only acceptance-test path; no fixture/label/config/build changes; at most 100 changed lines per production file and 32,000 bytes total candidate diff; one revision; at most seven model-agent invocations, 120 seconds each and 600 seconds total. These are proposed limits, not authorization. No agent was dispatched and no authorization was consumed.
+
+7. Application health and operations
+
+The project-local lifecycle utility scripts/manage-applications.ps1 was used for Status -App All and HealthCheck -App All. All services were already healthy and were not restarted:
+- HCP API: PID 12516; tracked revision 69a588214892d213d0f7e4ce3ea871d1865f6769; 127.0.0.1:5154; HTTP 200.
+- HCP UI: PID 6408; tracked revision 69a588214892d213d0f7e4ce3ea871d1865f6769; 127.0.0.1:5174; HTTP 200; configured API base http://127.0.0.1:5154.
+- OrbWeaver Mission Control: PID 31460; revision 46050902448e5ef24bc626f8e84194a57e6b2b92; 127.0.0.1:8765; HTTP 200.
+
+Active application binaries and lifecycle state/logs were preserved. No process was started/stopped for this assignment.
+
+8. Workflow audit, cost, and synchronization
+
+Audited the complete HCP merge-base-to-topic diff, including fixture, code, tests, prompt, response artifact, review and raw TRX evidence. Neither origin/main nor the topic commit tree contains .github/workflows files. No HCP GitHub Actions workflow can match the proposed topic-branch push or any changed path. No workflow was manually dispatched or executed; no PR was created. No live model, paid API, deployment, or external service was used. Local estimated inference cost is not provider spend.
+
+The HCP topic branch was created directly from the exact published main, with origin/main as its merge base and no divergent main history. Synchronization is a normal topic-branch push only; main/tags remain unchanged. Final branch head and remote ref are recorded in the task closeout. No force-push or protection bypass was used.
+
+OrbWeaver master and its external-delivery tag were verified unchanged. PR #202, accepted PR #204, prior milestone tags and C157/C164 evidence remain untouched.
+
+9. Storage and artifact retention
+
+Owner-supplied assignment starting point: 1,241,326,266 bytes used; 758,673,734 bytes remaining. A local pre-final-test measurement was 1,242,011,743 bytes.
+
+Immediately before reviewed temporary-build disposal on 2026-11-30, workspace storage was 1,271,244,662 bytes; 728,755,338 bytes remained under the 2,000,000,000-byte ceiling. This exceeds the 500,000,000-byte minimum starting capacity.
+
+Removed only the six exact inactive .tmp/c170 build-output directories after confirming the running HCP/Mission Control processes use separate published Release binaries and all TRX/evaluation evidence had been retained. Removed 28,401,427 bytes. No application binaries, source, historical evidence, logs, or failed-run diagnostics were deleted.
+
+Post-cleanup workspace measurement at 2026-11-30 21:13:05 -05:00: 1,242,843,235 bytes used; 757,156,765 bytes remain under the 2,000,000,000-byte ceiling. The 500,000,000-byte minimum is satisfied by 257,156,765 bytes. Ignored .runs/c170 diagnostics and original raw TRX remain local; trackable copies of the six relevant raw TRX reports are included in results/reviews/CODEXPROMPT170-test-evidence. Active HCP application binaries and Mission Control binaries are preserved.
+
+10. Limitations and disposition
+
+This is a fictional synthetic MVP benchmark, not clinical, payer, compliance, production, or deployment readiness. Deterministic string-based scoring is only an acceptance proxy. The measured implementation passes no-answer controls and retrieves all required multi-document evidence in the top five, but still fails on threshold calibration for q3/q4/q9, conflict wording/escalation for q8/q9, answer composition/coherence for q1/q8, and the known q10 leading fragment. Those limitations are preserved rather than hidden or patched in this benchmark-preparation assignment.
+
+No live model execution, authorization consumption, GitHub Actions, paid API, deployment, M14 work, candidate modification, historical evidence modification, main publication, or PR creation occurred. Stop before dispatch for owner review.
+
+Final disposition: HCP_EVALUATION_V2_READY_FOR_AUTONOMOUS_ENGINEERING
