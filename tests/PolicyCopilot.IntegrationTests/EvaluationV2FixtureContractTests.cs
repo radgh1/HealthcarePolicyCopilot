@@ -92,6 +92,20 @@ public sealed class EvaluationV2FixtureContractTests
             Assert.False(item.GetProperty("sufficientEvidence").GetBoolean());
             Assert.Empty(item.GetProperty("actualCitations").EnumerateArray());
         }
+
+        foreach (var id in new[] { "q3", "q4", "q9" })
+            Assert.Contains("retrieval", FindResult(results, id).GetProperty("v2Assessment")
+                .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray()
+                .Select(item => item.GetString()));
+        Assert.Contains("conflict-handling", FindResult(results, "q8").GetProperty("v2Assessment")
+            .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray()
+            .Select(item => item.GetString()));
+        Assert.Contains("decision-intent-detection", FindResult(results, "q8").GetProperty("v2Assessment")
+            .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray()
+            .Select(item => item.GetString()));
+        Assert.Contains("chunking", FindResult(results, "q10").GetProperty("v2Assessment")
+            .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray()
+            .Select(item => item.GetString()));
     }
 
     [Fact]
@@ -140,6 +154,8 @@ public sealed class EvaluationV2FixtureContractTests
     }
 
     private static JsonElement Metric(JsonElement metrics, string name) => metrics.GetProperty(name);
+    private static JsonElement FindResult(JsonElement[] results, string id) =>
+        results.Single(result => result.GetProperty("id").GetString() == id);
 
     private static async Task SaveBaselineResponseAsync(string responseBody)
     {

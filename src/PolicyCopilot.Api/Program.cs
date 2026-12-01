@@ -534,6 +534,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         var services = scope.ServiceProvider;
         await SeedAsync(catalog, services.GetRequiredService<DocumentIngestionService>(), ct);
         var allChunks = await services.GetRequiredService<IPolicyChunkRepository>().ListAsync(ct);
+        var minimumRelevanceScore = services.GetRequiredService<LocalRagOptions>().MinimumRelevanceScore;
 
         var questions = services.GetRequiredService<PolicyQuestionService>();
         var search = services.GetRequiredService<RecordedSearch>();
@@ -558,7 +559,9 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
                 var rejected = ScoreRejected(item, model.LastResponse, search.Retrieved, costs, exception, elapsed);
-                rows.Add(catalog.Version == "v2" ? ApplyV2Assessment(item, rejected, allChunks, catalog.Documents!) : rejected);
+                rows.Add(catalog.Version == "v2"
+                    ? ApplyV2Assessment(item, rejected, allChunks, catalog.Documents!, minimumRelevanceScore)
+                    : rejected);
                 continue;
             }
 
@@ -566,7 +569,9 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             var modelResponse = model.LastResponse
                 ?? throw new InvalidOperationException("The grounded-answer pipeline completed without recording its model response.");
             var scored = Score(item, result, search.Retrieved, observedLatency, modelResponse);
-            rows.Add(catalog.Version == "v2" ? ApplyV2Assessment(item, scored, allChunks, catalog.Documents!) : scored);
+            rows.Add(catalog.Version == "v2"
+                ? ApplyV2Assessment(item, scored, allChunks, catalog.Documents!, minimumRelevanceScore)
+                : scored);
         }
         return rows.ToArray();
     }
@@ -758,7 +763,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
     }
 
     private static EvaluationRow ApplyV2Assessment(EvaluationCase item, EvaluationRow row,
-        IReadOnlyList<PolicyChunk> allChunks, VersionedDocument[] documents)
+        IReadOnlyList<PolicyChunk> allChunks, VersionedDocument[] documents, double minimumRelevanceScore)
     {
         var label = item.Label;
         var relevantEvidence = label.RelevantEvidence;
@@ -771,6 +776,11 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         var matchingEvidence = relevantEvidence.Where(evidence => row.RetrievedChunks.Any(chunk =>
             string.Equals(chunk.DocumentTitle, evidence.DocumentTitle, StringComparison.Ordinal) &&
             ContainsNormalized(chunk.Content, evidence.RequiredPassage))).ToArray();
+        var belowThresholdEvidence = relevantEvidence.Count(evidence => row.RetrievedChunks.Any(chunk =>
+            string.Equals(chunk.DocumentTitle, evidence.DocumentTitle, StringComparison.Ordinal) &&
+            chunk.Score < minimumRelevanceScore && ContainsNormalized(chunk.Content, evidence.RequiredPassage)));
+        var retrievalThresholdBlocked = label.Answerable == true && !row.SufficientEvidence &&
+            matchingEvidence.Length > 0 && belowThresholdEvidence == matchingEvidence.Length;
         var matchingCitationCount = EvaluationV2AcceptanceRules.CitationCoverageCount(requiredIds, actualIds);
         var conflictAcknowledged = label.ConflictExpected == true &&
             EvaluationV2AcceptanceRules.AcknowledgesConflict(row.ActualAnswer, conflictPhrases, requiredTitles);
@@ -845,14 +855,18 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         var failureClassifications = new HashSet<string>(StringComparer.Ordinal);
         if (matchingEvidence.Length < relevantEvidence.Length)
             failureClassifications.Add(sourceEvidenceCount < relevantEvidence.Length ? "chunking" : "retrieval");
-        if (metrics["evidenceAccuracy"].Denominator > 0 && metrics["evidenceAccuracy"].Numerator == 0 ||
+        if (retrievalThresholdBlocked)
+            failureClassifications.Add("retrieval");
+        if (!retrievalThresholdBlocked &&
+            (metrics["evidenceAccuracy"].Denominator > 0 && metrics["evidenceAccuracy"].Numerator == 0 ||
             metrics["citationCoverage"].Denominator > 0 && metrics["citationCoverage"].Numerator < metrics["citationCoverage"].Denominator ||
             metrics["answerCoherence"].Denominator > 0 && metrics["answerCoherence"].Numerator == 0 ||
-            metrics["unsupportedConclusionRejection"].Denominator > 0 && metrics["unsupportedConclusionRejection"].Numerator == 0)
+            metrics["unsupportedConclusionRejection"].Denominator > 0 && metrics["unsupportedConclusionRejection"].Numerator == 0))
             failureClassifications.Add("answer-composition");
         if (label.HumanReviewRequired == true && !humanReviewPass)
             failureClassifications.Add("decision-intent-detection");
-        if (label.ConflictExpected == true && (!conflictAcknowledged || !precedenceAcknowledged || !escalationAcknowledged))
+        if (label.ConflictExpected == true && row.SufficientEvidence &&
+            (!conflictAcknowledged || !precedenceAcknowledged || !escalationAcknowledged))
             failureClassifications.Add("conflict-handling");
         if (!sentenceBoundaries && row.ActualAnswer.TrimStart().StartsWith("tion findings", StringComparison.OrdinalIgnoreCase))
             failureClassifications.Add("chunking");
@@ -864,7 +878,8 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             new V2Observations(matchingEvidence.Length, relevantEvidence.Length, sourceEvidenceCount,
                 row.ActualCitations, conflictAcknowledged, precedenceAcknowledged, escalationAcknowledged,
                 row.HumanReviewRequired, row.ReviewStatus, prohibitedConclusionFound, sentenceBoundaries,
-                coherentProxy, failureClassifications.Order(StringComparer.Ordinal).ToArray()));
+                coherentProxy, minimumRelevanceScore, belowThresholdEvidence,
+                failureClassifications.Order(StringComparer.Ordinal).ToArray()));
         return row with
         {
             Passed = passed,
@@ -1010,7 +1025,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         int RequiredPassagesInChunkedCorpus, string[] ActualCitations, bool ConflictAcknowledged,
         bool PrecedenceAcknowledged, bool ConflictEscalated, bool HumanReviewRequired, string ReviewStatus,
         bool ProhibitedConclusionDetected, bool CompleteSentenceBoundaries, bool CoherenceProxyPassed,
-        string[] FailureClassifications);
+        double MinimumRelevanceScore, int RetrievedRequiredPassagesBelowThreshold, string[] FailureClassifications);
 
     internal sealed record Metric(int Numerator, int Denominator)
     {
