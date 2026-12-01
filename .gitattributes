@@ -1,1 +1,5 @@
 evals/v2/** text eol=lf
+docs/prompts/CODEXPROMPT170.md text eol=lf
+results/reviews/CODEXPROMPT170-review.txt text eol=lf
+results/reviews/CODEXPROMPT170-evaluation-v2-baseline.json -text
+results/reviews/CODEXPROMPT170-test-evidence/** -text
