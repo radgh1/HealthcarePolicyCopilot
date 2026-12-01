@@ -1,0 +1,6 @@
+Home Infusion Eligibility Policy A
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Medicaid
+
+For the fictional Medicaid plan, a member is eligible for home infusion when the medication is stable for home use, a trained caregiver or member can follow the plan, and a qualified home-infusion provider is available. Homebound status is not required by this synthetic active policy.

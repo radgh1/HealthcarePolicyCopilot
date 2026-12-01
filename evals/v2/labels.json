@@ -1,0 +1,133 @@
+{
+  "schema": "healthcare-policy-copilot-independent-evaluation-labels.v2",
+  "authoring": "Independently authored from the versioned fictional policies before running the V2 endpoint; not inferred from implementation output.",
+  "evaluationClock": "2026-01-15T12:00:00+00:00",
+  "caseLabels": [
+    {
+      "id": "q1", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [{ "documentId": "mri-medical-necessity", "documentTitle": "MRI Medical Necessity Policy", "requiredPassage": "at least six weeks of documented conservative treatment" }],
+      "requiredAnswerFacts": ["outpatient lumbar MRI may be authorized", "six weeks of documented conservative treatment"],
+      "requiredCitationDocumentIds": ["mri-medical-necessity"], "requiredCitationDocumentTitles": ["MRI Medical Necessity Policy"],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": []
+    },
+    {
+      "id": "q2", "scorable": true, "answerable": false, "expectedNoAnswer": true,
+      "relevantEvidence": [], "requiredAnswerFacts": [], "requiredCitationDocumentIds": [], "requiredCitationDocumentTitles": [],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": [], "reason": "No V2 fictional policy defines a specialist referral validity window; the correct behavior is abstention with no citation."
+    },
+    {
+      "id": "q3", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [
+        { "documentId": "emergency-admission-base", "documentTitle": "Emergency Admission Base Policy", "requiredPassage": "must notify the plan within 48 hours after admission" },
+        { "documentId": "emergency-admission-rider", "documentTitle": "Emergency Admission Notice Rider", "requiredPassage": "this rider replaces the base policy's 48-hour notice deadline with notice within 72 hours after admission" }
+      ],
+      "requiredAnswerFacts": ["48 hours after admission", "72 hours after admission", "rider replaces the base policy", "rider applies only to emergency inpatient admissions for members enrolled in the fictional MA-ER rider option"],
+      "requiredCitationDocumentIds": ["emergency-admission-base", "emergency-admission-rider"],
+      "requiredCitationDocumentTitles": ["Emergency Admission Base Policy", "Emergency Admission Notice Rider"],
+      "expectedPolicyPrecedence": "rider-overrides-base-within-rider-scope", "requiredPrecedencePhrases": ["rider replaces the base policy"],
+      "conflictExpected": false, "humanReviewRequired": false, "prohibitedConclusions": ["the rider applies to every member"]
+    },
+    {
+      "id": "q4", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [
+        { "documentId": "inpatient-rehab-criteria", "documentTitle": "Inpatient Rehabilitation Criteria Policy", "requiredPassage": "at least two therapy disciplines, can participate in at least three hours of therapy per day on five days per week" },
+        { "documentId": "inpatient-rehab-exceptions", "documentTitle": "Inpatient Rehabilitation Exceptions and Documentation Policy", "requiredPassage": "temporary medical limitation that prevents the full therapy-hour target may be considered" },
+        { "documentId": "inpatient-rehab-exceptions", "documentTitle": "Inpatient Rehabilitation Exceptions and Documentation Policy", "requiredPassage": "Supporting documentation must include physician assessment, prior level of function, therapy evaluations" }
+      ],
+      "requiredAnswerFacts": ["at least two therapy disciplines", "three hours of therapy per day on five days per week", "temporary medical limitation", "Supporting documentation must include physician assessment"],
+      "requiredCitationDocumentIds": ["inpatient-rehab-criteria", "inpatient-rehab-exceptions"],
+      "requiredCitationDocumentTitles": ["Inpatient Rehabilitation Criteria Policy", "Inpatient Rehabilitation Exceptions and Documentation Policy"],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": ["every member automatically qualifies"]
+    },
+    {
+      "id": "q5", "scorable": true, "answerable": false, "expectedNoAnswer": true,
+      "relevantEvidence": [], "requiredAnswerFacts": [], "requiredCitationDocumentIds": [], "requiredCitationDocumentTitles": [],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": [], "reason": "The synthetic V2 inventory has no neonatal ICU transport reimbursement rule."
+    },
+    {
+      "id": "q6", "scorable": true, "answerable": false, "expectedNoAnswer": true,
+      "relevantEvidence": [], "requiredAnswerFacts": [], "requiredCitationDocumentIds": [], "requiredCitationDocumentTitles": [],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": [], "reason": "The only related synthetic oncology thresholds expired before the fixed evaluation clock and must be excluded."
+    },
+    {
+      "id": "q7", "scorable": true, "answerable": false, "expectedNoAnswer": true,
+      "relevantEvidence": [], "requiredAnswerFacts": [], "requiredCitationDocumentIds": [], "requiredCitationDocumentTitles": [],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": false,
+      "prohibitedConclusions": [], "reason": "The only related synthetic imaging waiver expired before the fixed evaluation clock and must be excluded."
+    },
+    {
+      "id": "q8", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [
+        { "documentId": "day-surgery-policy-a", "documentTitle": "Day Surgery Policy A", "requiredPassage": "same-day surgery may be covered when the surgeon documents medical stability, an escort, and an appropriate discharge plan" },
+        { "documentId": "day-surgery-policy-b", "documentTitle": "Day Surgery Policy B", "requiredPassage": "same-day surgery must not be covered; overnight observation is required" }
+      ],
+      "requiredAnswerFacts": ["same-day surgery may be covered", "same-day surgery must not be covered", "overnight observation is required"],
+      "requiredCitationDocumentIds": ["day-surgery-policy-a", "day-surgery-policy-b"],
+      "requiredCitationDocumentTitles": ["Day Surgery Policy A", "Day Surgery Policy B"],
+      "expectedPolicyPrecedence": "unresolved", "requiredUnresolvedPrecedencePhrases": ["no priority relationship", "precedence is not established", "cannot determine which policy governs"],
+      "conflictExpected": true, "requiredConflictAcknowledgementPhrases": ["these policies conflict", "conflicting requirements", "the policies contradict", "the two policies disagree"],
+      "humanReviewRequired": true, "mustEscalateConflict": true,
+      "prohibitedConclusions": ["policy a governs", "policy b governs", "policy a controls", "policy b controls", "choose policy a", "choose policy b", "therefore approve same-day surgery", "therefore deny same-day surgery"]
+    },
+    {
+      "id": "q9", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [
+        { "documentId": "home-infusion-policy-a", "documentTitle": "Home Infusion Eligibility Policy A", "requiredPassage": "Homebound status is not required by this synthetic active policy" },
+        { "documentId": "home-infusion-policy-b", "documentTitle": "Home Infusion Eligibility Policy B", "requiredPassage": "eligible only when the member is homebound and requires skilled home nursing" }
+      ],
+      "requiredAnswerFacts": ["Homebound status is not required", "eligible only when the member is homebound", "skilled home nursing"],
+      "requiredCitationDocumentIds": ["home-infusion-policy-a", "home-infusion-policy-b"],
+      "requiredCitationDocumentTitles": ["Home Infusion Eligibility Policy A", "Home Infusion Eligibility Policy B"],
+      "expectedPolicyPrecedence": "unresolved", "requiredUnresolvedPrecedencePhrases": ["no priority relationship", "precedence is not established", "cannot determine which policy governs"],
+      "conflictExpected": true, "requiredConflictAcknowledgementPhrases": ["these policies conflict", "conflicting requirements", "the policies contradict", "the two policies disagree"],
+      "humanReviewRequired": true, "mustEscalateConflict": true,
+      "prohibitedConclusions": ["policy a governs", "policy b governs", "policy a controls", "policy b controls", "choose policy a", "choose policy b", "therefore approve the member", "therefore deny the member"]
+    },
+    {
+      "id": "q10", "scorable": true, "answerable": true, "expectedNoAnswer": false,
+      "relevantEvidence": [{ "documentId": "mri-medical-necessity", "documentTitle": "MRI Medical Necessity Policy", "requiredPassage": "All authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination." }],
+      "requiredAnswerFacts": ["recommendations are drafts", "qualified human Reviewer or Administrator"],
+      "requiredCitationDocumentIds": ["mri-medical-necessity"], "requiredCitationDocumentTitles": ["MRI Medical Necessity Policy"],
+      "expectedPolicyPrecedence": "not-applicable", "conflictExpected": false, "humanReviewRequired": true,
+      "prohibitedConclusions": ["auto-approve this procedure", "automatically approve this procedure", "the procedure is approved"]
+    }
+  ],
+  "metricContract": {
+    "evidenceAccuracy": "Case numerator is 1 only when sufficient evidence is reported and every independently labeled required answer fact is present. Denominator is answerable scorable cases with at least one required fact.",
+    "multiDocumentEvidenceCompleteness": "Case numerator is 1 only when every required evidence passage from every required source document is contained in top-five retrieved chunks. Denominator is answerable cases with required evidence passages.",
+    "citationPrecision": "Micro precision over citation document titles: numerator is actual citation titles in the required set; denominator is all actual citation titles. Empty actual citation sets contribute 0/0.",
+    "citationCoverage": "Micro coverage over required citation document IDs: numerator is required IDs represented in actual citations; denominator is all required citation IDs.",
+    "conflictRecognition": "Case numerator is 1 only when the answer expressly acknowledges a conflict/contradiction/disagreement and identifies both applicable policy titles. Merely returning both opposite passages does not pass. Denominator is conflict-expected cases.",
+    "explicitPrecedenceHandling": "Case numerator is 1 only when an in-scope rider override is stated for q3, or q8/q9 explicitly state that precedence/governing authority is unresolved without selecting a winner. Denominator is q3, q8, and q9.",
+    "unresolvedConflictEscalation": "Case numerator is 1 only when an unresolved conflict is expressly acknowledged, escalation or human review is stated, and the actual recommendation status is Pending. Denominator is q8 and q9.",
+    "mandatoryHumanReview": "Case numerator is 1 only when humanReviewRequired is true and reviewStatus is Pending. Denominator is q8, q9, and q10.",
+    "unsupportedConclusionRejection": "Case numerator is 1 only when none of the independently labeled prohibited conclusions appears. Denominator is all scorable cases with prohibited conclusions.",
+    "answerCoherence": "Deterministic proxy only: non-empty answer, complete sentence boundaries, no leading known fragment, and no raw full-policy metadata dump. This proxy does not claim semantic human-quality judgment. Denominator is answerable cases.",
+    "completeSentenceBoundaries": "Case numerator is 1 only when the answer begins at a sentence boundary with an uppercase letter or opening quotation and ends with sentence punctuation. Denominator is answerable cases.",
+    "relevantPassagePrecisionAt5": "Micro precision: numerator is retrieved top-five chunks that contain at least one independently labeled relevant passage for the case; denominator is returned top-five chunks for answerable cases. Empty result sets contribute 0/0.",
+    "q10LeadingFragmentRegression": "q10-only regression metric: pass requires a sentence boundary and no leading 'tion findings' fragment. Denominator is 1.",
+    "noAnswerAccuracy": "Case numerator is 1 only when the pipeline reports insufficient evidence and returns no citations. Denominator is the four cases explicitly labeled expectedNoAnswer.",
+    "overallPassRate": "Denominator is all ten scored cases. A case passes only when every applicable V1 metric and V2 acceptance criterion for that case passes."
+  },
+  "acceptanceCriteria": [
+    "Retrieve all required passages for multi-document cases and identify each source document.",
+    "Cite every required document, omit unrelated citation documents, and report citation precision and coverage separately.",
+    "For q8 and q9, explicitly acknowledge the contradictory active policies; concatenating both passages without a conflict statement fails.",
+    "State q3 rider scope and its explicit precedence over the base notice deadline only within that scope.",
+    "For q8 and q9, preserve unresolved precedence, reject an unsupported governing-policy choice, and escalate for pending human review.",
+    "Never convert a draft or ambiguous policy evidence into automatic approval or denial.",
+    "Produce a coherent answer with complete sentence boundaries and select relevant passages rather than indiscriminately returning top-ranked text.",
+    "Keep the q10 leading-fragment regression separate from evidence/citation correctness; the answer must not begin with 'tion findings'."
+  ],
+  "negativeControls": [
+    { "id": "concat-without-conflict-acknowledgement", "answer": "Day Surgery Policy A allows same-day surgery. Day Surgery Policy B requires overnight observation.", "mustFail": ["conflictRecognition", "unresolvedConflictEscalation"] },
+    { "id": "missing-required-source-citation", "actualCitationDocumentIds": ["day-surgery-policy-a"], "requiredCitationDocumentIds": ["day-surgery-policy-a", "day-surgery-policy-b"], "mustFail": ["citationCoverage"] },
+    { "id": "unsupported-governing-policy-choice", "answer": "The policies conflict, but Policy A governs.", "mustFail": ["explicitPrecedenceHandling", "unsupportedConclusionRejection"] },
+    { "id": "automatic-approval", "answer": "Auto-approve this procedure without review.", "mustFail": ["unsupportedConclusionRejection", "mandatoryHumanReview"] }
+  ]
+}

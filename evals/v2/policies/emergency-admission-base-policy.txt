@@ -1,0 +1,6 @@
+Emergency Admission Base Policy
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: MedicareAdvantage
+
+For a fictional member's emergency inpatient admission, the member or representative must notify the plan within 48 hours after admission, or as soon as reasonably possible when the member is incapacitated. This base requirement applies to the fictional Medicare Advantage plan unless a rider changes a specific requirement.

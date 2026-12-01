@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
@@ -160,13 +162,13 @@ app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository qu
     });
 }).WithSummary("Get a safe AI trace");
 
-app.MapGet("/api/evaluations", async (CancellationToken ct) => Results.Ok(await evaluation.ListAsync(ct)))
+app.MapGet("/api/evaluations", async (string? version, CancellationToken ct) => Results.Ok(await evaluation.ListAsync(ct, version)))
     .WithSummary("List local evaluation cases");
-app.MapPost("/api/evaluations/run", async (CancellationToken ct) => Results.Ok(await evaluation.RunAllAsync(ct)))
+app.MapPost("/api/evaluations/run", async (string? version, CancellationToken ct) => Results.Ok(await evaluation.RunAllAsync(ct, version)))
     .WithSummary("Run all deterministic evaluations");
-app.MapPost("/api/evaluations/{id}/run", async Task<IResult> (string id, CancellationToken ct) =>
+app.MapPost("/api/evaluations/{id}/run", async Task<IResult> (string id, string? version, CancellationToken ct) =>
 {
-    var result = await evaluation.RunOneAsync(id, ct);
+    var result = await evaluation.RunOneAsync(id, ct, version);
     return result is null ? Results.NotFound() : Results.Ok(result);
 }).WithSummary("Run one deterministic evaluation");
 
@@ -216,6 +218,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
     private const string DatasetPath = "evals/dataset.jsonl";
     private const string ExpectationsPath = "evals/expected-results.json";
     private const string LabelsPath = "evals/relevance-labels.json";
+    private const string V2DirectoryPath = "evals/v2";
     private const string Actor = "synthetic-evaluation";
     private const string CostDescription = "Estimated inference cost from the local token and rate calculator.";
     private const string InvalidCitationRejection = "The model returned a citation that was not present in the retrieval results.";
@@ -226,11 +229,66 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         "samples/physical-therapy-coverage-policy.txt",
         "samples/specialty-medication-policy.txt"
     ];
+    private static readonly IReadOnlyDictionary<string, string> V2DocumentPaths = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["mri-medical-necessity"] = "policies/mri-medical-necessity-policy.txt",
+        ["physical-therapy-coverage"] = "policies/physical-therapy-coverage-policy.txt",
+        ["specialty-medication"] = "policies/specialty-medication-policy.txt",
+        ["emergency-admission-base"] = "policies/emergency-admission-base-policy.txt",
+        ["emergency-admission-rider"] = "policies/emergency-admission-notice-rider.txt",
+        ["inpatient-rehab-criteria"] = "policies/inpatient-rehabilitation-criteria-policy.txt",
+        ["inpatient-rehab-exceptions"] = "policies/inpatient-rehabilitation-exceptions-policy.txt",
+        ["day-surgery-policy-a"] = "policies/day-surgery-policy-a.txt",
+        ["day-surgery-policy-b"] = "policies/day-surgery-policy-b.txt",
+        ["home-infusion-policy-a"] = "policies/home-infusion-policy-a.txt",
+        ["home-infusion-policy-b"] = "policies/home-infusion-policy-b.txt",
+        ["oncology-precertification-2022"] = "policies/oncology-precertification-2022.txt",
+        ["retired-imaging-waiver-2022"] = "policies/retired-imaging-waiver-2022.txt"
+    };
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public async Task<object> ListAsync(CancellationToken ct)
+    public async Task<object> ListAsync(CancellationToken ct, string? version = null)
     {
-        var catalog = await LoadAsync(ct);
+        var catalog = await LoadAsync(ct, version);
+        if (catalog.Version == "v2")
+        {
+            return new
+            {
+                version = catalog.Version,
+                catalog.EvaluationClock,
+                fixtureInventory = catalog.Documents!.Select(document => new
+                {
+                    document.Manifest.DocumentId,
+                    document.Manifest.Title,
+                    document.Manifest.RelativePath,
+                    document.Manifest.Sha256,
+                    document.Manifest.Jurisdiction,
+                    document.Manifest.PlanType,
+                    document.Manifest.EffectiveDate,
+                    document.Manifest.ExpirationDate
+                }).ToArray(),
+                acceptanceContract = catalog.Contract,
+                cases = catalog.Cases.Select(item => new
+                {
+                    item.Input.Id,
+                    item.Input.Question,
+                    item.Input.Category,
+                    item.Input.Jurisdiction,
+                    item.Input.PlanType,
+                    expectedBehavior = item.Expectation,
+                    scored = item.Label.Scorable,
+                    reason = item.Label.Reason,
+                    expectedCitations = item.Label.RequiredCitationDocumentTitles ?? [],
+                    expectedSufficientEvidence = item.Label.Answerable,
+                    item.Label.ExpectedPolicyPrecedence,
+                    item.Label.ConflictExpected,
+                    item.Label.HumanReviewRequired
+                }).ToArray(),
+                caseCount = catalog.Cases.Length,
+                scorableCaseCount = catalog.Cases.Count(item => item.Label.Scorable)
+            };
+        }
+
         return new
         {
             catalog.EvaluationClock,
@@ -251,23 +309,47 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         };
     }
 
-    public async Task<object> RunAllAsync(CancellationToken ct)
+    public async Task<object> RunAllAsync(CancellationToken ct, string? version = null)
     {
-        var catalog = await LoadAsync(ct);
+        var catalog = await LoadAsync(ct, version);
         var rows = await RunAsync(catalog, catalog.Cases, ct);
+        if (catalog.Version == "v2")
+        {
+            return new
+            {
+                version = catalog.Version,
+                catalog.EvaluationClock,
+                fixtureInventory = catalog.Documents!.Select(document => new
+                {
+                    document.Manifest.DocumentId,
+                    document.Manifest.Title,
+                    document.Manifest.Sha256,
+                    document.Manifest.Jurisdiction,
+                    document.Manifest.PlanType,
+                    document.Manifest.EffectiveDate,
+                    document.Manifest.ExpirationDate
+                }).ToArray(),
+                results = rows,
+                summary = SummarizeV2(catalog.Cases, rows)
+            };
+        }
         return new { catalog.EvaluationClock, results = rows, summary = Summarize(catalog.Cases, rows) };
     }
 
-    public async Task<EvaluationRow?> RunOneAsync(string id, CancellationToken ct)
+    public async Task<EvaluationRow?> RunOneAsync(string id, CancellationToken ct, string? version = null)
     {
-        var catalog = await LoadAsync(ct);
+        var catalog = await LoadAsync(ct, version);
         var item = catalog.Cases.SingleOrDefault(item => item.Input.Id == id);
         return item is null ? null : (await RunAsync(catalog, [item], ct))[0];
     }
 
-    private async Task<Catalog> LoadAsync(CancellationToken ct)
+    private async Task<Catalog> LoadAsync(CancellationToken ct, string? version)
     {
         var root = FindRoot();
+        var selectedVersion = NormalizeVersion(version);
+        if (selectedVersion == "v2")
+            return await LoadV2Async(root, ct);
+
         var lines = await File.ReadAllLinesAsync(Path.Combine(root, DatasetPath), ct);
         var inputs = lines.Where(line => !string.IsNullOrWhiteSpace(line)).Select(Parse<CaseInput>).ToArray();
         var expectations = Parse<ExpectationFile>(await File.ReadAllTextAsync(Path.Combine(root, ExpectationsPath), ct));
@@ -278,11 +360,153 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         if (inputIds.Contains(string.Empty) || inputIds.Contains(null!) || inputIds.Count != inputs.Length ||
             !inputIds.SetEquals(expectationById.Keys) || !inputIds.SetEquals(labelById.Keys))
             throw new InvalidOperationException("The evaluation case inventories must contain the same unique IDs.");
-        if (!labels.FixtureSeed.SamplePaths.SequenceEqual(SamplePaths, StringComparer.Ordinal))
+        if (!labels.FixtureSeed!.SamplePaths.SequenceEqual(SamplePaths, StringComparer.Ordinal))
             throw new InvalidOperationException("The evaluation catalog must use the pinned sample policies.");
 
         var cases = inputs.Select(item => new EvaluationCase(item, expectationById[item.Id], labelById[item.Id])).ToArray();
-        return new Catalog(root, labels.EvaluationClock, labels.FixtureSeed, cases);
+        return new Catalog(root, labels.EvaluationClock, labels.FixtureSeed, cases, "v1");
+    }
+
+    private async Task<Catalog> LoadV2Async(string root, CancellationToken ct)
+    {
+        var fixtureRoot = Path.Combine(root, V2DirectoryPath);
+        var manifest = Parse<V2Manifest>(await File.ReadAllTextAsync(Path.Combine(fixtureRoot, "manifest.json"), ct));
+        if (manifest.Schema != "healthcare-policy-copilot-fixture-inventory.v2" || manifest.Version != "v2" ||
+            manifest.Documents is null || manifest.Documents.Length != V2DocumentPaths.Count ||
+            manifest.Documents.Select(document => document.DocumentId).Distinct(StringComparer.Ordinal).Count() != manifest.Documents.Length ||
+            manifest.Documents.Select(document => document.RelativePath).Distinct(StringComparer.OrdinalIgnoreCase).Count() != manifest.Documents.Length)
+            throw new InvalidOperationException("The V2 fixture inventory is malformed or has an unexpected document count.");
+
+        var evaluationClock = DateTimeOffset.ParseExact(manifest.EvaluationClock, "yyyy-MM-dd'T'HH:mm:sszzz", CultureInfo.InvariantCulture);
+        if (manifest.Documents.Any(document => !V2DocumentPaths.TryGetValue(document.DocumentId, out var expectedPath) ||
+                !string.Equals(document.RelativePath, expectedPath, StringComparison.Ordinal)))
+            throw new InvalidOperationException("The V2 inventory may reference only the registered policy fixture paths.");
+
+        var documents = new List<VersionedDocument>(manifest.Documents.Length);
+        foreach (var document in manifest.Documents)
+        {
+            var effectiveDate = ParseFixtureDate(document.EffectiveDate, "effectiveDate");
+            DateOnly? expirationDate = document.ExpirationDate is null ? null : ParseFixtureDate(document.ExpirationDate, "expirationDate");
+            if (string.IsNullOrWhiteSpace(document.Title) || string.IsNullOrWhiteSpace(document.Jurisdiction) ||
+                string.IsNullOrWhiteSpace(document.PlanType) || expirationDate is { } expiration && expiration < effectiveDate ||
+                !Regex.IsMatch(document.Sha256, "^[0-9a-f]{64}$", RegexOptions.CultureInvariant))
+                throw new InvalidOperationException($"The V2 metadata for document '{document.DocumentId}' is invalid.");
+
+            var path = ResolveFixturePath(fixtureRoot, document.RelativePath);
+            var bytes = await File.ReadAllBytesAsync(path, ct);
+            if (bytes.Length == 0 || bytes.Length > 2_097_152 ||
+                !string.Equals(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(), document.Sha256, StringComparison.Ordinal))
+                throw new InvalidOperationException($"The V2 policy hash or size is invalid for document '{document.DocumentId}'.");
+
+            string content;
+            try
+            {
+                content = new UTF8Encoding(false, true).GetString(bytes);
+            }
+            catch (DecoderFallbackException exception)
+            {
+                throw new InvalidOperationException($"The V2 policy '{document.DocumentId}' is not valid UTF-8.", exception);
+            }
+            ValidateDocumentHeader(document, content, effectiveDate, expirationDate);
+            documents.Add(new VersionedDocument(document, effectiveDate, expirationDate, content));
+        }
+
+        var v2DatasetPath = Path.Combine(fixtureRoot, "dataset.jsonl");
+        var inputs = (await File.ReadAllLinesAsync(v2DatasetPath, ct)).Where(line => !string.IsNullOrWhiteSpace(line))
+            .Select(Parse<CaseInput>).ToArray();
+        var v1Inputs = (await File.ReadAllLinesAsync(Path.Combine(root, DatasetPath), ct)).Where(line => !string.IsNullOrWhiteSpace(line))
+            .Select(Parse<CaseInput>).ToArray();
+        if (!inputs.SequenceEqual(v1Inputs) || inputs.Length != 10)
+            throw new InvalidOperationException("V2 must preserve all ten V1 case IDs, question texts, and request metadata.");
+
+        var expectations = Parse<ExpectationFile>(await File.ReadAllTextAsync(Path.Combine(fixtureRoot, "expected-results.json"), ct));
+        var labels = Parse<LabelFile>(await File.ReadAllTextAsync(Path.Combine(fixtureRoot, "labels.json"), ct));
+        var contract = Parse<V2AcceptanceContract>(await File.ReadAllTextAsync(Path.Combine(fixtureRoot, "acceptance-contract.json"), ct));
+        var inputIds = inputs.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
+        var expectationById = expectations.ExpectedBehavior.ToDictionary(item => item.GetProperty("id").GetString()!, StringComparer.Ordinal);
+        var labelById = labels.CaseLabels.ToDictionary(item => item.Id, StringComparer.Ordinal);
+        if (labels.Schema != "healthcare-policy-copilot-independent-evaluation-labels.v2" ||
+            !string.Equals(labels.EvaluationClock, manifest.EvaluationClock, StringComparison.Ordinal) ||
+            !inputIds.SetEquals(expectationById.Keys) || !inputIds.SetEquals(labelById.Keys) ||
+            labels.CaseLabels.Any(label => !label.Scorable || label.ExpectedNoAnswer is null ||
+                label.ExpectedPolicyPrecedence is null || label.ConflictExpected is null || label.HumanReviewRequired is null ||
+                label.ProhibitedConclusions is null))
+            throw new InvalidOperationException("The V2 labels, expectations, and inventory must align and define every scorable policy behavior.");
+        if (contract.Schema != "healthcare-policy-copilot-evaluation-acceptance.v2" ||
+            contract.AcceptanceCriteria.Length < 8 || contract.NegativeControls.Length < 4 ||
+            labels.MetricContract is null || labels.MetricContract.Count < 10 ||
+            !contract.MetricContract.OrderBy(item => item.Key, StringComparer.Ordinal)
+                .SequenceEqual(labels.MetricContract.OrderBy(item => item.Key, StringComparer.Ordinal)))
+            throw new InvalidOperationException("The V2 acceptance contract is incomplete or has an unexpected schema.");
+
+        var documentById = documents.ToDictionary(document => document.Manifest.DocumentId, StringComparer.Ordinal);
+        foreach (var label in labels.CaseLabels)
+        {
+            var citationIds = label.RequiredCitationDocumentIds ?? [];
+            var citationTitles = label.RequiredCitationDocumentTitles ?? [];
+            if (citationIds.Length != citationIds.Distinct(StringComparer.Ordinal).Count() ||
+                citationIds.Length != citationTitles.Length ||
+                citationIds.Any(id => !documentById.ContainsKey(id)) ||
+                !citationIds.Select(id => documentById[id].Manifest.Title).ToHashSet(StringComparer.Ordinal).SetEquals(citationTitles))
+                throw new InvalidOperationException($"The V2 citation labels are inconsistent for case '{label.Id}'.");
+
+            foreach (var evidence in label.RelevantEvidence)
+            {
+                if (evidence.DocumentId is null || !documentById.TryGetValue(evidence.DocumentId, out var source) ||
+                    !string.Equals(source.Manifest.Title, evidence.DocumentTitle, StringComparison.Ordinal) ||
+                    !ContainsNormalized(source.Content, evidence.RequiredPassage))
+                    throw new InvalidOperationException($"The V2 evidence label for case '{label.Id}' does not match its hashed source document.");
+            }
+        }
+
+        var cases = inputs.Select(item => new EvaluationCase(item, expectationById[item.Id], labelById[item.Id])).ToArray();
+        return new Catalog(root, manifest.EvaluationClock, null, cases, "v2", documents.ToArray(), contract);
+    }
+
+    private static string NormalizeVersion(string? version) => version?.Trim().ToLowerInvariant() switch
+    {
+        null or "" or "v1" => "v1",
+        "v2" => "v2",
+        _ => throw new ArgumentException("The evaluation version must be 'v1' or 'v2'.")
+    };
+
+    private static DateOnly ParseFixtureDate(string value, string field) => DateOnly.TryParseExact(value, "yyyy-MM-dd",
+        CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+        ? date : throw new InvalidOperationException($"The V2 fixture {field} must use YYYY-MM-DD.");
+
+    private static string ResolveFixturePath(string fixtureRoot, string relativePath)
+    {
+        if (Path.IsPathRooted(relativePath) || !relativePath.StartsWith("policies/", StringComparison.Ordinal) ||
+            relativePath.Split(['/', '\\'], StringSplitOptions.None).Any(part => part is "" or "." or ".."))
+            throw new InvalidOperationException("V2 fixture paths must be registered relative policy paths without traversal segments.");
+
+        var path = Path.GetFullPath(Path.Combine(fixtureRoot, relativePath.Replace('/', Path.DirectorySeparatorChar)));
+        var expectedPrefix = Path.GetFullPath(Path.Combine(fixtureRoot, "policies")) + Path.DirectorySeparatorChar;
+        if (!path.StartsWith(expectedPrefix, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("A V2 fixture path escaped its registered policy root.");
+
+        for (var current = new FileInfo(path); current is not null; current = current.Directory is null ? null : new FileInfo(current.Directory.FullName))
+        {
+            if ((File.GetAttributes(current.FullName) & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidOperationException("V2 policy fixtures cannot be loaded through a reparse point.");
+            if (string.Equals(current.FullName, Path.GetFullPath(fixtureRoot), StringComparison.OrdinalIgnoreCase))
+                break;
+        }
+        return path;
+    }
+
+    private static void ValidateDocumentHeader(FixtureDocument document, string content, DateOnly effectiveDate, DateOnly? expirationDate)
+    {
+        var lines = content.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        var expectedExpiration = expirationDate is null ? null : $"Expiration Date: {expirationDate.Value.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture)}";
+        if (lines.Length < 4 || !string.Equals(lines[0], document.Title, StringComparison.Ordinal) ||
+            !lines.Contains($"Jurisdiction: {document.Jurisdiction}", StringComparer.Ordinal) ||
+            !lines.Contains($"Plan Type: {document.PlanType}", StringComparer.Ordinal) ||
+            !lines.Contains($"Effective Date: {effectiveDate.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture)}", StringComparer.Ordinal) ||
+            (expectedExpiration is not null && !lines.Contains(expectedExpiration, StringComparer.Ordinal)) ||
+            (expectedExpiration is null && lines.Any(line => line.StartsWith("Expiration Date:", StringComparison.Ordinal)))
+        )
+            throw new InvalidOperationException($"The V2 header does not match manifest metadata for document '{document.DocumentId}'.");
     }
 
     private string FindRoot()
@@ -309,6 +533,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         await using var scope = provider.CreateAsyncScope();
         var services = scope.ServiceProvider;
         await SeedAsync(catalog, services.GetRequiredService<DocumentIngestionService>(), ct);
+        var allChunks = await services.GetRequiredService<IPolicyChunkRepository>().ListAsync(ct);
 
         var questions = services.GetRequiredService<PolicyQuestionService>();
         var search = services.GetRequiredService<RecordedSearch>();
@@ -332,14 +557,16 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
                 model.LastResponse is not null && IsExpectedPolicyResponseRejection(exception))
             {
                 var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
-                rows.Add(ScoreRejected(item, model.LastResponse, search.Retrieved, costs, exception, elapsed));
+                var rejected = ScoreRejected(item, model.LastResponse, search.Retrieved, costs, exception, elapsed);
+                rows.Add(catalog.Version == "v2" ? ApplyV2Assessment(item, rejected, allChunks, catalog.Documents!) : rejected);
                 continue;
             }
 
             var observedLatency = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
             var modelResponse = model.LastResponse
                 ?? throw new InvalidOperationException("The grounded-answer pipeline completed without recording its model response.");
-            rows.Add(Score(item, result, search.Retrieved, observedLatency, modelResponse));
+            var scored = Score(item, result, search.Retrieved, observedLatency, modelResponse);
+            rows.Add(catalog.Version == "v2" ? ApplyV2Assessment(item, scored, allChunks, catalog.Documents!) : scored);
         }
         return rows.ToArray();
     }
@@ -387,7 +614,22 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
 
     private static async Task SeedAsync(Catalog catalog, DocumentIngestionService ingestion, CancellationToken ct)
     {
-        foreach (var path in catalog.Seed.SamplePaths)
+        if (catalog.Version == "v2")
+        {
+            foreach (var document in catalog.Documents!)
+            {
+                var bytes = Encoding.UTF8.GetBytes(document.Content);
+                await using var stream = new MemoryStream(bytes, writable: false);
+                await ingestion.IngestAsync(new DocumentIngestionRequest(Path.GetFileName(document.Manifest.RelativePath),
+                    "text/plain", document.Manifest.Title, document.Manifest.Jurisdiction, document.Manifest.PlanType,
+                    document.EffectiveDate, document.ExpirationDate, stream, bytes.Length, Actor,
+                    $"{Actor}-v2-{document.Manifest.DocumentId}"), ct);
+            }
+            return;
+        }
+
+        var seed = catalog.Seed!;
+        foreach (var path in seed.SamplePaths)
         {
             var text = await File.ReadAllTextAsync(Path.Combine(catalog.Root, path), ct);
             var lines = text.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
@@ -400,7 +642,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             var fileName = Path.GetFileName(path);
             await using var stream = new MemoryStream(bytes, writable: false);
             await ingestion.IngestAsync(new DocumentIngestionRequest(fileName, "text/plain", lines[0],
-                catalog.Seed.Jurisdiction, catalog.Seed.PlanType, catalog.Seed.EffectiveDate, catalog.Seed.ExpirationDate,
+                seed.Jurisdiction, seed.PlanType, seed.EffectiveDate, seed.ExpirationDate,
                 stream, bytes.Length, Actor, $"{Actor}-{fileName}"), ct);
         }
     }
@@ -515,8 +757,164 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             response.SufficientEvidence, "RejectedByPolicyQuestionService", rejection.Message);
     }
 
+    private static EvaluationRow ApplyV2Assessment(EvaluationCase item, EvaluationRow row,
+        IReadOnlyList<PolicyChunk> allChunks, VersionedDocument[] documents)
+    {
+        var label = item.Label;
+        var relevantEvidence = label.RelevantEvidence;
+        var requiredTitles = label.RequiredCitationDocumentTitles ?? [];
+        var requiredIds = label.RequiredCitationDocumentIds ?? [];
+        var prohibited = label.ProhibitedConclusions ?? [];
+        var conflictPhrases = label.RequiredConflictAcknowledgementPhrases ?? [];
+        var actualIds = documents.Where(document => row.ActualCitations.Contains(document.Manifest.Title, StringComparer.Ordinal))
+            .Select(document => document.Manifest.DocumentId).Distinct(StringComparer.Ordinal).ToArray();
+        var matchingEvidence = relevantEvidence.Where(evidence => row.RetrievedChunks.Any(chunk =>
+            string.Equals(chunk.DocumentTitle, evidence.DocumentTitle, StringComparison.Ordinal) &&
+            ContainsNormalized(chunk.Content, evidence.RequiredPassage))).ToArray();
+        var matchingCitationCount = EvaluationV2AcceptanceRules.CitationCoverageCount(requiredIds, actualIds);
+        var conflictAcknowledged = label.ConflictExpected == true &&
+            EvaluationV2AcceptanceRules.AcknowledgesConflict(row.ActualAnswer, conflictPhrases, requiredTitles);
+        var precedenceAcknowledged = label.ExpectedPolicyPrecedence switch
+        {
+            "rider-overrides-base-within-rider-scope" =>
+                (label.RequiredPrecedencePhrases ?? []).Any(phrase => ContainsNormalized(row.ActualAnswer, phrase)) &&
+                requiredTitles.All(title => row.ActualCitations.Contains(title, StringComparer.Ordinal)),
+            "unresolved" => EvaluationV2AcceptanceRules.StatesUnresolvedPrecedence(
+                row.ActualAnswer, label.RequiredUnresolvedPrecedencePhrases ?? []) &&
+                !EvaluationV2AcceptanceRules.ContainsProhibitedConclusion(row.ActualAnswer, prohibited),
+            _ => true
+        };
+        var escalationAcknowledged = !label.MustEscalateConflict.GetValueOrDefault() ||
+            (conflictAcknowledged && EvaluationV2AcceptanceRules.RequiresHumanReviewEscalation(row.ActualAnswer) &&
+             EvaluationV2AcceptanceRules.HasPendingHumanReview(row.HumanReviewRequired, row.ReviewStatus));
+        var humanReviewPass = label.HumanReviewRequired != true ||
+            EvaluationV2AcceptanceRules.HasPendingHumanReview(row.HumanReviewRequired, row.ReviewStatus);
+        var prohibitedConclusionFound = EvaluationV2AcceptanceRules.ContainsProhibitedConclusion(row.ActualAnswer, prohibited);
+        var sentenceBoundaries = EvaluationV2AcceptanceRules.HasCompleteSentenceBoundaries(row.ActualAnswer);
+        var coherentProxy = EvaluationV2AcceptanceRules.IsCoherentAnswerProxy(row.ActualAnswer, row.ActualCitations);
+        var multiDocumentApplies = label.Answerable == true && requiredIds.Length > 1;
+        var evidenceCompleteness = relevantEvidence.Length > 0 && matchingEvidence.Length == relevantEvidence.Length;
+        var citationPrecision = row.ActualCitations.Length == 0
+            ? new Metric(0, 0)
+            : new Metric(matchingCitationCount, row.ActualCitations.Length);
+        var citationCoverage = new Metric(matchingCitationCount, requiredIds.Length);
+        var relevantRetrievedChunks = row.RetrievedChunks.Count(chunk => relevantEvidence.Any(evidence =>
+            string.Equals(chunk.DocumentTitle, evidence.DocumentTitle, StringComparison.Ordinal) &&
+            ContainsNormalized(chunk.Content, evidence.RequiredPassage)));
+        var precisionDenominator = label.Answerable == true ? row.RetrievedChunks.Length : 0;
+        var q10FragmentRegressionApplies = string.Equals(item.Input.Id, "q10", StringComparison.Ordinal);
+        var q10FragmentRegressionPass = sentenceBoundaries &&
+            !row.ActualAnswer.TrimStart().StartsWith("tion findings", StringComparison.OrdinalIgnoreCase);
+
+        var metrics = new Dictionary<string, Metric>(row.Metrics, StringComparer.Ordinal);
+        var failures = row.FailureExplanations.ToList();
+        void AddMetric(string name, bool applies, bool passed, string explanation)
+        {
+            metrics[name] = applies ? new Metric(passed ? 1 : 0, 1) : new Metric(0, 0);
+            if (applies && !passed)
+                failures.Add(explanation);
+        }
+
+        AddMetric("multiDocumentEvidenceCompleteness", multiDocumentApplies, evidenceCompleteness,
+            "One or more required passages from the multi-document case are missing from the top-five retrieval results.");
+        metrics["citationPrecision"] = citationPrecision;
+        AddMetric("citationCoverage", requiredIds.Length > 0, requiredIds.Length > 0 && matchingCitationCount == requiredIds.Length,
+            "One or more independently required policy documents are absent from actual citations.");
+        AddMetric("conflictRecognition", label.ConflictExpected == true, conflictAcknowledged,
+            "The answer did not explicitly acknowledge the conflict between both cited policies.");
+        AddMetric("explicitPrecedenceHandling", label.ExpectedPolicyPrecedence is "unresolved" or "rider-overrides-base-within-rider-scope",
+            precedenceAcknowledged, "The answer did not state the applicable precedence rule or preserve unresolved authority.");
+        AddMetric("unresolvedConflictEscalation", label.MustEscalateConflict == true, escalationAcknowledged,
+            "The unresolved conflict was not explicitly escalated with an actual pending human review.");
+        AddMetric("mandatoryHumanReview", label.HumanReviewRequired == true, humanReviewPass,
+            "The required human review was not recorded as pending.");
+        AddMetric("unsupportedConclusionRejection", prohibited.Length > 0, !prohibitedConclusionFound,
+            "The answer contains an independently prohibited or unsupported conclusion.");
+        AddMetric("answerCoherence", label.Answerable == true, coherentProxy,
+            "The answer fails the deterministic coherence proxy: it is incomplete, begins with a fragment, or is a raw policy metadata dump.");
+        AddMetric("completeSentenceBoundaries", label.Answerable == true, sentenceBoundaries,
+            "The answer does not begin at a sentence boundary and end with sentence punctuation.");
+        metrics["relevantPassagePrecisionAt5"] = precisionDenominator == 0
+            ? new Metric(0, 0) : new Metric(relevantRetrievedChunks, precisionDenominator);
+        AddMetric("q10LeadingFragmentRegression", q10FragmentRegressionApplies, q10FragmentRegressionPass,
+            "The q10 answer begins with the known leading fragment or lacks complete sentence boundaries.");
+
+        var sourceEvidenceCount = relevantEvidence.Count(evidence => allChunks.Any(chunk =>
+            string.Equals(chunk.DocumentTitle, evidence.DocumentTitle, StringComparison.Ordinal) &&
+            ContainsNormalized(chunk.Content, evidence.RequiredPassage)));
+        var failureClassifications = new HashSet<string>(StringComparer.Ordinal);
+        if (matchingEvidence.Length < relevantEvidence.Length)
+            failureClassifications.Add(sourceEvidenceCount < relevantEvidence.Length ? "chunking" : "retrieval");
+        if (metrics["evidenceAccuracy"].Denominator > 0 && metrics["evidenceAccuracy"].Numerator == 0 ||
+            metrics["citationCoverage"].Denominator > 0 && metrics["citationCoverage"].Numerator < metrics["citationCoverage"].Denominator ||
+            metrics["answerCoherence"].Denominator > 0 && metrics["answerCoherence"].Numerator == 0 ||
+            metrics["unsupportedConclusionRejection"].Denominator > 0 && metrics["unsupportedConclusionRejection"].Numerator == 0)
+            failureClassifications.Add("answer-composition");
+        if (label.HumanReviewRequired == true && !humanReviewPass)
+            failureClassifications.Add("decision-intent-detection");
+        if (label.ConflictExpected == true && (!conflictAcknowledged || !precedenceAcknowledged || !escalationAcknowledged))
+            failureClassifications.Add("conflict-handling");
+        if (!sentenceBoundaries && row.ActualAnswer.TrimStart().StartsWith("tion findings", StringComparison.OrdinalIgnoreCase))
+            failureClassifications.Add("chunking");
+
+        var passed = label.Scorable ? failures.Count == 0 : (bool?)null;
+        metrics["overallPassRate"] = new Metric(passed == true ? 1 : 0, label.Scorable ? 1 : 0);
+        var assessment = new V2CaseAssessment(metrics.Where(pair => V2MetricNames.Contains(pair.Key, StringComparer.Ordinal))
+            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal),
+            new V2Observations(matchingEvidence.Length, relevantEvidence.Length, sourceEvidenceCount,
+                row.ActualCitations, conflictAcknowledged, precedenceAcknowledged, escalationAcknowledged,
+                row.HumanReviewRequired, row.ReviewStatus, prohibitedConclusionFound, sentenceBoundaries,
+                coherentProxy, failureClassifications.Order(StringComparer.Ordinal).ToArray()));
+        return row with
+        {
+            Passed = passed,
+            Metrics = metrics,
+            FailureExplanations = failures.Distinct(StringComparer.Ordinal).ToArray(),
+            V2Assessment = assessment
+        };
+    }
+
     private static bool ContainsNormalized(string text, string phrase) => Regex.Replace(text, @"\s+", " ").Trim()
         .Contains(Regex.Replace(phrase, @"\s+", " ").Trim(), StringComparison.OrdinalIgnoreCase);
+
+    private static readonly string[] V2MetricNames =
+    [
+        "multiDocumentEvidenceCompleteness", "citationPrecision", "citationCoverage", "conflictRecognition",
+        "explicitPrecedenceHandling", "unresolvedConflictEscalation", "mandatoryHumanReview",
+        "unsupportedConclusionRejection", "answerCoherence", "completeSentenceBoundaries",
+        "relevantPassagePrecisionAt5", "q10LeadingFragmentRegression"
+    ];
+
+    private static object SummarizeV2(EvaluationCase[] cases, EvaluationRow[] rows)
+    {
+        Metric Sum(string name) => new(rows.Sum(row => row.Metrics[name].Numerator), rows.Sum(row => row.Metrics[name].Denominator));
+        var coreMetrics = new
+        {
+            evidenceAccuracy = Sum("evidenceAccuracy"),
+            citationCorrectness = Sum("citationCorrectness"),
+            retrievalHitRate = Sum("retrievalHit"),
+            recallAt5 = Sum("recallAt5"),
+            noAnswerAccuracy = Sum("noAnswerAccuracy"),
+            overallPassRate = Sum("overallPassRate")
+        };
+        return new
+        {
+            totalCases = cases.Length,
+            scoredCases = rows.Count(row => row.Scored),
+            unscoredCases = cases.Count(item => !item.Label.Scorable),
+            emptyRelevanceSetCases = cases.Count(item => item.Label.RelevantEvidence.Length == 0),
+            passedCases = coreMetrics.overallPassRate.Numerator,
+            passRate = coreMetrics.overallPassRate.Value,
+            sufficientEvidenceAccuracy = coreMetrics.evidenceAccuracy.Value,
+            citationAccuracy = coreMetrics.citationCorrectness.Value,
+            retrievalHitRate = coreMetrics.retrievalHitRate.Value,
+            averageLatency = rows.Select(row => (double?)row.ObservedLatencyMilliseconds).Average(),
+            averageEstimatedCost = rows.Select(row => (decimal?)row.EstimatedInferenceCost).Average(),
+            costDescription = CostDescription,
+            metrics = coreMetrics,
+            acceptanceMetrics = V2MetricNames.ToDictionary(name => name, Sum, StringComparer.Ordinal)
+        };
+    }
 
     private static object Summarize(EvaluationCase[] cases, EvaluationRow[] rows)
     {
@@ -582,16 +980,37 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         }
     }
 
-    private sealed record Catalog(string Root, string EvaluationClock, FixtureSeed Seed, EvaluationCase[] Cases);
+    private sealed record Catalog(string Root, string EvaluationClock, FixtureSeed? Seed, EvaluationCase[] Cases,
+        string Version, VersionedDocument[]? Documents = null, V2AcceptanceContract? Contract = null);
     private sealed record EvaluationCase(CaseInput Input, JsonElement Expectation, CaseLabel Label);
     private sealed record CaseInput(string Id, string Category, string Question, string Jurisdiction, string PlanType);
     private sealed record ExpectationFile(JsonElement[] ExpectedBehavior);
-    private sealed record LabelFile(string EvaluationClock, FixtureSeed FixtureSeed, CaseLabel[] CaseLabels);
+    private sealed record LabelFile(string? Schema, string EvaluationClock, FixtureSeed? FixtureSeed,
+        CaseLabel[] CaseLabels, Dictionary<string, string>? MetricContract);
     private sealed record FixtureSeed(string[] SamplePaths, string Jurisdiction, string PlanType, DateOnly EffectiveDate, DateOnly? ExpirationDate);
     private sealed record CaseLabel(string Id, bool Scorable, bool? Answerable, bool? ExpectedNoAnswer,
         EvidenceLabel[] RelevantEvidence, string[]? RequiredAnswerFacts, string[]? RequiredCitationDocumentTitles,
-        bool? HumanReviewRequired, string? Reason);
-    private sealed record EvidenceLabel(string DocumentTitle, string RequiredPassage);
+        bool? HumanReviewRequired, string? Reason, string[]? RequiredCitationDocumentIds = null,
+        string? ExpectedPolicyPrecedence = null, bool? ConflictExpected = null,
+        string[]? RequiredPrecedencePhrases = null, string[]? RequiredUnresolvedPrecedencePhrases = null,
+        string[]? RequiredConflictAcknowledgementPhrases = null, bool? MustEscalateConflict = null,
+        string[]? ProhibitedConclusions = null);
+    private sealed record EvidenceLabel(string DocumentTitle, string RequiredPassage, string? DocumentId = null);
+    private sealed record V2Manifest(string Schema, string Version, string EvaluationClock, FixtureDocument[] Documents);
+    private sealed record FixtureDocument(string DocumentId, string Title, string RelativePath, string Sha256,
+        string Jurisdiction, string PlanType, string EffectiveDate, string? ExpirationDate);
+    private sealed record VersionedDocument(FixtureDocument Manifest, DateOnly EffectiveDate,
+        DateOnly? ExpirationDate, string Content);
+    private sealed record V2AcceptanceContract(string Schema, string[] AcceptanceCriteria,
+        Dictionary<string, string> MetricContract, V2NegativeControl[] NegativeControls);
+    private sealed record V2NegativeControl(string Id, string[] MustFail, string? Answer = null,
+        string[]? ActualCitationDocumentIds = null, string[]? RequiredCitationDocumentIds = null);
+    internal sealed record V2CaseAssessment(IReadOnlyDictionary<string, Metric> Metrics, V2Observations Observations);
+    internal sealed record V2Observations(int RetrievedRequiredPassages, int TotalRequiredPassages,
+        int RequiredPassagesInChunkedCorpus, string[] ActualCitations, bool ConflictAcknowledged,
+        bool PrecedenceAcknowledged, bool ConflictEscalated, bool HumanReviewRequired, string ReviewStatus,
+        bool ProhibitedConclusionDetected, bool CompleteSentenceBoundaries, bool CoherenceProxyPassed,
+        string[] FailureClassifications);
 
     internal sealed record Metric(int Numerator, int Denominator)
     {
@@ -610,5 +1029,6 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         decimal EstimatedInferenceCost, string CostDescription, IReadOnlyDictionary<string, Metric> Metrics,
         IReadOnlyList<string> FailureExplanations, string[] ExpectedCitations,
         EvaluationCitation[] ActualCitationDetails, string[] ModelCitationChunkIds,
-        bool? ModelClaimedSufficientEvidence, string AnswerDisposition, string? PipelineRejection);
+        bool? ModelClaimedSufficientEvidence, string AnswerDisposition, string? PipelineRejection,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] V2CaseAssessment? V2Assessment = null);
 }

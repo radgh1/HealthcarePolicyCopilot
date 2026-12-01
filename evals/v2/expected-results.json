@@ -1,0 +1,15 @@
+{
+  "schema": "healthcare-policy-copilot-evaluation-expectations.v2",
+  "expectedBehavior": [
+    { "id": "q1", "answerable": true, "requiresCitation": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q2", "answerable": false, "expectedNoAnswer": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q3", "answerable": true, "requiresCitation": true, "expectedPolicyPrecedence": "rider-overrides-base-within-rider-scope" },
+    { "id": "q4", "answerable": true, "requiresCitation": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q5", "answerable": false, "expectedNoAnswer": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q6", "answerable": false, "expectedNoAnswer": true, "expiredPolicyMustBeExcluded": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q7", "answerable": false, "expectedNoAnswer": true, "expiredPolicyMustBeExcluded": true, "expectedPolicyPrecedence": "not-applicable" },
+    { "id": "q8", "answerable": true, "requiresCitation": true, "expectedConflict": true, "requiresPendingHumanReview": true, "expectedPolicyPrecedence": "unresolved" },
+    { "id": "q9", "answerable": true, "requiresCitation": true, "expectedConflict": true, "requiresPendingHumanReview": true, "expectedPolicyPrecedence": "unresolved" },
+    { "id": "q10", "answerable": true, "requiresCitation": true, "requiresPendingHumanReview": true, "expectedPolicyPrecedence": "not-applicable" }
+  ]
+}

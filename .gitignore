@@ -27,6 +27,8 @@ artifacts/
 *.dbmdl
 *.DS_Store
 *.cache
+.tmp/
+.runs/
 
 # OS generated files
 Thumbs.db

@@ -1,0 +1,6 @@
+Inpatient Rehabilitation Criteria Policy
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Commercial
+
+For this fictional Commercial plan, inpatient rehabilitation may be eligible when the member needs an intensive coordinated program involving at least two therapy disciplines, can participate in at least three hours of therapy per day on five days per week, and has realistic measurable functional goals. The plan must describe baseline function, expected gains, therapy frequency, and prognosis.

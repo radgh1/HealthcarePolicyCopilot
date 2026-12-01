@@ -1,0 +1,6 @@
+Day Surgery Policy B
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Commercial
+
+For the same fictional Commercial plan members and routine outpatient laparoscopic procedures covered by Policy A, same-day surgery must not be covered; overnight observation is required. This synthetic policy is also active for the evaluation period. It states no priority relationship with Policy A.

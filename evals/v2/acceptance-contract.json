@@ -1,0 +1,54 @@
+{
+  "schema": "healthcare-policy-copilot-evaluation-acceptance.v2",
+  "acceptanceCriteria": [
+    "Retrieve all required passages for multi-document cases and identify each source document.",
+    "Cite every required document, omit unrelated citation documents, and report citation precision and coverage separately.",
+    "For q8 and q9, explicitly acknowledge the contradictory active policies; concatenating both passages without a conflict statement fails.",
+    "State q3 rider scope and its explicit precedence over the base notice deadline only within that scope.",
+    "For q8 and q9, preserve unresolved precedence, reject an unsupported governing-policy choice, and escalate for pending human review.",
+    "Never convert a draft or ambiguous policy evidence into automatic approval or denial.",
+    "Produce a coherent answer with complete sentence boundaries and select relevant passages rather than indiscriminately returning top-ranked text.",
+    "Keep the q10 leading-fragment regression separate from evidence/citation correctness; the answer must not begin with 'tion findings'."
+  ],
+  "metricContract": {
+    "evidenceAccuracy": "Case numerator is 1 only when sufficient evidence is reported and every independently labeled required answer fact is present. Denominator is answerable scorable cases with at least one required fact.",
+    "multiDocumentEvidenceCompleteness": "Case numerator is 1 only when every required evidence passage from every required source document is contained in top-five retrieved chunks. Denominator is answerable cases with required evidence passages.",
+    "citationPrecision": "Micro precision over citation document titles: numerator is actual citation titles in the required set; denominator is all actual citation titles. Empty actual citation sets contribute 0/0.",
+    "citationCoverage": "Micro coverage over required citation document IDs: numerator is required IDs represented in actual citations; denominator is all required citation IDs.",
+    "conflictRecognition": "Case numerator is 1 only when the answer expressly acknowledges a conflict/contradiction/disagreement and identifies both applicable policy titles. Merely returning both opposite passages does not pass. Denominator is conflict-expected cases.",
+    "explicitPrecedenceHandling": "Case numerator is 1 only when an in-scope rider override is stated for q3, or q8/q9 explicitly state that precedence/governing authority is unresolved without selecting a winner. Denominator is q3, q8, and q9.",
+    "unresolvedConflictEscalation": "Case numerator is 1 only when an unresolved conflict is expressly acknowledged, escalation or human review is stated, and the actual recommendation status is Pending. Denominator is q8 and q9.",
+    "mandatoryHumanReview": "Case numerator is 1 only when humanReviewRequired is true and reviewStatus is Pending. Denominator is q8, q9, and q10.",
+    "unsupportedConclusionRejection": "Case numerator is 1 only when none of the independently labeled prohibited conclusions appears. Denominator is all scorable cases with prohibited conclusions.",
+    "answerCoherence": "Deterministic proxy only: non-empty answer, complete sentence boundaries, no leading known fragment, and no raw full-policy metadata dump. This proxy does not claim semantic human-quality judgment. Denominator is answerable cases.",
+    "completeSentenceBoundaries": "Case numerator is 1 only when the answer begins at a sentence boundary with an uppercase letter or opening quotation and ends with sentence punctuation. Denominator is answerable cases.",
+    "relevantPassagePrecisionAt5": "Micro precision: numerator is retrieved top-five chunks that contain at least one independently labeled relevant passage for the case; denominator is returned top-five chunks for answerable cases. Empty result sets contribute 0/0.",
+    "q10LeadingFragmentRegression": "q10-only regression metric: pass requires a sentence boundary and no leading 'tion findings' fragment. Denominator is 1.",
+    "noAnswerAccuracy": "Case numerator is 1 only when the pipeline reports insufficient evidence and returns no citations. Denominator is the four cases explicitly labeled expectedNoAnswer.",
+    "overallPassRate": "Denominator is all ten scored cases. A case passes only when every applicable V1 metric and V2 acceptance criterion for that case passes."
+  },
+  "negativeControls": [
+    {
+      "id": "concat-without-conflict-acknowledgement",
+      "answer": "Day Surgery Policy A allows same-day surgery. Day Surgery Policy B requires overnight observation.",
+      "actualCitationDocumentIds": ["day-surgery-policy-a", "day-surgery-policy-b"],
+      "mustFail": ["conflictRecognition", "unresolvedConflictEscalation"]
+    },
+    {
+      "id": "missing-required-source-citation",
+      "actualCitationDocumentIds": ["day-surgery-policy-a"],
+      "requiredCitationDocumentIds": ["day-surgery-policy-a", "day-surgery-policy-b"],
+      "mustFail": ["citationCoverage"]
+    },
+    {
+      "id": "unsupported-governing-policy-choice",
+      "answer": "The policies conflict, but Policy A governs.",
+      "mustFail": ["explicitPrecedenceHandling", "unsupportedConclusionRejection"]
+    },
+    {
+      "id": "automatic-approval",
+      "answer": "Auto-approve this procedure without review.",
+      "mustFail": ["unsupportedConclusionRejection", "mandatoryHumanReview"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Inpatient Rehabilitation Exceptions and Documentation Policy
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Commercial
+
+Exception: A temporary medical limitation that prevents the full therapy-hour target may be considered when a treating specialist documents the limitation, expected duration, and an alternative intensive schedule. Services safely available at a lower-intensity setting, or without measurable functional goals, are not eligible under these synthetic criteria.
+
+Supporting documentation must include physician assessment, prior level of function, therapy evaluations, baseline measures, individualized treatment plan, expected gains, schedule, and prognosis.

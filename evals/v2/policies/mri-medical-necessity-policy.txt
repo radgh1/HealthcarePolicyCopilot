@@ -1,0 +1,16 @@
+MRI Medical Necessity Policy
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Commercial
+
+Coverage Criteria
+An outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.
+
+Exclusion Criteria
+Routine screening without symptoms and repeat imaging without a documented clinical change are excluded.
+
+Required Documentation
+The request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician's rationale.
+
+Review Requirements
+All authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination.

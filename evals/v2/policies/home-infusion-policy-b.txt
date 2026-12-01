@@ -1,0 +1,6 @@
+Home Infusion Eligibility Policy B
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: Medicaid
+
+For the same fictional Medicaid plan and home-infusion services covered by Policy A, a member is eligible only when the member is homebound and requires skilled home nursing. This synthetic policy is active for the evaluation period and states no priority relationship with Policy A.

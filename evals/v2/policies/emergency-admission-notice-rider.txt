@@ -1,0 +1,6 @@
+Emergency Admission Notice Rider
+Effective Date: January 1, 2026
+Jurisdiction: US
+Plan Type: MedicareAdvantage
+
+Scope: This fictional rider applies only to emergency inpatient admissions for members enrolled in the fictional MA-ER rider option. For admissions in that scope, this rider replaces the base policy's 48-hour notice deadline with notice within 72 hours after admission, or as soon as reasonably possible when the member is incapacitated. All other base requirements remain in effect.
