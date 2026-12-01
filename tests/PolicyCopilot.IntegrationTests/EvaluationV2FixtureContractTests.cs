@@ -72,6 +72,7 @@ public sealed class EvaluationV2FixtureContractTests
         Assert.Equal(10, Metric(summary.GetProperty("metrics"), "overallPassRate").GetProperty("denominator").GetInt32());
         Assert.Equal(4, Metric(summary.GetProperty("acceptanceMetrics"), "multiDocumentEvidenceCompleteness").GetProperty("denominator").GetInt32());
         Assert.Equal(2, Metric(summary.GetProperty("acceptanceMetrics"), "conflictRecognition").GetProperty("denominator").GetInt32());
+        Assert.Equal(10, Metric(summary.GetProperty("acceptanceMetrics"), "citationCoverage").GetProperty("denominator").GetInt32());
         Assert.Equal(3, Metric(summary.GetProperty("acceptanceMetrics"), "explicitPrecedenceHandling").GetProperty("denominator").GetInt32());
         Assert.Equal(2, Metric(summary.GetProperty("acceptanceMetrics"), "unresolvedConflictEscalation").GetProperty("denominator").GetInt32());
         Assert.Equal(3, Metric(summary.GetProperty("acceptanceMetrics"), "mandatoryHumanReview").GetProperty("denominator").GetInt32());

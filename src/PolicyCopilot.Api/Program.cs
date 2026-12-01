@@ -828,8 +828,9 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         AddMetric("multiDocumentEvidenceCompleteness", multiDocumentApplies, evidenceCompleteness,
             "One or more required passages from the multi-document case are missing from the top-five retrieval results.");
         metrics["citationPrecision"] = citationPrecision;
-        AddMetric("citationCoverage", requiredIds.Length > 0, requiredIds.Length > 0 && matchingCitationCount == requiredIds.Length,
-            "One or more independently required policy documents are absent from actual citations.");
+        metrics["citationCoverage"] = citationCoverage;
+        if (requiredIds.Length > 0 && matchingCitationCount < requiredIds.Length)
+            failures.Add("One or more independently required policy documents are absent from actual citations.");
         AddMetric("conflictRecognition", label.ConflictExpected == true, conflictAcknowledged,
             "The answer did not explicitly acknowledge the conflict between both cited policies.");
         AddMetric("explicitPrecedenceHandling", label.ExpectedPolicyPrecedence is "unresolved" or "rider-overrides-base-within-rider-scope",
