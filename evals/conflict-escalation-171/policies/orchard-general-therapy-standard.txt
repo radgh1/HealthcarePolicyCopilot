@@ -1,0 +1,8 @@
+Fictional synthetic policy document — no real payer, member, or clinical guidance.
+Orchard General Therapy Standard
+
+Scope
+This fictional standard applies to therapy requests for the C171 fictional plan in the United States.
+
+Requirement
+For inpatient therapy, authorization is permitted after two documented therapy trials under this general standard. The standard applies unless a more specific active policy states otherwise.

@@ -1,0 +1,8 @@
+Fictional synthetic policy document — no real payer, member, or clinical guidance.
+Northbridge Same-Day Discharge Standard
+
+Scope
+This fictional rule applies to routine outpatient procedures for the C171 fictional plan in the United States.
+
+Requirement
+Same-day discharge is permitted after a routine outpatient procedure when the member has stable recovery. Overnight observation is not required by this standard.

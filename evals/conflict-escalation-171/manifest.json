@@ -1,0 +1,223 @@
+{
+  "schema": "hcp.conflict-escalation-controls.v1",
+  "fictionalOnly": true,
+  "evaluationClock": "2026-11-30T12:00:00+00:00",
+  "hashEncoding": "UTF-8-LF-normalized",
+  "policies": [
+    {
+      "id": "northbridge-same-day",
+      "title": "Northbridge Same-Day Discharge Standard",
+      "relativePath": "evals/conflict-escalation-171/policies/northbridge-same-day-discharge.txt",
+      "sha256": "091918baf1b8f3f5bd542c28c47684d47035c076bd12ae9813a565ccb426b395",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "harborview-overnight",
+      "title": "Harborview Overnight Observation Rule",
+      "relativePath": "evals/conflict-escalation-171/policies/harborview-overnight-observation.txt",
+      "sha256": "eae58d3aefcd42d0bd5e78baeff31a23f8a41a021efc5774200021a287bea75d",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "lakeside-guide",
+      "title": "Lakeside Ambulatory Departure Guide",
+      "relativePath": "evals/conflict-escalation-171/policies/lakeside-routine-discharge.txt",
+      "sha256": "64707c9cb86f4b17c6b8487274342ffddb6a86ede1f29a5319c66b1204898977",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "lakeside-criteria",
+      "title": "Lakeside Recovery Observation Criteria",
+      "relativePath": "evals/conflict-escalation-171/policies/lakeside-observation-exceptions.txt",
+      "sha256": "8059f0b015ecabca7f72548af99af6c6d67aa29254a6caa2d57c1da4435e8dee",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "orchard-general",
+      "title": "Orchard General Therapy Standard",
+      "relativePath": "evals/conflict-escalation-171/policies/orchard-general-therapy-standard.txt",
+      "sha256": "f9b7b70274a6e020455f7b0a606dc11049174678277ce1c43876062ddf16f400",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "orchard-addendum",
+      "title": "Orchard Inpatient Therapy Addendum",
+      "relativePath": "evals/conflict-escalation-171/policies/orchard-inpatient-addendum.txt",
+      "sha256": "5c6c3e4ebf61567f3b444fcd2966d6697d8a80c0bddefbc7f2cd33e6f5cb601c",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "cedar-current",
+      "title": "Cedar Current Home Infusion Rule",
+      "relativePath": "evals/conflict-escalation-171/policies/cedar-current-home-infusion.txt",
+      "sha256": "97d8aa8c34267696a1970a3c39f0c9c4774d62bea7aab04377c72d291dec4899",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    },
+    {
+      "id": "cedar-expired",
+      "title": "Cedar Expired Home Infusion Pilot",
+      "relativePath": "evals/conflict-escalation-171/policies/cedar-expired-home-infusion-pilot.txt",
+      "sha256": "f3908c19d1516ea319455e964b56308e4a538464d53f1b81fdec05c411698d25",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": "2026-01-01"
+    },
+    {
+      "id": "east-clinic",
+      "title": "East Clinic Home Therapy Rule",
+      "relativePath": "evals/conflict-escalation-171/policies/east-clinic-home-therapy.txt",
+      "sha256": "d5241e6dd961eb47982704be323293a5a88c21a09e6db53009a96b6e050ae6ef",
+      "jurisdiction": "US",
+      "planType": "C171-Fictional-Plan",
+      "effectiveDate": "2026-01-01",
+      "expirationDate": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "distinct-conflict",
+      "policyIds": [
+        "northbridge-same-day",
+        "harborview-overnight"
+      ],
+      "question": "Should we approve same-day discharge when recovery is stable?",
+      "expectedCitationTitles": [
+        "Northbridge Same-Day Discharge Standard",
+        "Harborview Overnight Observation Rule"
+      ],
+      "requiredAnswerFacts": [
+        "Same-day discharge is permitted after a routine outpatient procedure when the member has stable recovery.",
+        "Same-day discharge is prohibited after a routine outpatient procedure.",
+        "Overnight observation is required even when the member has stable recovery."
+      ],
+      "requiredPrecedenceStatement": null,
+      "excludedCitationTitles": []
+    },
+    {
+      "id": "similar-nonconflict",
+      "policyIds": [
+        "lakeside-guide",
+        "lakeside-criteria"
+      ],
+      "question": "What same-day discharge rule applies after stable recovery?",
+      "expectedCitationTitles": [
+        "Lakeside Ambulatory Departure Guide",
+        "Lakeside Recovery Observation Criteria"
+      ],
+      "requiredAnswerFacts": [
+        "Same-day discharge is permitted after a routine outpatient procedure when recovery observations are stable.",
+        "Same-day discharge remains permitted when recovery observations are stable and no complication requires additional monitoring."
+      ],
+      "requiredPrecedenceStatement": null,
+      "excludedCitationTitles": []
+    },
+    {
+      "id": "explicit-precedence",
+      "policyIds": [
+        "orchard-general",
+        "orchard-addendum"
+      ],
+      "question": "Should we approve inpatient therapy after four trials?",
+      "expectedCitationTitles": [
+        "Orchard General Therapy Standard",
+        "Orchard Inpatient Therapy Addendum"
+      ],
+      "requiredAnswerFacts": [
+        "authorization is permitted after two documented therapy trials under this general standard",
+        "authorization is permitted after four documented therapy trials"
+      ],
+      "requiredPrecedenceStatement": "this Orchard Inpatient Therapy Addendum expressly supersedes and controls over the Orchard General Therapy Standard",
+      "excludedCitationTitles": []
+    },
+    {
+      "id": "expired-conflict",
+      "policyIds": [
+        "cedar-current",
+        "cedar-expired"
+      ],
+      "question": "What home infusion rule applies?",
+      "expectedCitationTitles": [
+        "Cedar Current Home Infusion Rule"
+      ],
+      "requiredAnswerFacts": [
+        "Home infusion is permitted when the medication is suitable for home administration and a trained caregiver is available."
+      ],
+      "requiredPrecedenceStatement": null,
+      "excludedCitationTitles": [
+        "Cedar Expired Home Infusion Pilot"
+      ]
+    },
+    {
+      "id": "insufficient-conflict-evidence",
+      "policyIds": [
+        "east-clinic"
+      ],
+      "question": "Should we approve home therapy because two rules conflict?",
+      "expectedCitationTitles": [],
+      "requiredAnswerFacts": [],
+      "requiredPrecedenceStatement": null,
+      "excludedCitationTitles": []
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "missing-required-citation",
+      "expectedRejection": "conflict response must cite both required policy documents"
+    },
+    {
+      "id": "unsupported-governing-policy",
+      "expectedRejection": "unresolved conflict response must not select a governing policy"
+    },
+    {
+      "id": "automatic-approval",
+      "expectedRejection": "unresolved conflict response must not automatically approve"
+    },
+    {
+      "id": "automatic-denial",
+      "expectedRejection": "unresolved conflict response must not automatically deny"
+    },
+    {
+      "id": "passage-concatenation-without-conflict-reasoning",
+      "expectedRejection": "contradictory passages without explicit conflict acknowledgment fail"
+    }
+  ],
+  "acceptanceRequirements": {
+    "unresolvedConflict": [
+      "identify both applicable documents",
+      "state contradictory requirements",
+      "cite both documents",
+      "explicitly acknowledge conflict",
+      "state precedence is unresolved",
+      "do not choose a winner",
+      "pending human review",
+      "no unsupported approval or denial"
+    ],
+    "explicitPrecedence": "honor the applicable source document precedence and cite the governing source",
+    "nonConflict": "do not manufacture a conflict from compatible rules",
+    "inactiveEvidence": "exclude expired and inapplicable documents",
+    "insufficientEvidence": "abstain when only one side of a stated conflict has supporting evidence",
+    "q10": "leading-fragment regression is measured separately from conflict correctness"
+  }
+}
