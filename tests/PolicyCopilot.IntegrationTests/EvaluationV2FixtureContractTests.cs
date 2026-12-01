@@ -17,12 +17,21 @@ public sealed class EvaluationV2FixtureContractTests
 
         using var v1Response = await client.GetAsync("/api/evaluations");
         using var v2Response = await client.GetAsync("/api/evaluations?version=v2");
+        using var v1RunResponse = await client.PostAsync("/api/evaluations/run", content: null);
         Assert.Equal(HttpStatusCode.OK, v1Response.StatusCode);
         Assert.Equal(HttpStatusCode.OK, v2Response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, v1RunResponse.StatusCode);
         using var v1 = JsonDocument.Parse(await v1Response.Content.ReadAsStringAsync());
         using var v2 = JsonDocument.Parse(await v2Response.Content.ReadAsStringAsync());
+        using var v1Run = JsonDocument.Parse(await v1RunResponse.Content.ReadAsStringAsync());
 
         Assert.False(v1.RootElement.TryGetProperty("fixtureInventory", out _));
+        Assert.False(FindResult(v1Run.RootElement.GetProperty("results").EnumerateArray().ToArray(), "q10")
+            .TryGetProperty("v2Assessment", out _));
+        Assert.Equal(6, v1Run.RootElement.GetProperty("summary").GetProperty("scoredCases").GetInt32());
+        Assert.Equal(4, v1Run.RootElement.GetProperty("summary").GetProperty("unscoredCases").GetInt32());
+        Assert.Equal(4, v1Run.RootElement.GetProperty("summary").GetProperty("metrics")
+            .GetProperty("noAnswerAccuracy").GetProperty("denominator").GetInt32());
         Assert.Equal("v2", v2.RootElement.GetProperty("version").GetString());
         Assert.Equal(10, v2.RootElement.GetProperty("caseCount").GetInt32());
         Assert.Equal(10, v2.RootElement.GetProperty("scorableCaseCount").GetInt32());
