@@ -1,0 +1,98 @@
+CODEXPROMPT180 REVIEW
+Date: 2026-12-02 (America/New_York)
+Repository: radgh1/HealthcarePolicyCopilot
+Branch: codex/conflict-controls-171
+Starting commit: a0e69808754806eca69d1316267836f5316ea6ef
+Source/evidence commit: 82da44b (fix: preserve HCP multi-document evidence integrity)
+Disposition: HCP_MULTIDOCUMENT_MILESTONE_READY_FOR_PUBLICATION
+
+SCOPE AND CHANGE
+
+The retained C179 q4 evaluation response omitted the retrieved exclusion for services safely available at a lower-intensity setting or without measurable functional goals. The omission was reproduced in the preserved pre-fix V2 response. A broad intermediate exclusion-term change also caused q4 relationship selection to fail; that failed iteration was reviewed, the generic terms were kept out of the global relationship-noise set, and the final V2 run confirms q4 passes with the exclusion included.
+
+Changed production files:
+- src/PolicyCopilot.Application/UseCases/PolicyEvidenceRelationshipResolver.cs
+  - Recognizes common negative eligibility, coverage, authorization, approval, payment, qualification and exclusion formulations.
+  - Attaches a negative statement to an exception only when it shares at least two material scope terms with the exception or its applicable criteria. The independent dental exclusion regression confirms unrelated negative policy content is not appended.
+  - Replaces keyword-only rider enrollment inference with explicit enrollment states. The matching rider option must be stated with a member subject. Positive or negative present-tense enrollment can be recognized; absent, uncertain, hypothetical, interrogative and unrelated-rider statements remain unknown. Unknown status abstains with rider-specific missing information. Explicit non-enrollment preserves the base provision and explains that the rider change does not apply.
+  - Decision-related rider questions continue to create pending human review.
+- src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs
+  - Disagreement suppression considers the question, generated answer and cited evidence instead of every retrieved hit, so an unrelated retrieved disagreement no longer suppresses an otherwise supported answer. Cited unresolved conflict and applicable precedence behavior remain guarded by existing logic.
+
+Regression coverage was added only to tests/PolicyCopilot.UnitTests/RelationshipAwareEvidenceSelectionTests.cs: 15 new test identities cover six negative-eligibility forms, unrelated negative content, explicit enrollment and non-enrollment, uncertain/hypothetical enrollment, unrelated rider enrollment, an enrollment question, and unrelated retrieved disagreement.
+
+No evaluation fixture content, scoring rules, thresholds, evaluation endpoint code, or independent acceptance tests were modified. No candidate was manually repaired. No benchmark-specific identity or expected answer was added to production logic. The production correction changes two source files; the only test change is additive unit coverage.
+
+VERIFICATION
+
+Release build:
+Command: dotnet build HealthcarePolicyCopilot.sln -c Release --verbosity minimal
+Result: succeeded; 0 warnings, 0 errors.
+
+Complete solution suite:
+Command: dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --logger trx --results-directory results/reviews/CODEXPROMPT180-test-evidence/final-suite --verbosity minimal
+Result: 134/134 passed; 0 failed; 0 skipped.
+- Architecture: 1/1
+- Web: 24/24
+- Unit: 67/67
+- Integration: 42/42
+
+The four final TRX files are recorded and SHA-256 authenticated in results/reviews/CODEXPROMPT180-test-evidence/test-inventory-final.json:
+- Architecture 1/1: d982175edaa2b42578764ac9826ae90650df117d23eebecf21f6d339796eb326
+- Web 24/24: a14c237f5fd945cf7c13e98d36ad31612fb0ef5b88858c857a527d0dab20c85f
+- Unit 67/67: 5995eea78530a88303081476179a457288ea616a8656c4de0945f2e9d31d301b
+- Integration 42/42: e8ed69a5936cec7451f3dee558ad820a6e97ef3fe0a83413fc8cd6d2ad4dae51
+
+The original 96-test inventory remains present (digest 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164); the prior expanded 104-test inventory remains present (4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454); all 119 C179 identities remain present (b67582f9dcff3dda66d4fb88c9026bdd8fcd7b994c10a1c772a04ed06d302b90). The new inventory has 134 unique identities, 15 additions, and digest 3fbe4f59baa0907545335aa9959ead4ae9db3d4ad4a5a794a6d1d999837fa817. Its file SHA-256 is 97724ef0495d0e78bb0b3bd1313ffaa21dd3ccaa1c3d24a0f406d60bc950b1cb. The C179 source inventory file remains unchanged at SHA-256 cf73c6e718d00655f15a54ee5ef7a86ec3e065e5ae7be1ab26a41f38927f2cb8.
+
+ACTUAL EVALUATION
+
+The unchanged local synthetic V1 and V2 endpoint pipelines returned HTTP 200. The capture harness changed only output filenames; endpoint paths and evaluation fixtures were unchanged. No live provider, paid API, patient data or GitHub Actions execution was used.
+
+V1:
+- Endpoint /api/evaluations/run; 10 cases, 6 scored; 6/6 scored cases passed.
+- No-answer accuracy 4/4; scored evidence, citation, retrieval and Recall@5 checks passed.
+- Actual response SHA-256: 9edece277600290ccbbf2cec54223b4bb4703ad8c06527bb6b4f3fd7c87538cb.
+
+V2:
+- Endpoint /api/evaluations/run?version=v2; 10/10 scored cases passed.
+- Multi-document completeness 4/4; citation precision 10/10; citation coverage 10/10; conflict recognition 2/2; explicit precedence 3/3; unresolved conflict escalation 2/2; mandatory human review 3/3; no-answer accuracy 4/4; Recall@5 11/11; unsupported conclusion rejection 5/5; q10 leading-fragment correction 1/1.
+- Relevant passage precision at 5 is 10/23 (43.48%); this remains a measured quality limitation.
+- q4 passes with citations to both the criteria policy and exception policy. Its final answer includes that services safely available at a lower-intensity setting, or without measurable functional goals, are not eligible.
+- Actual response SHA-256: 5b0dfeb4a7042e0f36412ffdb0052cc409f1e5f3934c279cf43475cb381db6e4.
+
+Both response envelopes identify approved starting commit a0e69808754806eca69d1316267836f5316ea6ef. Their embedded source hashes were matched against the captured source:
+- PolicyEvidenceRelationship.cs: 2784ef04cb0900c1962767ac1f2715e9553d2625f73014f173a4cd41782ef45a
+- PolicyEvidenceRelationshipResolver.cs: fa5a1571e5bc5c76cdadd4849ee734d176f469b52085bfa878efb354e7cbe9f2
+- PolicyQuestionService.cs: 7f0ad790512bd84d01f524e7c0383c5e9a6db71296d358cdc2189b324b0b2103
+- DeterministicGroundedLanguageModelService.cs: d4734d6e88812cb3a6bd993d78c5f6f51060f7175080f64acc03840d41bf8a44
+
+The prompt copied to docs/prompts/CODEXPROMPT180.md has SHA-256 f9d1a58eaf5177a21ff0574896515e0b69f1e987228f5f3cc76c919381f84a75.
+
+STORAGE AND ARTIFACTS
+
+The prompt quoted aggregate storage as 1,586,498,862 bytes. The independent pre-run scan measured primary 1,266,784,146 bytes and aggregate 1,586,498,670 bytes (192 bytes below that quoted snapshot). The post-execution, post-cleanup scan, taken before creating this review record and commits, measured:
+- Primary: 1,267,856,386 bytes.
+- Aggregate OrbWeaver and OrbWeaver-legacy-backup: 1,587,570,910 bytes.
+- Net change from measured pre-run values: +1,072,240 bytes for both.
+- Primary headroom below 3,000,000,000 bytes: 1,732,143,614 bytes.
+- Additional capacity after reserving 500,000,000 bytes: 1,232,143,614 bytes.
+- No scan errors. The shared Git common directory is under OrbWeaver-legacy-backup and was counted once from its physical location.
+
+Generated src/tests/harness bin and obj directories totaling 78,721,926 bytes were removed after final build, suite, TRX and response evidence had been retained. Superseded archive and duplicate logs (500,114 bytes), plus reviewed interim logs (219,085 bytes), were removed without force or permission workarounds. Total reclaimed during closeout: 79,441,125 bytes. No bin or obj directories remain under the C180 evidence tree.
+
+Retained evidence:
+- results/reviews/CODEXPROMPT180-test-evidence: 587,588 bytes before this review file; contains the final four TRX files (229,596 bytes), final inventory, actual evaluation harness source (4,451 bytes), final build/suite logs, pre-correction failing regression evidence, and the reviewed q4 pre-fix evaluation capture.
+- results/reviews/CODEXPROMPT180-evaluation-v1.json: 40,275 bytes; required actual V1 response.
+- results/reviews/CODEXPROMPT180-evaluation-v2.json: 113,993 bytes; required actual V2 response.
+- .tmp/c180-06f1cec6: 308,278 bytes, local and ignored; contains workload diagnostics and .NET analyzer cache files still associated with active .NET/MSBuild build-server processes. It is preserved rather than deleting files in use or stopping processes.
+- No new worktree, sibling directory, clone, external service, or deployment was created.
+
+SYNCHRONIZATION AND LIMITS
+
+Before synchronization, origin/codex/conflict-controls-171 matched starting commit a0e69808754806eca69d1316267836f5316ea6ef and origin/main remained 3875b99cb4c548ca0900447f13c90158a85478ba. No workflow files exist under .github/workflows at the topic HEAD or origin/main; the exact changed paths do not include workflow configuration. The existing topic branch is synchronized by normal fast-forward push only. No PR, tag, main update, deployment, application restart or Actions run is part of this assignment.
+
+This remains a deterministic, synthetic-data engineering result. It is not clinical or production readiness and does not make final care, coverage, authorization or other decisions. The evaluation is bounded by the present fixtures and coverage; real LLM integration, production persistence/deployment and broader generalization remain out of scope.
+
+Final disposition: HCP_MULTIDOCUMENT_MILESTONE_READY_FOR_PUBLICATION
+Stop for owner review.
