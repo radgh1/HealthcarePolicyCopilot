@@ -1,0 +1,71 @@
+CODEXPROMPT178 publication review
+Disposition: HCP_CONFLICT_MILESTONE_PUBLISHED
+
+Authorization and published refs
+Repository: radgh1/HealthcarePolicyCopilot
+Approved branch: codex/conflict-controls-171
+Approved candidate: 3875b99cb4c548ca0900447f13c90158a85478ba
+Topic branch before publication: local and origin both at 3875b99cb4c548ca0900447f13c90158a85478ba; clean before adding this prompt and review.
+Remote main before publication: 69a588214892d213d0f7e4ce3ea871d1865f6769.
+Remote main after publication: 3875b99cb4c548ca0900447f13c90158a85478ba.
+Local main ref before publication: 69a588214892d213d0f7e4ce3ea871d1865f6769.
+Publication used the normal fast-forward command from the approved candidate; no force option was used. The push reported 69a5882..3875b99.
+
+New annotated tag:
+Name: hcp-policy-conflict-escalation-v1
+Remote and local tag object: d5e026dca4148fc5b0e28d27664ae076d0da0c0c
+Remote and local peeled target: 3875b99cb4c548ca0900447f13c90158a85478ba
+The annotation records conflict citation mapping and mandatory unresolved-conflict review capabilities, deterministic synthetic scope, accepted verification, and known limitations.
+
+Prior milestone tags are unchanged locally and remotely:
+- hcp-grounded-answer-completeness-v1: object 189c8bbe753f3571ae3267c803a03e06f77cfa09; target 69a588214892d213d0f7e4ce3ea871d1865f6769.
+- hcp-real-evaluation-v1: object 2be3f0129a554de0fc574bd18c4ac59e14da5b0a; target c2813bbf4717e313fe443eac51ad885466d13bca.
+- hcp-retrieval-relevance-v1: object 93ee91183f574015f8e0b5f2d261024d7cb16a33; target 511594dfcfb201717ee270f9466a709ad13aa1cf.
+Each prior target is an ancestor of the approved candidate.
+
+Publication safety audit
+- GitHub Actions API reported zero workflows.
+- Candidate and prior main contain no workflow definitions.
+- Main branch rules and repository rulesets returned empty lists; branch protection returned HTTP 404, “Branch not protected.”
+- Therefore the main update and tag push had no configured Actions workflow trigger or billable CI run. No workflow was manually run.
+- The topic branch had no divergence before publication. The prompt and this review are the only changes made for this publication record; no candidate source or tests were modified.
+- No PR, deployment, application restart, or main publication beyond the approved fast-forward and tag was initiated.
+
+Authenticated C177 evidence
+The exact approved candidate and its retained evidence were authenticated; the full test campaign was not repeated.
+
+- C177 Release build log: results/reviews/CODEXPROMPT177-test-evidence/dotnet-build-release-final2.log reports build succeeded with 0 warnings and 0 errors.
+- Four final TRX files in results/reviews/CODEXPROMPT177-test-evidence were parsed from the approved candidate: Unit 37/37, Web 24/24, Architecture 1/1, Integration 42/42; total 104 passed, 0 failed, 0 skipped/not executed.
+- The original authenticated inventory remains 96 tests with SHA-256 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164.
+- The expanded inventory in results/reviews/CODEXPROMPT177-test-evidence/test-inventory-final.json contains all 96 original identities plus 8 regressions, total 104, with the authorized SHA-256 4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454. Historical inventory evidence was not overwritten.
+- The retained C177 review confirms all 31 protected hashes matched. Independently checked the prepared acceptance-test source hash against the approved tree and confirmed all 33 evaluation fixture blobs match the frozen fixture commit.
+- Actual evaluation responses are results/reviews/CODEXPROMPT177-evaluation-v1.json and results/reviews/CODEXPROMPT177-evaluation-v2.json. Their candidate source hashes match the approved source blobs:
+  - src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs: eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639.
+  - src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs: dd31cd2db85a611f2e2d822b97f4eff8ef4ec088b5fae30b396dec520d645849.
+- C177’s diagnostic-label test update changes stale label expectations only; it does not change scoring logic, thresholds, fixture content, or independent acceptance requirements.
+
+Verified actual evaluation outcomes
+- V1: 6/6 scored cases passed; no-answer 4/4; evidence accuracy 2/2; citation correctness 2/2; retrieval 2/2; Recall@5 2/2.
+- V2: 8/10 scored cases passed; Recall@5 11/11; no-answer 4/4; retrieval hit rate 6/6; multi-document evidence completeness 4/4; citation precision 6/6; conflict recognition 2/2; unresolved conflict escalation 2/2; mandatory human review 3/3; Q10 leading-fragment correction 1/1.
+- Accepted remaining results: citation coverage 6/10; explicit precedence 2/3; q3 and q4 multi-document answer failures.
+- The candidate preserves deterministic conflict detection, citation mapping to the filtered evidence, mandatory pending human review for recognized unresolved conflicts, abstention, and applicability safeguards.
+
+Scope and limitations
+This is a deterministic engineering milestone evaluated on synthetic data. It does not establish production or clinical readiness and does not demonstrate autonomous OrbWeaver delivery. Generalization beyond current conflict and evaluation coverage remains unknown. No real LLM integration, production persistence, or deployment is included. Do not begin multi-document reasoning until owner review.
+
+Storage checkpoints
+Measurement method: byte totals from an explicit traversal of regular workspace files, skipping reparse-point directories. Aggregate includes the two existing OrbWeaver* directories and counts the shared Git database once.
+
+Before publication:
+- Primary OrbWeaver workspace: 1,264,222,498 bytes.
+- Aggregate OrbWeaver storage: 1,583,937,173 bytes.
+
+After publication and creation of this prompt, before creation/commit of this review:
+- Primary workspace: 1,264,227,304 bytes; change +4,806 bytes.
+- Aggregate storage: 1,583,941,979 bytes; change +4,806 bytes.
+- Primary headroom under the 3,000,000,000-byte ceiling: 1,735,772,696 bytes; the 500,000,000-byte reserve is satisfied.
+
+The final closeout measurement after synchronizing this review is reported with the completion status. No new repository, sibling directory, development worktree, test environment, or application process was created. The temporary size-probe directory created for the first counter was confirmed empty and removed; no temporary artifacts remain from this publication task. No previously denied C175 deletion was retried.
+
+Final status: HCP_CONFLICT_MILESTONE_PUBLISHED
+Owner review is required before beginning multi-document reasoning.
