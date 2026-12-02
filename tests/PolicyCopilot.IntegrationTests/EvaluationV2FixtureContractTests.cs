@@ -103,11 +103,7 @@ public sealed class EvaluationV2FixtureContractTests
             Assert.Empty(item.GetProperty("actualCitations").EnumerateArray());
         }
 
-        foreach (var id in new[] { "q3", "q4" })
-            Assert.Contains("retrieval", FindResult(results, id).GetProperty("v2Assessment")
-                .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray()
-                .Select(item => item.GetString()));
-        foreach (var id in new[] { "q8", "q9", "q10" })
+        foreach (var id in new[] { "q3", "q4", "q8", "q9", "q10" })
             Assert.Empty(FindResult(results, id).GetProperty("v2Assessment")
                 .GetProperty("observations").GetProperty("failureClassifications").EnumerateArray());
     }

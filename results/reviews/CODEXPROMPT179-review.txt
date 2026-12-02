@@ -1,0 +1,230 @@
+CODEXPROMPT179 — HCP Relationship-Aware Multi-Document Reasoning
+Review date: 2026-12-02
+Disposition: HCP_MULTIDOCUMENT_REASONING_READY_FOR_OWNER_REVIEW
+Workflow status: READY_FOR_REVIEW
+
+Repository and scope
+--------------------
+Repository: radgh1/HealthcarePolicyCopilot
+Branch: codex/conflict-controls-171
+Starting topic commit: 507b2a32a38da29290ea1e7b3e8b005c67f5fefd
+Published main: 3875b99cb4c548ca0900447f13c90158a85478ba
+Prompt: docs/prompts/CODEXPROMPT179.md
+Prompt SHA-256: c14d1018d11a950ff2b2d33025be7b9d82ba3eff7ee28f2035ed33b4a99619d9
+
+Work was performed in the existing .worktrees/h171 workspace. No sibling,
+clone, or development worktree was created. No OrbWeaver runtime, live model,
+paid API, application restart, deployment, PR, GitHub Actions run, or main
+publication occurred. The application and evaluation remained deterministic
+and synthetic; no real patient data was used.
+
+Diagnosis and implementation
+----------------------------
+The retained C177 V2 response confirms that q3 retrieved both relevant policy
+chunks (scores 0.9636 and 0.9608) and q4 retrieved all three required passages
+(relevant scores 0.9512 and 0.9474). The global minimum relevance threshold
+was 2.0. The deterministic answer stage discarded those retrieved passages
+before reasoning. Thus the recorded retrieval failures were answer-stage
+rejections, not missing documents.
+
+The correction adds a typed PolicyEvidenceRelationship model and an
+application-layer resolver. Relationships retain source and target chunk IDs,
+type, active dates, matching jurisdiction and plan, applicability constraints,
+supporting text, and passage references. The resolver selects below-threshold
+evidence only when question-to-policy grounding and an actual content
+relationship are established. It excludes generic terminology matches and
+unrelated policy documents, conditions rider reasoning on the stated scope,
+and attaches documentation facts only to the selected policy pair. Applicable
+dates, jurisdiction, and plan are filtered before model use and citation
+lookup. Ordinary single-document answers still use the unchanged 2.0 threshold.
+
+Conflict detection is scoped to the question so a low-scoring unrelated
+contradiction cannot replace a relevant answer. Generic conflict questions
+retain a narrow fallback only when exactly two high-relevance policy documents
+are present and their metadata scope matches. Recognized unresolved conflicts
+still cite both policies and create pending human review; no final
+authorization or clinical decision is produced.
+
+Changed production sources:
+- src/PolicyCopilot.Application/Models/PolicyEvidenceRelationship.cs
+- src/PolicyCopilot.Application/UseCases/PolicyEvidenceRelationshipResolver.cs
+- src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs
+- src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs
+
+New regression tests are in
+tests/PolicyCopilot.UnitTests/RelationshipAwareEvidenceSelectionTests.cs.
+They use synthetic policies with distinct names and cover scoped riders,
+unknown enrollment, plan/jurisdiction/date mismatch, missing base evidence,
+criteria and exceptions, documentation, generic and similar-title distractors,
+unresolved conflict review, unsupported relationships, citation mapping, and
+an unrelated retrieved conflict that must not override a scoped answer.
+
+Test-contract diagnostic update
+-------------------------------
+The sole edit to an existing acceptance-related test is in
+tests/PolicyCopilot.IntegrationTests/EvaluationV2FixtureContractTests.cs. It
+updates only the stale q3/q4 failure-classification expectation: those cases
+now have no failure classification after passing. No scorer, scoring rule,
+denominator, threshold, benchmark fixture, independent acceptance rule, or
+existing test identity was weakened or changed. The remaining q8/q9/q10
+diagnostic expectation is unchanged. The actual V1/V2 response below confirms
+the result independently of that diagnostic assertion.
+
+Verification
+------------
+Release build command:
+  dotnet build HealthcarePolicyCopilot.sln -c Release --verbosity minimal
+Result: succeeded; 0 warnings; 0 errors.
+Trackable console evidence:
+results/reviews/CODEXPROMPT179-test-evidence/release-build-final.txt
+
+Complete solution test command:
+  dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --logger trx
+    --results-directory results/reviews/CODEXPROMPT179-test-evidence
+    --verbosity minimal
+Result: 119 passed; 0 failed; 0 skipped.
+Counts: Unit 52/52; Architecture 1/1; Web 24/24; Integration 42/42.
+Trackable console evidence:
+results/reviews/CODEXPROMPT179-test-evidence/full-suite-final.txt
+Authenticated final TRX files are in
+results/reviews/CODEXPROMPT179-test-evidence/; their SHA-256 hashes are
+recorded in the adjacent test-inventory-final.json:
+- Unit (52):
+  0a24f27c181f288545a31881ebd76f42d2a07931d72c3157b17ac7dda31d064a
+- Architecture (1):
+  0f4dbc9e2bef39605b1eea19cd3b73fd428008a9a7345a0ac90bc0f8df8cb0f9
+- Web (24):
+  a20405e2aa443317977e8e4ed0c068b74d6818606daee613858ceaa9dfb7299e
+- Integration (42):
+  599fbafd999cf9b76dcbfdb47dde9eae271966765ebd232a53dc777a3afd3f99
+
+The final run preserves all 96 original authenticated identities and all 104
+C177 identities. Historical inventory evidence was not overwritten. The
+expanded 119-identity inventory adds 15 tests and has digest
+b67582f9dcff3dda66d4fb88c9026bdd8fcd7b994c10a1c772a04ed06d302b90, computed
+as SHA-256 over UTF-8 compact ConvertTo-Json serialization of unique final
+TestPlatform testName identities sorted with StringComparer.Ordinal.
+Original 96 digest remains
+695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164; the
+historical 104 digest remains
+4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454.
+
+Actual V1 and V2 evaluation
+--------------------------
+The unchanged endpoints were executed with the real local deterministic
+application pipeline through WebApplicationFactory/TestServer; both returned
+HTTP 200. Captured complete responses:
+- results/reviews/CODEXPROMPT179-evaluation-v1.json
+- results/reviews/CODEXPROMPT179-evaluation-v2.json
+Trackable harness console evidence:
+results/reviews/CODEXPROMPT179-test-evidence/evaluation-capture-final.txt
+V1 response file SHA-256:
+e1326c0a8e6259109f4dcf8cec513387aa10234e263cd19e98f1af3d15e7de69
+V2 response file SHA-256:
+3ad2c408b76bbcd4b095f8e14ce4a860d07115fd74d477e435de16fea5cf1ce8
+
+V1: 6/6 scored cases; no-answer accuracy 4/4; average latency 9.60302 ms.
+V2: 10/10 overall; evidence accuracy 6/6; citation correctness 6/6;
+citation precision 10/10 (100%); citation coverage 10/10; explicit precedence
+3/3; multi-document completeness 4/4; conflict recognition 2/2; unresolved
+conflict escalation 2/2; mandatory human review 3/3; unsupported-conclusion
+rejection 5/5; no-answer accuracy 4/4; retrieval hit rate 6/6; Recall@5 11/11;
+Q10 leading-fragment regression 1/1. Relevant-passage precision@5 is 10/23
+(43.48%). V2 average latency is 9.19638 ms; its estimated inference cost is
+from the local calculator only, not an external provider charge.
+
+Final q3 cites the emergency admission base policy and scoped rider. Final q4
+cites only the rehabilitation criteria and exceptions/documentation policies,
+and includes the required supporting-documentation fact. Q1 is answered from
+the MRI policy rather than an unrelated low-scoring surgery conflict. The V2
+acceptance metrics and full response details remain in the captured JSON.
+
+Response source-hash authentication
+-----------------------------------
+The candidate base commit recorded in each response is
+507b2a32a38da29290ea1e7b3e8b005c67f5fefd. The four production source hashes
+embedded in both responses were recomputed against the retained candidate and
+matched byte-for-byte:
+- PolicyEvidenceRelationship.cs:
+  2784ef04cb0900c1962767ac1f2715e9553d2625f73014f173a4cd41782ef45a
+- PolicyEvidenceRelationshipResolver.cs:
+  d55f8e313f52fb9ba7c28aa7442757a5b1efdaba4bf47d2e488594b0d6400d87
+- PolicyQuestionService.cs:
+  b9074867c40ef4a4241975a389c7c1b94b780f33f870348a8424da543c1c01e3
+- DeterministicGroundedLanguageModelService.cs:
+  d4734d6e88812cb3a6bd993d78c5f6f51060f7175080f64acc03840d41bf8a44
+
+Diff review confirms no changes to evals/, EvaluationV2AcceptanceRules,
+scoring thresholds, or evaluation fixtures. The configured global relevance
+threshold remains 2.0. All four existing HCP milestone tag objects and peeled
+targets were unchanged:
+- hcp-grounded-answer-completeness-v1: object
+  189c8bbe753f3571ae3267c803a03e06f77cfa09; target
+  69a588214892d213d0f7e4ce3ea871d1865f6769
+- hcp-policy-conflict-escalation-v1: object
+  d5e026dca4148fc5b0e28d27664ae076d0da0c0c; target
+  3875b99cb4c548ca0900447f13c90158a85478ba
+- hcp-real-evaluation-v1: object
+  2be3f0129a554de0fc574bd18c4ac59e14da5b0a; target
+  c2813bbf4717e313fe443eac51ad885466d13bca
+- hcp-retrieval-relevance-v1: object
+  93ee91183f574015f8e0b5f2d261024d7cb16a33; target
+  511594dfcfb201717ee270f9466a709ad13aa1cf
+
+Workspace hygiene and storage
+-----------------------------
+Pre-run snapshot: primary 1,264,241,362 bytes; aggregate 1,583,956,037 bytes.
+The aggregate consolidation reference was 1,509,029,607 bytes. The post-run
+measurement was taken after verification and cleanup, before writing this
+review and committing/synchronizing the record:
+- Primary: 1,266,460,476 bytes; change +2,219,114 bytes.
+- Aggregate OrbWeaver* roots: 1,586,175,192 bytes; change +2,219,155 bytes.
+- Aggregate roots measured: OrbWeaver 1,266,460,476 bytes and
+  OrbWeaver-legacy-backup 319,714,716 bytes. Shared worktree Git data was
+  counted once within the primary root.
+- Primary headroom below 3,000,000,000 bytes: 1,733,539,524 bytes; the
+  500,000,000-byte reserve is preserved.
+- Aggregate remains 77,145,585 bytes above the earlier consolidation
+  reference; this was already above that reference before the assignment.
+
+Twenty-two build-generated bin/obj directories (78,607,466 bytes) were
+reviewed and removed after retaining logs, TRX, responses, inventory, and
+harness source. The evaluation harness source is retained at
+results/reviews/CODEXPROMPT179-test-evidence/evaluation-harness-source/;
+its generated bin/obj were removed.
+
+Retained local temporary material:
+- .tmp/: 417,482 bytes. This includes the pre-existing c171z item (18,195
+  bytes), an active VBCSCompiler cache (290,880 bytes), empty MSBuild/NuGet
+  temporary directories, and .NET workload diagnostic logs (including the
+  82,824-byte admin-install log). Node-reuse MSBuild/VBCSCompiler processes
+  remained active at closeout; this small ambiguous/active material was left
+  intact rather than deleting files that may still be in use.
+- evaluation-attempt-1/: 166,497 bytes; evaluation-attempt-2/: 166,309 bytes;
+  evaluation-attempt-3/: 157,465 bytes; evaluation-attempt-4/: 156,119 bytes;
+  evaluation-attempt-5/: 156,401 bytes. These contain complete intermediate
+  V1/V2 responses and capture logs needed to audit the over-selection and
+  answer-completeness corrections. The final actual responses remain at the
+  two CODEXPROMPT179-evaluation JSON paths above.
+- Focused failed-run logs/TRX remain in the test-evidence directory as
+  reviewed diagnostics; the final all-green solution TRX set is retained
+  separately.
+
+Synchronization and owner review
+--------------------------------
+Workflow audit: the repository has no GitHub Actions workflow definitions at
+the candidate, origin topic, or origin/main refs. The audited source/test/docs/
+review paths therefore have no GitHub Actions push trigger. The existing
+codex/conflict-controls-171 topic branch was synchronized at the starting
+commit and was not ahead or behind before this change. The completed candidate
+and review record are to be committed and synchronized on that branch only.
+Main, all published milestone tags, and deployment state remain untouched.
+
+Remaining limitations: the reasoning is deterministic and lexical, and the
+evaluation is synthetic. It does not establish generalization beyond the
+tested patterns, real-LLM behavior, production persistence, deployment
+readiness, or clinical readiness. Relevant-passage precision remains
+10/23. No final authorization or care decision is automated.
+
+STOP: ready for owner review; do not integrate this candidate into main or
+begin further multi-document reasoning without the owner's next instruction.

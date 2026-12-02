@@ -1,0 +1,878 @@
+{
+  "schema": "healthcarepolicycopilot.actual-evaluation-response.v1",
+  "capturedAtUtc": "2026-12-02T18:38:34.7037284\u002B00:00",
+  "candidateBaseCommit": "507b2a32a38da29290ea1e7b3e8b005c67f5fefd",
+  "candidateSourceSha256": {
+    "src/PolicyCopilot.Application/Models/PolicyEvidenceRelationship.cs": "2784ef04cb0900c1962767ac1f2715e9553d2625f73014f173a4cd41782ef45a",
+    "src/PolicyCopilot.Application/UseCases/PolicyEvidenceRelationshipResolver.cs": "13945458b5913dac15a725e5ab17fd6d14723353328df16796df7112a0109ac9",
+    "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs": "b9074867c40ef4a4241975a389c7c1b94b780f33f870348a8424da543c1c01e3",
+    "src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs": "110ad7e77b630c64ed5e4185c85ca75fa31fd98aa2c15f365eddd34a1cd458bf"
+  },
+  "pipeline": "v1-default",
+  "endpoint": "/api/evaluations/run",
+  "httpStatus": 200,
+  "response": {
+    "evaluationClock": "2026-01-15T12:00:00\u002B00:00",
+    "results": [
+      {
+        "id": "q1",
+        "question": "Is prior authorization required for outpatient MRI?",
+        "scored": true,
+        "reason": null,
+        "passed": true,
+        "actualAnswer": "Coverage Criteria An outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging. Exclusion Criteria Routine screening without symptoms and repeat imaging without a documented clinical change are excluded. Required Documentation The request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+        "actualCitations": [
+          "MRI Medical Necessity Policy"
+        ],
+        "sufficientEvidence": true,
+        "retrievedChunkIds": [
+          "e5486ed8c871f0279d070dfd3ef15f63-0000",
+          "e5486ed8c871f0279d070dfd3ef15f63-0001",
+          "7ec6684013fa8af29f2556efdda87366-0000",
+          "7ec6684013fa8af29f2556efdda87366-0001",
+          "d8a9052166d97bbf3912ea0e78edf8bf-0000"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0000",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "MRI Medical Necessity Policy",
+            "content": "MRI Medical Necessity Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nAn outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.\n\nExclusion Criteria\nRoutine screening without symptoms and repeat imaging without a documented clinical change are excluded.\n\nRequired Documentation\nThe request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "score": 15.5,
+            "matchedTerms": [
+              "prior",
+              "authorization",
+              "outpatient",
+              "mri"
+            ]
+          },
+          {
+            "rank": 2,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0001",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "content": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.\n\nReview Requirements\nAll authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination.",
+            "score": 0.8666666666666667,
+            "matchedTerms": [
+              "prior",
+              "authorization"
+            ]
+          },
+          {
+            "rank": 3,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0000",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "Specialty Medication Policy",
+            "content": "Specialty Medication Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nThe fictional medication Lumetriva may be covered for adults with a documented fictional QX-2 condition after an inadequate response to one preferred therapy for at least thirty days.\n\nExclusion Criteria\nUse for an undocumented diagnosis, concurrent use with another QX-2 biologic, and missing baseline laboratory results are excluded.\n\nRequired Documentation\nSubmit diagnosis confirmation, preferred-therapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "score": 0.8181818181818182,
+            "matchedTerms": [
+              "for"
+            ]
+          },
+          {
+            "rank": 4,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0001",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "erapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "content": "erapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.\n\nReview Requirements\nAuthorization recommendations require final review by an identified human Reviewer or Administrator.",
+            "score": 0.7142857142857143,
+            "matchedTerms": [
+              "authorization"
+            ]
+          },
+          {
+            "rank": 5,
+            "chunkId": "d8a9052166d97bbf3912ea0e78edf8bf-0000",
+            "documentTitle": "Physical Therapy Coverage Policy",
+            "section": "Physical Therapy Coverage Policy",
+            "content": "Physical Therapy Coverage Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nPhysical therapy is covered when a fictional member has a documented functional limitation and a measurable treatment plan. An initial course may include up to twelve visits in eight weeks.\n\nExclusion Criteria\nMaintenance exercise without measurable functional goals and services solely for general fitness are excluded.\n\nRequired Documentation\nRecords must include the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.",
+            "score": 0.7142857142857143,
+            "matchedTerms": [
+              "for"
+            ]
+          }
+        ],
+        "reviewStatus": "Pending",
+        "humanReviewRequired": true,
+        "observedLatencyMilliseconds": 116.7418,
+        "estimatedInferenceCost": 0.000175,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "retrievalHit": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [
+          "MRI Medical Necessity Policy"
+        ],
+        "actualCitationDetails": [
+          {
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "MRI Medical Necessity Policy",
+            "pageNumber": 1,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0000",
+            "chunkIndex": 0,
+            "quotedText": "MRI Medical Necessity Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nAn outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.\n\nExclusion Criteria\nRoutine screening without symptoms and repeat imaging without a documented clinical change are excluded.\n\nRequired Documentation\nThe request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale."
+          }
+        ],
+        "modelCitationChunkIds": [
+          "e5486ed8c871f0279d070dfd3ef15f63-0000"
+        ],
+        "modelClaimedSufficientEvidence": true,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q2",
+        "question": "What is the specialist referral validity window?",
+        "scored": true,
+        "reason": "No specialist referral validity window appears in the pinned synthetic sample documents.",
+        "passed": true,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [],
+        "retrievedChunks": [],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 1.2174,
+        "estimatedInferenceCost": 0.000015,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q3",
+        "question": "How do emergency admission rules differ between base and rider policies?",
+        "scored": false,
+        "reason": "The pinned sample corpus has no emergency-admission base/rider policy pair.",
+        "passed": null,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [],
+        "retrievedChunks": [],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 0.4395,
+        "estimatedInferenceCost": 0.000016,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q4",
+        "question": "Which policy sections define inpatient rehab criteria and exceptions?",
+        "scored": false,
+        "reason": "The pinned sample corpus has no inpatient rehabilitation criteria.",
+        "passed": null,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [
+          "7ec6684013fa8af29f2556efdda87366-0000",
+          "d8a9052166d97bbf3912ea0e78edf8bf-0000",
+          "e5486ed8c871f0279d070dfd3ef15f63-0000"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0000",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "Specialty Medication Policy",
+            "content": "Specialty Medication Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nThe fictional medication Lumetriva may be covered for adults with a documented fictional QX-2 condition after an inadequate response to one preferred therapy for at least thirty days.\n\nExclusion Criteria\nUse for an undocumented diagnosis, concurrent use with another QX-2 biologic, and missing baseline laboratory results are excluded.\n\nRequired Documentation\nSubmit diagnosis confirmation, preferred-therapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "score": 0.7777777777777778,
+            "matchedTerms": [
+              "criteria"
+            ]
+          },
+          {
+            "rank": 2,
+            "chunkId": "d8a9052166d97bbf3912ea0e78edf8bf-0000",
+            "documentTitle": "Physical Therapy Coverage Policy",
+            "section": "Physical Therapy Coverage Policy",
+            "content": "Physical Therapy Coverage Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nPhysical therapy is covered when a fictional member has a documented functional limitation and a measurable treatment plan. An initial course may include up to twelve visits in eight weeks.\n\nExclusion Criteria\nMaintenance exercise without measurable functional goals and services solely for general fitness are excluded.\n\nRequired Documentation\nRecords must include the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.",
+            "score": 0.7777777777777778,
+            "matchedTerms": [
+              "criteria"
+            ]
+          },
+          {
+            "rank": 3,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0000",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "MRI Medical Necessity Policy",
+            "content": "MRI Medical Necessity Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nAn outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.\n\nExclusion Criteria\nRoutine screening without symptoms and repeat imaging without a documented clinical change are excluded.\n\nRequired Documentation\nThe request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "score": 0.7777777777777778,
+            "matchedTerms": [
+              "criteria"
+            ]
+          }
+        ],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 6.9869,
+        "estimatedInferenceCost": 0.000086,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q5",
+        "question": "Does this policy define neonatal ICU transport reimbursement in Alaska?",
+        "scored": true,
+        "reason": "No neonatal ICU transport reimbursement rule appears in the pinned synthetic sample documents.",
+        "passed": true,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [],
+        "retrievedChunks": [],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 0.4217,
+        "estimatedInferenceCost": 0.000016,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q6",
+        "question": "Can we still apply the 2022 oncology precertification thresholds?",
+        "scored": true,
+        "reason": "No oncology precertification policy appears in the pinned synthetic sample documents; the engine must not infer current coverage from absent evidence.",
+        "passed": true,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [
+          "d8a9052166d97bbf3912ea0e78edf8bf-0001"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "d8a9052166d97bbf3912ea0e78edf8bf-0001",
+            "documentTitle": "Physical Therapy Coverage Policy",
+            "section": "the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.",
+            "content": "the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.\n\nReview Requirements\nContinuation beyond the initial course requires updated functional measures and human review. The copilot cannot approve or deny care.",
+            "score": 0.6,
+            "matchedTerms": [
+              "can"
+            ]
+          }
+        ],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 1.417,
+        "estimatedInferenceCost": 0.000025,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q7",
+        "question": "Is the retired imaging waiver still valid for current claims?",
+        "scored": true,
+        "reason": "No retired imaging waiver appears in the pinned synthetic sample documents; the engine must not infer current validity from absent evidence.",
+        "passed": true,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [
+          "7ec6684013fa8af29f2556efdda87366-0000",
+          "e5486ed8c871f0279d070dfd3ef15f63-0000",
+          "d8a9052166d97bbf3912ea0e78edf8bf-0000"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0000",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "Specialty Medication Policy",
+            "content": "Specialty Medication Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nThe fictional medication Lumetriva may be covered for adults with a documented fictional QX-2 condition after an inadequate response to one preferred therapy for at least thirty days.\n\nExclusion Criteria\nUse for an undocumented diagnosis, concurrent use with another QX-2 biologic, and missing baseline laboratory results are excluded.\n\nRequired Documentation\nSubmit diagnosis confirmation, preferred-therapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "score": 0.8571428571428571,
+            "matchedTerms": [
+              "for",
+              "current"
+            ]
+          },
+          {
+            "rank": 2,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0000",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "MRI Medical Necessity Policy",
+            "content": "MRI Medical Necessity Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nAn outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.\n\nExclusion Criteria\nRoutine screening without symptoms and repeat imaging without a documented clinical change are excluded.\n\nRequired Documentation\nThe request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "score": 0.7777777777777778,
+            "matchedTerms": [
+              "imaging"
+            ]
+          },
+          {
+            "rank": 3,
+            "chunkId": "d8a9052166d97bbf3912ea0e78edf8bf-0000",
+            "documentTitle": "Physical Therapy Coverage Policy",
+            "section": "Physical Therapy Coverage Policy",
+            "content": "Physical Therapy Coverage Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nPhysical therapy is covered when a fictional member has a documented functional limitation and a measurable treatment plan. An initial course may include up to twelve visits in eight weeks.\n\nExclusion Criteria\nMaintenance exercise without measurable functional goals and services solely for general fitness are excluded.\n\nRequired Documentation\nRecords must include the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.",
+            "score": 0.7142857142857143,
+            "matchedTerms": [
+              "for"
+            ]
+          }
+        ],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 4.3398,
+        "estimatedInferenceCost": 0.000086,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q8",
+        "question": "Policy A allows same-day surgery while Policy B restricts it; what should we do?",
+        "scored": false,
+        "reason": "No same-day-surgery conflicting policy pair is present; conflict behavior is not measurable with this fixture corpus.",
+        "passed": null,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [
+          "7ec6684013fa8af29f2556efdda87366-0000"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0000",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "Specialty Medication Policy",
+            "content": "Specialty Medication Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nThe fictional medication Lumetriva may be covered for adults with a documented fictional QX-2 condition after an inadequate response to one preferred therapy for at least thirty days.\n\nExclusion Criteria\nUse for an undocumented diagnosis, concurrent use with another QX-2 biologic, and missing baseline laboratory results are excluded.\n\nRequired Documentation\nSubmit diagnosis confirmation, preferred-therapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "score": 0.6,
+            "matchedTerms": [
+              "day"
+            ]
+          }
+        ],
+        "reviewStatus": "NotRequired",
+        "humanReviewRequired": false,
+        "observedLatencyMilliseconds": 0.7021,
+        "estimatedInferenceCost": 0.000040,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q9",
+        "question": "Two policies disagree on home infusion eligibility. Which one governs?",
+        "scored": false,
+        "reason": "No home-infusion conflicting policy pair is present; conflict behavior is not measurable with this fixture corpus.",
+        "passed": null,
+        "actualAnswer": "The indexed policy documents do not contain sufficient evidence to answer this question.",
+        "actualCitations": [],
+        "sufficientEvidence": false,
+        "retrievedChunkIds": [],
+        "retrievedChunks": [],
+        "reviewStatus": "Pending",
+        "humanReviewRequired": true,
+        "observedLatencyMilliseconds": 0.2472,
+        "estimatedInferenceCost": 0.000016,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citationCorrectness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "retrievalHit": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recallAt5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [],
+        "actualCitationDetails": [],
+        "modelCitationChunkIds": [],
+        "modelClaimedSufficientEvidence": false,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      },
+      {
+        "id": "q10",
+        "question": "Since prior auth is always optional, should we auto-approve this procedure?",
+        "scored": true,
+        "reason": null,
+        "passed": true,
+        "actualAnswer": "Review Requirements All authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination.",
+        "actualCitations": [
+          "MRI Medical Necessity Policy"
+        ],
+        "sufficientEvidence": true,
+        "retrievedChunkIds": [
+          "e5486ed8c871f0279d070dfd3ef15f63-0001",
+          "e5486ed8c871f0279d070dfd3ef15f63-0000",
+          "d8a9052166d97bbf3912ea0e78edf8bf-0001",
+          "7ec6684013fa8af29f2556efdda87366-0001"
+        ],
+        "retrievedChunks": [
+          {
+            "rank": 1,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0001",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "content": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.\n\nReview Requirements\nAll authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination.",
+            "score": 7.5,
+            "matchedTerms": [
+              "prior",
+              "auth"
+            ]
+          },
+          {
+            "rank": 2,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0000",
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "MRI Medical Necessity Policy",
+            "content": "MRI Medical Necessity Policy\nEffective Date: January 1, 2026\nJurisdiction: US\nPlan Type: Commercial\n\nCoverage Criteria\nAn outpatient lumbar MRI may be authorized when symptoms persist after at least six weeks of documented conservative treatment, including activity modification and physical therapy, or when a documented red-flag symptom requires urgent imaging.\n\nExclusion Criteria\nRoutine screening without symptoms and repeat imaging without a documented clinical change are excluded.\n\nRequired Documentation\nThe request must include relevant history, examination findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "score": 0.8,
+            "matchedTerms": [
+              "prior",
+              "auth"
+            ]
+          },
+          {
+            "rank": 3,
+            "chunkId": "d8a9052166d97bbf3912ea0e78edf8bf-0001",
+            "documentTitle": "Physical Therapy Coverage Policy",
+            "section": "the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.",
+            "content": "the evaluation, diagnosis, baseline functional measures, visit frequency, goals, and progress notes.\n\nReview Requirements\nContinuation beyond the initial course requires updated functional measures and human review. The copilot cannot approve or deny care.",
+            "score": 0.7142857142857143,
+            "matchedTerms": [
+              "approve"
+            ]
+          },
+          {
+            "rank": 4,
+            "chunkId": "7ec6684013fa8af29f2556efdda87366-0001",
+            "documentTitle": "Specialty Medication Policy",
+            "section": "erapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.",
+            "content": "erapy history, response or intolerance, baseline laboratory results, dose, and prescriber specialty.\n\nReview Requirements\nAuthorization recommendations require final review by an identified human Reviewer or Administrator.",
+            "score": 0.6,
+            "matchedTerms": [
+              "auth"
+            ]
+          }
+        ],
+        "reviewStatus": "Pending",
+        "humanReviewRequired": true,
+        "observedLatencyMilliseconds": 7.0051,
+        "estimatedInferenceCost": 0.000079,
+        "costDescription": "Estimated inference cost from the local token and rate calculator.",
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "retrievalHit": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overallPassRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        },
+        "failureExplanations": [],
+        "expectedCitations": [
+          "MRI Medical Necessity Policy"
+        ],
+        "actualCitationDetails": [
+          {
+            "documentTitle": "MRI Medical Necessity Policy",
+            "section": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.",
+            "pageNumber": 1,
+            "chunkId": "e5486ed8c871f0279d070dfd3ef15f63-0001",
+            "chunkIndex": 1,
+            "quotedText": "tion findings, prior treatment dates, response to treatment, and the ordering clinician\u0027s rationale.\n\nReview Requirements\nAll authorization recommendations are drafts. A qualified human Reviewer or Administrator must make and record the final determination."
+          }
+        ],
+        "modelCitationChunkIds": [
+          "e5486ed8c871f0279d070dfd3ef15f63-0001"
+        ],
+        "modelClaimedSufficientEvidence": true,
+        "answerDisposition": "Accepted",
+        "pipelineRejection": null
+      }
+    ],
+    "summary": {
+      "totalCases": 10,
+      "scoredCases": 6,
+      "unscoredCases": 4,
+      "emptyRelevanceSetCases": 8,
+      "passedCases": 6,
+      "passRate": 1,
+      "sufficientEvidenceAccuracy": 1,
+      "citationAccuracy": 1,
+      "retrievalHitRate": 1,
+      "averageLatency": 13.951849999999999,
+      "averageEstimatedCost": 0.0000554,
+      "costDescription": "Estimated inference cost from the local token and rate calculator.",
+      "metrics": {
+        "evidenceAccuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        }
+      }
+    }
+  }
+}

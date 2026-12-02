@@ -40,10 +40,14 @@ public sealed class PolicyQuestionService
         retrieval.Stop();
         await AuditAsync("RetrievalCompleted", "PolicyQuestion", question.Id, "local-search", "System", $"RetrievedChunkCount={searchResults.Count}", correlationId, cancellationToken);
 
+        var asOf = DateOnly.FromDateTime(_clock.UtcNow.UtcDateTime);
+        var applicableSearchResults = searchResults
+            .Where(hit => IsApplicable(hit.Chunk, request.Jurisdiction, request.PlanType, asOf))
+            .ToArray();
         var modelTimer = Stopwatch.StartNew();
-        var response = await _model.GenerateGroundedResponseAsync(question.Question, searchResults, cancellationToken);
+        var response = await _model.GenerateGroundedResponseAsync(question.Question, applicableSearchResults, cancellationToken);
         modelTimer.Stop();
-        var lookup = searchResults.ToDictionary(x => x.Chunk.Id, StringComparer.Ordinal);
+        var lookup = applicableSearchResults.ToDictionary(x => x.Chunk.Id, StringComparer.Ordinal);
         if (response.CitationChunkIds.Any(id => !lookup.ContainsKey(id)))
             throw new InvalidOperationException("The model returned a citation that was not present in the retrieval results.");
         var citedChunks = response.CitationChunkIds.Distinct(StringComparer.Ordinal).Select(id => lookup[id].Chunk).ToArray();
@@ -53,7 +57,7 @@ public sealed class PolicyQuestionService
         var precedence = PolicyEvidence.FindPrecedence(citedEvidence) is not null;
         var reportedDisagreement = PolicyEvidence.ReportsDisagreement(question.Question) ||
             PolicyEvidence.ReportsDisagreement(response.Answer) ||
-            searchResults.Any(hit => PolicyEvidence.ReportsDisagreement(hit.Chunk.Content));
+            applicableSearchResults.Any(hit => PolicyEvidence.ReportsDisagreement(hit.Chunk.Content));
         var unsubstantiatedDisagreement = reportedDisagreement && !unresolved && !precedence;
         var effectiveCitedChunks = unsubstantiatedDisagreement ? [] : citedChunks;
         var citations = effectiveCitedChunks.Select(c => new Citation(c.PolicyDocumentId, c.DocumentTitle, c.Section, c.PageNumber, c.Id, c.ChunkIndex, c.Content)).ToList();
@@ -93,6 +97,14 @@ public sealed class PolicyQuestionService
 
     private Task AuditAsync(string action, string type, Guid id, string actor, string role, string details, string correlationId, CancellationToken ct) =>
         _audit.RecordAsync(new AuditEntry(Guid.NewGuid(), correlationId, action, type, id.ToString(), actor, role, _clock.UtcNow, details), ct);
+
+    private static bool IsApplicable(PolicyChunk chunk, string? jurisdiction, string? planType, DateOnly asOf) =>
+        (chunk.EffectiveDate is null || chunk.EffectiveDate <= asOf) &&
+        (chunk.ExpirationDate is null || chunk.ExpirationDate >= asOf) &&
+        (string.IsNullOrWhiteSpace(jurisdiction) ||
+         string.Equals(chunk.Jurisdiction, jurisdiction, StringComparison.OrdinalIgnoreCase)) &&
+        (string.IsNullOrWhiteSpace(planType) ||
+         string.Equals(chunk.PlanType, planType, StringComparison.OrdinalIgnoreCase));
 }
 
 public sealed record PolicyEvidence(string DocumentId, string Title, string Text)

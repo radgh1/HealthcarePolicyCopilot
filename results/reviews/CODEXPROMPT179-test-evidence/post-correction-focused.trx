@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="adedbf2e-eb6a-4782-b33e-c91e3acaf918" name="idten@LAPTOP-6IUK3MM9 2026-12-02 13:32:04" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T13:32:04.1045794-05:00" queuing="2026-12-02T13:32:04.1045799-05:00" start="2026-12-02T13:32:01.5979617-05:00" finish="2026-12-02T13:32:04.2656357-05:00" />
+  <TestSettings name="default" id="38a503cf-ae20-433a-9dcb-1f6eb6a2a204">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-02_13_32_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="da9ba3e4-ba2b-424d-b333-a28e7286432a" testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0022079" startTime="2026-12-02T13:32:03.8984227-05:00" endTime="2026-12-02T13:32:03.8984227-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da9ba3e4-ba2b-424d-b333-a28e7286432a" />
+    <UnitTestResult executionId="cb608a69-b130-427b-bf69-704d8dd2b0df" testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0072137" startTime="2026-12-02T13:32:03.8981382-05:00" endTime="2026-12-02T13:32:03.8981387-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb608a69-b130-427b-bf69-704d8dd2b0df">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Coastland Neuromobility Step-Down Standar"···&#xD;
+Not found: "remain excluded"</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 128&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5940f8f6-cd96-462e-9918-ae7b7486b2b5" testId="52ca4226-2541-6678-ffe6-dca68615939e" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0449219" startTime="2026-12-02T13:32:03.8676417-05:00" endTime="2026-12-02T13:32:03.8676422-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5940f8f6-cd96-462e-9918-ae7b7486b2b5" />
+    <UnitTestResult executionId="6550a321-4a23-4d11-a37d-8f04cef37b1e" testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0030541" startTime="2026-12-02T13:32:03.8708427-05:00" endTime="2026-12-02T13:32:03.8708433-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6550a321-4a23-4d11-a37d-8f04cef37b1e" />
+    <UnitTestResult executionId="f495b00b-a6a9-459b-97f7-803f966113ab" testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0059639" startTime="2026-12-02T13:32:04.0428022-05:00" endTime="2026-12-02T13:32:04.0428023-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f495b00b-a6a9-459b-97f7-803f966113ab" />
+    <UnitTestResult executionId="ce297a11-b579-4bbc-bfe3-f71385fcc705" testId="285d0066-29a0-274a-468c-db62d34480b7" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0032363" startTime="2026-12-02T13:32:03.9370338-05:00" endTime="2026-12-02T13:32:03.9370341-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce297a11-b579-4bbc-bfe3-f71385fcc705" />
+    <UnitTestResult executionId="f30b6f83-9747-4668-864e-0df9671e67cd" testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0084368" startTime="2026-12-02T13:32:03.9348178-05:00" endTime="2026-12-02T13:32:03.9348181-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f30b6f83-9747-4668-864e-0df9671e67cd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                ↓ (pos 0)&#xD;
+Expected: &lt;&gt;z__ReadOnlyArray&lt;string&gt;           ["North Shore Acute Admission Standard", "North Shore Extended Notice Rider"]&#xD;
+Actual:   SelectListIterator&lt;Citation, string&gt; ["North Shore Extended Notice Rider", "North Shore Acute Admission Standard"]&#xD;
+                                                ↑ (pos 0)</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 25&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="dd0efa12-0e61-4be4-a79d-bb7b1f67cc76" testId="dfbca669-abe0-856a-8995-aa1180dc420b" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0295904" startTime="2026-12-02T13:32:03.9243935-05:00" endTime="2026-12-02T13:32:03.9243945-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd0efa12-0e61-4be4-a79d-bb7b1f67cc76" />
+    <UnitTestResult executionId="8f746a71-2e84-46e9-80c5-1c84be77b6e8" testId="0da24bae-1883-5b2c-e95a-ed3369a72389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0067100" startTime="2026-12-02T13:32:03.9525859-05:00" endTime="2026-12-02T13:32:03.9525867-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f746a71-2e84-46e9-80c5-1c84be77b6e8" />
+    <UnitTestResult executionId="c01a1e14-c5f9-46e9-a14d-4b18d37b75eb" testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0198999" startTime="2026-12-02T13:32:04.0427248-05:00" endTime="2026-12-02T13:32:04.0427249-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c01a1e14-c5f9-46e9-a14d-4b18d37b75eb" />
+    <UnitTestResult executionId="f14db2eb-1eff-46ce-8e6c-b805ac31f87b" testId="daf8d071-566e-d932-e929-c52a9c9995cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0055955" startTime="2026-12-02T13:32:04.0426312-05:00" endTime="2026-12-02T13:32:04.0426314-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f14db2eb-1eff-46ce-8e6c-b805ac31f87b" />
+    <UnitTestResult executionId="d396de83-28c7-4c33-b9f9-5aa00876e9e6" testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0096730" startTime="2026-12-02T13:32:04.0421345-05:00" endTime="2026-12-02T13:32:04.0421348-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d396de83-28c7-4c33-b9f9-5aa00876e9e6" />
+    <UnitTestResult executionId="e7bad6a0-80c1-417a-822f-952f8259f3a7" testId="9906f977-343b-bdc3-0128-2187a82ba6cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.4622971" startTime="2026-12-02T13:32:03.8230991-05:00" endTime="2026-12-02T13:32:03.8231134-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7bad6a0-80c1-417a-822f-952f8259f3a7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1b100d0-90b2-aead-34ba-58745d07d0b6">
+      <Execution id="da9ba3e4-ba2b-424d-b333-a28e7286432a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="9906f977-343b-bdc3-0128-2187a82ba6cd">
+      <Execution id="e7bad6a0-80c1-417a-822f-952f8259f3a7" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="fff856cb-2fa6-b592-3ff7-5ce820c1d279">
+      <Execution id="f495b00b-a6a9-459b-97f7-803f966113ab" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationDoesNotInventPolicyPrecedence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="dfbca669-abe0-856a-8995-aa1180dc420b">
+      <Execution id="dd0efa12-0e61-4be4-a79d-bb7b1f67cc76" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1eeb475-bca1-aef1-6ac9-bc70af542389">
+      <Execution id="f30b6f83-9747-4668-864e-0df9671e67cd" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="285d0066-29a0-274a-468c-db62d34480b7">
+      <Execution id="ce297a11-b579-4bbc-bfe3-f71385fcc705" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="6c318e4f-b582-a4bb-69ee-89d4841a34fe">
+      <Execution id="c01a1e14-c5f9-46e9-a14d-4b18d37b75eb" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="daf8d071-566e-d932-e929-c52a9c9995cd">
+      <Execution id="f14db2eb-1eff-46ce-8e6c-b805ac31f87b" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherPlanIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="52ca4226-2541-6678-ffe6-dca68615939e">
+      <Execution id="5940f8f6-cd96-462e-9918-ae7b7486b2b5" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="ba300fcc-5cb8-f403-8449-58eefb00b3b6">
+      <Execution id="cb608a69-b130-427b-bf69-704d8dd2b0df" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="df2adaab-bc18-3987-b1ee-6c5a557d2283">
+      <Execution id="d396de83-28c7-4c33-b9f9-5aa00876e9e6" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherJurisdictionIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="24f96a09-37a5-8ed2-7a51-d093adf3a8dc">
+      <Execution id="6550a321-4a23-4d11-a37d-8f04cef37b1e" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="0da24bae-1883-5b2c-e95a-ed3369a72389">
+      <Execution id="8f746a71-2e84-46e9-80c5-1c84be77b6e8" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationRequirementsAreCitedWithTheirCriteria" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" executionId="da9ba3e4-ba2b-424d-b333-a28e7286432a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" executionId="cb608a69-b130-427b-bf69-704d8dd2b0df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52ca4226-2541-6678-ffe6-dca68615939e" executionId="5940f8f6-cd96-462e-9918-ae7b7486b2b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" executionId="6550a321-4a23-4d11-a37d-8f04cef37b1e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" executionId="f495b00b-a6a9-459b-97f7-803f966113ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="285d0066-29a0-274a-468c-db62d34480b7" executionId="ce297a11-b579-4bbc-bfe3-f71385fcc705" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" executionId="f30b6f83-9747-4668-864e-0df9671e67cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfbca669-abe0-856a-8995-aa1180dc420b" executionId="dd0efa12-0e61-4be4-a79d-bb7b1f67cc76" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0da24bae-1883-5b2c-e95a-ed3369a72389" executionId="8f746a71-2e84-46e9-80c5-1c84be77b6e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" executionId="c01a1e14-c5f9-46e9-a14d-4b18d37b75eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="daf8d071-566e-d932-e929-c52a9c9995cd" executionId="f14db2eb-1eff-46ce-8e6c-b805ac31f87b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" executionId="d396de83-28c7-4c33-b9f9-5aa00876e9e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9906f977-343b-bdc3-0128-2187a82ba6cd" executionId="e7bad6a0-80c1-417a-822f-952f8259f3a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="13" executed="13" passed="11" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.31]   Discovering: PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.40]   Discovered:  PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.43]   Starting:    PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:01.02]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.02]       String:    "Coastland Neuromobility Step-Down Standar"···&#xD;
+[xUnit.net 00:00:01.02]       Not found: "remain excluded"&#xD;
+[xUnit.net 00:00:01.02]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.02]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(128,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally()&#xD;
+[xUnit.net 00:00:01.02]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.06]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:01.06]                                                       ↓ (pos 0)&#xD;
+[xUnit.net 00:00:01.06]       Expected: &lt;&gt;z__ReadOnlyArray&lt;string&gt;           ["North Shore Acute Admission Standard", "North Shore Extended Notice Rider"]&#xD;
+[xUnit.net 00:00:01.06]       Actual:   SelectListIterator&lt;Citation, string&gt; ["North Shore Extended Notice Rider", "North Shore Acute Admission Standard"]&#xD;
+[xUnit.net 00:00:01.06]                                                       ↑ (pos 0)&#xD;
+[xUnit.net 00:00:01.06]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.06]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(25,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification()&#xD;
+[xUnit.net 00:00:01.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.17]   Finished:    PolicyCopilot.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:32:03.8953260-05:00">
+        <Text>[xUnit.net 00:00:01.02]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:32:03.9343766-05:00">
+        <Text>[xUnit.net 00:00:01.06]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

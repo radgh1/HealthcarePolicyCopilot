@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using PolicyCopilot.Application.Interfaces;
 using PolicyCopilot.Application.Models;
 using PolicyCopilot.Application.UseCases;
+using PolicyCopilot.Domain.Models;
 
 namespace PolicyCopilot.Infrastructure.InMemory;
 
@@ -10,36 +11,57 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
 {
     public const string Refusal = "The indexed policy documents do not contain sufficient evidence to answer this question.";
     private readonly LocalRagOptions _options;
-    public DeterministicGroundedLanguageModelService(IOptions<LocalRagOptions> options) => _options = options.Value;
+    private readonly IClock _clock;
+    public DeterministicGroundedLanguageModelService(IOptions<LocalRagOptions> options, IClock? clock = null)
+    {
+        _options = options.Value;
+        _clock = clock ?? new SystemClock();
+    }
 
     public Task<GroundedModelResponse> GenerateGroundedResponseAsync(string question, IReadOnlyList<PolicySearchResult> results, CancellationToken cancellationToken)
     {
-        var relevant = results.Where(x => x.Score >= _options.MinimumRelevanceScore).ToArray();
+        var asOf = DateOnly.FromDateTime(_clock.UtcNow.UtcDateTime);
+        var applicableResults = results.Where(hit => IsActive(hit.Chunk, asOf)).ToArray();
+        var relevant = applicableResults.Where(x => x.Score >= _options.MinimumRelevanceScore).ToArray();
         var usable = relevant.Take(2).ToArray();
         var inputTokens = EstimateTokens(question) + results.Sum(x => EstimateTokens(x.Chunk.Content));
         var passages = relevant.Select(hit => new PolicyEvidence(hit.Chunk.PolicyDocumentId.ToString(),
             hit.Chunk.DocumentTitle, Excerpt(hit))).ToArray();
-        var conflictEvidence = results.Select(hit => new PolicyEvidence(hit.Chunk.PolicyDocumentId.ToString(),
-            hit.Chunk.DocumentTitle, Excerpt(hit))).ToArray();
-        var conflict = PolicyEvidence.FindUnresolvedConflict(passages);
-        IReadOnlyList<PolicyEvidence> conflictPassages = passages;
-        IReadOnlyList<PolicySearchResult> conflictHits = relevant;
-        if (conflict is null)
+        var relationships = PolicyEvidenceRelationshipResolver.FindRelationships(question, applicableResults, asOf);
+        var unresolvedConflict = relationships.FirstOrDefault(
+            relationship => relationship.Type == PolicyEvidenceRelationshipType.Contradicts);
+        if (unresolvedConflict is not null)
         {
-            conflict = PolicyEvidence.FindReferencedConflict(conflictEvidence);
-            conflictPassages = conflictEvidence;
-            conflictHits = results;
+            var source = applicableResults.Single(hit => hit.Chunk.Id == unresolvedConflict.SourceEvidenceId);
+            var target = applicableResults.Single(hit => hit.Chunk.Id == unresolvedConflict.TargetEvidenceId);
+            return Task.FromResult(ConflictResponse(
+                unresolvedConflict.SourceSupportingText, unresolvedConflict.TargetSupportingText, source, target, inputTokens));
         }
-        if (conflict is { } pair)
+
+        if (!PolicyEvidenceRelationshipResolver.HasSpecificQuestionAnchors(question) &&
+            relevant.Select(hit => hit.Chunk.PolicyDocumentId).Distinct().Count() == 2)
         {
-            var first = conflictPassages[pair.First];
-            var second = conflictPassages[pair.Second];
-            var explanation = $"{first.Title} states: {first.Text} {second.Title} states: {second.Text} " +
-                "These policies conflict. Precedence is not established. This conflict must be escalated for human review; " +
-                "the recommendation remains pending. No approval or denial is issued.";
-            return Task.FromResult(Response(explanation, true, "Medium", [],
-                [conflictHits[pair.First].Chunk.Id, conflictHits[pair.Second].Chunk.Id], inputTokens));
+            var conflictCandidates = relevant;
+            var conflictEvidence = conflictCandidates.Select(hit => new PolicyEvidence(hit.Chunk.PolicyDocumentId.ToString(),
+                hit.Chunk.DocumentTitle, Excerpt(hit))).ToArray();
+            if (PolicyEvidence.FindUnresolvedConflict(conflictEvidence) is { } pair)
+            {
+                var first = conflictCandidates[pair.First];
+                var second = conflictCandidates[pair.Second];
+                if (string.Equals(first.Chunk.Jurisdiction, second.Chunk.Jurisdiction, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(first.Chunk.PlanType, second.Chunk.PlanType, StringComparison.OrdinalIgnoreCase))
+                    return Task.FromResult(ConflictResponse(conflictEvidence[pair.First].Text,
+                        conflictEvidence[pair.Second].Text, first, second, inputTokens));
+            }
         }
+
+        var relationshipSelection = PolicyEvidenceRelationshipResolver.SelectForQuestion(
+            question, applicableResults, asOf, relationships);
+        if (relationshipSelection is not null)
+            return Task.FromResult(Response(relationshipSelection.Answer, relationshipSelection.SufficientEvidence,
+                relationshipSelection.SufficientEvidence ? "Medium" : "Low",
+                relationshipSelection.MissingInformation,
+                relationshipSelection.SelectedEvidence.Select(hit => hit.Chunk.Id).ToArray(), inputTokens));
 
         var precedence = PolicyEvidence.FindPrecedence(passages);
         if (precedence is { } linked)
@@ -48,6 +70,9 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
             passages.Any(passage => PolicyEvidence.ReportsDisagreement(passage.Text)))
             return Task.FromResult(Response(Refusal, false, "Low",
                 ["The retrieved evidence does not substantiate both sides of the reported disagreement."], [], inputTokens));
+        else if (PolicyEvidenceRelationshipResolver.RequestsMultiplePolicyAspects(question))
+            return Task.FromResult(Response(Refusal, false, "Low",
+                ["A supported relationship between the requested active policies was not established."], [], inputTokens));
 
         var seenExcerpts = new HashSet<string>(StringComparer.Ordinal);
         var seenCitationIds = new HashSet<string>(StringComparer.Ordinal);
@@ -87,6 +112,20 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
         if (complete.Success && complete.Index > 0)
             excerpt = excerpt[complete.Groups["sentence"].Index..];
         return excerpt;
+    }
+
+    private static bool IsActive(PolicyChunk chunk, DateOnly asOf) =>
+        (chunk.EffectiveDate is null || chunk.EffectiveDate <= asOf) &&
+        (chunk.ExpirationDate is null || chunk.ExpirationDate >= asOf);
+
+    private static GroundedModelResponse ConflictResponse(string firstText, string secondText,
+        PolicySearchResult first, PolicySearchResult second, int inputTokens)
+    {
+        var explanation = $"{first.Chunk.DocumentTitle} states: {firstText} " +
+            $"{second.Chunk.DocumentTitle} states: {secondText} " +
+            "These policies conflict. Precedence is not established. This conflict must be escalated for human review; " +
+            "the recommendation remains pending. No approval or denial is issued.";
+        return Response(explanation, true, "Medium", [], [first.Chunk.Id, second.Chunk.Id], inputTokens);
     }
 
     private static GroundedModelResponse Response(string answer, bool sufficient, string confidence, IReadOnlyList<string> missing,

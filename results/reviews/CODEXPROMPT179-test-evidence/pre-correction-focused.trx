@@ -1,0 +1,336 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="123499f0-e646-4259-a7a3-38bf88be7ff8" name="idten@LAPTOP-6IUK3MM9 2026-12-02 13:26:12" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T13:26:12.9423127-05:00" queuing="2026-12-02T13:26:12.9423132-05:00" start="2026-12-02T13:26:08.1753946-05:00" finish="2026-12-02T13:26:13.0562754-05:00" />
+  <TestSettings name="default" id="01671cc0-a8d8-4525-956f-0e4a4b62efba">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-02_13_26_12" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7615ca90-1a19-4856-a037-fa244e26c6b4" testId="9906f977-343b-bdc3-0128-2187a82ba6cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.9456446" startTime="2026-12-02T13:26:12.8297978-05:00" endTime="2026-12-02T13:26:12.8298589-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7615ca90-1a19-4856-a037-fa244e26c6b4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 2&#xD;
+Actual:   0</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 247&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3e9974ee-a022-4e57-aaa8-9f81a7119c0a" testId="dfbca669-abe0-856a-8995-aa1180dc420b" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0252272" startTime="2026-12-02T13:26:12.8864148-05:00" endTime="2026-12-02T13:26:12.8864157-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e9974ee-a022-4e57-aaa8-9f81a7119c0a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                ↓ (pos 0)&#xD;
+Expected: &lt;&gt;z__ReadOnlyArray&lt;string&gt;           ["Coastland Neuromobility Step-Down Standard", "Coastland Intensive Therapy Exception and Records"]&#xD;
+Actual:   SelectListIterator&lt;Citation, string&gt; ["Coastland Inpatient Rehabilitation Criteria Exclus"···]&#xD;
+                                                ↑ (pos 0)</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 163&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="39ceb97f-5625-4ee1-8ad2-3665445687ba" testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0030090" startTime="2026-12-02T13:26:12.8345834-05:00" endTime="2026-12-02T13:26:12.8345839-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39ceb97f-5625-4ee1-8ad2-3665445687ba">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 231&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="063da660-97a9-4727-b1a6-d674e5f2ceba" testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0036645" startTime="2026-12-02T13:26:12.8906138-05:00" endTime="2026-12-02T13:26:12.8906161-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="063da660-97a9-4727-b1a6-d674e5f2ceba">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="00356418-babb-44e6-93f3-b9f3e6f32f79" testId="52ca4226-2541-6678-ffe6-dca68615939e" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0080053" startTime="2026-12-02T13:26:12.8334354-05:00" endTime="2026-12-02T13:26:12.8334356-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00356418-babb-44e6-93f3-b9f3e6f32f79">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Filter not matched in collection&#xD;
+Collection: ["Relevant policy evidence was not found."]</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 46&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0d193e97-b75d-418e-be78-665ad0925683" testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0019093" startTime="2026-12-02T13:26:12.8360947-05:00" endTime="2026-12-02T13:26:12.8360950-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d193e97-b75d-418e-be78-665ad0925683">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 121&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fd84ccab-7a99-4363-ba5c-964d0fc2205c" testId="daf8d071-566e-d932-e929-c52a9c9995cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0023318" startTime="2026-12-02T13:26:12.9193519-05:00" endTime="2026-12-02T13:26:12.9193522-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd84ccab-7a99-4363-ba5c-964d0fc2205c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 63&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="20614432-a3ec-4992-9c55-fa76931ebf22" testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0018792" startTime="2026-12-02T13:26:12.9202251-05:00" endTime="2026-12-02T13:26:12.9202252-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20614432-a3ec-4992-9c55-fa76931ebf22">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Filter not matched in collection&#xD;
+Collection: ["Relevant policy evidence was not found."]</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 109&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d5cfff44-bf20-4ed1-b263-c8de9001216b" testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0013746" startTime="2026-12-02T13:26:12.9207023-05:00" endTime="2026-12-02T13:26:12.9207024-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5cfff44-bf20-4ed1-b263-c8de9001216b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 188&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="aff839f5-215a-4d4a-a8ca-985c41bc8cbb" testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0027924" startTime="2026-12-02T13:26:12.9186612-05:00" endTime="2026-12-02T13:26:12.9186618-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aff839f5-215a-4d4a-a8ca-985c41bc8cbb">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 79&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="671fb841-47f1-4f2c-8567-19d016a83203" testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0178381" startTime="2026-12-02T13:26:12.8559978-05:00" endTime="2026-12-02T13:26:12.8560000-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="671fb841-47f1-4f2c-8567-19d016a83203">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 94&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="47416100-f7ac-43aa-b9fe-51dc4d06dda7" testId="285d0066-29a0-274a-468c-db62d34480b7" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0113895" startTime="2026-12-02T13:26:12.9006256-05:00" endTime="2026-12-02T13:26:12.9006266-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47416100-f7ac-43aa-b9fe-51dc4d06dda7" />
+    <UnitTestResult executionId="d04db895-a897-4c59-aeed-96ca42bb2a70" testId="0da24bae-1883-5b2c-e95a-ed3369a72389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0017154" startTime="2026-12-02T13:26:12.9030201-05:00" endTime="2026-12-02T13:26:12.9030206-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d04db895-a897-4c59-aeed-96ca42bb2a70">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 140&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1b100d0-90b2-aead-34ba-58745d07d0b6">
+      <Execution id="671fb841-47f1-4f2c-8567-19d016a83203" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="9906f977-343b-bdc3-0128-2187a82ba6cd">
+      <Execution id="7615ca90-1a19-4856-a037-fa244e26c6b4" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="fff856cb-2fa6-b592-3ff7-5ce820c1d279">
+      <Execution id="d5cfff44-bf20-4ed1-b263-c8de9001216b" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationDoesNotInventPolicyPrecedence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="dfbca669-abe0-856a-8995-aa1180dc420b">
+      <Execution id="3e9974ee-a022-4e57-aaa8-9f81a7119c0a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1eeb475-bca1-aef1-6ac9-bc70af542389">
+      <Execution id="063da660-97a9-4727-b1a6-d674e5f2ceba" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="285d0066-29a0-274a-468c-db62d34480b7">
+      <Execution id="47416100-f7ac-43aa-b9fe-51dc4d06dda7" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="6c318e4f-b582-a4bb-69ee-89d4841a34fe">
+      <Execution id="20614432-a3ec-4992-9c55-fa76931ebf22" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="daf8d071-566e-d932-e929-c52a9c9995cd">
+      <Execution id="fd84ccab-7a99-4363-ba5c-964d0fc2205c" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherPlanIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="52ca4226-2541-6678-ffe6-dca68615939e">
+      <Execution id="00356418-babb-44e6-93f3-b9f3e6f32f79" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="ba300fcc-5cb8-f403-8449-58eefb00b3b6">
+      <Execution id="0d193e97-b75d-418e-be78-665ad0925683" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="df2adaab-bc18-3987-b1ee-6c5a557d2283">
+      <Execution id="aff839f5-215a-4d4a-a8ca-985c41bc8cbb" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherJurisdictionIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="24f96a09-37a5-8ed2-7a51-d093adf3a8dc">
+      <Execution id="39ceb97f-5625-4ee1-8ad2-3665445687ba" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="0da24bae-1883-5b2c-e95a-ed3369a72389">
+      <Execution id="d04db895-a897-4c59-aeed-96ca42bb2a70" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationRequirementsAreCitedWithTheirCriteria" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9906f977-343b-bdc3-0128-2187a82ba6cd" executionId="7615ca90-1a19-4856-a037-fa244e26c6b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfbca669-abe0-856a-8995-aa1180dc420b" executionId="3e9974ee-a022-4e57-aaa8-9f81a7119c0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" executionId="39ceb97f-5625-4ee1-8ad2-3665445687ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" executionId="063da660-97a9-4727-b1a6-d674e5f2ceba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52ca4226-2541-6678-ffe6-dca68615939e" executionId="00356418-babb-44e6-93f3-b9f3e6f32f79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" executionId="0d193e97-b75d-418e-be78-665ad0925683" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="daf8d071-566e-d932-e929-c52a9c9995cd" executionId="fd84ccab-7a99-4363-ba5c-964d0fc2205c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" executionId="20614432-a3ec-4992-9c55-fa76931ebf22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" executionId="d5cfff44-bf20-4ed1-b263-c8de9001216b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" executionId="aff839f5-215a-4d4a-a8ca-985c41bc8cbb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" executionId="671fb841-47f1-4f2c-8567-19d016a83203" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="285d0066-29a0-274a-468c-db62d34480b7" executionId="47416100-f7ac-43aa-b9fe-51dc4d06dda7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0da24bae-1883-5b2c-e95a-ed3369a72389" executionId="d04db895-a897-4c59-aeed-96ca42bb2a70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="13" executed="13" passed="1" failed="12" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:01.33]   Discovering: PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:01.47]   Discovered:  PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:01.47]   Starting:    PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:02.54]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:02.54]       Expected: 2&#xD;
+[xUnit.net 00:00:02.54]       Actual:   0&#xD;
+[xUnit.net 00:00:02.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(247,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence()&#xD;
+[xUnit.net 00:00:02.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.55]       Assert.Contains() Failure: Filter not matched in collection&#xD;
+[xUnit.net 00:00:02.55]       Collection: ["Relevant policy evidence was not found."]&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(46,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion()&#xD;
+[xUnit.net 00:00:02.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.55]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:02.55]       Expected: False&#xD;
+[xUnit.net 00:00:02.55]       Actual:   True&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.55]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(231,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention()&#xD;
+[xUnit.net 00:00:02.55]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.55]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:02.55]       Expected: True&#xD;
+[xUnit.net 00:00:02.55]       Actual:   False&#xD;
+[xUnit.net 00:00:02.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.56]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(121,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally()&#xD;
+[xUnit.net 00:00:02.56]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.57]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:02.57]       Expected: False&#xD;
+[xUnit.net 00:00:02.57]       Actual:   True&#xD;
+[xUnit.net 00:00:02.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.57]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(94,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule()&#xD;
+[xUnit.net 00:00:02.57]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.60]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:00:02.60]                                                       ↓ (pos 0)&#xD;
+[xUnit.net 00:00:02.60]       Expected: &lt;&gt;z__ReadOnlyArray&lt;string&gt;           ["Coastland Neuromobility Step-Down Standard", "Coastland Intensive Therapy Exception and Records"]&#xD;
+[xUnit.net 00:00:02.60]       Actual:   SelectListIterator&lt;Citation, string&gt; ["Coastland Inpatient Rehabilitation Criteria Exclus"···]&#xD;
+[xUnit.net 00:00:02.60]                                                       ↑ (pos 0)&#xD;
+[xUnit.net 00:00:02.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.60]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(163,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair()&#xD;
+[xUnit.net 00:00:02.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.61]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:02.61]       Expected: True&#xD;
+[xUnit.net 00:00:02.61]       Actual:   False&#xD;
+[xUnit.net 00:00:02.61]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.61]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(24,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification()&#xD;
+[xUnit.net 00:00:02.61]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.62]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:02.62]       Expected: True&#xD;
+[xUnit.net 00:00:02.62]       Actual:   False&#xD;
+[xUnit.net 00:00:02.62]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.62]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(140,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria()&#xD;
+[xUnit.net 00:00:02.62]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.64]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:02.64]       Expected: False&#xD;
+[xUnit.net 00:00:02.64]       Actual:   True&#xD;
+[xUnit.net 00:00:02.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.64]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(79,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison()&#xD;
+[xUnit.net 00:00:02.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.64]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:02.64]       Expected: False&#xD;
+[xUnit.net 00:00:02.64]       Actual:   True&#xD;
+[xUnit.net 00:00:02.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.64]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(63,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison()&#xD;
+[xUnit.net 00:00:02.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.64]       Assert.Contains() Failure: Filter not matched in collection&#xD;
+[xUnit.net 00:00:02.64]       Collection: ["Relevant policy evidence was not found."]&#xD;
+[xUnit.net 00:00:02.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.64]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(109,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone()&#xD;
+[xUnit.net 00:00:02.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.64]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:02.64]       Expected: True&#xD;
+[xUnit.net 00:00:02.64]       Actual:   False&#xD;
+[xUnit.net 00:00:02.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.64]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(188,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence()&#xD;
+[xUnit.net 00:00:02.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.64]   Finished:    PolicyCopilot.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8252423-05:00">
+        <Text>[xUnit.net 00:00:02.54]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8334440-05:00">
+        <Text>[xUnit.net 00:00:02.55]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8342972-05:00">
+        <Text>[xUnit.net 00:00:02.55]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8359539-05:00">
+        <Text>[xUnit.net 00:00:02.55]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8562939-05:00">
+        <Text>[xUnit.net 00:00:02.57]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8844788-05:00">
+        <Text>[xUnit.net 00:00:02.60]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.8886560-05:00">
+        <Text>[xUnit.net 00:00:02.61]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.9029426-05:00">
+        <Text>[xUnit.net 00:00:02.62]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.9516459-05:00">
+        <Text>[xUnit.net 00:00:02.64]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.9517020-05:00">
+        <Text>[xUnit.net 00:00:02.64]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.9517448-05:00">
+        <Text>[xUnit.net 00:00:02.64]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T13:26:12.9517819-05:00">
+        <Text>[xUnit.net 00:00:02.64]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
