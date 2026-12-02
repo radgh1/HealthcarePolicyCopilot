@@ -51,6 +51,85 @@ public sealed class RelationshipAwareEvidenceSelectionTests
     }
 
     [Fact]
+    public async Task ExplicitApplicableRiderEnrollmentCanSupportAConditionalExplanationAndStillRequiresReview()
+    {
+        var result = await AskAsync(BaseAdmissionHits(),
+            "The member is currently enrolled in the Extended Notice option. Is this member eligible under the Extended Notice rider?",
+            planType: "Commercial");
+
+        Assert.True(result.GroundedAnswer.SufficientEvidence);
+        Assert.Contains("48 hours after arrival", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+        Assert.Null(result.Recommendation.ReviewerId);
+    }
+
+    [Fact]
+    public async Task ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer()
+    {
+        var result = await AskAsync(BaseAdmissionHits(),
+            "The member is not enrolled in the Extended Notice option. Is this member eligible under the Extended Notice rider?",
+            planType: "Commercial");
+
+        Assert.True(result.GroundedAnswer.SufficientEvidence);
+        Assert.Contains("24 hours after arrival", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("not enrolled in the Extended Notice option", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("does not apply", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("48 hours after arrival applies", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+    }
+
+    [Theory]
+    [InlineData("The member might be enrolled in the Extended Notice option.")]
+    [InlineData("If the member were enrolled in the Extended Notice option, the rider deadline might apply.")]
+    [InlineData("The member may be enrolled in the Extended Notice option.")]
+    public async Task UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(string enrollmentStatement)
+    {
+        var result = await AskAsync(BaseAdmissionHits(),
+            $"{enrollmentStatement} Is this member eligible under the Extended Notice rider?",
+            planType: "Commercial");
+
+        Assert.False(result.GroundedAnswer.SufficientEvidence);
+        Assert.Equal(DeterministicGroundedLanguageModelService.Refusal, result.GroundedAnswer.Answer);
+        Assert.Contains(result.GroundedAnswer.MissingInformation,
+            item => item.Contains("enrollment in the Extended Notice option", StringComparison.OrdinalIgnoreCase));
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+        Assert.Null(result.Recommendation.ReviewerId);
+    }
+
+    [Fact]
+    public async Task EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability()
+    {
+        var result = await AskAsync(BaseAdmissionHits(),
+            "The member is enrolled in the Dental Services Rider. Is this member eligible under the Extended Notice rider?",
+            planType: "Commercial");
+
+        Assert.False(result.GroundedAnswer.SufficientEvidence);
+        Assert.Equal(DeterministicGroundedLanguageModelService.Refusal, result.GroundedAnswer.Answer);
+        Assert.Contains(result.GroundedAnswer.MissingInformation,
+            item => item.Contains("Extended Notice", StringComparison.OrdinalIgnoreCase));
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+    }
+
+    [Fact]
+    public async Task QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact()
+    {
+        var result = await AskAsync(BaseAdmissionHits(),
+            "Is the member enrolled in the Extended Notice option? If so, is this member eligible under the rider?",
+            planType: "Commercial");
+
+        Assert.False(result.GroundedAnswer.SufficientEvidence);
+        Assert.Equal(DeterministicGroundedLanguageModelService.Refusal, result.GroundedAnswer.Answer);
+        Assert.Contains(result.GroundedAnswer.MissingInformation,
+            item => item.Contains("enrollment", StringComparison.OrdinalIgnoreCase));
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+    }
+
+    [Fact]
     public async Task RiderForAnotherPlanIsNotUsedInAComparison()
     {
         var hits = BaseAdmissionHits(score: 8.0).ToArray();
@@ -304,6 +383,67 @@ public sealed class RelationshipAwareEvidenceSelectionTests
             result.GroundedAnswer.Answer.Contains("temporary clinical restriction", StringComparison.OrdinalIgnoreCase));
     }
 
+    [Theory]
+    [InlineData("Members without measurable motor goals are not eligible for inpatient neurologic rehabilitation.", "without measurable motor goals are not eligible for inpatient neurologic rehabilitation")]
+    [InlineData("Inpatient neurologic rehabilitation without measurable motor goals is not covered.", "without measurable motor goals is not covered")]
+    [InlineData("The plan must not authorize inpatient neurologic rehabilitation without measurable motor goals.", "must not authorize inpatient neurologic rehabilitation without measurable motor goals")]
+    [InlineData("Inpatient neurologic rehabilitation without measurable motor goals is ineligible for coverage.", "without measurable motor goals is ineligible for coverage")]
+    [InlineData("Inpatient neurologic rehabilitation without measurable motor goals does not qualify for coverage.", "without measurable motor goals does not qualify for coverage")]
+    [InlineData("Inpatient neurologic rehabilitation without measurable motor goals is excluded from coverage.", "without measurable motor goals is excluded from coverage")]
+    public async Task RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(
+        string exclusionStatement,
+        string requiredFact)
+    {
+        var result = await AskAsync(NeurologicRehabilitationHits(exclusionStatement),
+            "Summarize the inpatient neurologic rehabilitation criteria and exceptions.",
+            planType: "Commercial");
+
+        Assert.True(result.GroundedAnswer.SufficientEvidence);
+        Assert.Contains(requiredFact, result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("may be considered", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("is unconditionally eligible",
+            result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("is automatically authorized",
+            result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(2, result.GroundedAnswer.Citations.Count);
+    }
+
+    [Fact]
+    public async Task UnrelatedNegativeStatementIsNotAddedToTheSelectedRehabilitationException()
+    {
+        var result = await AskAsync(NeurologicRehabilitationHits(
+                "Routine dental cleaning is not covered when performed for cosmetic purposes."),
+            "Summarize the inpatient neurologic rehabilitation criteria and exceptions.",
+            planType: "Commercial");
+
+        Assert.True(result.GroundedAnswer.SufficientEvidence);
+        Assert.Contains("temporary neurologic instability", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("routine dental cleaning", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("cosmetic purposes", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer()
+    {
+        var result = await AskAsync(
+        [
+            Hit("silverpine-imaging", "Silverpine Lumbar Imaging Standard",
+                "For the fictional Silverpine Commercial plan, an outpatient lumbar MRI may be authorized when symptoms persist after documented conservative treatment.",
+                score: 8.0),
+            Hit("unrelated-day-surgery", "Cedar Bay Day Surgery Disagreement Notice",
+                "The policies disagree about same-day laparoscopic surgery: one permits it for stable recovery, while another requires overnight observation.",
+                score: 0.8)
+        ], "What authorization requirement applies to Silverpine lumbar MRI after persistent symptoms and conservative treatment?",
+            planType: "Commercial");
+
+        Assert.True(result.GroundedAnswer.SufficientEvidence);
+        Assert.Equal(["Silverpine Lumbar Imaging Standard"],
+            result.GroundedAnswer.Citations.Select(citation => citation.DocumentTitle));
+        Assert.Contains("may be authorized", result.GroundedAnswer.Answer, StringComparison.OrdinalIgnoreCase);
+        Assert.NotNull(result.Recommendation);
+        Assert.Equal(ReviewStatus.Pending, result.Recommendation!.ReviewStatus);
+    }
+
     private static IReadOnlyList<PolicySearchResult> BaseAdmissionHits(double score = 0.96) =>
     [
         Hit("north-shore-base", "North Shore Acute Admission Standard",
@@ -321,6 +461,16 @@ public sealed class RelationshipAwareEvidenceSelectionTests
             0.96),
         Hit("coastland-exception", "Coastland Intensive Therapy Exception and Records",
             "For inpatient step-down rehabilitation, a limited exception applies: A temporary clinical restriction that prevents the full daily therapy target may be considered when the treating specialist records the restriction, expected duration, and an alternative intensive schedule. Services safely available at a lower-intensity setting, or without measurable functional goals, remain excluded. Supporting records must include physician assessment, prior level of function, therapy assessments, baseline measures, individualized care plan, projected gains, schedule, and prognosis.",
+            0.95)
+    ];
+
+    private static IReadOnlyList<PolicySearchResult> NeurologicRehabilitationHits(string exclusionStatement) =>
+    [
+        Hit("silverpine-neuro-base", "Silverpine Inpatient Neurologic Rehabilitation Standard",
+            "For the fictional Silverpine Commercial plan, inpatient neurologic rehabilitation may be eligible when the member has measurable motor goals and needs coordinated therapy from two disciplines.",
+            0.96),
+        Hit("silverpine-neuro-exceptions", "Silverpine Neurologic Rehabilitation Exceptions",
+            $"Exception: Temporary neurologic instability that interrupts inpatient rehabilitation therapy may be considered when a specialist documents a recovery plan. {exclusionStatement}",
             0.95)
     ];
 

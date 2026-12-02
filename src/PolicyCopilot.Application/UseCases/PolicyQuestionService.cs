@@ -57,7 +57,7 @@ public sealed class PolicyQuestionService
         var precedence = PolicyEvidence.FindPrecedence(citedEvidence) is not null;
         var reportedDisagreement = PolicyEvidence.ReportsDisagreement(question.Question) ||
             PolicyEvidence.ReportsDisagreement(response.Answer) ||
-            applicableSearchResults.Any(hit => PolicyEvidence.ReportsDisagreement(hit.Chunk.Content));
+            citedChunks.Any(chunk => PolicyEvidence.ReportsDisagreement(chunk.Content));
         var unsubstantiatedDisagreement = reportedDisagreement && !unresolved && !precedence;
         var effectiveCitedChunks = unsubstantiatedDisagreement ? [] : citedChunks;
         var citations = effectiveCitedChunks.Select(c => new Citation(c.PolicyDocumentId, c.DocumentTitle, c.Section, c.PageNumber, c.Id, c.ChunkIndex, c.Content)).ToList();

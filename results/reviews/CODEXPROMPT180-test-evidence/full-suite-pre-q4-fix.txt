@@ -1,0 +1,31 @@
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.ArchitectureTests\bin\Release\net8.0\PolicyCopilot.ArchitectureTests.dll (.NETCoreApp,Version=v8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll (.NETCoreApp,Version=v8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.WebTests\bin\Release\net8.0\PolicyCopilot.WebTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 341 ms - PolicyCopilot.UnitTests.dll (net8.0)
+WARNING: Overwriting results file: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 540 ms - PolicyCopilot.ArchitectureTests.dll (net8.0)
+[xUnit.net 00:00:03.37]     PolicyCopilot.IntegrationTests.EvaluationV2FixtureContractTests.V2EndpointRunsTheRealDeterministicPipelineWithIndependentDenominators [FAIL]
+  Failed PolicyCopilot.IntegrationTests.EvaluationV2FixtureContractTests.V2EndpointRunsTheRealDeterministicPipelineWithIndependentDenominators [1 s]
+  Error Message:
+   Assert.Empty() Failure: Collection was not empty
+Collection: [retrieval]
+  Stack Trace:
+     at PolicyCopilot.IntegrationTests.EvaluationV2FixtureContractTests.V2EndpointRunsTheRealDeterministicPipelineWithIndependentDenominators() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\EvaluationV2FixtureContractTests.cs:line 107
+--- End of stack trace from previous location ---
+WARNING: Overwriting results file: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+
+Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 1 s - PolicyCopilot.WebTests.dll (net8.0)
+WARNING: Overwriting results file: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT180-test-evidence\full-suite.trx
+
+Failed!  - Failed:     1, Passed:    41, Skipped:     0, Total:    42, Duration: 2 s - PolicyCopilot.IntegrationTests.dll (net8.0)

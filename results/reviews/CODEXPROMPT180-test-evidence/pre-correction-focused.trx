@@ -1,0 +1,438 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6eca4697-dad0-4ae4-9dcb-743c70eadf30" name="idten@LAPTOP-6IUK3MM9 2026-12-02 15:53:45" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T15:53:45.9170439-05:00" queuing="2026-12-02T15:53:45.9170443-05:00" start="2026-12-02T15:53:43.1195696-05:00" finish="2026-12-02T15:53:46.0502429-05:00" />
+  <TestSettings name="default" id="ca87474a-af9c-4961-ae36-e593cc7cb686">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-02_15_53_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="20733310-ee27-46f5-b762-5c3f9910f3d0" testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0010050" startTime="2026-12-02T15:53:45.9619418-05:00" endTime="2026-12-02T15:53:45.9619420-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20733310-ee27-46f5-b762-5c3f9910f3d0" />
+    <UnitTestResult executionId="8b125b0c-9c8e-4b4a-bc40-5e5789ea744d" testId="5b36fb1d-25cc-b2d1-cbad-23f2f9d5fc8f" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0022535" startTime="2026-12-02T15:53:45.9325538-05:00" endTime="2026-12-02T15:53:45.9325540-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b125b0c-9c8e-4b4a-bc40-5e5789ea744d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 124&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="aac65084-d428-434a-9841-fb0f8fb8b2c1" testId="b857afe4-381e-5f58-c163-b5e293d48a27" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is ineligible for c&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0086015" startTime="2026-12-02T15:53:45.8732858-05:00" endTime="2026-12-02T15:53:45.8732866-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aac65084-d428-434a-9841-fb0f8fb8b2c1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+Not found: "without measurable motor goals is ineligi"···</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f0b08ee3-08aa-45cb-829b-bc302cf0e1f8" testId="52ca4226-2541-6678-ffe6-dca68615939e" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0058883" startTime="2026-12-02T15:53:45.9175568-05:00" endTime="2026-12-02T15:53:45.9175576-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0b08ee3-08aa-45cb-829b-bc302cf0e1f8" />
+    <UnitTestResult executionId="6278344d-5561-4616-a0d3-99da37d11c42" testId="0da24bae-1883-5b2c-e95a-ed3369a72389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0031744" startTime="2026-12-02T15:53:45.9467356-05:00" endTime="2026-12-02T15:53:45.9467360-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6278344d-5561-4616-a0d3-99da37d11c42" />
+    <UnitTestResult executionId="5eb6f3e8-aae3-4d7c-94a6-00560fdd83e3" testId="dbc22d19-d2aa-ab85-53ba-b342cb8f2ba8" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenericOutpatientTherapyLanguageDoesNotJoinInpatientCriteriaAndExceptionEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0041640" startTime="2026-12-02T15:53:45.9243246-05:00" endTime="2026-12-02T15:53:45.9243247-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5eb6f3e8-aae3-4d7c-94a6-00560fdd83e3" />
+    <UnitTestResult executionId="d76c44fe-9b3e-4df4-8c15-8b81518fb9d3" testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0012452" startTime="2026-12-02T15:53:45.9480963-05:00" endTime="2026-12-02T15:53:45.9480965-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d76c44fe-9b3e-4df4-8c15-8b81518fb9d3" />
+    <UnitTestResult executionId="ca12f61b-bfdc-4d82-aa67-eae221e2b4c4" testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0011637" startTime="2026-12-02T15:53:45.9281746-05:00" endTime="2026-12-02T15:53:45.9281748-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca12f61b-bfdc-4d82-aa67-eae221e2b4c4" />
+    <UnitTestResult executionId="9d6e4c62-0b2e-4d82-a27b-2913ad5a38ce" testId="ed226d6e-b4e8-ecbb-668e-c5d71453fdfa" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals does not qualify fo&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0033156" startTime="2026-12-02T15:53:45.8755111-05:00" endTime="2026-12-02T15:53:45.8755118-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d6e4c62-0b2e-4d82-a27b-2913ad5a38ce">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+Not found: "without measurable motor goals does not q"···</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0e9b2845-e8a9-45d3-904a-c4311e63a21e" testId="285d0066-29a0-274a-468c-db62d34480b7" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0026938" startTime="2026-12-02T15:53:45.9433946-05:00" endTime="2026-12-02T15:53:45.9433949-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e9b2845-e8a9-45d3-904a-c4311e63a21e" />
+    <UnitTestResult executionId="f3aef47a-f6b1-4f34-a973-10db74f9d481" testId="39faaeb3-d8e8-0754-b8b0-795b41699089" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;If the member were enrolled in the Extended Notice&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0030453" startTime="2026-12-02T15:53:45.8640040-05:00" endTime="2026-12-02T15:53:45.8640045-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3aef47a-f6b1-4f34-a973-10db74f9d481">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 93&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6b1047c5-838a-4db5-898a-579a0a904d4c" testId="e9ec9ac5-fc11-5cf8-b670-5c920fa3e7bd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0034025" startTime="2026-12-02T15:53:45.9585865-05:00" endTime="2026-12-02T15:53:45.9585867-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b1047c5-838a-4db5-898a-579a0a904d4c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 109&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6544a89f-124d-4845-8579-806f5e4fef65" testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0023606" startTime="2026-12-02T15:53:45.9200295-05:00" endTime="2026-12-02T15:53:45.9200297-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6544a89f-124d-4845-8579-806f5e4fef65" />
+    <UnitTestResult executionId="b77070c2-5089-4af4-b437-4873c4bf14aa" testId="85b2392b-8c23-2ce6-1da8-f88bb32926a5" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedNegativeStatementIsNotAddedToTheSelectedRehabilitationException" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0012359" startTime="2026-12-02T15:53:45.9294772-05:00" endTime="2026-12-02T15:53:45.9294774-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b77070c2-5089-4af4-b437-4873c4bf14aa" />
+    <UnitTestResult executionId="01fd4c3b-ad51-4bdb-897f-f7e2c795a973" testId="9906f977-343b-bdc3-0128-2187a82ba6cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0135818" startTime="2026-12-02T15:53:45.8980220-05:00" endTime="2026-12-02T15:53:45.8980224-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01fd4c3b-ad51-4bdb-897f-f7e2c795a973" />
+    <UnitTestResult executionId="17c6c971-c153-420d-80d1-f11f8a6791fe" testId="29fd7f96-ef69-8a27-8db8-cc98ff1b4d9f" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is not covered&quot;)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0015215" startTime="2026-12-02T15:53:45.8812447-05:00" endTime="2026-12-02T15:53:45.8812449-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17c6c971-c153-420d-80d1-f11f8a6791fe">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+Not found: "without measurable motor goals is not cov"···</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="32da2bc1-6e6d-4ba9-9e10-a5359658a6ef" testId="a3645003-290b-fdab-765b-017ad9b43306" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RetrievedConflictOutsideTheQuestionScopeDoesNotReplaceRelevantPolicyEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0016607" startTime="2026-12-02T15:53:45.9608536-05:00" endTime="2026-12-02T15:53:45.9608537-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32da2bc1-6e6d-4ba9-9e10-a5359658a6ef" />
+    <UnitTestResult executionId="f85d4993-0a0e-49c7-a9e6-374a9530b623" testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0025109" startTime="2026-12-02T15:53:45.9405677-05:00" endTime="2026-12-02T15:53:45.9405678-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f85d4993-0a0e-49c7-a9e6-374a9530b623" />
+    <UnitTestResult executionId="5b8c1ee8-d436-4d24-991d-78040a4d01ca" testId="daf8d071-566e-d932-e929-c52a9c9995cd" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0011185" startTime="2026-12-02T15:53:45.9591164-05:00" endTime="2026-12-02T15:53:45.9591165-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b8c1ee8-d436-4d24-991d-78040a4d01ca" />
+    <UnitTestResult executionId="3e399525-5188-4ab5-8ed9-cad22f18d86b" testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0020041" startTime="2026-12-02T15:53:45.9640107-05:00" endTime="2026-12-02T15:53:45.9640108-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e399525-5188-4ab5-8ed9-cad22f18d86b" />
+    <UnitTestResult executionId="e5a38cb4-0855-442d-a91c-c1b045f5cba6" testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0024542" startTime="2026-12-02T15:53:45.9269093-05:00" endTime="2026-12-02T15:53:45.9269095-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5a38cb4-0855-442d-a91c-c1b045f5cba6" />
+    <UnitTestResult executionId="bb5c439f-d8a6-4b0b-8043-b7e96e324da2" testId="dfbca669-abe0-856a-8995-aa1180dc420b" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0057526" startTime="2026-12-02T15:53:45.9379298-05:00" endTime="2026-12-02T15:53:45.9379301-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb5c439f-d8a6-4b0b-8043-b7e96e324da2" />
+    <UnitTestResult executionId="3e06308d-df5f-418c-9448-9a382234cb7a" testId="621ac596-190f-89cb-5884-221c0101cfe1" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;The member might be enrolled in the Extended Notic&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0042018" startTime="2026-12-02T15:53:45.8647782-05:00" endTime="2026-12-02T15:53:45.8647783-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e06308d-df5f-418c-9448-9a382234cb7a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 93&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="310b24b1-3476-42e7-9f98-9d45735b11f1" testId="344425ad-b8ad-5fda-fa76-fd00e2a6a23c" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Members without measurable motor goals are not eli&quot;···, requiredFact: &quot;without measurable motor goals are not eligible fo&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0010207" startTime="2026-12-02T15:53:45.8786376-05:00" endTime="2026-12-02T15:53:45.8786378-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="310b24b1-3476-42e7-9f98-9d45735b11f1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+Not found: "without measurable motor goals are not el"···</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="04406aa5-9fa4-49ca-845d-821560a258bd" testId="26f226f0-3465-4954-57e7-74d6431200d7" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;The member may be enrolled in the Extended Notice &quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.4474210" startTime="2026-12-02T15:53:45.8571710-05:00" endTime="2026-12-02T15:53:45.8571976-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04406aa5-9fa4-49ca-845d-821560a258bd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 93&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1ba600a6-61e7-48fd-bbc8-1fec6454546a" testId="7293e96a-ecbe-a01a-0b63-05b7b58c275e" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is excluded from co&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0037259" startTime="2026-12-02T15:53:45.8846540-05:00" endTime="2026-12-02T15:53:45.8846541-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ba600a6-61e7-48fd-bbc8-1fec6454546a" />
+    <UnitTestResult executionId="cc2d594d-626f-47b4-b3a0-39592e17311c" testId="76feae52-d34d-000c-3d29-9cadab72e8f8" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;The plan must not authorize inpatient neurologic r&quot;···, requiredFact: &quot;must not authorize inpatient neurologic rehabilita&quot;···)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0013590" startTime="2026-12-02T15:53:45.8773317-05:00" endTime="2026-12-02T15:53:45.8773318-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc2d594d-626f-47b4-b3a0-39592e17311c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+Not found: "must not authorize inpatient neurologic r"···</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c27af0c0-490f-4e6d-a255-2a25a0cc07e1" testId="24c37e31-ca5f-7bbd-db14-69ebec3b759b" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0019725" startTime="2026-12-02T15:53:45.9516098-05:00" endTime="2026-12-02T15:53:45.9516101-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c27af0c0-490f-4e6d-a255-2a25a0cc07e1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 437&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="450c2b12-7c99-42f6-902b-42428e475f89" testId="c96d4ad8-9157-2b93-447a-fb30e18225a9" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitApplicableRiderEnrollmentCanSupportAConditionalExplanationAndStillRequiresReview" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0029662" startTime="2026-12-02T15:53:45.9540902-05:00" endTime="2026-12-02T15:53:45.9540903-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="450c2b12-7c99-42f6-902b-42428e475f89" />
+    <UnitTestResult executionId="680717e6-7f57-4a1d-b46c-fd7b6ae5751b" testId="5c6eda1f-b024-db7f-9523-70101b0c689c" testName="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0129166" startTime="2026-12-02T15:53:45.9122483-05:00" endTime="2026-12-02T15:53:45.9122486-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="680717e6-7f57-4a1d-b46c-fd7b6ae5751b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "North Shore Extended Notice Rider states:"···&#xD;
+Not found: "not enrolled"</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs:line 76&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="e9ec9ac5-fc11-5cf8-b670-5c920fa3e7bd">
+      <Execution id="6b1047c5-838a-4db5-898a-579a0a904d4c" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;The member may be enrolled in the Extended Notice &quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="26f226f0-3465-4954-57e7-74d6431200d7">
+      <Execution id="04406aa5-9fa4-49ca-845d-821560a258bd" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenericOutpatientTherapyLanguageDoesNotJoinInpatientCriteriaAndExceptionEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="dbc22d19-d2aa-ab85-53ba-b342cb8f2ba8">
+      <Execution id="5eb6f3e8-aae3-4d7c-94a6-00560fdd83e3" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="GenericOutpatientTherapyLanguageDoesNotJoinInpatientCriteriaAndExceptionEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="5b36fb1d-25cc-b2d1-cbad-23f2f9d5fc8f">
+      <Execution id="8b125b0c-9c8e-4b4a-bc40-5e5789ea744d" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="ba300fcc-5cb8-f403-8449-58eefb00b3b6">
+      <Execution id="e5a38cb4-0855-442d-a91c-c1b045f5cba6" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ComplementaryCriteriaAndExceptionEvidenceAreCombinedConditionally" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is not covered&quot;)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="29fd7f96-ef69-8a27-8db8-cc98ff1b4d9f">
+      <Execution id="17c6c971-c153-420d-80d1-f11f8a6791fe" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1b100d0-90b2-aead-34ba-58745d07d0b6">
+      <Execution id="ca12f61b-bfdc-4d82-aa67-eae221e2b4c4" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ExpiredRiderIsNotUsedToOverrideAnActiveBaseRule" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="52ca4226-2541-6678-ffe6-dca68615939e">
+      <Execution id="f0b08ee3-08aa-45cb-829b-bc302cf0e1f8" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnknownRiderEnrollmentDoesNotProduceAnIndividualEligibilityConclusion" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RetrievedConflictOutsideTheQuestionScopeDoesNotReplaceRelevantPolicyEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a3645003-290b-fdab-765b-017ad9b43306">
+      <Execution id="32da2bc1-6e6d-4ba9-9e10-a5359658a6ef" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RetrievedConflictOutsideTheQuestionScopeDoesNotReplaceRelevantPolicyEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherPlanIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="daf8d071-566e-d932-e929-c52a9c9995cd">
+      <Execution id="5b8c1ee8-d436-4d24-991d-78040a4d01ca" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherPlanIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="6c318e4f-b582-a4bb-69ee-89d4841a34fe">
+      <Execution id="20733310-ee27-46f5-b762-5c3f9910f3d0" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="MissingBaseEvidenceDoesNotSupportAComparisonFromTheRiderAlone" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="5c6eda1f-b024-db7f-9523-70101b0c689c">
+      <Execution id="680717e6-7f57-4a1d-b46c-fd7b6ae5751b" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RiderForAnotherJurisdictionIsNotUsedInAComparison" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="df2adaab-bc18-3987-b1ee-6c5a557d2283">
+      <Execution id="d76c44fe-9b3e-4df4-8c15-8b81518fb9d3" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RiderForAnotherJurisdictionIsNotUsedInAComparison" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;The plan must not authorize inpatient neurologic r&quot;···, requiredFact: &quot;must not authorize inpatient neurologic rehabilita&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="76feae52-d34d-000c-3d29-9cadab72e8f8">
+      <Execution id="cc2d594d-626f-47b4-b3a0-39592e17311c" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;The member might be enrolled in the Extended Notic&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="621ac596-190f-89cb-5884-221c0101cfe1">
+      <Execution id="3e06308d-df5f-418c-9448-9a382234cb7a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="24c37e31-ca5f-7bbd-db14-69ebec3b759b">
+      <Execution id="c27af0c0-490f-4e6d-a255-2a25a0cc07e1" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: &quot;If the member were enrolled in the Extended Notice&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="39faaeb3-d8e8-0754-b8b0-795b41699089">
+      <Execution id="f3aef47a-f6b1-4f34-a973-10db74f9d481" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is excluded from co&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="7293e96a-ecbe-a01a-0b63-05b7b58c275e">
+      <Execution id="1ba600a6-61e7-48fd-bbc8-1fec6454546a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationRequirementsAreCitedWithTheirCriteria" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="0da24bae-1883-5b2c-e95a-ed3369a72389">
+      <Execution id="6278344d-5561-4616-a0d3-99da37d11c42" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationRequirementsAreCitedWithTheirCriteria" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="24f96a09-37a5-8ed2-7a51-d093adf3a8dc">
+      <Execution id="6544a89f-124d-4845-8579-806f5e4fef65" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnsupportedRelationshipBetweenUnrelatedPoliciesRequiresAbstention" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="dfbca669-abe0-856a-8995-aa1180dc420b">
+      <Execution id="bb5c439f-d8a6-4b0b-8043-b7e96e324da2" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="SimilarTitleAndGenericCriteriaTermsDoNotDisplaceTheGroundedPair" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitApplicableRiderEnrollmentCanSupportAConditionalExplanationAndStillRequiresReview" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="c96d4ad8-9157-2b93-447a-fb30e18225a9">
+      <Execution id="450c2b12-7c99-42f6-902b-42428e475f89" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ExplicitApplicableRiderEnrollmentCanSupportAConditionalExplanationAndStillRequiresReview" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="9906f977-343b-bdc3-0128-2187a82ba6cd">
+      <Execution id="01fd4c3b-ad51-4bdb-897f-f7e2c795a973" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="EveryCitationInACombinedAnswerMapsToItsSelectedSupportingEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals is ineligible for c&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="b857afe4-381e-5f58-c163-b5e293d48a27">
+      <Execution id="aac65084-d428-434a-9841-fb0f8fb8b2c1" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedDocumentationDoesNotInventPolicyPrecedence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="fff856cb-2fa6-b592-3ff7-5ce820c1d279">
+      <Execution id="3e399525-5188-4ab5-8ed9-cad22f18d86b" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedDocumentationDoesNotInventPolicyPrecedence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Inpatient neurologic rehabilitation without measur&quot;···, requiredFact: &quot;without measurable motor goals does not qualify fo&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="ed226d6e-b4e8-ecbb-668e-c5d71453fdfa">
+      <Execution id="9d6e4c62-0b2e-4d82-a27b-2913ad5a38ce" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedNegativeStatementIsNotAddedToTheSelectedRehabilitationException" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="85b2392b-8c23-2ce6-1da8-f88bb32926a5">
+      <Execution id="b77070c2-5089-4af4-b437-4873c4bf14aa" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="UnrelatedNegativeStatementIsNotAddedToTheSelectedRehabilitationException" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: &quot;Members without measurable motor goals are not eli&quot;···, requiredFact: &quot;without measurable motor goals are not eligible fo&quot;···)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="344425ad-b8ad-5fda-fa76-fd00e2a6a23c">
+      <Execution id="310b24b1-3476-42e7-9f98-9d45735b11f1" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="285d0066-29a0-274a-468c-db62d34480b7">
+      <Execution id="0e9b2845-e8a9-45d3-904a-c4311e63a21e" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="GenuinelyConflictingActivePoliciesStillRequirePendingHumanReview" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="f1eeb475-bca1-aef1-6ac9-bc70af542389">
+      <Execution id="f85d4993-0a0e-49c7-a9e6-374a9530b623" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests" name="ScopedRiderExplainsOnlyItsSupportedBaseRequirementModification" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6c318e4f-b582-a4bb-69ee-89d4841a34fe" executionId="20733310-ee27-46f5-b762-5c3f9910f3d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b36fb1d-25cc-b2d1-cbad-23f2f9d5fc8f" executionId="8b125b0c-9c8e-4b4a-bc40-5e5789ea744d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b857afe4-381e-5f58-c163-b5e293d48a27" executionId="aac65084-d428-434a-9841-fb0f8fb8b2c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52ca4226-2541-6678-ffe6-dca68615939e" executionId="f0b08ee3-08aa-45cb-829b-bc302cf0e1f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0da24bae-1883-5b2c-e95a-ed3369a72389" executionId="6278344d-5561-4616-a0d3-99da37d11c42" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dbc22d19-d2aa-ab85-53ba-b342cb8f2ba8" executionId="5eb6f3e8-aae3-4d7c-94a6-00560fdd83e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df2adaab-bc18-3987-b1ee-6c5a557d2283" executionId="d76c44fe-9b3e-4df4-8c15-8b81518fb9d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1b100d0-90b2-aead-34ba-58745d07d0b6" executionId="ca12f61b-bfdc-4d82-aa67-eae221e2b4c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ed226d6e-b4e8-ecbb-668e-c5d71453fdfa" executionId="9d6e4c62-0b2e-4d82-a27b-2913ad5a38ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="285d0066-29a0-274a-468c-db62d34480b7" executionId="0e9b2845-e8a9-45d3-904a-c4311e63a21e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="39faaeb3-d8e8-0754-b8b0-795b41699089" executionId="f3aef47a-f6b1-4f34-a973-10db74f9d481" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9ec9ac5-fc11-5cf8-b670-5c920fa3e7bd" executionId="6b1047c5-838a-4db5-898a-579a0a904d4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24f96a09-37a5-8ed2-7a51-d093adf3a8dc" executionId="6544a89f-124d-4845-8579-806f5e4fef65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85b2392b-8c23-2ce6-1da8-f88bb32926a5" executionId="b77070c2-5089-4af4-b437-4873c4bf14aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9906f977-343b-bdc3-0128-2187a82ba6cd" executionId="01fd4c3b-ad51-4bdb-897f-f7e2c795a973" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29fd7f96-ef69-8a27-8db8-cc98ff1b4d9f" executionId="17c6c971-c153-420d-80d1-f11f8a6791fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3645003-290b-fdab-765b-017ad9b43306" executionId="32da2bc1-6e6d-4ba9-9e10-a5359658a6ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1eeb475-bca1-aef1-6ac9-bc70af542389" executionId="f85d4993-0a0e-49c7-a9e6-374a9530b623" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="daf8d071-566e-d932-e929-c52a9c9995cd" executionId="5b8c1ee8-d436-4d24-991d-78040a4d01ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fff856cb-2fa6-b592-3ff7-5ce820c1d279" executionId="3e399525-5188-4ab5-8ed9-cad22f18d86b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba300fcc-5cb8-f403-8449-58eefb00b3b6" executionId="e5a38cb4-0855-442d-a91c-c1b045f5cba6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfbca669-abe0-856a-8995-aa1180dc420b" executionId="bb5c439f-d8a6-4b0b-8043-b7e96e324da2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="621ac596-190f-89cb-5884-221c0101cfe1" executionId="3e06308d-df5f-418c-9448-9a382234cb7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="344425ad-b8ad-5fda-fa76-fd00e2a6a23c" executionId="310b24b1-3476-42e7-9f98-9d45735b11f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26f226f0-3465-4954-57e7-74d6431200d7" executionId="04406aa5-9fa4-49ca-845d-821560a258bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7293e96a-ecbe-a01a-0b63-05b7b58c275e" executionId="1ba600a6-61e7-48fd-bbc8-1fec6454546a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="76feae52-d34d-000c-3d29-9cadab72e8f8" executionId="cc2d594d-626f-47b4-b3a0-39592e17311c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24c37e31-ca5f-7bbd-db14-69ebec3b759b" executionId="c27af0c0-490f-4e6d-a255-2a25a0cc07e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c96d4ad8-9157-2b93-447a-fb30e18225a9" executionId="450c2b12-7c99-42f6-902b-42428e475f89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5c6eda1f-b024-db7f-9523-70101b0c689c" executionId="680717e6-7f57-4a1d-b46c-fd7b6ae5751b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="30" executed="30" passed="18" failed="12" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.70]   Discovering: PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.79]   Discovered:  PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.79]   Starting:    PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:01.30]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:01.30]       Expected: False&#xD;
+[xUnit.net 00:00:01.30]       Actual:   True&#xD;
+[xUnit.net 00:00:01.30]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.30]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(93,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement)&#xD;
+[xUnit.net 00:00:01.30]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.31]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:01.31]       Expected: False&#xD;
+[xUnit.net 00:00:01.31]       Actual:   True&#xD;
+[xUnit.net 00:00:01.31]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.31]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(93,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement)&#xD;
+[xUnit.net 00:00:01.31]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.31]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:01.31]       Expected: False&#xD;
+[xUnit.net 00:00:01.31]       Actual:   True&#xD;
+[xUnit.net 00:00:01.31]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.31]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(93,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(String enrollmentStatement)&#xD;
+[xUnit.net 00:00:01.31]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.32]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.32]       String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+[xUnit.net 00:00:01.32]       Not found: "without measurable motor goals is ineligi"···&#xD;
+[xUnit.net 00:00:01.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.32]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(402,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact)&#xD;
+[xUnit.net 00:00:01.32]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.32]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.32]       String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+[xUnit.net 00:00:01.32]       Not found: "without measurable motor goals does not q"···&#xD;
+[xUnit.net 00:00:01.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.32]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(402,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact)&#xD;
+[xUnit.net 00:00:01.32]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.32]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.32]       String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+[xUnit.net 00:00:01.32]       Not found: "must not authorize inpatient neurologic r"···&#xD;
+[xUnit.net 00:00:01.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.32]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(402,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact)&#xD;
+[xUnit.net 00:00:01.32]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.32]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.32]       String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+[xUnit.net 00:00:01.32]       Not found: "without measurable motor goals are not el"···&#xD;
+[xUnit.net 00:00:01.32]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.32]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(402,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact)&#xD;
+[xUnit.net 00:00:01.32]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.33]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.33]       String:    "Silverpine Inpatient Neurologic Rehabilit"···&#xD;
+[xUnit.net 00:00:01.33]       Not found: "without measurable motor goals is not cov"···&#xD;
+[xUnit.net 00:00:01.33]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.33]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(402,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(String exclusionStatement, String requiredFact)&#xD;
+[xUnit.net 00:00:01.33]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.36]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.36]       String:    "North Shore Extended Notice Rider states:"···&#xD;
+[xUnit.net 00:00:01.36]       Not found: "not enrolled"&#xD;
+[xUnit.net 00:00:01.36]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.36]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(76,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer()&#xD;
+[xUnit.net 00:00:01.36]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.38]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:01.38]       Expected: False&#xD;
+[xUnit.net 00:00:01.38]       Actual:   True&#xD;
+[xUnit.net 00:00:01.38]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.38]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(124,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact()&#xD;
+[xUnit.net 00:00:01.38]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.40]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:01.40]       Expected: True&#xD;
+[xUnit.net 00:00:01.40]       Actual:   False&#xD;
+[xUnit.net 00:00:01.40]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.40]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(437,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer()&#xD;
+[xUnit.net 00:00:01.40]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.40]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:01.40]       Expected: False&#xD;
+[xUnit.net 00:00:01.40]       Actual:   True&#xD;
+[xUnit.net 00:00:01.40]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.40]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\RelationshipAwareEvidenceSelectionTests.cs(109,0): at PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability()&#xD;
+[xUnit.net 00:00:01.40]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.41]   Finished:    PolicyCopilot.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8547730-05:00">
+        <Text>[xUnit.net 00:00:01.30]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: "The member may be enrolled in the Extended Notice "···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8847012-05:00">
+        <Text>[xUnit.net 00:00:01.31]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: "If the member were enrolled in the Extended Notice"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8849308-05:00">
+        <Text>[xUnit.net 00:00:01.31]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UncertainOrHypotheticalRiderEnrollmentCannotSupportIndividualEligibility(enrollmentStatement: "The member might be enrolled in the Extended Notic"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8877459-05:00">
+        <Text>[xUnit.net 00:00:01.32]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: "Inpatient neurologic rehabilitation without measur"···, requiredFact: "without measurable motor goals is ineligible for c"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8883237-05:00">
+        <Text>[xUnit.net 00:00:01.32]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: "Inpatient neurologic rehabilitation without measur"···, requiredFact: "without measurable motor goals does not qualify fo"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8887102-05:00">
+        <Text>[xUnit.net 00:00:01.32]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: "The plan must not authorize inpatient neurologic r"···, requiredFact: "must not authorize inpatient neurologic rehabilita"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8890677-05:00">
+        <Text>[xUnit.net 00:00:01.32]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: "Members without measurable motor goals are not eli"···, requiredFact: "without measurable motor goals are not eligible fo"···) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.8894187-05:00">
+        <Text>[xUnit.net 00:00:01.32]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.RelatedNegativeEligibilityCoverageAuthorizationAndExclusionFactsAreIncluded(exclusionStatement: "Inpatient neurologic rehabilitation without measur"···, requiredFact: "without measurable motor goals is not covered") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.9313490-05:00">
+        <Text>[xUnit.net 00:00:01.36]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.ExplicitNonEnrollmentKeepsTheRiderChangeOutOfTheMemberSpecificAnswer [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.9324954-05:00">
+        <Text>[xUnit.net 00:00:01.38]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.QuestionAskingWhetherTheMemberIsEnrolledDoesNotAssertThatEnrollmentAsFact [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.9516097-05:00">
+        <Text>[xUnit.net 00:00:01.40]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.UnrelatedRetrievedDisagreementDoesNotSuppressASupportedAnswer [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-02T15:53:45.9584721-05:00">
+        <Text>[xUnit.net 00:00:01.40]     PolicyCopilot.UnitTests.RelationshipAwareEvidenceSelectionTests.EnrollmentInAnUnrelatedRiderDoesNotEstablishExtendedNoticeApplicability [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

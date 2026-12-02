@@ -24,7 +24,31 @@ public static class PolicyEvidenceRelationshipResolver
         @"\b(?:may be considered|prevents?|not required|does not apply|waiv(?:e|es|ed)|alternative)\b",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex ExclusionEffect = new(
-        @"\b(?:remain|remains|are|is) excluded\b",
+        @"\b(?:(?:(?:is|are|was|were|remain|remains|be|been|being|will\s+be|shall\s+be|must\s+be|may\s+be|would\s+be)\s+(?:not\s+(?:eligible|covered|authorized|approved|payable|available)|ineligible|uncovered|non[- ]covered|excluded|denied|unavailable|prohibited|forbidden))|(?:does|do|did)\s+not\s+(?:qualify|meet|satisfy|support|permit|authorize)|(?:must|shall|may|will|can)\s+not\s+(?:be\s+)?(?:eligible|covered|authorized|authorize|approved|payable)|(?:coverage|authorization)\s+(?:is\s+)?(?:not\s+available|unavailable|denied)|(?:not\s+eligible|not\s+covered|not\s+authorized|not\s+approved|not\s+payable|ineligible|uncovered|non[- ]covered|excluded\s+from\s+(?:coverage|eligibility|authorization)))\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex EnrollmentScope = new(
+        @"\bmembers?\b[^.!?;]{0,120}\benrolled\s+in\s+(?<option>[^.!?;]+)",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex EnrollmentTerm = new(
+        @"\b(?:enrolled|enrollment)\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex ExplicitEnrollment = new(
+        @"\b(?:is|are)\s+(?:currently\s+)?enrolled\s+in\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex ExplicitNonEnrollment = new(
+        @"\b(?:is|are)\s+(?:currently\s+)?(?:not|never)\s+enrolled\s+in\b|\b(?:isn't|aren't)\s+(?:currently\s+)?enrolled\s+in\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex UncertainEnrollment = new(
+        @"\b(?:if|whether|might|may|could|possibly|potentially|uncertain|assume|assuming|hypothetical|hypothetically|would)\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex EnrollmentQuestion = new(
+        @"\b(?:is|are|was|were|has|have|does|do|can|could|would)\b[^.!?]{0,60}\b(?:member|patient|person)\b[^.!?]{0,60}\b(?:enrolled|enrollment)\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex MemberSubject = new(
+        @"\b(?:member|patient|person)\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex RiderApplicabilityQuestion = new(
+        @"\b(?:enrolled|enrollment|rider|applicable|applies|deadline)\b",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex DocumentationMarker = new(
         @"\b(?:documentation|records?|submission|clinical file|materials?)\b",
@@ -137,9 +161,8 @@ public static class PolicyEvidenceRelationshipResolver
         DateOnly asOf,
         IReadOnlyList<PolicyEvidenceRelationship>? resolvedRelationships = null)
     {
-        var asksForMemberApplicability = Regex.IsMatch(question, @"\b(?:member|patient|person)\b",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant) &&
-            MemberDecision.IsMatch(question);
+        var asksForMemberApplicability = MemberSubject.IsMatch(question) &&
+            (MemberDecision.IsMatch(question) || RiderApplicabilityQuestion.IsMatch(question));
         if (!RequestsMultiplePolicyAspects(question) && !asksForMemberApplicability)
             return null;
 
@@ -199,16 +222,18 @@ public static class PolicyEvidenceRelationshipResolver
         if (selectedEvidence.Count < 2)
             return null;
 
-        var answer = ComposeAnswer(selected.Relationships, byId);
+        var enrollment = AssessMemberEnrollment(question, selected.Relationships);
+        var answer = ComposeAnswer(selected.Relationships, byId,
+            memberNotEnrolled: enrollment == MemberEnrollmentStatus.NotEnrolled);
         if (answer.Length == 0)
             return null;
 
-        var missingInformation = HasUnknownMemberCondition(question, selected.Relationships)
-            ? new[] { "The member's enrollment in the rider option is not provided, so rider-specific eligibility cannot be determined." }
+        IReadOnlyList<string> missingInformation = enrollment == MemberEnrollmentStatus.Unknown
+            ? [$"The member's enrollment in {EnrollmentOptionLabel(selected.Relationships)} is not established, so rider-specific applicability cannot be determined."]
             : [];
 
         return new PolicyEvidenceRelationshipSelection(selectedEvidence, selected.Relationships, answer,
-            missingInformation, missingInformation.Length == 0);
+            missingInformation, missingInformation.Count == 0);
     }
 
     private static void AddContradiction(
@@ -264,7 +289,7 @@ public static class PolicyEvidenceRelationshipResolver
                 {
                     var exceptionSupport = source.Passages
                         .Where(passage => passage.Index == sourcePassage.Index ||
-                                          ExclusionEffect.IsMatch(passage.Text))
+                                          IsRelatedExclusion(passage, sourcePassage, target.Passages))
                         .OrderBy(passage => passage.Index)
                         .ToArray();
                     relationships.Add(CreateRelationship(source, target, PolicyEvidenceRelationshipType.DefinesException,
@@ -449,7 +474,8 @@ public static class PolicyEvidenceRelationshipResolver
 
     private static string ComposeAnswer(
         IReadOnlyList<PolicyEvidenceRelationship> relationships,
-        IReadOnlyDictionary<string, PolicySearchResult> byId)
+        IReadOnlyDictionary<string, PolicySearchResult> byId,
+        bool memberNotEnrolled = false)
     {
         var parts = new List<string>();
         var emitted = new HashSet<string>(StringComparer.Ordinal);
@@ -460,6 +486,14 @@ public static class PolicyEvidenceRelationshipResolver
                 continue;
 
             AddStatement(target.Chunk.Id, target.Chunk.DocumentTitle, relation.TargetSupportingText);
+            if (memberNotEnrolled && HasEnrollmentCondition(relation))
+            {
+                AddStatement(source.Chunk.Id, source.Chunk.DocumentTitle, relation.SourceSupportingText);
+                parts.Add($"The question states that the member is not enrolled in {EnrollmentOptionLabel([relation])}, " +
+                    "so the rider-specific change does not apply; the base provision remains the applicable policy term.");
+                continue;
+            }
+
             var sourceText = relation.Type switch
             {
                 PolicyEvidenceRelationshipType.Supersedes =>
@@ -491,22 +525,101 @@ public static class PolicyEvidenceRelationshipResolver
         }
     }
 
-    private static bool HasUnknownMemberCondition(
+    private static MemberEnrollmentStatus AssessMemberEnrollment(
         string question,
         IReadOnlyList<PolicyEvidenceRelationship> relationships)
     {
-        if (!Regex.IsMatch(question, @"\b(?:member|patient|person)\b",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant) ||
-            !MemberDecision.IsMatch(question))
-            return false;
+        var enrollmentRelationships = relationships.Where(HasEnrollmentCondition).ToArray();
+        if (enrollmentRelationships.Length == 0 || !MemberSubject.IsMatch(question) ||
+            (!MemberDecision.IsMatch(question) && !RiderApplicabilityQuestion.IsMatch(question)))
+            return MemberEnrollmentStatus.NotRequested;
 
-        if (Regex.IsMatch(question, @"\b(?:member|patient|person)\b.{0,60}\b(?:is\s+)?enrolled\b",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-            return false;
+        var applicableOptionTerms = enrollmentRelationships
+            .SelectMany(EnrollmentOptionTerms)
+            .ToHashSet(StringComparer.Ordinal);
+        if (applicableOptionTerms.Count == 0)
+            return MemberEnrollmentStatus.Unknown;
 
-        return relationships.Any(relation => relation.ApplicabilityConstraints.Any(condition =>
-            Regex.IsMatch(condition, @"\b(?:member|patient|person)s?\b[^.!?;]{0,100}\benrolled\b",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
+        var enrollmentStatements = Sentences(question)
+            .Where(sentence => MemberSubject.IsMatch(sentence) && EnrollmentTerm.IsMatch(sentence) &&
+                               ContainsAllTerms(sentence, applicableOptionTerms))
+            .ToArray();
+        if (enrollmentStatements.Length == 0)
+            return MemberEnrollmentStatus.Unknown;
+
+        var statuses = new List<MemberEnrollmentStatus>();
+        foreach (var statement in enrollmentStatements)
+        {
+            if (statement.TrimEnd().EndsWith('?') ||
+                EnrollmentQuestion.IsMatch(statement) || UncertainEnrollment.IsMatch(statement))
+                return MemberEnrollmentStatus.Unknown;
+
+            if (ExplicitNonEnrollment.IsMatch(statement))
+                statuses.Add(MemberEnrollmentStatus.NotEnrolled);
+            else if (ExplicitEnrollment.IsMatch(statement))
+                statuses.Add(MemberEnrollmentStatus.Enrolled);
+            else
+                return MemberEnrollmentStatus.Unknown;
+        }
+
+        return statuses.Distinct().Count() == 1 ? statuses[0] : MemberEnrollmentStatus.Unknown;
+    }
+
+    private static bool HasEnrollmentCondition(PolicyEvidenceRelationship relationship) =>
+        relationship.ApplicabilityConstraints.Any(condition => EnrollmentScope.IsMatch(condition));
+
+    private static IEnumerable<string> EnrollmentOptionTerms(PolicyEvidenceRelationship relationship) =>
+        relationship.ApplicabilityConstraints
+            .Select(condition => EnrollmentScope.Match(condition))
+            .Where(match => match.Success)
+            .SelectMany(match => Words.Matches(match.Groups["option"].Value)
+                .Select(word => Normalize(word.Value))
+                .Where(word => word.Length > 2 && word is not ("the" or "this" or "that" or "option" or "rider" or "plan")));
+
+    private static bool ContainsAllTerms(string text, IReadOnlySet<string> terms)
+    {
+        var words = Words.Matches(text).Select(match => Normalize(match.Value)).ToHashSet(StringComparer.Ordinal);
+        return terms.All(words.Contains);
+    }
+
+    private static string EnrollmentOptionLabel(IReadOnlyList<PolicyEvidenceRelationship> relationships)
+    {
+        var option = relationships.SelectMany(relationship => relationship.ApplicabilityConstraints)
+            .Select(condition => EnrollmentScope.Match(condition))
+            .FirstOrDefault(match => match.Success)?.Groups["option"].Value.Trim().TrimEnd('.', ',', ';');
+        if (string.IsNullOrWhiteSpace(option))
+            return "the applicable rider option";
+
+        option = Regex.Replace(option, @"^(?:a|an|the|this)\s+", string.Empty,
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        return $"the {option}";
+    }
+
+    private static bool IsRelatedExclusion(Passage candidate, Passage exception, IReadOnlyList<Passage> applicableCriteria) =>
+        ExclusionEffect.IsMatch(candidate.Text) &&
+        (SharedExclusionScopeTerms(candidate.Text, exception.Text).Count >= 2 ||
+         applicableCriteria.Any(criteria => SharedExclusionScopeTerms(candidate.Text, criteria.Text).Count >= 2));
+
+    private static HashSet<string> SharedExclusionScopeTerms(string first, string second)
+    {
+        var left = ExclusionScopeTerms(first);
+        left.IntersectWith(ExclusionScopeTerms(second));
+        return left;
+    }
+
+    private static HashSet<string> ExclusionScopeTerms(string text) => Words.Matches(text)
+        .Select(match => Normalize(match.Value))
+        .Where(word => word.Length >= 4 &&
+                       ((!SharedTermNoise.Contains(word) && word is not ("when" or "without")) ||
+                        word is "functional" or "function" or "goal"))
+        .ToHashSet(StringComparer.Ordinal);
+
+    private enum MemberEnrollmentStatus
+    {
+        NotRequested,
+        Enrolled,
+        NotEnrolled,
+        Unknown
     }
 
     private static int CountQuestionAnchors(
