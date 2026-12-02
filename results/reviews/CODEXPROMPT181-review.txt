@@ -1,0 +1,87 @@
+CODEXPROMPT181 PUBLICATION REVIEW
+Date: 2026-12-02 (America/New_York)
+Repository: radgh1/HealthcarePolicyCopilot
+Approved candidate: 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+Publication disposition: HCP_MULTIDOCUMENT_MILESTONE_PUBLISHED
+
+PRE-PUBLICATION AUTHENTICATION
+
+The local and remote codex/conflict-controls-171 topic heads matched the approved candidate. The HCP worktree was clean. origin/main matched the specified starting commit 3875b99cb4c548ca0900447f13c90158a85478ba, and main was an ancestor of the candidate.
+
+The 134-test identity inventory was independently recomputed from unique sorted TestPlatform names using the recorded canonical UTF-8 compact JSON procedure. Computed and recorded SHA-256 both equal:
+3fbe4f59baa0907545335aa9959ead4ae9db3d4ad4a5a794a6d1d999837fa817
+
+The original 96, expanded 104 and C179 119 test inventory digests remain:
+- Original 96: 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164
+- Expanded 104: 4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454
+- C179 expanded 119: b67582f9dcff3dda66d4fb88c9026bdd8fcd7b994c10a1c772a04ed06d302b90
+All 119 prior identities were found in the approved 134-name inventory. The preserved C179 inventory file remains SHA-256 cf73c6e718d00655f15a54ee5ef7a86ec3e065e5ae7be1ab26a41f38927f2cb8.
+
+All four final C180 TRX files matched their inventory hashes:
+- Architecture 1/1: d982175edaa2b42578764ac9826ae90650df117d23eebecf21f6d339796eb326
+- Web 24/24: a14c237f5fd945cf7c13e98d36ad31612fb0ef5b88858c857a527d0dab20c85f
+- Unit 67/67: 5995eea78530a88303081476179a457288ea616a8656c4de0945f2e9d31d301b
+- Integration 42/42: e8ed69a5936cec7451f3dee558ad820a6e97ef3fe0a83413fc8cd6d2ad4dae51
+Total: 134 passed, 0 failed, 0 skipped. The retained Release build log reports 0 warnings and 0 errors.
+
+The four production source hashes in both actual evaluation envelopes were recomputed from the approved candidate and matched:
+- PolicyEvidenceRelationship.cs: 2784ef04cb0900c1962767ac1f2715e9553d2625f73014f173a4cd41782ef45a
+- PolicyEvidenceRelationshipResolver.cs: fa5a1571e5bc5c76cdadd4849ee734d176f469b52085bfa878efb354e7cbe9f2
+- PolicyQuestionService.cs: 7f0ad790512bd84d01f524e7c0383c5e9a6db71296d358cdc2189b324b0b2103
+- DeterministicGroundedLanguageModelService.cs: d4734d6e88812cb3a6bd993d78c5f6f51060f7175080f64acc03840d41bf8a44
+
+The actual V1 response hash is 9edece277600290ccbbf2cec54223b4bb4703ad8c06527bb6b4f3fd7c87538cb. The actual V2 response hash is 5b0dfeb4a7042e0f36412ffdb0052cc409f1e5f3934c279cf43475cb381db6e4. Both identify approved starting commit a0e69808754806eca69d1316267836f5316ea6ef and authenticate to the source hashes above. q4 passed and its actual answer includes the lower-intensity and no-measurable-functional-goals exclusions. The complete test campaign was not repeated because source and retained evidence authenticated successfully.
+
+The C180 diff was limited to its two production source files, additive unit regressions, prompt and review/evaluation evidence. It did not change evaluation fixture content, scoring rules, relevance thresholds or independent acceptance criteria.
+
+WORKFLOW AND BRANCH-RULE AUDIT
+
+The approved candidate and published main contain no files under .github/workflows, so no repository workflow can trigger on the main update or tag publication. No Actions run occurred.
+
+GitHub's classic main branch-protection endpoint returned 404 ("Branch not protected"); the active repository rulesets query for main returned an empty list. Ordinary fast-forward publication was permitted. The candidate was a direct descendant of the expected main. No force-push, PR creation or branch-rule bypass was used.
+
+MAIN PUBLICATION AND ANNOTATED TAG
+
+Published main by ordinary fast-forward from 3875b99cb4c548ca0900447f13c90158a85478ba to:
+6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+
+The live remote main ref was verified at that exact commit. The approved topic branch also pointed to the candidate at publication.
+
+Created and published the annotated tag:
+- Name: hcp-multidocument-reasoning-v1
+- Tag object: 75dda26e6661fea3e99c68591bc0db165ecd7e35
+- Object type: annotated tag
+- Peeled commit: 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+
+The annotation names the accepted capabilities, build and test results, evaluation metrics, synthetic-data scope, and accepted limitations.
+
+All four prior milestone tag objects and peeled targets remain unchanged:
+- hcp-grounded-answer-completeness-v1: 189c8bbe753f3571ae3267c803a03e06f77cfa09 -> 69a588214892d213d0f7e4ce3ea871d1865f6769
+- hcp-policy-conflict-escalation-v1: d5e026dca4148fc5b0e28d27664ae076d0da0c0c -> 3875b99cb4c548ca0900447f13c90158a85478ba
+- hcp-real-evaluation-v1: 2be3f0129a554de0fc574bd18c4ac59e14da5b0a -> c2813bbf4717e313fe443eac51ad885466d13bca
+- hcp-retrieval-relevance-v1: 93ee91183f574015f8e0b5f2d261024d7cb16a33 -> 511594dfcfb201717ee270f9466a709ad13aa1cf
+
+The new prompt was copied byte-for-byte from the owner attachment to docs/prompts/CODEXPROMPT181.md (5,090 bytes; SHA-256 9a3264b94d72667d022568ef7fbe4368764af65a077a765beedcea7cf3f8e991). This prompt and this publication record are synchronized as documentation on the existing codex/conflict-controls-171 topic branch after publication. The milestone tag remains pinned to approved candidate 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07.
+
+STORAGE
+
+The C180 post-synchronization baseline for this assignment was primary 1,268,014,230 bytes and aggregate 1,587,728,754 bytes. After main/tag publication and copying the C181 prompt, the measured publication-stage values were:
+- Primary OrbWeaver workspace: 1,268,020,266 bytes.
+- Aggregate OrbWeaver and OrbWeaver-legacy-backup: 1,587,734,790 bytes.
+- Change from the C180 baseline: +6,036 bytes.
+- Headroom below the 3,000,000,000-byte primary ceiling: 1,731,979,734 bytes.
+- Capacity after preserving the required 500,000,000-byte reserve: 1,231,979,734 bytes.
+- Scan errors: none.
+
+The shared Git common directory is physically under OrbWeaver-legacy-backup and was counted once. Existing active build-server diagnostics were not removed. No new worktree, sibling directory, clone, deployment or external runtime was created.
+
+ACCEPTED CAPABILITIES AND LIMITATIONS
+
+The milestone includes typed policy-evidence relationships, relationship-aware evidence selection, scoped base/rider reasoning, conditional precedence, complementary criteria/exception/documentation reasoning, material exclusion preservation, conservative rider applicability, citation integrity, unresolved-conflict escalation, pending human review, and evidence-based abstention.
+
+This is deterministic synthetic-data engineering only. It is not production or clinical readiness and is not evidence of autonomous OrbWeaver delivery. Accepted limitations remain lexical/regex-based reasoning, limited generalization beyond tested patterns, relevant-passage precision@5 of 10/23 (43.48%), no real LLM integration, no production persistence or deployment, and no comprehensive clinical/regulatory validation.
+
+No additional HCP implementation, OrbWeaver runtime work, live provider call, paid API, GitHub Actions run, PR, deployment or application restart occurred.
+
+Final disposition: HCP_MULTIDOCUMENT_MILESTONE_PUBLISHED
+Stop for owner review before real LLM integration.
