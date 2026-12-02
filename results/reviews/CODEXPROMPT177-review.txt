@@ -20,7 +20,7 @@ The retrieval relevance threshold remains 2.0; no global threshold, scoring rule
 
 1. Citation index integrity
 ---------------------------
-Confirmed the bug with a controlled regression reproduction. With the old original-results index mapping temporarily restored, the new regression failed: expected citation chunk IDs [policy-a, policy-b], actual IDs [irrelevant, policy-a]. The failed test is retained in citation-index-bug-reproduction.log and the 00_43_21 TRX. The production source was restored to the corrected implementation and its SHA-256 is eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639, matching the hash embedded in the actual evaluation responses.
+Confirmed the bug with a controlled regression reproduction. With the old original-results index mapping temporarily restored, the new regression failed: expected citation chunk IDs [policy-a, policy-b], actual IDs [irrelevant, policy-a]. The failed test is retained in results/reviews/CODEXPROMPT177-test-evidence/citation-index-bug-reproduction.log and results/reviews/CODEXPROMPT177-test-evidence/idten_LAPTOP-6IUK3MM9_2026-12-02_00_43_21_net8.0.trx. The production source was restored to the corrected implementation and its SHA-256 is eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639, matching the hash embedded in the actual evaluation responses.
 
 Conflict pair indexes now map through the same conflictHits collection that supplied the conflict passages. The regression verifies that both cited chunk IDs and cited document titles belong to the evidence named in the conflict explanation; the irrelevant filtered hit is neither cited nor described.
 
@@ -44,13 +44,13 @@ The 8 added regression cases cover:
 -----------------------------------------------------------
 Inspected commit a2c2959371c7026b25293a0f95b1ad7e421cbd5d and its change to tests/PolicyCopilot.IntegrationTests/EvaluationV2FixtureContractTests.cs. The diff changes only stale diagnostic-label expectations: q3/q4 retain retrieval labels and q8/q9/q10 expect no stale diagnostic labels. It does not alter a scorer, denominator, threshold, fixture content, or independent acceptance requirement. The protected acceptance/fixture hash comparison remained 31/31 matching with zero mismatches. C177 did not edit that test or any independent acceptance test.
 
-The historical authenticated inventory remains preserved at .worktrees/o171/.runs/hcp173-conflict-prep/prepared-task.json:
+The historical authenticated inventory remains preserved at OrbWeaver/.worktrees/o171/.runs/hcp173-conflict-prep/prepared-task.json, outside this HCP checkout and in the sibling OrbWeaver execution worktree:
 - Original identities: 96
 - Original identity digest: 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164
 - All 96 original identities appeared in the final run.
 - Expanded identities: 104 (the original 96 plus the 8 listed regressions)
 - Expanded identity digest: 4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454
-The new inventory is test-evidence/test-inventory-final.json; historical inventory evidence was not overwritten.
+The new inventory is results/reviews/CODEXPROMPT177-test-evidence/test-inventory-final.json; historical inventory evidence was not overwritten.
 
 4. Verification
 ----------------
@@ -65,11 +65,11 @@ Final complete solution test run:
 dotnet test HealthcarePolicyCopilot.sln --no-restore --configuration Release --nologo --verbosity minimal --logger trx --results-directory results/reviews/CODEXPROMPT177-test-evidence
 Result: 104/104 passed; 0 failed; 0 skipped. Authenticated final TRX breakdown: Unit 37/37, Web 24/24, Architecture 1/1, Integration 42/42.
 
-An earlier full run exposed the one-sided disagreement regression: 41/42 integration tests passed. The disagreement recognizer was generalized to recognize ordinary “two rules conflict” phrasing; the focused acceptance then passed, and the final full solution run passed. The first failure log/TRX and focused pass are retained. The separate intentionally red citation reproduction is also retained. The final successful build/test logs and four final TRXs are retained.
+An earlier full run exposed the one-sided disagreement regression: 41/42 integration tests passed. The disagreement recognizer was generalized to recognize ordinary “two rules conflict” phrasing; the focused acceptance then passed, and the final full solution run passed. The first failure log/TRX and focused pass are retained under results/reviews/CODEXPROMPT177-test-evidence. The separate intentionally red citation reproduction is also retained there. The final successful build/test logs and four final TRXs are retained there.
 
 5. Actual unchanged V1/V2 evaluation pipelines
 ----------------------------------------------
-Both local API evaluation endpoints returned HTTP 200 using the actual deterministic application pipeline; no live provider or paid API was called. Actual responses are retained in CODEXPROMPT177-evaluation-v1.json and CODEXPROMPT177-evaluation-v2.json. Captured candidate SHA-256 values match the current production files:
+Both local API evaluation endpoints returned HTTP 200 using the actual deterministic application pipeline; no live provider or paid API was called. Actual responses are retained in results/reviews/CODEXPROMPT177-evaluation-v1.json and results/reviews/CODEXPROMPT177-evaluation-v2.json. Captured candidate SHA-256 values match the current production files:
 - DeterministicGroundedLanguageModelService.cs: eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639
 - PolicyQuestionService.cs: dd31cd2db85a611f2e2d822b97f4eff8ef4ec088b5fae30b396dec520d645849
 
@@ -94,7 +94,7 @@ Primary and aggregate usage was measured with a Robocopy list-only byte scan. Be
 - Primary OrbWeaver workspace: 1,263,615,953 bytes.
 - Aggregate OrbWeaver* siblings: 1,583,330,669 bytes.
 
-After execution and reviewed cleanup, before Git commit:
+After execution and reviewed cleanup, immediately before the initial C177 commit:
 - Primary: 1264112432 bytes.
 - Aggregate: 1583827148 bytes.
 - Net changes: primary +000496479 bytes; aggregate +000496479 bytes.
@@ -107,7 +107,7 @@ C177-generated disposable output reviewed and removed using normal Remove-Item o
 Cleanup deleted 95,616,404 bytes; 4,259 bytes were retained in evidence, for net reclamation of 95,612,145 bytes. No deletion restriction was bypassed.
 
 Retained C177 review evidence:
-- test-evidence/ contains 18 files, 320,618 bytes: final authenticated TRXs and inventory; the first failed full-run diagnostic and focused pass; the controlled citation regression reproduction; final build/test, restore and evaluation harness logs; and the two small harness source files.
+- results/reviews/CODEXPROMPT177-test-evidence/ contains 18 files, 320,618 bytes: final authenticated TRXs and inventory; the first failed full-run diagnostic and focused pass; the controlled citation regression reproduction; final build/test, restore and evaluation harness logs; and the two small harness source files.
 - Actual V1/V2 response files: 39,977 and 108,541 bytes.
 - Assignment prompt: 4,464 bytes.
 The harness source remains because it documents the local request path and candidate hashes for the actual pipeline run. The TRXs, inventory and actual response JSON remain as required audit evidence.
