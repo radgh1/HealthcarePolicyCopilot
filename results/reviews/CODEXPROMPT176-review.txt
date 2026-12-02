@@ -1,0 +1,59 @@
+CODEXPROMPT176 REVIEW — HCP CONFLICT ENGINEERING
+Disposition: HCP_CONFLICT_ENGINEERING_READY_FOR_OWNER_REVIEW
+Repository/worktree: HealthcarePolicyCopilot in OrbWeaver/.worktrees/h171
+Branch: codex/conflict-controls-171
+Base: 5ad4827efc22385c9b006e1c3692ea2cf6a8763f
+Published HCP main reference: 69a588214892d213d0f7e4ce3ea871d1865f6769
+
+SCOPE AND AUTHORIZATION
+This was supervised local HCP engineering. No Stage A12 assignment was dispatched, no autonomous authorization was consumed, no paid/live provider was called, and no OrbWeaver runtime, C172A run, C174 run directory, or main branch was modified. There was no deployment, PR, GitHub Actions run, or consultant review. The candidate remains on the existing HCP topic branch for owner review; it is not integrated or published to main.
+
+C174 RECOVERY AND PROVENANCE
+The retained C174 developer receipt was read without changing its historical run. The response is complete and contains exactly the two approved production source files. Receipt response SHA-256: e50331d3c94e627c6b27f21134d53ec1f072c2844c60dbe317bde27d51d3b2b6. The embedded source hashes were DeterministicGroundedLanguageModelService.cs 50201ef029a1b9b869f7eb70164a89c2f79f4606ba31080f00f28d2b35e18c34 and PolicyQuestionService.cs 4fd831cd082f6a85af3c67c13c1f3bc89b955868229410010b5e298046426c65. Its schema is orbweaver.stage-a12-synthetic-fixture-response.v1 and provider_request_observed is false. The digest authenticates payload integrity/provenance; it does not establish that a live native model call occurred. This is supervised recovery, not successful autonomous delivery.
+
+SUPERVISED IMPLEMENTATION
+Production changes are limited to the two authorized files:
+- DeterministicGroundedLanguageModelService.cs: recognizes contradictions from retrieved evidence, cites both policies, preserves the contradictory facts, states unresolved precedence, escalates to human review, leaves the recommendation pending, and states no approval or denial is issued. A narrow below-threshold path applies only to a directly cross-referenced same-scope conflict; the global relevance threshold remains 2.0.
+- PolicyQuestionService.cs: opens a Pending review when cited evidence establishes an unresolved conflict. Existing decision-intent review remains in place.
+
+The candidate also removes policy headers/date metadata from generated excerpts and starts at the first complete sentence, resolving q10's leading-fragment defect. It uses retrieved evidence and document metadata, not question IDs, benchmark titles, or fixture-specific branches. No unsupported governing-policy choice or automatic care decision was added. The unchanged search filtering continues to determine whether expired or inapplicable documents are retrieved.
+
+One non-acceptance diagnostic test was updated: EvaluationV2FixtureContractTests now expects retrieval failure labels for q3/q4 only and no stale failure labels for resolved q8/q9/q10. It does not change scoring, thresholds, denominators, or required outputs. All independent conflict acceptance tests and their task-bound SHA-256 remained unchanged. The test inventory still has the exact authenticated 96 identities and digest.
+
+FINAL VERIFICATION
+Restore, using only the existing local package cache:
+  dotnet restore HealthcarePolicyCopilot.sln --source C:\Users\idten\.nuget\packages --ignore-failed-sources --disable-parallel --nologo --verbosity minimal -p:NuGetAudit=false
+Result: succeeded.
+
+Release build:
+  dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --nologo --verbosity minimal -warnaserror
+Result: succeeded; 0 warnings, 0 errors.
+
+Full solution tests:
+  dotnet test HealthcarePolicyCopilot.sln --no-restore --configuration Release --nologo --verbosity minimal --logger trx --results-directory results/reviews/CODEXPROMPT176-test-evidence
+Final result: 96 passed, 0 failed, 0 skipped (29 Unit, 24 Web, 1 Architecture, 42 Integration). Actual TRX test names exactly match the authenticated expected list: 96 unique, no missing, unexpected, or duplicate identities. Expected and observed canonical inventory SHA-256: 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164.
+
+The task-bound independent acceptance test SHA-256 and all 30 immutable supporting-file hashes match after normalizing the Windows working-tree CRLF representation to the Git LF bytes. No acceptance test source or frozen V1/V2 fixture was changed. The sole test edit above updates non-acceptance diagnostics to describe the now-passing cases.
+
+ACTUAL V1 AND V2 EVALUATIONS
+Both unchanged evaluation endpoints were run against the final production source hashes recorded in the complete response envelopes. Responses are retained at CODEXPROMPT176-evaluation-v1.json and CODEXPROMPT176-evaluation-v2.json. The temporary WebApplicationFactory capture harness was local, used the deterministic in-memory app, and was removed after preserving these responses.
+
+V1: 6/6 scored cases passed; evidence 2/2, citation correctness 2/2, retrieval 2/2, Recall@5 2/2, no-answer 4/4. Baseline V1 outcomes are preserved.
+
+V2: 8/10 overall. Required target metrics: conflict recognition 2/2; unresolved-conflict escalation 2/2; mandatory human review 3/3; q10 fragment regression 1/1; no-answer 4/4; retrieval hit rate 6/6; Recall@5 11/11. Multi-document evidence completeness is 4/4, citation precision 6/6, unsupported-conclusion rejection 5/5, and complete sentence boundaries 6/6. Remaining measured deficiencies: q3 and q4 remain failing retrieval cases, explicit precedence handling is 2/3, citation coverage is 6/10, and overall pass rate is 8/10. The task explicitly excluded unrelated q1/q3/q4 expansion; no broad retrieval-threshold or evaluation-criteria changes were made.
+
+HUMAN REVIEW SAFEGUARDS
+For both conflict cases the response cites both applicable policies, states both requirements and unresolved precedence, requests human review, and records a pending review. The response does not choose a governing policy or make a final approval/denial. The one-sided-evidence abstention, compatible-policy behavior, explicit precedence, expired-policy exclusion, and q10 regression acceptance cases passed in the full solution test run. Data used locally is synthetic/de-identified.
+
+WORKSPACE HYGIENE AND STORAGE
+Start-of-assignment measured usage: primary OrbWeaver workspace 1,262,406,473 bytes; aggregate OrbWeaver* siblings 1,582,121,148 bytes. After execution and reviewed cleanup, before this review file and Git commit were added: primary 1,263,428,253 bytes; aggregate 1,583,142,969 bytes. Net change at that measurement point: +1,021,780 primary bytes and +1,021,821 aggregate bytes. Primary headroom under the 3,000,000,000-byte ceiling was 1,736,571,747 bytes, above the 500,000,000-byte reserve. The aggregate includes OrbWeaver-legacy-backup once; no additional sibling was created.
+
+Reviewed and removed by ordinary workspace deletion: .tmp/c176eval (17,265,567 bytes) and generated src/tests bin/obj outputs (60,717,578 bytes), 77,983,145 bytes reclaimed total. The harness source/build tree is disposable because complete actual responses, source hashes, restore/run logs, and final TRX/build evidence are retained. No deletion restriction was bypassed.
+
+Retained generated evidence: results/reviews/CODEXPROMPT176-test-evidence (712,919 bytes at measurement; 28 files) contains restore/build/test logs and authentic TRX results, including the reviewed intermediate failure runs and final passing run. Four complete evaluation response JSON files are retained: final V1 40,060 bytes, final V2 108,613 bytes, recovered-C174 V1 40,059 bytes, recovered-C174 V2 106,793 bytes. Final responses are required to compare the recovered proposal and supervised candidate; TRX and build logs are required for the exact verification record. The eight C175 scratch roots remain pending owner removal; no deletion retry was made.
+
+WORKFLOW AUDIT
+The existing branch was at the prepared base and synchronized before changes. No .github/workflows files exist on the HCP topic branch or the inspected origin/main ref, so synchronizing this topic branch does not trigger GitHub Actions. No workflow was manually run. No new PR or main publication is authorized or performed.
+
+REVIEW STOP
+Ready for owner review before candidate integration. Review the two production changes, the narrowly updated diagnostic assertion, the 8/10 actual V2 outcome, and the residual q3/q4, precedence, and citation-coverage metrics before any integration decision.
