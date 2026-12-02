@@ -106,10 +106,34 @@ C177-generated disposable output reviewed and removed using normal Remove-Item o
 - Superseded build/test logs, inventories, and TRXs: 328,738 bytes.
 Cleanup deleted 95,616,404 bytes; 4,259 bytes were retained in evidence, for net reclamation of 95,612,145 bytes. No deletion restriction was bypassed.
 
-Retained C177 review evidence:
-- results/reviews/CODEXPROMPT177-test-evidence/ contains 18 files, 320,618 bytes: final authenticated TRXs and inventory; the first failed full-run diagnostic and focused pass; the controlled citation regression reproduction; final build/test, restore and evaluation harness logs; and the two small harness source files.
-- Actual V1/V2 response files: 39,977 and 108,541 bytes.
-- Assignment prompt: 4,464 bytes.
+Retained C177 evidence and artifact manifest
+- results/reviews/CODEXPROMPT177-test-evidence/ contains 18 files, totaling 320,618 bytes: 10 tracked artifacts synchronized with the topic branch and 8 local-only ignored diagnostic logs.
+  Local-only diagnostic logs:
+  citation-index-bug-reproduction.log — 2,107 bytes; expected failing reproduction of the old citation-index bug.
+  dotnet-build-release-final2.log — 1,742 bytes; final warning-free Release build output.
+  dotnet-restore.log — 1,472 bytes; local-cache restore output.
+  dotnet-test-release-final2.log — 3,690 bytes; final 104-test passing output.
+  dotnet-test-release.log — 4,520 bytes; first complete run and the one-sided escalation failure that was corrected.
+  evaluation-harness-restore.log — 208 bytes; restore output for the local evaluation capture harness.
+  evaluation-harness-run.log — 330 bytes; confirms both local V1/V2 endpoint captures completed.
+  one-sided-acceptance-regression.log — 1,393 bytes; focused pass after the one-sided wording correction.
+  Tracked harness source:
+  evaluation-harness-source/CaptureEvaluation.csproj — 491 bytes; exact local API capture project.
+  evaluation-harness-source/Program.cs — 3,768 bytes; captures actual responses and candidate source hashes.
+  Authenticated TRX evidence:
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_40_56_net8.0[2].trx — 83,743 bytes; first integration run, preserving the one-sided escalation failure.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_41_17_net8.0.trx — 3,316 bytes; focused one-sided acceptance pass.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_43_21_net8.0.trx — 5,157 bytes; controlled old citation-index mapping reproduction.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_44_36_net8.0.trx — 56,671 bytes; final Unit 37/37.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_44_37_net8.0.trx — 37,276 bytes; final Web 24/24.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_44_37_net8.0[1].trx — 4,017 bytes; final Architecture 1/1.
+  idten_LAPTOP-6IUK3MM9_2026-12-02_00_44_37_net8.0[2].trx — 82,184 bytes; final Integration 42/42.
+  test-inventory-final.json — 28,533 bytes; preserves all original and expanded test identities and their digests.
+
+Other retained review artifacts:
+- results/reviews/CODEXPROMPT177-evaluation-v1.json — 39,977 bytes; actual V1 endpoint response.
+- results/reviews/CODEXPROMPT177-evaluation-v2.json — 108,541 bytes; actual V2 endpoint response.
+- docs/prompts/CODEXPROMPT177.md — 4,464 bytes; exact supervised assignment prompt.
 The harness source remains because it documents the local request path and candidate hashes for the actual pipeline run. The TRXs, inventory and actual response JSON remain as required audit evidence.
 
 Pre-existing temporary artifacts were not altered:
