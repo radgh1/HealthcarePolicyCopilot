@@ -47,12 +47,23 @@ public sealed class PolicyQuestionService
         if (response.CitationChunkIds.Any(id => !lookup.ContainsKey(id)))
             throw new InvalidOperationException("The model returned a citation that was not present in the retrieval results.");
         var citedChunks = response.CitationChunkIds.Distinct(StringComparer.Ordinal).Select(id => lookup[id].Chunk).ToArray();
-        var citations = citedChunks.Select(c => new Citation(c.PolicyDocumentId, c.DocumentTitle, c.Section, c.PageNumber, c.Id, c.ChunkIndex, c.Content)).ToList();
-        var sufficient = response.SufficientEvidence && citations.Count > 0;
-        if (response.SufficientEvidence && citations.Count == 0)
+        var citedEvidence = citedChunks.Select(c =>
+            new PolicyEvidence(c.PolicyDocumentId.ToString(), c.DocumentTitle, c.Content)).ToArray();
+        var unresolved = PolicyEvidence.FindUnresolvedConflict(citedEvidence) is not null;
+        var precedence = PolicyEvidence.FindPrecedence(citedEvidence) is not null;
+        var reportedDisagreement = PolicyEvidence.ReportsDisagreement(question.Question) ||
+            PolicyEvidence.ReportsDisagreement(response.Answer) ||
+            searchResults.Any(hit => PolicyEvidence.ReportsDisagreement(hit.Chunk.Content));
+        var unsubstantiatedDisagreement = reportedDisagreement && !unresolved && !precedence;
+        var effectiveCitedChunks = unsubstantiatedDisagreement ? [] : citedChunks;
+        var citations = effectiveCitedChunks.Select(c => new Citation(c.PolicyDocumentId, c.DocumentTitle, c.Section, c.PageNumber, c.Id, c.ChunkIndex, c.Content)).ToList();
+        var sufficient = response.SufficientEvidence && citations.Count > 0 && !unsubstantiatedDisagreement;
+        if (response.SufficientEvidence && citations.Count == 0 && !unsubstantiatedDisagreement)
             throw new InvalidOperationException("A sufficient-evidence answer must contain at least one valid citation.");
         var answerText = sufficient ? response.Answer : Refusal;
-        var missing = sufficient ? response.MissingInformation : response.MissingInformation.Count > 0 ? response.MissingInformation : ["Additional policy evidence is required."];
+        var missing = sufficient ? response.MissingInformation : unsubstantiatedDisagreement
+            ? ["The reported disagreement is not substantiated by both active applicable policies."]
+            : response.MissingInformation.Count > 0 ? response.MissingInformation : ["Additional policy evidence is required."];
         var estimatedCost = _costs.EstimateCost(response.ModelName, response.InputTokens, response.OutputTokens);
         total.Stop();
         var answer = new GroundedAnswer(question.Id, answerText, citations, response.Confidence, sufficient, missing,
@@ -62,9 +73,8 @@ public sealed class PolicyQuestionService
             "local-deterministic-rag", "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
 
         AuthorizationRecommendation? review = null;
-        var unresolved = sufficient && PolicyEvidence.FindConflict(citedChunks.Select(c =>
-            new PolicyEvidence(c.PolicyDocumentId.ToString(), c.DocumentTitle, c.Content)).ToArray()) is not null;
-        if (unresolved || DecisionTerms.Any(term => question.Question.Contains(term, StringComparison.OrdinalIgnoreCase)))
+        if (unresolved || unsubstantiatedDisagreement ||
+            DecisionTerms.Any(term => question.Question.Contains(term, StringComparison.OrdinalIgnoreCase)))
         {
             var draft = await _recommendations.DraftAsync(question, answer, cancellationToken);
             review = await _reviews.CreatePendingReviewAsync(draft with { ReviewStatus = ReviewStatus.Pending }, correlationId, cancellationToken);
@@ -92,20 +102,29 @@ public sealed record PolicyEvidence(string DocumentId, string Title, string Text
     private static readonly Regex Prohibition = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is prohibited|must not be (?:covered|authorized)|is forbidden)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
     private static readonly Regex Waiver = new(@"\b(?<criterion>[\w-]+)(?: status)? is not required\b[^.!?]*[.!?]", Rules);
     private static readonly Regex Necessary = new(@"\b(?:only (?:when|if)|unless)\b(?<condition>[^.!?;]+)[.!?;]", Rules);
+    private static readonly Regex SameScopeReference = new(@"\bfor the same\s+(?<scope>[^.!?]*?)\s+\b(?:covered|governed)\s+by\b", Rules);
+    private static readonly Regex Disagreement = new(
+        @"\b(?:(?:these|both|the|two)\s+)?(?:polic(?:y|ies)|rules?|requirements?)\s+(?:conflict|are conflicting|contradict|disagree)\b|" +
+        @"\b(?:conflict|contradiction|disagreement)\s+between\s+(?:the\s+)?(?:two\s+)?polic(?:y|ies)\b|" +
+        @"\bpolic(?:y|ies)\s+[a-z0-9-]+(?:\s+and\s+(?:polic(?:y|ies)\s+)?[a-z0-9-]+)?\s+(?:conflict|conflicts|contradict|contradicts|disagree|disagrees)\b", Rules);
+    private static readonly HashSet<string> ScopeGlue = new(StringComparer.Ordinal)
+        { "a", "an", "and", "by", "for", "member", "members", "or", "same", "service", "services", "the" };
 
     public static (int First, int Second)? FindConflict(IReadOnlyList<PolicyEvidence> evidence) =>
         FindPair(evidence, (a, b) => !Overrides(a, b) && !Overrides(b, a) &&
-            (Opposes(a.Text, b.Text) || Opposes(b.Text, a.Text)));
+            (OpposesDirect(a.Text, b.Text) || OpposesDirect(b.Text, a.Text)));
 
     public static (int First, int Second)? FindReferencedConflict(IReadOnlyList<PolicyEvidence> evidence) =>
         FindPair(evidence, (a, b) => !Overrides(a, b) && !Overrides(b, a) &&
             (HasReferencedScopeConflict(a, b) || HasReferencedScopeConflict(b, a)));
 
+    public static (int First, int Second)? FindUnresolvedConflict(IReadOnlyList<PolicyEvidence> evidence) =>
+        FindConflict(evidence) ?? FindReferencedConflict(evidence);
+
     public static (int First, int Second)? FindPrecedence(IReadOnlyList<PolicyEvidence> evidence) =>
         FindPair(evidence, (a, b) => Overrides(a, b) || Overrides(b, a));
 
-    public static bool ReportsDisagreement(string text) => Regex.IsMatch(Normalize(text),
-        @"\b(?:rules|policies|requirements)\s+(?:conflict|disagree|contradict each other)\b", Rules);
+    public static bool ReportsDisagreement(string text) => Disagreement.IsMatch(Normalize(text));
 
     private static (int, int)? FindPair(IReadOnlyList<PolicyEvidence> evidence, Func<PolicyEvidence, PolicyEvidence, bool> matches)
     {
@@ -116,7 +135,7 @@ public sealed record PolicyEvidence(string DocumentId, string Title, string Text
         return null;
     }
 
-    private static bool Opposes(string allowing, string restricting)
+    private static bool OpposesDirect(string allowing, string restricting)
     {
         allowing = Normalize(allowing);
         restricting = Normalize(restricting);
@@ -134,25 +153,33 @@ public sealed record PolicyEvidence(string DocumentId, string Title, string Text
                     return true;
             }
 
-        // An explicit same-scope reference ties the necessary condition to the service discussed by both sources.
-        if (!Regex.IsMatch(restricting, @"\bfor the same\b[^.!?]+\b(?:covered|governed) by\b", Rules))
-            return false;
-        return Waiver.Matches(allowing).Any(waiver => Necessary.Matches(restricting).Any(required =>
-            Regex.IsMatch(required.Groups["condition"].Value,
-                @"\b(?:is|be|are) " + Regex.Escape(waiver.Groups["criterion"].Value) + @"\b", Rules)));
+        return false;
     }
 
     private static bool HasReferencedScopeConflict(PolicyEvidence allowing, PolicyEvidence restricting)
     {
         var text = Normalize(restricting.Text);
-        if (!Regex.IsMatch(text, @"\bfor the same\b[^.!?]+\b(?:covered|governed) by\b", Rules) ||
-            !ReferencesPolicy(text, allowing.Title))
+        var scopeReference = SameScopeReference.Match(text);
+        if (!scopeReference.Success || !ReferencesPolicy(text, allowing.Title) ||
+            !ScopeMatches(allowing.Text, scopeReference.Groups["scope"].Value))
             return false;
 
         var allowed = Normalize(allowing.Text);
         return Waiver.Matches(allowed).Any(waiver => Necessary.Matches(text).Any(required =>
             Regex.IsMatch(required.Groups["condition"].Value,
                 @"\b(?:is|be|are) " + Regex.Escape(waiver.Groups["criterion"].Value) + @"\b", Rules)));
+    }
+
+    private static bool ScopeMatches(string evidenceText, string referencedScope)
+    {
+        var scopeTerms = Regex.Matches(referencedScope, @"[\p{L}\p{N}]+")
+            .Select(match => match.Value)
+            .Where(term => !ScopeGlue.Contains(term))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        var evidence = Normalize(evidenceText);
+        return scopeTerms.Length > 0 && scopeTerms.All(term =>
+            Regex.IsMatch(evidence, @"\b" + Regex.Escape(term) + @"\b", Rules));
     }
 
     private static bool ReferencesPolicy(string text, string title)

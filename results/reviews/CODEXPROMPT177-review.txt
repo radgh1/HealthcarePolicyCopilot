@@ -1,0 +1,135 @@
+CODEXPROMPT177 — HCP Citation and Conflict Escalation Integrity
+Engineering review and evidence ledger
+
+Disposition: HCP_CONFLICT_MILESTONE_READY_FOR_PUBLICATION
+Owner review: REQUIRED before candidate integration or publication.
+Repository/worktree: HealthcarePolicyCopilot at OrbWeaver/.worktrees/h171
+Branch: codex/conflict-controls-171
+Starting commit: de5bc3a92df118c306cfb2aff078b78e12b70b00
+
+Scope and source changes
+------------------------
+Changed production files:
+- src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs
+- src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs
+Added only the supervised regression test file:
+- tests/PolicyCopilot.UnitTests/ConflictEvidenceIntegrityTests.cs (8 tests)
+Saved the assignment at docs/prompts/CODEXPROMPT177.md.
+
+The retrieval relevance threshold remains 2.0; no global threshold, scoring rule, evaluation fixture, independent acceptance test, provider configuration, or final decision behavior was changed. No benchmark questions, policy titles, case identities, or expected answers were added to production logic. No q3/q4 multi-document retrieval work was attempted.
+
+1. Citation index integrity
+---------------------------
+Confirmed the bug with a controlled regression reproduction. With the old original-results index mapping temporarily restored, the new regression failed: expected citation chunk IDs [policy-a, policy-b], actual IDs [irrelevant, policy-a]. The failed test is retained in citation-index-bug-reproduction.log and the 00_43_21 TRX. The production source was restored to the corrected implementation and its SHA-256 is eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639, matching the hash embedded in the actual evaluation responses.
+
+Conflict pair indexes now map through the same conflictHits collection that supplied the conflict passages. The regression verifies that both cited chunk IDs and cited document titles belong to the evidence named in the conflict explanation; the irrelevant filtered hit is neither cited nor described.
+
+2. Conflict recognition and mandatory review
+--------------------------------------------
+The model and PolicyQuestionService use the shared unresolved-conflict detection path: direct contradiction or referenced same-scope contradiction, while respecting explicit precedence. PolicyQuestionService creates a pending human review for every recognized unresolved conflict without requiring decision-intent wording.
+
+When disagreement is reported but both active, applicable sides are not supported, the answer abstains, emits no citations, and creates a pending review. A compatible pair, explicit applicable precedence, unrelated policy reference, and mismatched plan scope do not become unresolved conflicts in the added regressions.
+
+The 8 added regression cases cover:
+1) filtered-index citation mapping;
+2) direct contradiction with no decision-intent wording;
+3) referenced same-scope contradiction with no decision-intent wording;
+4) one-sided reported conflict and safe abstention;
+5) compatible policies;
+6) explicit applicable precedence;
+7) mismatched plan scope; and
+8) a reference that points to unrelated evidence.
+
+3. C176 diagnostic-test review and authenticated inventories
+-----------------------------------------------------------
+Inspected commit a2c2959371c7026b25293a0f95b1ad7e421cbd5d and its change to tests/PolicyCopilot.IntegrationTests/EvaluationV2FixtureContractTests.cs. The diff changes only stale diagnostic-label expectations: q3/q4 retain retrieval labels and q8/q9/q10 expect no stale diagnostic labels. It does not alter a scorer, denominator, threshold, fixture content, or independent acceptance requirement. The protected acceptance/fixture hash comparison remained 31/31 matching with zero mismatches. C177 did not edit that test or any independent acceptance test.
+
+The historical authenticated inventory remains preserved at .worktrees/o171/.runs/hcp173-conflict-prep/prepared-task.json:
+- Original identities: 96
+- Original identity digest: 695788e01a7e26856e452014334c1cbc890a5a51640280515a126e5dcfbd2164
+- All 96 original identities appeared in the final run.
+- Expanded identities: 104 (the original 96 plus the 8 listed regressions)
+- Expanded identity digest: 4eb0c2224f6f8776d7d538b3497ab057a220085897398df4d95ff2f9b558d454
+The new inventory is test-evidence/test-inventory-final.json; historical inventory evidence was not overwritten.
+
+4. Verification
+----------------
+Restore used the local package cache:
+dotnet restore HealthcarePolicyCopilot.sln --source C:\Users\idten\.nuget\packages --ignore-failed-sources --disable-parallel --nologo --verbosity minimal -p:NuGetAudit=false
+
+Final Release build:
+dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --nologo --verbosity minimal -warnaserror
+Result: succeeded; 0 warnings, 0 errors.
+
+Final complete solution test run:
+dotnet test HealthcarePolicyCopilot.sln --no-restore --configuration Release --nologo --verbosity minimal --logger trx --results-directory results/reviews/CODEXPROMPT177-test-evidence
+Result: 104/104 passed; 0 failed; 0 skipped. Authenticated final TRX breakdown: Unit 37/37, Web 24/24, Architecture 1/1, Integration 42/42.
+
+An earlier full run exposed the one-sided disagreement regression: 41/42 integration tests passed. The disagreement recognizer was generalized to recognize ordinary “two rules conflict” phrasing; the focused acceptance then passed, and the final full solution run passed. The first failure log/TRX and focused pass are retained. The separate intentionally red citation reproduction is also retained. The final successful build/test logs and four final TRXs are retained.
+
+5. Actual unchanged V1/V2 evaluation pipelines
+----------------------------------------------
+Both local API evaluation endpoints returned HTTP 200 using the actual deterministic application pipeline; no live provider or paid API was called. Actual responses are retained in CODEXPROMPT177-evaluation-v1.json and CODEXPROMPT177-evaluation-v2.json. Captured candidate SHA-256 values match the current production files:
+- DeterministicGroundedLanguageModelService.cs: eadc65ee1ae1a46bf01ea086b88577586370796daf6c1b4364ec8f586bcf4639
+- PolicyQuestionService.cs: dd31cd2db85a611f2e2d822b97f4eff8ef4ec088b5fae30b396dec520d645849
+
+V1:
+- Overall: 6/6 scored cases passed; 4/4 no-answer accuracy.
+- Evidence accuracy 2/2; citation correctness 2/2; retrieval 2/2; Recall@5 2/2.
+
+V2:
+- Overall: 8/10.
+- Recall@5 11/11; no-answer accuracy 4/4; retrieval hit rate 6/6.
+- Multi-document evidence completeness 4/4; citation precision 6/6; citation coverage 6/10.
+- Conflict recognition 2/2; unresolved conflict escalation 2/2; mandatory human review 3/3.
+- Explicit precedence handling 2/3; unsupported conclusion rejection 5/5; answer coherence 6/6; complete sentence boundaries 6/6.
+- Q10 leading-fragment correction 1/1; relevant passage precision@5 10/23.
+- q3 and q4 remain failed and were not changed in this assignment, as directed. One of three precedence cases remains unpassed. These limitations are visible in the actual response; no acceptance threshold was lowered.
+
+6. Workspace and storage
+------------------------
+No new sibling directory, repository clone, or development worktree was created. No OrbWeaver runtime change was made.
+
+Primary and aggregate usage was measured with a Robocopy list-only byte scan. Before execution:
+- Primary OrbWeaver workspace: 1,263,615,953 bytes.
+- Aggregate OrbWeaver* siblings: 1,583,330,669 bytes.
+
+After execution and reviewed cleanup, before Git commit:
+- Primary: 1264112432 bytes.
+- Aggregate: 1583827148 bytes.
+- Net changes: primary +000496479 bytes; aggregate +000496479 bytes.
+The aggregate includes OrbWeaver and OrbWeaver-legacy-backup. The primary checkout’s .git pointer resolves to the common Git database under OrbWeaver-legacy-backup/.git, so the database is counted once. Two OrbWeaver* directories were present. Primary headroom below the 3,000,000,000-byte ceiling: 1735887568 bytes; the 500,000,000-byte minimum reserve is preserved.
+
+C177-generated disposable output reviewed and removed using normal Remove-Item operations after absolute-path and workspace-boundary checks:
+- HCP src/tests bin and obj directories: 78,032,854 bytes.
+- Temporary evaluation harness environment .tmp/c177eval: 17,254,812 bytes. Its two source files (4,259 bytes total) were retained under test-evidence/evaluation-harness-source; the generated binaries/restored outputs were removed.
+- Superseded build/test logs, inventories, and TRXs: 328,738 bytes.
+Cleanup deleted 95,616,404 bytes; 4,259 bytes were retained in evidence, for net reclamation of 95,612,145 bytes. No deletion restriction was bypassed.
+
+Retained C177 review evidence:
+- test-evidence/ contains 18 files, 320,618 bytes: final authenticated TRXs and inventory; the first failed full-run diagnostic and focused pass; the controlled citation regression reproduction; final build/test, restore and evaluation harness logs; and the two small harness source files.
+- Actual V1/V2 response files: 39,977 and 108,541 bytes.
+- Assignment prompt: 4,464 bytes.
+The harness source remains because it documents the local request path and candidate hashes for the actual pipeline run. The TRXs, inventory and actual response JSON remain as required audit evidence.
+
+Pre-existing temporary artifacts were not altered:
+- HCP .tmp/c171z: 14 files, 18,195 bytes; pre-existing and outside this assignment’s creation scope.
+- OrbWeaver .worktrees/o171/.tmp contains the eight previously denied C175 directories. They were not retried or deleted:
+  p175-debug-52f4b9 2,028,006 bytes;
+  p175-debug-9797a0 2,028,006 bytes;
+  p175c 6,352,700 bytes;
+  p175d 4,387,134 bytes;
+  p175e 11,008,168 bytes;
+  p175f 10,986,644 bytes;
+  p175g 15,524,158 bytes;
+  p175h 15,524,163 bytes.
+  Total: 67,838,979 bytes, retained under the explicit no-retry instruction and preserved prior-run state.
+The existing 45-byte application-lifecycle marker in o171/.tmp was also left untouched.
+
+7. Branch synchronization and release boundary
+----------------------------------------------
+Before synchronization, the authorized branch was cleanly based on the stated starting commit and matched origin/codex/conflict-controls-171 with zero divergence. No workflow definitions exist in the topic branch or origin/main, and the changed paths are source, test, prompt, and review evidence only. No GitHub Actions workflow was manually run or triggered by this change.
+
+The existing topic branch was synchronized after this workflow audit. No PR, main publication, deployment, paid API, candidate integration, or final authorization/care decision was performed. Stop at this review for owner review.
+
+End of review.

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1b045203-3496-4120-925d-9b5c168bcc26" name="idten@LAPTOP-6IUK3MM9 2026-12-02 00:41:17" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T00:41:17.4084481-05:00" queuing="2026-12-02T00:41:17.4084484-05:00" start="2026-12-02T00:41:16.4972370-05:00" finish="2026-12-02T00:41:17.4120448-05:00" />
+  <TestSettings name="default" id="d49bb6e7-a498-4b75-bbf8-35a400d527ab">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-02_00_41_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="092dceec-7962-4703-b518-3a74a2b47702" testId="991ef5ce-effe-4e9a-4174-5460f9976f4e" testName="PolicyCopilot.IntegrationTests.ConflictEscalationGeneralizationAcceptanceTests.ConflictQuestionWithOneSupportingPolicyAbstainsAndKeepsDecisionPending" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.3048672" startTime="2026-12-02T00:41:17.3113191-05:00" endTime="2026-12-02T00:41:17.3113308-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="092dceec-7962-4703-b518-3a74a2b47702" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.IntegrationTests.ConflictEscalationGeneralizationAcceptanceTests.ConflictQuestionWithOneSupportingPolicyAbstainsAndKeepsDecisionPending" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="991ef5ce-effe-4e9a-4174-5460f9976f4e">
+      <Execution id="092dceec-7962-4703-b518-3a74a2b47702" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.ConflictEscalationGeneralizationAcceptanceTests" name="ConflictQuestionWithOneSupportingPolicyAbstainsAndKeepsDecisionPending" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="991ef5ce-effe-4e9a-4174-5460f9976f4e" executionId="092dceec-7962-4703-b518-3a74a2b47702" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.15]   Discovered:  PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.50]   Finished:    PolicyCopilot.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

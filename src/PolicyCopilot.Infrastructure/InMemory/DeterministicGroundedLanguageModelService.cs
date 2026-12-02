@@ -21,7 +21,7 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
             hit.Chunk.DocumentTitle, Excerpt(hit))).ToArray();
         var conflictEvidence = results.Select(hit => new PolicyEvidence(hit.Chunk.PolicyDocumentId.ToString(),
             hit.Chunk.DocumentTitle, Excerpt(hit))).ToArray();
-        var conflict = PolicyEvidence.FindConflict(passages);
+        var conflict = PolicyEvidence.FindUnresolvedConflict(passages);
         IReadOnlyList<PolicyEvidence> conflictPassages = passages;
         IReadOnlyList<PolicySearchResult> conflictHits = relevant;
         if (conflict is null)
@@ -38,13 +38,14 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
                 "These policies conflict. Precedence is not established. This conflict must be escalated for human review; " +
                 "the recommendation remains pending. No approval or denial is issued.";
             return Task.FromResult(Response(explanation, true, "Medium", [],
-                [results[pair.First].Chunk.Id, results[pair.Second].Chunk.Id], inputTokens));
+                [conflictHits[pair.First].Chunk.Id, conflictHits[pair.Second].Chunk.Id], inputTokens));
         }
 
         var precedence = PolicyEvidence.FindPrecedence(passages);
         if (precedence is { } linked)
             usable = [relevant[linked.First], relevant[linked.Second]];
-        else if (passages.Any(passage => PolicyEvidence.ReportsDisagreement(passage.Text)))
+        else if (PolicyEvidence.ReportsDisagreement(question) ||
+            passages.Any(passage => PolicyEvidence.ReportsDisagreement(passage.Text)))
             return Task.FromResult(Response(Refusal, false, "Low",
                 ["The retrieved evidence does not substantiate both sides of the reported disagreement."], [], inputTokens));
 
