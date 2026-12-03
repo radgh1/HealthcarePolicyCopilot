@@ -85,6 +85,28 @@ public sealed class SemanticKernelProviderIsolationTests
         Assert.DoesNotContain("synthetic-test-user", error.RootElement.ToString(), StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task NormalQuestionEndpointNeverReturnsAnUnvalidatedStructuredProposal()
+    {
+        using var factory = new SemanticKernelApiFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.PostAsJsonAsync("/api/questions", new
+        {
+            question = "What does this synthetic policy say?",
+            userId = "synthetic-test-user",
+            correlationId = "semantic-kernel-proposal-boundary",
+            jurisdiction = "US",
+            planType = "Commercial"
+        });
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.DoesNotContain("proposedAnswer", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("claims", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("The supplied policies require documentation", body, StringComparison.Ordinal);
+    }
+
     private sealed class SemanticKernelApiFactory : WebApplicationFactory<Program>
     {
         protected override void ConfigureWebHost(IWebHostBuilder builder)

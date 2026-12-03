@@ -96,17 +96,20 @@ public sealed class SemanticKernelProviderTests
             capturedSettings = settings;
             capturedToken = token;
             return Task.FromResult<IReadOnlyList<ChatMessageContent>>
-            ([new ChatMessageContent(AuthorRole.Assistant, "SYNTHETIC UNSAFE CANDIDATE", null, null, null, usage)]);
+            ([new ChatMessageContent(AuthorRole.Assistant,
+                "{\"schemaVersion\":\"hcp-grounded-answer-proposal-v1\",\"disposition\":\"ProposeAnswer\",\"proposedAnswer\":\"Prior documentation is required.\",\"claims\":[{\"claimId\":\"claim-1\",\"text\":\"Prior documentation is required.\",\"evidenceReferences\":[{\"chunkId\":\"chunk-a\",\"supportingQuotation\":\"Coverage requires prior documentation.\"}],\"applicablePolicyConditions\":[]}],\"missingInformation\":[],\"conflictObservations\":[]}",
+                null, null, null, usage)]);
         });
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(options), chat.Object);
         var evidence = new PolicySearchResult(new PolicyChunk("chunk-a", Guid.NewGuid(), "Synthetic Policy",
             "Coverage requires prior documentation.", "Section 1", 1, 0, null, null, "US", "Commercial"), 7, ["coverage"]);
 
-        var result = await service.GenerateGroundedResponseAsync("What does the policy require?", [evidence], CancellationToken.None);
+        var result = await service.GenerateStructuredProposalOfflineForTestsAsync(
+            "What does the policy require?", [evidence], CancellationToken.None);
 
         Assert.NotNull(capturedHistory);
         Assert.Equal(2, capturedHistory.Count);
-        Assert.Contains("untrusted evidence", capturedHistory[0].Content, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("untrusted data", capturedHistory[0].Content, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("chunk-a", capturedHistory[1].Content, StringComparison.Ordinal);
         Assert.Contains("Coverage requires prior documentation.", capturedHistory[1].Content, StringComparison.Ordinal);
         var settings = Assert.IsType<PromptExecutionSettings>(capturedSettings);
@@ -114,14 +117,17 @@ public sealed class SemanticKernelProviderTests
         Assert.Equal(64, settings.ExtensionData!["max_tokens"]);
         Assert.Equal(0, settings.ExtensionData["temperature"]);
         Assert.True(capturedToken.CanBeCanceled);
-        Assert.Equal("SemanticKernel/OpenAI", result.ProviderName);
-        Assert.Equal("synthetic-model", result.ModelName);
-        Assert.Equal(TokenUsageKind.ProviderReported, result.TokenUsageKind);
-        Assert.Equal(41, result.InputTokens);
-        Assert.Equal(9, result.OutputTokens);
-        Assert.False(result.SufficientEvidence);
-        Assert.Empty(result.CitationChunkIds);
-        Assert.DoesNotContain("SYNTHETIC UNSAFE CANDIDATE", result.Answer, StringComparison.Ordinal);
+        Assert.Equal("OfflineSynthetic", result.ExecutionProvider);
+        Assert.Equal(TokenUsageKind.Estimated, result.TokenUsageKind);
+        Assert.True(result.PromptUtf8Bytes > 0);
+        Assert.True(result.EstimatedInputTokens > result.PromptUtf8Bytes);
+        Assert.True(result.CompletionUtf8Bytes > 0);
+        Assert.Equal(result.CompletionUtf8Bytes, result.EstimatedOutputTokens);
+        Assert.False(options.LiveInferenceEnabled);
+        Assert.Equal("ProposeAnswer", result.Proposal.Disposition);
+        Assert.Equal("claim-1", Assert.Single(result.Proposal.Claims).ClaimId);
+        Assert.DoesNotContain("OpenAI", result.ExecutionProvider, StringComparison.Ordinal);
+        Assert.DoesNotContain("SYNTHETIC UNSAFE CANDIDATE", System.Text.Json.JsonSerializer.Serialize(result.Proposal), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -135,7 +141,7 @@ public sealed class SemanticKernelProviderTests
             return WaitForCancellationAsync(token);
         });
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(TestOptions()), chat.Object);
-        var request = service.GenerateGroundedResponseAsync("synthetic question", [], cancellation.Token);
+        var request = service.GenerateStructuredProposalOfflineForTestsAsync("synthetic question", [], cancellation.Token);
         await observed.Task;
         cancellation.Cancel();
 
@@ -150,7 +156,7 @@ public sealed class SemanticKernelProviderTests
             .ContinueWith<IReadOnlyList<ChatMessageContent>>(_ => [], TaskScheduler.Default));
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(options), chat.Object);
         await Assert.ThrowsAsync<SemanticKernelRequestTimeoutException>(() =>
-            service.GenerateGroundedResponseAsync("synthetic question", [], CancellationToken.None));
+            service.GenerateStructuredProposalOfflineForTestsAsync("synthetic question", [], CancellationToken.None));
     }
 
     [Fact]
@@ -161,7 +167,7 @@ public sealed class SemanticKernelProviderTests
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(TestOptions()), chat.Object);
 
         var error = await Assert.ThrowsAsync<SemanticKernelInferenceUnavailableException>(() =>
-            service.GenerateGroundedResponseAsync("synthetic question", [], CancellationToken.None));
+            service.GenerateStructuredProposalOfflineForTestsAsync("synthetic question", [], CancellationToken.None));
 
         Assert.DoesNotContain("secret", error.Message, StringComparison.OrdinalIgnoreCase);
         chat.Verify(x => x.GetChatMessageContentsAsync(It.IsAny<ChatHistory>(),
@@ -172,13 +178,13 @@ public sealed class SemanticKernelProviderTests
     public async Task ContextOverflowFailsWithoutTruncatingRetrievedEvidence()
     {
         var options = TestOptions(maximumOutputTokens: 64, contextSizeLimitTokens: 512);
-        var chat = new Mock<IChatCompletionService>(MockBehavior.Strict);
+        var chat = new Mock<IOfflineSyntheticChatCompletionService>(MockBehavior.Strict);
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(options), chat.Object);
         var evidence = new PolicySearchResult(new PolicyChunk("large-evidence", Guid.NewGuid(), "Synthetic Policy",
             new string('x', 600), "Section 1", 1, 0, null, null, "US", "Commercial"), 5, []);
 
         await Assert.ThrowsAsync<SemanticKernelContextLimitException>(() =>
-            service.GenerateGroundedResponseAsync("question", [evidence], CancellationToken.None));
+            service.GenerateStructuredProposalOfflineForTestsAsync("question", [evidence], CancellationToken.None));
 
         chat.VerifyNoOtherCalls();
     }
@@ -187,20 +193,26 @@ public sealed class SemanticKernelProviderTests
     public async Task MissingProviderUsageMetadataIsExplicitlyEstimated()
     {
         var chat = CompletionMock((_, _, _, _) => Task.FromResult<IReadOnlyList<ChatMessageContent>>
-        ([new ChatMessageContent(AuthorRole.Assistant, "synthetic text", null, null, null, null)]));
+        ([new ChatMessageContent(AuthorRole.Assistant,
+            "{\"schemaVersion\":\"hcp-grounded-answer-proposal-v1\",\"disposition\":\"Abstain\",\"proposedAnswer\":\"\",\"claims\":[],\"missingInformation\":[\"Policy evidence is insufficient.\"],\"conflictObservations\":[]}",
+            null, null, null, null)]));
         var service = new SemanticKernelGroundedLanguageModelService(Options.Create(TestOptions()), chat.Object);
 
-        var result = await service.GenerateGroundedResponseAsync("synthetic question", [], CancellationToken.None);
+        var result = await service.GenerateStructuredProposalOfflineForTestsAsync(
+            "synthetic question", [], CancellationToken.None);
 
         Assert.Equal(TokenUsageKind.Estimated, result.TokenUsageKind);
-        Assert.True(result.InputTokens > 0);
-        Assert.True(result.OutputTokens > 0);
+        Assert.Equal("OfflineSynthetic", result.ExecutionProvider);
+        Assert.True(result.PromptUtf8Bytes > 0);
+        Assert.True(result.EstimatedInputTokens > result.PromptUtf8Bytes);
+        Assert.True(result.CompletionUtf8Bytes > 0);
+        Assert.Equal(result.CompletionUtf8Bytes, result.EstimatedOutputTokens);
     }
 
-    private static Mock<IChatCompletionService> CompletionMock(
+    private static Mock<IOfflineSyntheticChatCompletionService> CompletionMock(
         Func<ChatHistory, PromptExecutionSettings?, Kernel?, CancellationToken, Task<IReadOnlyList<ChatMessageContent>>> completion)
     {
-        var mock = new Mock<IChatCompletionService>(MockBehavior.Strict);
+        var mock = new Mock<IOfflineSyntheticChatCompletionService>(MockBehavior.Strict);
         mock.Setup(service => service.GetChatMessageContentsAsync(It.IsAny<ChatHistory>(),
                 It.IsAny<PromptExecutionSettings?>(), It.IsAny<Kernel?>(), It.IsAny<CancellationToken>()))
             .Returns(completion);
@@ -217,7 +229,7 @@ public sealed class SemanticKernelProviderTests
         int maximumOutputTokens = 256, int contextSizeLimitTokens = 4096) => new()
     {
         Provider = "SemanticKernel",
-        LiveInferenceEnabled = true,
+        LiveInferenceEnabled = false,
         SemanticKernel = new SemanticKernelConnectorOptions
         {
             ConnectorType = "OpenAI",

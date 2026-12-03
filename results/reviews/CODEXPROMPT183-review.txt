@@ -1,0 +1,87 @@
+CODEXPROMPT183 — execution review
+
+Disposition: READY_FOR_OWNER_REVIEW
+
+Scope and baseline
+------------------
+Repository: radgh1/HealthcarePolicyCopilot
+Branch: codex/conflict-controls-171
+Starting commit: cebfdd193ee829022a78f959cab5605d0c7d7b42
+Published main checked: 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+
+Implemented a provider-independent, versioned grounded-answer proposal contract and schema, a strict parser in Infrastructure, bounded structured prompt construction, and an explicitly offline synthetic chat-completion seam. Semantic Kernel remains Microsoft.SemanticKernel.Abstractions 1.22.0. No connector, credential loader, package, runtime, or model was added. Deterministic remains the default; evaluations remain isolated on the deterministic provider.
+
+The public ILanguageModelService path fails closed for the Semantic Kernel provider. The offline synthetic path is internal to Infrastructure/test access, requires LiveInferenceEnabled=false, invokes an IChatCompletionService test double, and is not registered as an application question flow. The normal question API does not return the proposal. This intentionally leaves structured proposal semantic/policy validation for C184.
+
+Code and contract changes
+-------------------------
+- Added Application contract GroundedAnswerProposal, independent of Semantic Kernel types.
+- Added docs/schemas/grounded-answer-proposal-v1.schema.json and docs/design/STRUCTURED_GROUNDED_ANSWER_PROPOSAL_V1.md.
+- Added the internal offline chat-completion test seam and strict structured response parser; refactored SemanticKernelGroundedLanguageModelService to build bounded requests and fail closed through its public path.
+- Added synthetic valid and fabricated-quotation fixtures, parser/request tests, provider failure/cancellation/timeout coverage, API non-disclosure coverage, and fixture copy metadata.
+- Added results/chatgpt/ to .gitignore, as required for local terminal output.
+- No files under evals/ or samples/ changed. No existing independent acceptance test, scoring rule, threshold, evaluation input, or policy fixture changed.
+
+The parser rejects malformed or multiple JSON roots, duplicate/case-ambiguous and unknown properties, unsupported versions, invalid/missing fields and dispositions, duplicate claim IDs, unreferenced claims, unknown/out-of-request evidence IDs, fabricated quotes, oversized output/collections, inconsistent abstentions, multiple completions, and tool/unexpected completion content. It does not repair responses or concatenate completions. Quote matching establishes only structural correspondence; it does not prove semantic claim entailment.
+
+Verification
+------------
+Release build:
+  dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal
+  Result: succeeded; 0 warnings, 0 errors.
+
+Complete solution suite:
+  dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore --logger trx --results-directory results/reviews/CODEXPROMPT183-evidence/final-trx --verbosity minimal
+  Result: 170 passed, 0 failed, 0 skipped. Per project: Unit 100, Architecture 1, Web 24, Integration 45.
+
+The preserved 147-identity inventory digest is 824fb935c6193802b98d87836a62cf70d7818b853403d7bb488cb6a4fb381896. All 147 prior identities remain present. The expanded 170-identity digest is aece8f15432180f79a34f655ef6df2b353cf80462d99cda6347468096c4762d2 (23 additional identities). Original 96-, expanded 104-, 119-, 134-, and 147-identity evidence was not overwritten.
+
+Intermediate focused runs exposed test seam/fixture setup errors; those were corrected without relaxing assertions. The final authoritative build and full suite passed. Detailed command logs are ignored local artifacts; final TRX files are retained with hashes.
+
+Offline Semantic Kernel verification used only deterministic synthetic IChatCompletionService responses. There were zero live/network inference calls. Tests exercise actual bounded request construction and the production parser; cancellation, timeout, provider failure, unexpected/tool content, no-fallback and API isolation are covered. Synthetic provider identity is OfflineSynthetic, never OpenAI/Azure inference. No semantic claim validation is claimed.
+
+Actual deterministic evaluation
+-------------------------------
+Both unchanged product evaluation pipelines executed after configuring the application provider as SemanticKernel. Responses explicitly report configuredProvider=SemanticKernel and executionProvider=Deterministic. Response files and evaluation TRX evidence are retained under results/reviews/CODEXPROMPT183-evidence/.
+
+V1: 6/6 scored cases passed; evidence accuracy 2/2; citation correctness 2/2; retrieval hit 2/2; Recall@5 2/2; no-answer accuracy 4/4.
+V2: 10/10 passed; multi-document completeness 4/4; citation precision 10/10; citation coverage 10/10; explicit precedence 3/3; conflict recognition 2/2; unresolved escalation 2/2; mandatory human review 3/3; unsupported conclusion rejection 5/5; no-answer accuracy 4/4; Recall@5 11/11; Q10 correction 1/1. Relevant-passage precision was 10/23 (43.48%).
+
+Actual response SHA-256:
+- V1: 4e936947c417606dcbb4d01e0dd83bb774c6a5cecc39dbf3be40b0a37bf39626
+- V2: 0b98633b4b3575194ea05ed3d4dc33d82e5e865e3bf4ec4865a8c739952d239b
+
+All four C182 evaluation source hashes and all 25 evaluation/sample fixture hashes match their retained C182 evidence. The V1/V2 evaluation inputs, expected results, labels, acceptance criteria, and fixture content were unchanged. The two actual responses are deterministic product evaluations; they are not LLM evaluations.
+
+Safety and limits
+-----------------
+Live inference remained disabled. No patient data, credentials, paid APIs, cloud resources, model downloads, tools, plugins, external actions, deployment, application restart, or automatic final care/coverage/authorization decision was used or enabled. Retrieved document content remains untrusted user data in prompt construction. The normal question endpoint fails closed and does not expose experimental generated prose. C184 must implement semantic entailment, policy applicability and conflict validation before any proposal could be considered for the application response boundary. This synthetic/offline work is not production, clinical, or HIPAA validation.
+
+Package and workspace hygiene
+-----------------------------
+No NuGet restore or package change occurred; the existing package cache was reused and no new package storage was added. The first cleanup invocation supplied unsupported `--no-restore` to `dotnet clean`; it failed with MSB1001 without modifying outputs. The corrected `dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal` succeeded. No compiled DLL remains; restore/build metadata in obj/ was retained for the existing workspace.
+
+Starting storage: primary 1,272,051,303 bytes; aggregate 1,591,765,827 bytes (OrbWeaver plus OrbWeaver-legacy-backup; shared Git database counted once). The measured post-execution artifact snapshot before this review file and Git commit/push was primary 1,273,304,405 bytes (+1,253,102), aggregate 1,593,018,929 bytes (+1,253,102), leaving 1,726,695,595 bytes primary headroom. This measurement used regular-file enumeration and skipped reparse points. The final snapshot occurs before branch synchronization; Git object growth from committing these review artifacts is not included in that snapshot.
+
+The retained .tmp inventory has 116 top-level entries totaling 1,239,569 bytes. It includes the pre-existing .tmp/VBCSCompiler diagnostic store (788,440 bytes), .tmp/c180-06f1cec6 (308,278), .tmp/c171z (18,195), .NET SDK workload logs (124,656 combined), and zero-byte scratch entries. Nothing was deleted because activity/provenance is uncertain or the data is diagnostic. Fifteen ignored results/chatgpt terminal logs total 85,445 bytes and are itemized. The exact paths, sizes, and reasons are recorded in results/reviews/CODEXPROMPT183-evidence/retained-workspace-artifacts.json. No previously denied C175 deletions were retried.
+
+Evidence package
+----------------
+- docs/prompts/CODEXPROMPT183.md (SHA-256 62a76dd90bf2667543fedd8c7b9173b6229b64645ae85b8b1d5c3f7202fc7069)
+- docs/schemas/grounded-answer-proposal-v1.schema.json
+- docs/design/STRUCTURED_GROUNDED_ANSWER_PROPOSAL_V1.md
+- results/reviews/CODEXPROMPT183-evidence/evidence-manifest.json
+- results/reviews/CODEXPROMPT183-evidence/expanded-test-inventory.json
+- results/reviews/CODEXPROMPT183-evidence/retained-workspace-artifacts.json
+- results/reviews/CODEXPROMPT183-evidence/final-trx/, evaluation-trx/, evaluations/, synthetic-responses/
+
+The evidence manifest contains SHA-256 values for the build/test logs, every final TRX, both actual evaluation responses, evaluation source/fixture hashes, and synthetic accepted/rejected responses.
+
+Workflow and synchronization audit
+----------------------------------
+The exact changed paths contain no .github/workflows files; neither origin/main nor the current topic branch has workflow files. Evaluation inputs and independent acceptance tests are unchanged. Push does not trigger a repository workflow based on the audited tree. The active topic branch was synchronized with origin at the approved starting commit before work. A normal fast-forward push of the reviewed topic commit is authorized; main and the five published milestone tags are not to be changed.
+
+Stop point
+----------
+Stop for owner review before C184 semantic/policy validation, proposal integration into the normal question flow, or any live inference authorization. No PR, Actions run, tag, main publication, deployment, or application restart was performed.
+

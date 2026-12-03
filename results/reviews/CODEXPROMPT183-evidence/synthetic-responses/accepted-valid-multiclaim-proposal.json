@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "hcp-grounded-answer-proposal-v1",
+  "disposition": "ProposeAnswer",
+  "proposedAnswer": "The supplied policies require documentation and current enrollment.",
+  "claims": [
+    {
+      "claimId": "claim-doc",
+      "text": "Documentation is required.",
+      "evidenceReferences": [
+        {
+          "chunkId": "active-doc",
+          "supportingQuotation": "Coverage requires prior documentation."
+        }
+      ],
+      "applicablePolicyConditions": ["Outpatient services"]
+    },
+    {
+      "claimId": "claim-enrollment",
+      "text": "Current enrollment is required.",
+      "evidenceReferences": [
+        {
+          "chunkId": "active-enrollment",
+          "supportingQuotation": "The member must be currently enrolled."
+        }
+      ],
+      "applicablePolicyConditions": []
+    }
+  ],
+  "missingInformation": [],
+  "conflictObservations": [
+    {
+      "observationId": "relation-1",
+      "classification": "Compatible",
+      "evidenceChunkIds": ["active-doc", "active-enrollment"],
+      "summary": "The excerpts address distinct conditions."
+    }
+  ]
+}

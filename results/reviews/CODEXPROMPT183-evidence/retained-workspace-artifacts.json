@@ -1,0 +1,910 @@
+{
+  "schema": "healthcarepolicycopilot.retained-workspace-artifacts.v1",
+  "assignment": "CODEXPROMPT183",
+  "items": [
+    {
+      "path": ".tmp/0pttd34m.tx4",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:33:58",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/0xpfeqw1.tyg",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:39:37",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/2jfsp4l5.52i",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:35:08",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/2x45kgjk.3a4",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:33:49",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/3g4fuc1e.hip",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T13:28:45",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/3i1ji13k.t3c",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:33:34",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/4rcnvgxw.3xm",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:25:35",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/4rqw41un.4k5",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:32:46",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/4spqpugc.gx1",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T13:28:50",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/4tfsj3q1.cio",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:41:31",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/524hbrft.uub",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:34:08",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/5izjctca.msv",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:39:28",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/aecxpbt5.czr",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:42:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/b5dfn2fw.23c",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:39:12",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/boh4jefb.uhe",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:34:08",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/by5f2ank.rh0",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:46:39",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/c171z",
+      "type": "directory",
+      "bytes": 18195,
+      "lastWriteTime": "2026-12-01T01:14:31",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/c180-06f1cec6",
+      "type": "directory",
+      "bytes": 308278,
+      "lastWriteTime": "2026-12-02T16:21:18",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/cjxqe3za.flp",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:46:29",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/cltm2aai.dwx",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:39:50",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/cn4o3d2v.kil",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:14",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/dtanbrp2.ckq",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:31:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/dztoemjz.s50",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:37:09",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/e0sc25cz.xdq",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:33:58",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/etcl24wn.2jb",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:37:27",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/fs0bqvne.f1o",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:41:07",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/fyx2gnxw.euh",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:02",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/hk1atkc2.x2r",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:45:18",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/hq02htic.d3c",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:44:20",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/hykuopkl.c0x",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:40:34",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/hypw0nt3.o5i",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:41:23",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/igqupdqf.ufr",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:39:12",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/iix2nkf1.rwo",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:45:26",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/jb1mxr2r.hjo",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:41:43",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/jhodyxzd.pgl",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:03",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/jocmx3cp.ewn",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T13:28:50",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/k0ukopx0.5tz",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:37:09",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/luvxza3p.a0w",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:42:19",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/lwzjlc5u.hgp",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:36:47",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/mc5plkil.n3d",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:32:46",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/n25aabab.xtu",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:38:12",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/NuGetScratch",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:25:35",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/oe1oiz2q.e3q",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:33:34",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/ohnp0jon.fzb",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:41:23",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/oj1uihvo.u4a",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:45:18",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/oj5avcmq.wpu",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:39:37",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/opgpkdmn.uhf",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:40:34",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/pmqdlm4b.rhy",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:44:14",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/qgurr2qo.gkx",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:38:27",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/qqi5p0m4.cfw",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:38:27",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/qvxqivqa.2dl",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:35:08",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/rajuoia1.d5t",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:41:31",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/rfwsfchy.sfg",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:32",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/rgx1b02m.5ni",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:40:51",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/rrup2hx5.jvo",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:42:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/s0ysme3o.jy4",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:41:43",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/sboa0bup.kcs",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:48",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/szo1ka3r.bt4",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:45:26",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/t32uzriy.b05",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:39:28",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/tcamkim0.zqp",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:44:14",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/tyk21yzu.vs4",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:38:12",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/tz2ystm3.b0a",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:46:29",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/u1kg0bp0.nia",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:42:19",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/uew2weir.t4o",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:46:39",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/uhecxwi3.qvg",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:39:50",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/v4xl1hhv.wj2",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:31:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/v5h0ypyx.prv",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:37:27",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/VBCSCompiler",
+      "type": "directory",
+      "bytes": 788440,
+      "lastWriteTime": "2026-12-02T13:26:03",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/vng5rpvi.bmt",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:14",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/vnmeml04.ztv",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:32",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/vvypi4bl.550",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:40:51",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/vxqqae0c.dnh",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T13:28:45",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/wdqziwgg.jzs",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:45:48",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/xv0qhakk.gi0",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:36:47",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/y4asf334.eep",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:25:39",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/zu2g5qpp.1ul",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T00:33:49",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/zv3l4iyn.4hp",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:41:07",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/zzjgofa2.j0s",
+      "type": "directory",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-02T13:44:20",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_10084_20261202_134639_247.log",
+      "type": "file",
+      "bytes": 1047,
+      "lastWriteTime": "2026-12-02T13:46:44",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_10276_20261203_004252_640.log",
+      "type": "file",
+      "bytes": 1217,
+      "lastWriteTime": "2026-12-03T00:42:57",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_12296_20261203_004518_526.log",
+      "type": "file",
+      "bytes": 972,
+      "lastWriteTime": "2026-12-03T00:45:20",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_13936_20261203_003912_709.log",
+      "type": "file",
+      "bytes": 972,
+      "lastWriteTime": "2026-12-03T00:39:13",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_19296_20261202_134629_977.log",
+      "type": "file",
+      "bytes": 959,
+      "lastWriteTime": "2026-12-02T13:46:33",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_20616_20261202_133358_901.log",
+      "type": "file",
+      "bytes": 1047,
+      "lastWriteTime": "2026-12-02T13:34:06",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_22332_20261202_132535_061_256152e07946b40e3b7efd514abc269b-x64_AdminInstall.log",
+      "type": "file",
+      "bytes": 82824,
+      "lastWriteTime": "2026-12-02T13:25:39",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_22332_20261202_132535_061.log",
+      "type": "file",
+      "bytes": 2281,
+      "lastWriteTime": "2026-12-02T13:26:13",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_25152_20261202_134532_345.log",
+      "type": "file",
+      "bytes": 1209,
+      "lastWriteTime": "2026-12-02T13:45:38",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_30848_20261203_004526_256.log",
+      "type": "file",
+      "bytes": 1113,
+      "lastWriteTime": "2026-12-03T00:45:29",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_33852_20261202_133152_992.log",
+      "type": "file",
+      "bytes": 1177,
+      "lastWriteTime": "2026-12-02T13:32:04",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_35720_20261202_134548_561.log",
+      "type": "file",
+      "bytes": 1035,
+      "lastWriteTime": "2026-12-02T13:45:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_38252_20261202_133937_145.log",
+      "type": "file",
+      "bytes": 1172,
+      "lastWriteTime": "2026-12-02T13:39:43",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_39008_20261202_133647_172.log",
+      "type": "file",
+      "bytes": 1170,
+      "lastWriteTime": "2026-12-02T13:36:52",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_39020_20261202_133709_688.log",
+      "type": "file",
+      "bytes": 1172,
+      "lastWriteTime": "2026-12-02T13:37:15",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_40348_20261202_133508_232.log",
+      "type": "file",
+      "bytes": 1035,
+      "lastWriteTime": "2026-12-02T13:35:16",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_40704_20261203_004051_047.log",
+      "type": "file",
+      "bytes": 1105,
+      "lastWriteTime": "2026-12-03T00:40:54",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_40988_20261202_134503_057.log",
+      "type": "file",
+      "bytes": 1230,
+      "lastWriteTime": "2026-12-02T13:45:08",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_41528_20261203_132850_331.log",
+      "type": "file",
+      "bytes": 1065,
+      "lastWriteTime": "2026-12-03T13:28:55",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_41604_20261202_134514_354.log",
+      "type": "file",
+      "bytes": 1207,
+      "lastWriteTime": "2026-12-02T13:45:21",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_42068_20261203_004131_278.log",
+      "type": "file",
+      "bytes": 1245,
+      "lastWriteTime": "2026-12-03T00:41:34",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_42776_20261203_003349_151.log",
+      "type": "file",
+      "bytes": 984,
+      "lastWriteTime": "2026-12-03T00:33:53",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_42796_20261203_004143_453.log",
+      "type": "file",
+      "bytes": 1245,
+      "lastWriteTime": "2026-12-03T00:41:47",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_42904_20261203_003928_627.log",
+      "type": "file",
+      "bytes": 972,
+      "lastWriteTime": "2026-12-03T00:39:30",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_43052_20261202_133727_427.log",
+      "type": "file",
+      "bytes": 1035,
+      "lastWriteTime": "2026-12-02T13:37:32",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_4364_20261202_133950_877.log",
+      "type": "file",
+      "bytes": 1034,
+      "lastWriteTime": "2026-12-02T13:39:55",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_43972_20261202_134420_333.log",
+      "type": "file",
+      "bytes": 1228,
+      "lastWriteTime": "2026-12-02T13:44:26",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_43984_20261202_133246_348.log",
+      "type": "file",
+      "bytes": 1172,
+      "lastWriteTime": "2026-12-02T13:32:54",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_44628_20261203_003408_206.log",
+      "type": "file",
+      "bytes": 985,
+      "lastWriteTime": "2026-12-03T00:34:11",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_45184_20261202_133812_763.log",
+      "type": "file",
+      "bytes": 1172,
+      "lastWriteTime": "2026-12-02T13:38:19",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_45872_20261202_133334_396.log",
+      "type": "file",
+      "bytes": 959,
+      "lastWriteTime": "2026-12-02T13:33:49",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_46032_20261203_004414_528.log",
+      "type": "file",
+      "bytes": 1217,
+      "lastWriteTime": "2026-12-03T00:44:19",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_46528_20261203_132845_735.log",
+      "type": "file",
+      "bytes": 972,
+      "lastWriteTime": "2026-12-03T13:28:49",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_46584_20261202_134123_824.log",
+      "type": "file",
+      "bytes": 1035,
+      "lastWriteTime": "2026-12-02T13:41:30",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_46680_20261202_134107_905.log",
+      "type": "file",
+      "bytes": 1172,
+      "lastWriteTime": "2026-12-02T13:41:13",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_46984_20261202_133827_753.log",
+      "type": "file",
+      "bytes": 1035,
+      "lastWriteTime": "2026-12-02T13:38:35",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_5612_20261203_004219_836.log",
+      "type": "file",
+      "bytes": 1215,
+      "lastWriteTime": "2026-12-03T00:42:24",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    },
+    {
+      "path": ".tmp/Microsoft.NET.Workload_7224_20261203_004034_056.log",
+      "type": "file",
+      "bytes": 970,
+      "lastWriteTime": "2026-12-03T00:40:36",
+      "reason": "Retained: pre-existing or SDK/build diagnostic scratch with uncertain active-use/provenance; no deletion attempted."
+    }
+  ],
+  "terminalLogs": [
+    {
+      "path": "results/chatgpt/hcp183-dotnet-clean-supported.txt",
+      "bytes": 0,
+      "lastWriteTime": "2026-12-03T13:31:06",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-dotnet-clean.txt",
+      "bytes": 648,
+      "lastWriteTime": "2026-12-03T13:30:59",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-release-build-final.txt",
+      "bytes": 1742,
+      "lastWriteTime": "2026-12-03T13:25:43",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-release-build-workspace-temp.txt",
+      "bytes": 1742,
+      "lastWriteTime": "2026-12-03T13:28:49",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-semantic-isolation-eval-final.txt",
+      "bytes": 1400,
+      "lastWriteTime": "2026-12-03T13:24:00",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-semantic-isolation-eval-rerun.txt",
+      "bytes": 2142,
+      "lastWriteTime": "2026-12-03T13:23:38",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-semantic-isolation-eval.txt",
+      "bytes": 1075,
+      "lastWriteTime": "2026-12-03T13:23:13",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-solution-test-final.txt",
+      "bytes": 2201,
+      "lastWriteTime": "2026-12-03T13:25:56",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-solution-test-workspace-temp.txt",
+      "bytes": 2201,
+      "lastWriteTime": "2026-12-03T13:28:55",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test-final.txt",
+      "bytes": 63661,
+      "lastWriteTime": "2026-12-03T13:20:21",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test-final2.txt",
+      "bytes": 1210,
+      "lastWriteTime": "2026-12-03T13:21:18",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test-final3.txt",
+      "bytes": 1210,
+      "lastWriteTime": "2026-12-03T13:22:14",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test-proxy-fix.txt",
+      "bytes": 4114,
+      "lastWriteTime": "2026-12-03T13:20:44",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test-rerun.txt",
+      "bytes": 954,
+      "lastWriteTime": "2026-12-03T13:19:49",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    },
+    {
+      "path": "results/chatgpt/hcp183-targeted-test.txt",
+      "bytes": 1145,
+      "lastWriteTime": "2026-12-03T13:19:33",
+      "reason": "Ignored terminal diagnostic log retained for command provenance and review of intermediate corrections."
+    }
+  ]
+}

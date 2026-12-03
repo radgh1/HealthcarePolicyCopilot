@@ -25,6 +25,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Fixtures\StructuredProposal\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\PolicyCopilot.Application\PolicyCopilot.Application.csproj" />
     <ProjectReference Include="..\..\src\PolicyCopilot.Domain\PolicyCopilot.Domain.csproj" />
     <ProjectReference Include="..\..\src\PolicyCopilot.Infrastructure\PolicyCopilot.Infrastructure.csproj" />

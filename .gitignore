@@ -24,6 +24,7 @@ artifacts/
 # Logs and temp files
 *.log
 results/*.txt
+results/chatgpt/
 *.vsconfig
 *.dbmdl
 *.DS_Store

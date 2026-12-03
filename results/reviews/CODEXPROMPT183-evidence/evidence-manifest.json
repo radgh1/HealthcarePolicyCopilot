@@ -1,0 +1,349 @@
+{
+  "schema": "healthcarepolicycopilot.structured-grounded-proposal-evidence.v1",
+  "assignment": "CODEXPROMPT183",
+  "baselineCommit": "cebfdd193ee829022a78f959cab5605d0c7d7b42",
+  "scope": {
+    "contract": "provider-independent StructuredGroundedAnswerProposal v1",
+    "parser": "strict JSON parse and structural/reference/quotation validation",
+    "normalQuestionEndpoint": "fails closed; no unvalidated model prose returned",
+    "semanticEntailment": "not implemented; reserved for C184",
+    "liveInference": "disabled"
+  },
+  "verification": {
+    "releaseBuild": {
+      "command": "dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal",
+      "warnings": 0,
+      "errors": 0,
+      "terminalLog": "results/chatgpt/hcp183-release-build-workspace-temp.txt",
+      "terminalLogSha256": "6704c7b5cd81d63394ae42e26ef74952d7b4b7dfd7961b49c18f6dc6cd97eea3"
+    },
+    "solutionTests": {
+      "command": "dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore --logger trx --results-directory results/reviews/CODEXPROMPT183-evidence/final-trx --verbosity minimal",
+      "total": 170,
+      "passed": 170,
+      "failed": 0,
+      "skipped": 0,
+      "terminalLog": "results/chatgpt/hcp183-solution-test-workspace-temp.txt",
+      "terminalLogSha256": "e58ea41d6ec84cb6f5d996ab90578db1e8e1de9c1c1cd42587ab6e04fec5dcaf",
+      "trx": [
+        {
+          "trx": "results/reviews/CODEXPROMPT183-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_28_53_net8.0.trx",
+          "total": 100,
+          "passed": 100,
+          "failed": 0,
+          "skipped": 0,
+          "bytes": 156421,
+          "sha256": "41f53de8cb98639a94d80a7bd31a86a7fd8bb0f2de1b6508303c811dbe74caf2"
+        },
+        {
+          "trx": "results/reviews/CODEXPROMPT183-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_28_54_net8.0.trx",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "bytes": 4017,
+          "sha256": "0583985a4477123dd1ab6368f9569e7340bfe2a4f6d8668859013131be1dc8f0"
+        },
+        {
+          "trx": "results/reviews/CODEXPROMPT183-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_28_54_net8.0[1].trx",
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0,
+          "bytes": 37276,
+          "sha256": "1232774b7dbf89345588e045984f58ec9efa61929c3f6c67fb3a1a1c36daeafd"
+        },
+        {
+          "trx": "results/reviews/CODEXPROMPT183-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_28_54_net8.0[2].trx",
+          "total": 45,
+          "passed": 45,
+          "failed": 0,
+          "skipped": 0,
+          "bytes": 90338,
+          "sha256": "6de59ad02a42808f0f9ebdd92dc84de08ae7075d245cce838ab1984d07e71bca"
+        }
+      ]
+    },
+    "inventory": {
+      "priorIdentityCount": 147,
+      "priorIdentitySha256": "824fb935c6193802b98d87836a62cf70d7818b853403d7bb488cb6a4fb381896",
+      "allPriorIdentitiesPreserved": true,
+      "expandedIdentityCount": 170,
+      "expandedIdentitySha256": "aece8f15432180f79a34f655ef6df2b353cf80462d99cda6347468096c4762d2",
+      "addedIdentityCount": 23,
+      "inventoryFile": "results/reviews/CODEXPROMPT183-evidence/expanded-test-inventory.json",
+      "inventoryFileSha256": "46f4ecd7e85947a3cdca9b8ff90460a947cc1333b8f576a08e177a2835a5c8da"
+    }
+  },
+  "offlineSemanticKernel": {
+    "adapter": "SemanticKernel IChatCompletionService",
+    "testClient": "deterministic synthetic chat-completion double",
+    "actualNetworkInferenceCalls": 0,
+    "liveInferenceEnabled": false,
+    "connectorOrCredentialLoaderRegistered": false,
+    "normalApplicationQuestionEndpointUsesUnvalidatedProposal": false,
+    "actualProviderAttribution": "OfflineSynthetic",
+    "configuredApplicationProvider": "SemanticKernel"
+  },
+  "deterministicEvaluation": {
+    "providerAttribution": {
+      "configured": "SemanticKernel",
+      "execution": "Deterministic"
+    },
+    "v1": {
+      "response": "results/reviews/CODEXPROMPT183-evidence/evaluations/v1-response.json",
+      "sha256": "4e936947c417606dcbb4d01e0dd83bb774c6a5cecc39dbf3be40b0a37bf39626",
+      "scored": 6,
+      "passed": 6,
+      "metrics": {
+        "evidenceAccuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        }
+      }
+    },
+    "v2": {
+      "response": "results/reviews/CODEXPROMPT183-evidence/evaluations/v2-response.json",
+      "sha256": "0b98633b4b3575194ea05ed3c4dc33d82e5e865e3bf4ec4865a8c739952d239b",
+      "scored": 10,
+      "passed": 10,
+      "metrics": {
+        "evidenceAccuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        }
+      },
+      "acceptanceMetrics": {
+        "multiDocumentEvidenceCompleteness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "citationPrecision": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "citationCoverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "conflictRecognition": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "explicitPrecedenceHandling": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unresolvedConflictEscalation": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "mandatoryHumanReview": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unsupportedConclusionRejection": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1
+        },
+        "answerCoherence": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "completeSentenceBoundaries": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "relevantPassagePrecisionAt5": {
+          "numerator": 10,
+          "denominator": 23,
+          "value": 0.43478260869565216
+        },
+        "q10LeadingFragmentRegression": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1
+        }
+      }
+    },
+    "evaluationTrx": [
+      {
+        "path": "results/reviews/CODEXPROMPT183-evidence/evaluation-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_23_37_net8.0.trx",
+        "bytes": 11254,
+        "sha256": "322e69bfde8cf41908b2821e19f2ce85c8049f2ac3f8229bd6f8e164d29d13cf"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT183-evidence/evaluation-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_13_24_00_net8.0.trx",
+        "bytes": 9827,
+        "sha256": "05e3bb6cdd046d12878628b4818d5a8cbb4e89546da937035b353c00de184d4b"
+      }
+    ],
+    "unchangedEvaluationSourceHashes": {
+      "src/PolicyCopilot.Api/Program.cs": "66e12666f40b52c423efcc013d6efe7fd3b82f4d44fa9aa7494db9ba7050e7d2",
+      "src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs": "b81b03b1c3db8d42af9dad1d84caf21523c06409ccfb592caeff93ba22d8c351",
+      "src/PolicyCopilot.Infrastructure/DependencyInjection/ServiceCollectionExtensions.cs": "4a2ac6375dd1e0669a2c6fcb9c29286928f7b29ab711df75e30691692cc68f5b",
+      "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs": "91f6587df39b6f37f9ea648ce643d481ceb4e11125482d1bb80fa32989734279"
+    },
+    "unchangedFixtureHashes": {
+      "evals/dataset.jsonl": "584b385098d1a415a62cb47f9c961a6e617de7895218f42a371b7884bbfcb61a",
+      "evals/expected-results.json": "2e90ed0673250071187afd1456117140757713680c7bb1ab90f80ab8daa4d956",
+      "evals/relevance-labels.json": "a1e21d6d52b04793ee7dfb01fcbdf5f25b684218d7b7ef120f04bc7888864d44",
+      "samples/mri-medical-necessity-policy.txt": "36d7592fa38125c4170b6fc814006000cf2544f1aaaf7b819231b3c6cf850d72",
+      "samples/physical-therapy-coverage-policy.txt": "62c4b07adcc68b821d9531f96e45144b37c8f3e4f46a6c8ea562ba4f6b0581d9",
+      "samples/specialty-medication-policy.txt": "74033f69a43868faa23c3e7e09ebbfd0eddf359dad774d47f385793d8770cb78",
+      "evals/v2/acceptance-contract.json": "2affd9be9980b72d29f8160bce9514d4088154f0b4692f9d60c50ab48174136e",
+      "evals/v2/dataset.jsonl": "9adf953af425026d468943c8d50e78f5735a629b210739010923a4c19d887ee3",
+      "evals/v2/expected-results.json": "c177677b4b4e09d780084b972da05b36450f150e8b7201d574a551931dc31d71",
+      "evals/v2/labels.json": "41df9e505bf679c1ca52c3e24a4502d1fc6a9226ef25b0aa3cce19d5a23b00ec",
+      "evals/v2/manifest.json": "96ea7fe8f858c5c81337810edb33233c77eb06128a9f15269f61acd5c722d82e",
+      "evals/v2/policies/day-surgery-policy-a.txt": "f0a0481df1fb00883891ab3ff768d4e4fe22cf11283604f8c22927989e0c6639",
+      "evals/v2/policies/day-surgery-policy-b.txt": "210bd9e0eb7d828fcee8c52da1cc6730a565411abfa1ca845a789f81cd6134ed",
+      "evals/v2/policies/emergency-admission-base-policy.txt": "006fdbdcfd7aafdce8ff343e71df4ea5cf89905d0cfd1d96b1d79cad0e53a65d",
+      "evals/v2/policies/emergency-admission-notice-rider.txt": "2403851717156992e79cbc8e7654e2ff50f5ab206847bbd93311f4c596d23aa2",
+      "evals/v2/policies/home-infusion-policy-a.txt": "c09851388213be8bafc383d39fab1aeced1efc4c472624774b7f59f70546687c",
+      "evals/v2/policies/home-infusion-policy-b.txt": "336e2dc4536cf83db71af0883f3816dd757488b93dd3025aa60479c60c40ce5c",
+      "evals/v2/policies/inpatient-rehabilitation-criteria-policy.txt": "c91822a7a5055eb2737ec0ae5f226261504a2b30db3acafcedba7d89b7f2a628",
+      "evals/v2/policies/inpatient-rehabilitation-exceptions-policy.txt": "815fb4cfd7b5084805944778585b784f0756c0f40bc8a7b02b443b1a7e67ff31",
+      "evals/v2/policies/mri-medical-necessity-policy.txt": "0dc7d91a90cf8bf7443202372e8e9885688b43e184ff15d1f419d23200eecdb7",
+      "evals/v2/policies/oncology-precertification-2022.txt": "3afdec6422971de194eca77adab972c7d849abef86b79958f652105595cd9dd6",
+      "evals/v2/policies/physical-therapy-coverage-policy.txt": "1b77b5f5d3ddd4b7d0f7bce363387424015a439c2a053141ce80521556cf313f",
+      "evals/v2/policies/retired-imaging-waiver-2022.txt": "0eb842a4dfc0730018dcf4e49964e224c50b8fef6f3ee80df5e2e7cd110057ab",
+      "evals/v2/policies/specialty-medication-policy.txt": "72ce43e527c64cd1078d050599eae20970ea68b520f20f403858e95746234a91",
+      "evals/v2/README.md": "cb80bb3303921b756953a9bdd72e98434024c2ec4ff04e97500646ead1fe3948"
+    },
+    "fixturesModified": false
+  },
+  "syntheticResponses": {
+    "accepted": {
+      "path": "results/reviews/CODEXPROMPT183-evidence/synthetic-responses/accepted-valid-multiclaim-proposal.json",
+      "sha256": "a5c07f8968703df29e37cee2c7b0e9cd17dc18bac15354420d69514b03250baf"
+    },
+    "rejected": {
+      "path": "results/reviews/CODEXPROMPT183-evidence/synthetic-responses/rejected-fabricated-quotation.json",
+      "sha256": "566e4e7b760efaf44059c4fdc0dac9e489c0fc80246834ce37318b3106c4a428"
+    }
+  },
+  "packageChanges": {
+    "newPackages": 0,
+    "SemanticKernelPackage": "Microsoft.SemanticKernel.Abstractions 1.22.0 retained",
+    "connectorUpgrade": false,
+    "runtimeUpgrade": false,
+    "restoreRequired": false,
+    "NuGetCacheChange": 0
+  },
+  "safety": {
+    "untrustedEvidenceContent": true,
+    "toolCalling": false,
+    "semanticClaimEntailment": false,
+    "citationAndQuoteStructureChecked": true,
+    "normalEndpointReleasesProposal": false,
+    "automaticFinalDecision": false,
+    "patientDataUsed": false
+  },
+  "documentationHashes": {
+    "prompt": "docs/prompts/CODEXPROMPT183.md",
+    "promptSha256": "62a76dd90bf2667543fedd8c7b9173b6229b64645ae85b8b1d5c3f7202fc7069",
+    "schema": "docs/schemas/grounded-answer-proposal-v1.schema.json",
+    "schemaSha256": "81d4b4402eff91bb8d01f70febbb6efc0a1428569c195483827594d1ed316fc5",
+    "design": "docs/design/STRUCTURED_GROUNDED_ANSWER_PROPOSAL_V1.md",
+    "designSha256": "c4dc6c831351e6785f505d93a04ada4b9fd8d43b2da36ace75783c1c8f600883"
+  },
+  "retainedTemporaryArtifacts": {
+    "inventory": "results/reviews/CODEXPROMPT183-evidence/retained-workspace-artifacts.json",
+    "sha256": "953f40c21efa935f119f48a20d54b4d33eea269190f541cee8331622c92ea1f0",
+    "topLevelTmpEntries": 116,
+    "tmpAggregateBytes": 1239569,
+    "terminalLogCount": 15,
+    "terminalLogBytes": 85445,
+    "disposal": "No ambiguous or active diagnostic scratch deleted; full exact list and sizes are in the inventory."
+  },
+  "workspaceStorage": {
+    "snapshot": "post-execution artifact snapshot before review-file/commit creation",
+    "measurement": "enumerated regular files; skipped reparse points; shared primary Git database included once",
+    "primaryBaselineBytes": 1272051303,
+    "primarySnapshotBytes": 1273304405,
+    "primaryDeltaBytes": 1253102,
+    "primaryHeadroomBytes": 1726695595,
+    "aggregateBaselineBytes": 1591765827,
+    "aggregateSnapshotBytes": 1593018929,
+    "aggregateDeltaBytes": 1253102,
+    "roots": [
+      {
+        "path": "OrbWeaver",
+        "bytes": 1273304405
+      },
+      {
+        "path": "OrbWeaver-legacy-backup",
+        "bytes": 319714524
+      }
+    ]
+  },
+  "buildOutputCleanup": {
+    "command": "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+    "exitCode": 0,
+    "compiledDllsRemaining": 0,
+    "objMetadataPreserved": true
+  }
+}
