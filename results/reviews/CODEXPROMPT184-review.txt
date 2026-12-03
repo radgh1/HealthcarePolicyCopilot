@@ -1,0 +1,67 @@
+CODEXPROMPT184 REVIEW
+Date: 2026-12-03 (America/New_York)
+Repository: radgh1/HealthcarePolicyCopilot
+Branch: codex/conflict-controls-171
+Approved starting commit: c31f422225816bc6e26fb943e0f618bf1b6df4e8
+Disposition: HCP_INDEPENDENT_PROPOSAL_VALIDATION_READY_FOR_OWNER_REVIEW
+
+SCOPE AND ARCHITECTURE
+
+Added a provider-independent application contract and validator for C183 structured grounded-answer proposals. The validator is deliberately isolated from the normal question endpoint; Semantic Kernel remains fail-closed and no generated proposal is exposed to users.
+
+Validation accepts only a complete extractive substantive chunk with an authentic complete quotation, active date/jurisdiction/plan metadata, and a bounded question-scope match. Known inapplicable evidence is rejected even when another metadata field is unknown. Unknown applicability remains insufficient. The existing policy relationship resolver and conflict detector are run against all supplied applicable evidence. Conditional rider selection for member-outcome questions requires an explicit matching enrollment fact. Unresolved conflicts include the two evidence chunks and citations and remain pending review. Accepted answer content is composed from validated claim text and application-controlled review wording; proposal prose and advisory fields are not copied.
+
+The offline path used the existing Semantic Kernel prompt builder and production parser with a deterministic synthetic chat-completion double. No connector, credential, live inference or external action was used. Representative evidence records one supported extractive proposal, one C183-parser-valid proposal rejected as unsupported, and one conditional proposal left insufficient because enrollment is unknown. Counts: supported 1, rejected unsupported 1, uncertain 1; every result remains pending human review.
+
+The bounded support mechanism does not implement general semantic entailment. It does not establish answer completeness beyond retrieved chunks or generalize the existing deterministic conflict and precedence patterns. Its lexical question-scope check is a topic guard, not evidence of entailment. Multi-chunk policy evidence fails closed when completeness cannot be established. Prompt-injection screening recognizes only a small fixed set of instruction-like markers; retrieved text is never executed. No final care, coverage, or authorization decision is produced.
+
+CHANGES
+
+- Added `IGroundedAnswerProposalValidator`, typed applicability/claim/conflict/precedence results, and `GroundedAnswerProposalValidator` in the Application layer.
+- Added 38 independent synthetic regression cases in `GroundedAnswerProposalValidationTests`; the tests cover extractive support, parser-valid semantic rejection, material wording changes, exceptions/exclusions, applicability, conditional enrollment, conflict and precedence, abstention, prompt injection, untrusted auxiliary content, unrelated policy scope, and citations.
+- Added `docs/design/INDEPENDENT_GROUNDED_PROPOSAL_VALIDATION_V1.md` and preserved the exact owner prompt at `docs/prompts/CODEXPROMPT184.md`.
+- No existing evaluation fixtures, scoring rules, thresholds, architecture dependencies, independent acceptance tests, published tags, or application endpoint behavior were changed.
+
+VERIFICATION
+
+Release build:
+Command: `dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal`
+Result: succeeded; 0 warnings, 0 errors.
+
+Complete solution tests:
+Command: `dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore --logger trx --results-directory results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative --verbosity minimal`
+Result: 208/208 passed; 0 failed; 0 skipped. Per project: Unit 138/138, Integration 45/45, Web 24/24, Architecture 1/1.
+
+The 170-test C183 identity inventory remains preserved exactly: digest `aece8f15432180f79a34f655ef6df2b353cf80462d99cda6347468096c4762d2`. The expanded 208-test inventory has 38 additional identities and digest `d413781dafc2b0d6d5ba973c5f091dbe7415ed4ccd001a48c674b7ff704e5426`; inventory file SHA-256 is `0105ce45a597386b6d6764c56d76a4a426491b2100da80b69b2ad12a5a45a6c9`. Historical inventory evidence was not overwritten.
+
+The unchanged deterministic evaluation pipelines ran through `ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider`. Both responses report configured provider `SemanticKernel` and evaluation execution provider `Deterministic`; they are deterministic product evaluations, not LLM evaluations.
+
+- V1: 6/6 scored cases passed; no-answer accuracy 4/4; Recall@5 2/2.
+- V2: 10/10; multi-document completeness 4/4; citation precision 10/10; citation coverage 10/10; explicit precedence 3/3; conflict recognition 2/2; unresolved conflict escalation 2/2; mandatory human review 3/3; unsupported-conclusion rejection 5/5; no-answer accuracy 4/4; Recall@5 11/11; Q10 leading-fragment correction 1/1. Relevant-passage precision remains 10/23 (43.48%).
+
+All 4 evaluation-source hashes and all 25 evaluation/fixture hashes match the retained C183 evidence. No V1/V2 fixture or acceptance criterion changed. The C184 offline proposal tests made zero network inference calls. Actual responses, source/fixture hashes, final TRX, expanded inventory, representative proposal records, and retained artifact sizes are recorded in `results/reviews/CODEXPROMPT184-evidence/`.
+
+WORKSPACE AND SYNCHRONIZATION
+
+`dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal` returned exit code 0 and removed Release binaries. It left three small `.deps.json` manifests (7,524 bytes total) in the IntegrationTests Release output.
+
+The C184 storage snapshot after verification cleanup and before this report/manifest was primary `1,275,823,526` bytes and aggregate `1,595,538,050` bytes, increases of `2,261,944` bytes from the assignment baselines. Primary headroom was `1,724,176,474` bytes, above the 500,000,000-byte reserve. The scan counted regular files and skipped reparse points; the shared Git database is counted once. A final post-sync measurement is reported at closeout.
+
+The `.tmp` review found 49 new top-level entries compared with C183's retained inventory: 36 empty temporary directories and 13 Microsoft.NET workload logs totaling 14,086 bytes. They remain itemized in the artifact ledger because activity/provenance was not independently established. Existing build-server diagnostics were preserved.
+
+An automatic policy rejected the recursive cleanup command for superseded C184 evidence folders and terminal logs. Per the owner's no-bypass instruction, no alternate deletion was attempted. Seven superseded evidence directories (1,594,169 bytes total) and earlier C184 terminal logs remain retained and itemized. The final authoritative TRX and evaluation outputs are identified separately in the evidence manifest.
+
+Workflow-impact audit found no `.github/workflows` files on the approved topic head or `origin/main`, so synchronizing the existing topic branch does not trigger GitHub Actions. No workflow was run. The existing topic branch was synchronized with a normal push; main and all five published HCP milestone tags remain unchanged. No PR, deployment, connector integration, live inference, or main publication was performed.
+
+EVIDENCE
+
+- `results/reviews/CODEXPROMPT184-evidence/evidence-manifest.json`
+- `results/reviews/CODEXPROMPT184-evidence/expanded-test-inventory.json`
+- `results/reviews/CODEXPROMPT184-evidence/representative-proposals.json`
+- `results/reviews/CODEXPROMPT184-evidence/retained-workspace-artifacts.json`
+- `results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/`
+- `results/reviews/CODEXPROMPT184-evidence/final-evaluations-authoritative/`
+- `results/chatgpt/CODEXPROMPT184-release-build-authoritative.txt`
+- `results/chatgpt/CODEXPROMPT184-solution-test-authoritative.txt`
+
+No C185 connector integration or live inference authorization was initiated. Further work requires owner review.

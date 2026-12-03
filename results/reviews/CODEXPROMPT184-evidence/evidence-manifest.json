@@ -1,0 +1,361 @@
+{
+  "schema": "healthcarepolicycopilot.independent-proposal-validation-evidence.v1",
+  "assignment": "CODEXPROMPT184",
+  "repository": "radgh1/HealthcarePolicyCopilot",
+  "branch": "codex/conflict-controls-171",
+  "approvedStartingCommit": "c31f422225816bc6e26fb943e0f618bf1b6df4e8",
+  "publishedMainAtStart": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+  "scope": {
+    "validator": "Provider-independent application-layer acceptance boundary for C183 structured proposals.",
+    "normalQuestionEndpoint": "Unchanged and fail-closed; the validator is not registered in the normal question pipeline.",
+    "liveInference": "Disabled; no credentials, connector or network inference used.",
+    "productDecisions": "No final care, coverage or authorization decision; all validation results remain ReviewStatus.Pending.",
+    "patientData": "None; all C184 proposal cases use synthetic fictional policies.",
+    "packages": "No package changes, restore, model downloads, provisioning or paid APIs.",
+    "acceptanceTests": "Existing independent acceptance tests were not modified."
+  },
+  "preservedMilestones": [
+    {
+      "name": "hcp-grounded-answer-completeness-v1",
+      "objectSha256": "189c8bbe753f3571ae3267c803a03e06f77cfa09",
+      "targetCommit": "69a588214892d213d0f7e4ce3ea871d1865f6769"
+    },
+    {
+      "name": "hcp-multidocument-reasoning-v1",
+      "objectSha256": "75dda26e6661fea3e99c68591bc0db165ecd7e35",
+      "targetCommit": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07"
+    },
+    {
+      "name": "hcp-policy-conflict-escalation-v1",
+      "objectSha256": "d5e026dca4148fc5b0e28d27664ae076d0da0c0c",
+      "targetCommit": "3875b99cb4c548ca0900447f13c90158a85478ba"
+    },
+    {
+      "name": "hcp-real-evaluation-v1",
+      "objectSha256": "2be3f0129a554de0fc574bd18c4ac59e14da5b0a",
+      "targetCommit": "c2813bbf4717e313fe443eac51ad885466d13bca"
+    },
+    {
+      "name": "hcp-retrieval-relevance-v1",
+      "objectSha256": "93ee91183f574015f8e0b5f2d261024d7cb16a33",
+      "targetCommit": "511594dfcfb201717ee270f9466a709ad13aa1cf"
+    }
+  ],
+  "verification": {
+    "formatting": {
+      "command": "dotnet format whitespace HealthcarePolicyCopilot.sln --include src/PolicyCopilot.Application/Interfaces/IGroundedAnswerProposalValidator.cs src/PolicyCopilot.Application/Models/GroundedAnswerProposalValidation.cs src/PolicyCopilot.Application/Validation/GroundedAnswerProposalValidator.cs tests/PolicyCopilot.UnitTests/GroundedAnswerProposalValidationTests.cs --no-restore --verbosity minimal",
+      "exitCode": 0,
+      "terminalLog": "results/chatgpt/CODEXPROMPT184-format-authoritative.txt",
+      "terminalLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releaseBuild": {
+      "command": "dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0,
+      "terminalLog": "results/chatgpt/CODEXPROMPT184-release-build-authoritative.txt",
+      "terminalLogSha256": "f3e2a654c1db4aa4e208196ce188d632d3aeb677a2d222d4ca5bb2265d4e8850"
+    },
+    "solutionTests": {
+      "command": "dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore --logger trx --results-directory results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative --verbosity minimal",
+      "total": 208,
+      "passed": 208,
+      "failed": 0,
+      "skipped": 0,
+      "terminalLog": "results/chatgpt/CODEXPROMPT184-solution-test-authoritative.txt",
+      "terminalLogSha256": "f18fc386e7fd3e5a89c7427e6afaa59d8cef46f0da803f8fc62282ff6ce32d7c",
+      "trx": [
+        {
+          "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_17_01_21_net8.0.trx",
+          "bytes": 4017,
+          "sha256": "05ad084dff08d0c6bc33e7aa64754d0787529d38fb01abcfeda5163818dc7791"
+        },
+        {
+          "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_17_01_21_net8.0[1].trx",
+          "bytes": 90338,
+          "sha256": "242f03b856ccba956e2f0375837dc6ccc25b2a9313be0dc8ca1f645a18b838e5"
+        },
+        {
+          "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_17_01_22_net8.0.trx",
+          "bytes": 37276,
+          "sha256": "f436d3c8ae5397c8e11132b8d82eb7fe6402a5df4194377cac2c28358c6c49ad"
+        },
+        {
+          "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_17_01_22_net8.0[1].trx",
+          "bytes": 229009,
+          "sha256": "9e7e9c9fb6633fee19e5a68011cc7faaf4b2bff52d362c417b4251d8945cd57e"
+        }
+      ],
+      "historical170": {
+        "count": 170,
+        "identitySha256": "aece8f15432180f79a34f655ef6df2b353cf80462d99cda6347468096c4762d2",
+        "sourceInventory": "results/reviews/CODEXPROMPT183-evidence/expanded-test-inventory.json",
+        "sourceInventoryFileSha256": "46f4ecd7e85947a3cdca9b8ff90460a947cc1333b8f576a08e177a2835a5c8da",
+        "allIdentitiesPreserved": true
+      },
+      "expanded208": {
+        "count": 208,
+        "identitySha256": "d413781dafc2b0d6d5ba973c5f091dbe7415ed4ccd001a48c674b7ff704e5426",
+        "inventoryFile": "results/reviews/CODEXPROMPT184-evidence/expanded-test-inventory.json",
+        "inventoryFileSha256": "0105ce45a597386b6d6764c56d76a4a426491b2100da80b69b2ad12a5a45a6c9",
+        "addedIdentityCount": 38
+      }
+    },
+    "independentProposalValidation": {
+      "focusedCases": 38,
+      "focusedCasesCommand": "dotnet test tests/PolicyCopilot.UnitTests/PolicyCopilot.UnitTests.csproj -c Release --no-restore --filter FullyQualifiedName~GroundedAnswerProposalValidationTests",
+      "focusedCasesPassed": 38,
+      "focusedCasesFailed": 0,
+      "focusedCasesSkipped": 0,
+      "finalSolutionUnitTestTrx": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_17_01_22_net8.0[1].trx",
+      "representativeEvidence": "results/reviews/CODEXPROMPT184-evidence/representative-proposals.json",
+      "representativeEvidenceSha256": "603b9c918e0f3f3ef8113423c21a3b1a5fad9b201cac44420c3a176943799c25",
+      "cases": [
+        {
+          "caseId": "accepted-extractive",
+          "disposition": "Supported",
+          "requiredReview": "Pending"
+        },
+        {
+          "caseId": "parser-valid-semantically-rejected",
+          "disposition": "Insufficient",
+          "reason": "ClaimIsNotAnExactFullPassage",
+          "requiredReview": "Pending"
+        },
+        {
+          "caseId": "unknown-conditional-enrollment",
+          "disposition": "Insufficient",
+          "reason": "ConditionalMemberFactIsUnknown",
+          "requiredReview": "Pending"
+        }
+      ],
+      "counts": {
+        "supported": 1,
+        "rejectedUnsupported": 1,
+        "uncertain": 1,
+        "liveInferenceCalls": 0,
+        "patientRecords": 0
+      },
+      "syntheticCompletionProvider": "OfflineSynthetic"
+    },
+    "deterministicEvaluation": {
+      "configuredProvider": "SemanticKernel",
+      "evaluationExecution": "Deterministic",
+      "unchangedSourceHashesComparedWithC183": {
+        "src/PolicyCopilot.Api/Program.cs": "66e12666f40b52c423efcc013d6efe7fd3b82f4d44fa9aa7494db9ba7050e7d2",
+        "src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs": "b81b03b1c3db8d42af9dad1d84caf21523c06409ccfb592caeff93ba22d8c351",
+        "src/PolicyCopilot.Infrastructure/DependencyInjection/ServiceCollectionExtensions.cs": "4a2ac6375dd1e0669a2c6fcb9c29286928f7b29ab711df75e30691692cc68f5b",
+        "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs": "91f6587df39b6f37f9ea648ce643d481ceb4e11125482d1bb80fa32989734279"
+      },
+      "unchangedFixtureHashesComparedWithC183": {
+        "evals/dataset.jsonl": "584b385098d1a415a62cb47f9c961a6e617de7895218f42a371b7884bbfcb61a",
+        "evals/expected-results.json": "2e90ed0673250071187afd1456117140757713680c7bb1ab90f80ab8daa4d956",
+        "evals/relevance-labels.json": "a1e21d6d52b04793ee7dfb01fcbdf5f25b684218d7b7ef120f04bc7888864d44",
+        "samples/mri-medical-necessity-policy.txt": "36d7592fa38125c4170b6fc814006000cf2544f1aaaf7b819231b3c6cf850d72",
+        "samples/physical-therapy-coverage-policy.txt": "62c4b07adcc68b821d9531f96e45144b37c8f3e4f46a6c8ea562ba4f6b0581d9",
+        "samples/specialty-medication-policy.txt": "74033f69a43868faa23c3e7e09ebbfd0eddf359dad774d47f385793d8770cb78",
+        "evals/v2/acceptance-contract.json": "2affd9be9980b72d29f8160bce9514d4088154f0b4692f9d60c50ab48174136e",
+        "evals/v2/dataset.jsonl": "9adf953af425026d468943c8d50e78f5735a629b210739010923a4c19d887ee3",
+        "evals/v2/expected-results.json": "c177677b4b4e09d780084b972da05b36450f150e8b7201d574a551931dc31d71",
+        "evals/v2/labels.json": "41df9e505bf679c1ca52c3e24a4502d1fc6a9226ef25b0aa3cce19d5a23b00ec",
+        "evals/v2/manifest.json": "96ea7fe8f858c5c81337810edb33233c77eb06128a9f15269f61acd5c722d82e",
+        "evals/v2/policies/day-surgery-policy-a.txt": "f0a0481df1fb00883891ab3ff768d4e4fe22cf11283604f8c22927989e0c6639",
+        "evals/v2/policies/day-surgery-policy-b.txt": "210bd9e0eb7d828fcee8c52da1cc6730a565411abfa1ca845a789f81cd6134ed",
+        "evals/v2/policies/emergency-admission-base-policy.txt": "006fdbdcfd7aafdce8ff343e71df4ea5cf89905d0cfd1d96b1d79cad0e53a65d",
+        "evals/v2/policies/emergency-admission-notice-rider.txt": "2403851717156992e79cbc8e7654e2ff50f5ab206847bbd93311f4c596d23aa2",
+        "evals/v2/policies/home-infusion-policy-a.txt": "c09851388213be8bafc383d39fab1aeced1efc4c472624774b7f59f70546687c",
+        "evals/v2/policies/home-infusion-policy-b.txt": "336e2dc4536cf83db71af0883f3816dd757488b93dd3025aa60479c60c40ce5c",
+        "evals/v2/policies/inpatient-rehabilitation-criteria-policy.txt": "c91822a7a5055eb2737ec0ae5f226261504a2b30db3acafcedba7d89b7f2a628",
+        "evals/v2/policies/inpatient-rehabilitation-exceptions-policy.txt": "815fb4cfd7b5084805944778585b784f0756c0f40bc8a7b02b443b1a7e67ff31",
+        "evals/v2/policies/mri-medical-necessity-policy.txt": "0dc7d91a90cf8bf7443202372e8e9885688b43e184ff15d1f419d23200eecdb7",
+        "evals/v2/policies/oncology-precertification-2022.txt": "3afdec6422971de194eca77adab972c7d849abef86b79958f652105595cd9dd6",
+        "evals/v2/policies/physical-therapy-coverage-policy.txt": "1b77b5f5d3ddd4b7d0f7bce363387424015a439c2a053141ce80521556cf313f",
+        "evals/v2/policies/retired-imaging-waiver-2022.txt": "0eb842a4dfc0730018dcf4e49964e224c50b8fef6f3ee80df5e2e7cd110057ab",
+        "evals/v2/policies/specialty-medication-policy.txt": "72ce43e527c64cd1078d050599eae20970ea68b520f20f403858e95746234a91",
+        "evals/v2/README.md": "cb80bb3303921b756953a9bdd72e98434024c2ec4ff04e97500646ead1fe3948"
+      },
+      "sourceHashMismatchCount": 0,
+      "fixtureHashMismatchCount": 0,
+      "v1": {
+        "response": "results/reviews/CODEXPROMPT184-evidence/final-evaluations-authoritative/v1-response.json",
+        "responseBytes": 29053,
+        "responseSha256": "a8409e33db13c755414c42c58f5c0f231a281a7ed1fc8a7ad68b7b2d47a23c06",
+        "scoredCases": 6,
+        "passedCases": 6,
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "retrievalHitRate": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          }
+        }
+      },
+      "v2": {
+        "response": "results/reviews/CODEXPROMPT184-evidence/final-evaluations-authoritative/v2-response.json",
+        "responseBytes": 75384,
+        "responseSha256": "72d158d288fc9fd7300880663d4fb511a5ae60dc38cf800c2ce58d56ed22e4ce",
+        "scoredCases": 10,
+        "passedCases": 10,
+        "metrics": {
+          "evidenceAccuracy": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "retrievalHitRate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 11,
+            "denominator": 11,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          }
+        },
+        "acceptanceMetrics": {
+          "multiDocumentEvidenceCompleteness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "citationPrecision": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          },
+          "citationCoverage": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          },
+          "conflictRecognition": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "explicitPrecedenceHandling": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1
+          },
+          "unresolvedConflictEscalation": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "mandatoryHumanReview": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1
+          },
+          "unsupportedConclusionRejection": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1
+          },
+          "answerCoherence": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeSentenceBoundaries": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "relevantPassagePrecisionAt5": {
+            "numerator": 10,
+            "denominator": 23,
+            "value": 0.43478260869565216
+          },
+          "q10LeadingFragmentRegression": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        }
+      },
+      "integrationTestIdentity": "PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider",
+      "networkInferenceCalls": 0,
+      "theseAreDeterministicProductEvaluations": true
+    }
+  },
+  "synchronizationAudit": {
+    "startingLocalTopicHead": "c31f422225816bc6e26fb943e0f618bf1b6df4e8",
+    "startingOriginTopicHead": "c31f422225816bc6e26fb943e0f618bf1b6df4e8",
+    "originMain": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+    "workflowAudit": "No .github/workflows files exist on the topic head or origin/main; no Actions workflow trigger or run was invoked.",
+    "publication": "No new PR, main update, deployment or tag change.",
+    "statusAtManifestCreation": "Pending the final topic commit and push."
+  },
+  "changedImplementationAndDocumentationHashes": {
+    "docs/prompts/CODEXPROMPT184.md": "6881da2db78321508210ebe6026c9d4b2fb16972a0fea2a371f5552fd2e1b79d",
+    "docs/design/INDEPENDENT_GROUNDED_PROPOSAL_VALIDATION_V1.md": "a5661aaefb5fd8d19067e26cdbaa22ed3a65a0d49cb03801486a832954506f8b",
+    "src/PolicyCopilot.Application/Interfaces/IGroundedAnswerProposalValidator.cs": "87d749419c9a8d34d42edfe47088087650dc6d1f79006ac0e5f53fab921de7a7",
+    "src/PolicyCopilot.Application/Models/GroundedAnswerProposalValidation.cs": "5113bb82d2bfad277c6d665422b990fdc49811c1361070a9b096ada87d4b8107",
+    "src/PolicyCopilot.Application/Validation/GroundedAnswerProposalValidator.cs": "03c885b860a4295a88ed06c912175a8a28756bea1a160dc64ec5c306a2b9d1f3",
+    "tests/PolicyCopilot.UnitTests/GroundedAnswerProposalValidationTests.cs": "fb6588c40ad9019e742a605541b51f9191ed94ff69314cebd9d568574bf4e5b5"
+  },
+  "promptSha256": "6881da2db78321508210ebe6026c9d4b2fb16972a0fea2a371f5552fd2e1b79d",
+  "storageSnapshotBeforeReviewManifest": {
+    "primaryBefore": 1273561582,
+    "aggregateBefore": 1593276106,
+    "primaryAfterCleanupBeforeReviewManifest": 1275823526,
+    "aggregateAfterCleanupBeforeReviewManifest": 1595538050,
+    "primaryDeltaBytes": 2261944,
+    "aggregateDeltaBytes": 2261944,
+    "primaryHeadroomBytes": 1724176474,
+    "measurementMethod": "Regular-file byte scan of every OrbWeaver* sibling under Documents/ChatGPT, skipping reparse points. The primary .git file points to the shared Git database stored in OrbWeaver-legacy-backup/.git, so that database is included exactly once.",
+    "aggregateSiblingCount": 2
+  },
+  "retainedWorkspaceArtifacts": {
+    "manifest": "results/reviews/CODEXPROMPT184-evidence/retained-workspace-artifacts.json",
+    "sha256": "efff13b15f672e8ab852803f72a4a72f3aba0e90a7ad102df6bf2e6d94d54a70",
+    "newProjectTemporaryEntries": 49,
+    "newEmptyTemporaryDirectories": 36,
+    "dotnetCleanExitCode": 0,
+    "blockedIntermediateEvidenceDirectories": 7,
+    "blockedIntermediateTerminalLogs": 10
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "schema": "healthcarepolicycopilot.retained-workspace-artifacts.v1",
+  "assignment": "CODEXPROMPT184",
+  "cleanup": {
+    "dotnetCleanCommand": "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+    "dotnetCleanExitCode": 0,
+    "releaseOutputFilesRemoved": true,
+    "remainingSmallDependencyManifests": [
+      {
+        "path": "tests/PolicyCopilot.IntegrationTests/bin/Release/net8.0/PolicyCopilot.Application.deps.json",
+        "bytes": 1462,
+        "reasonRetained": "dotnet clean returned success but left this small dependency manifest; no separate removal was attempted."
+      },
+      {
+        "path": "tests/PolicyCopilot.IntegrationTests/bin/Release/net8.0/PolicyCopilot.Domain.deps.json",
+        "bytes": 452,
+        "reasonRetained": "dotnet clean returned success but left this small dependency manifest; no separate removal was attempted."
+      },
+      {
+        "path": "tests/PolicyCopilot.IntegrationTests/bin/Release/net8.0/PolicyCopilot.Infrastructure.deps.json",
+        "bytes": 5610,
+        "reasonRetained": "dotnet clean returned success but left this small dependency manifest; no separate removal was attempted."
+      }
+    ],
+    "intermediateEvidenceCleanup": {
+      "attempted": true,
+      "status": "Rejected by automatic policy",
+      "retryOrAlternateDeletion": false,
+      "retainedReason": "The command to remove exact superseded C184 evidence directories and temporary logs was rejected. Per the owner no-bypass instruction, no alternate deletion method was attempted."
+    }
+  },
+  "authoritativeEvidencePaths": [
+    "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative",
+    "results/reviews/CODEXPROMPT184-evidence/final-evaluations-authoritative",
+    "results/reviews/CODEXPROMPT184-evidence/expanded-test-inventory.json",
+    "results/reviews/CODEXPROMPT184-evidence/representative-proposals.json"
+  ],
+  "evidenceDirectories": [
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/evaluations",
+      "bytes": 104439.0,
+      "fileCount": 2,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-evaluations",
+      "bytes": 104439.0,
+      "fileCount": 2,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-evaluations-02",
+      "bytes": 104448.0,
+      "fileCount": 2,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-evaluations-authoritative",
+      "bytes": 104437.0,
+      "fileCount": 2,
+      "authoritative": true,
+      "reasonRetained": "Final authoritative verification evidence; required for review and reproducibility."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-trx",
+      "bytes": 357208.0,
+      "fileCount": 4,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-02",
+      "bytes": 360291.0,
+      "fileCount": 4,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-03",
+      "bytes": 360640.0,
+      "fileCount": 4,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/final-trx-authoritative",
+      "bytes": 360640.0,
+      "fileCount": 4,
+      "authoritative": true,
+      "reasonRetained": "Final authoritative verification evidence; required for review and reproducibility."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/targeted-trx",
+      "bytes": 202704.0,
+      "fileCount": 3,
+      "authoritative": false,
+      "reasonRetained": "Superseded C184 test/evaluation output; cleanup was rejected by automatic policy, so it is retained without retry or alternate deletion."
+    }
+  ],
+  "evidenceRootFiles": [
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/expanded-test-inventory.json",
+      "bytes": 38834,
+      "sha256": "0105ce45a597386b6d6764c56d76a4a426491b2100da80b69b2ad12a5a45a6c9",
+      "reasonRetained": "Authenticated C184 evidence artifact."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/representative-proposals.json",
+      "bytes": 10391,
+      "sha256": "603b9c918e0f3f3ef8113423c21a3b1a5fad9b201cac44420c3a176943799c25",
+      "reasonRetained": "Authenticated C184 evidence artifact."
+    }
+  ],
+  "terminalLogs": [
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-clean-authoritative.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-format-authoritative.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-format-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-format.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-release-build-authoritative.txt",
+      "bytes": 1742,
+      "sha256": "f3e2a654c1db4aa4e208196ce188d632d3aeb677a2d222d4ca5bb2265d4e8850",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-release-build-final.txt",
+      "bytes": 1742,
+      "sha256": "7245f420014871b6b31829a5a59fa28aa2ed63c4cf5df627eec960d6c226e8e1",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-release-build.txt",
+      "bytes": 1742,
+      "sha256": "3a7e6e260e04d0302fb7cf091fa83431eaf0d0e04b0cff4b4fe81ef9659a0783",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-solution-test-authoritative.txt",
+      "bytes": 2260,
+      "sha256": "f18fc386e7fd3e5a89c7427e6afaa59d8cef46f0da803f8fc62282ff6ce32d7c",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-solution-test-final.txt",
+      "bytes": 2219,
+      "sha256": "52ffdfa0e3bb00dd2d97bbcedabf22fbb875a35e5154fea13537746591c2729c",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-solution-test.txt",
+      "bytes": 2199,
+      "sha256": "7dd2cdc70610a4be1766f6efe2f22c178fafdc4d4d7a41433121cd329180e843",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-targeted-test-02.txt",
+      "bytes": 888,
+      "sha256": "449a2970d000c274a4bd3480d0c0b489bdfa445be9c773f0df0f1a634b17cfae",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-targeted-test-03.txt",
+      "bytes": 1196,
+      "sha256": "e5afab6e61314a14fadc2fd985e3511405a04ce05b20d316f5bd4f2157e6f276",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-targeted-test-04.txt",
+      "bytes": 1196,
+      "sha256": "b0243be0624f55a2b8ee12164dbeb5fdf9445c7eee5d9e8a304ff2b64d56f36f",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-targeted-test-final.txt",
+      "bytes": 1199,
+      "sha256": "43fa7a018d5219c3658b46a3c52fbae140995095f72e699c9af35fc2de8f6540",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    },
+    {
+      "path": "results/chatgpt/CODEXPROMPT184-targeted-test.txt",
+      "bytes": 536,
+      "sha256": "bedbd6d06bc5a3fa050aafd0c91e36c6c46e150515bbc2d44ee94c089d54172d",
+      "reasonRetained": "Ignored local terminal output preserved for C184 verification provenance and intermediate diagnostic review."
+    }
+  ],
+  "projectTemporaryStorage": {
+    "priorC183TopLevelEntries": 116,
+    "currentTopLevelEntries": 165,
+    "newTopLevelEntries": 49,
+    "newDirectoryCount": 36,
+    "newEmptyDirectoryCount": 36,
+    "newTopLevelBytes": 14086,
+    "newEntries": [
+      {
+        "path": ".tmp/0g0ivwjs.ctg",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/0gnnde2h.qwk",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/0nphyplx.3e4",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/1qrved1c.xbv",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/am4stexr.jsv",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/auaxycot.y30",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/dw23ubjl.yjk",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/fgne1qks.cs0",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/g53wvl0y.tb5",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/hzojerqz.ja3",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/ifau5ugg.0ku",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/ilterrpf.3wc",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/ioqdzemv.k1t",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/jckyagzw.caw",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/jwmtvjrr.ttp",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/kiu5hemh.5pd",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/km5gxuvm.0p4",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTemp3gyvsu0o.vdm",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTemp3li5rj5t.gjj",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempdt1f4xbd.4hl",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempjlay0orc.lhj",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTemppcqwnhpe.uud",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempqoynu1xx.tw2",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempsk4102mq.kbw",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempttd4klyr.vlb",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/MSBuildTempxo2liu0r.ebi",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/nbtnfej5.52d",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/nt2n545a.vxl",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/p-c184",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/pbydjful.tnv",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/qhps0mue.gin",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/ty4pwmo5.ekk",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/uoghxtgu.qmq",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/vwdpacht.spt",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/xi1eqts2.q14",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/zdjkasqa.a5h",
+        "type": "directory",
+        "bytes": 0,
+        "containedFileCount": 0,
+        "emptyDirectory": true,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_11180_20261203_170120_360.log",
+        "type": "file",
+        "bytes": 1079,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_12496_20261203_170118_420.log",
+        "type": "file",
+        "bytes": 972,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_13948_20261203_165440_672.log",
+        "type": "file",
+        "bytes": 1184,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_15952_20261203_165231_237.log",
+        "type": "file",
+        "bytes": 1184,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_20716_20261203_165759_291.log",
+        "type": "file",
+        "bytes": 1187,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_20872_20261203_165903_803.log",
+        "type": "file",
+        "bytes": 1068,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_25316_20261203_165154_685.log",
+        "type": "file",
+        "bytes": 1181,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_28768_20261203_165215_392.log",
+        "type": "file",
+        "bytes": 1184,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_28796_20261203_165529_066.log",
+        "type": "file",
+        "bytes": 972,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_33876_20261203_165814_122.log",
+        "type": "file",
+        "bytes": 1068,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_47056_20261203_165806_894.log",
+        "type": "file",
+        "bytes": 972,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_6080_20261203_165540_989.log",
+        "type": "file",
+        "bytes": 1064,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      },
+      {
+        "path": ".tmp/Microsoft.NET.Workload_8696_20261203_165901_558.log",
+        "type": "file",
+        "bytes": 971,
+        "containedFileCount": 1,
+        "emptyDirectory": false,
+        "reasonRetained": "Created or touched while routing C184 .NET temporary work to the project-local .tmp root; retained because active-use/provenance was not independently established and deletion was not retried."
+      }
+    ],
+    "priorInventory": "results/reviews/CODEXPROMPT183-evidence/retained-workspace-artifacts.json",
+    "reasonRetained": "New .NET/MSBuild temporary directories and workload logs were reviewed. Empty or diagnostic entries were retained because activity/provenance was not certain; no cleanup bypass was attempted."
+  },
+  "reviewArtifacts": [
+    {
+      "path": "results/reviews/CODEXPROMPT184-evidence/evidence-manifest.json",
+      "bytes": 17983,
+      "reasonRetained": "C184 evidence index; its hash is recorded through the committed review package."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT184-review.txt",
+      "bytes": 7993,
+      "reasonRetained": "Owner-facing review and synchronization record."
+    }
+  ]
+}
