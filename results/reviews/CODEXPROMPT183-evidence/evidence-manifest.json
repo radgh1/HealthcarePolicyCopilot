@@ -320,19 +320,19 @@
     "disposal": "No ambiguous or active diagnostic scratch deleted; full exact list and sizes are in the inventory."
   },
   "workspaceStorage": {
-    "snapshot": "post-execution artifact snapshot before review-file/commit creation",
-    "measurement": "enumerated regular files; skipped reparse points; shared primary Git database included once",
+    "snapshot": "final post-sync scan at topic head f315af392ea85101fcfebe3613f8165b1aec0a11, before this report-only storage receipt commit",
+    "measurement": "regular-file enumeration; skipped reparse points; primary shared Git database counted once in aggregate",
     "primaryBaselineBytes": 1272051303,
-    "primarySnapshotBytes": 1273304405,
-    "primaryDeltaBytes": 1253102,
-    "primaryHeadroomBytes": 1726695595,
+    "primaryAfterBytes": 1273548528,
+    "primaryDeltaBytes": 1497225,
+    "primaryHeadroomBytes": 1726451472,
     "aggregateBaselineBytes": 1591765827,
-    "aggregateSnapshotBytes": 1593018929,
-    "aggregateDeltaBytes": 1253102,
+    "aggregateAfterBytes": 1593263052,
+    "aggregateDeltaBytes": 1497225,
     "roots": [
       {
         "path": "OrbWeaver",
-        "bytes": 1273304405
+        "bytes": 1273548528
       },
       {
         "path": "OrbWeaver-legacy-backup",
