@@ -345,5 +345,15 @@
     "exitCode": 0,
     "compiledDllsRemaining": 0,
     "objMetadataPreserved": true
+  },
+  "synchronization": {
+    "implementationCommit": "7b13d4210d8733d852f18efe85795bd2f52417b6",
+    "topicBranch": "codex/conflict-controls-171",
+    "remoteTopicHead": "7b13d4210d8733d852f18efe85795bd2f52417b6",
+    "remoteMain": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+    "update": "normal fast-forward push",
+    "workflowFilesPresent": false,
+    "actionsTriggered": false,
+    "tagObjectsAndTargetsUnchanged": true
   }
 }
