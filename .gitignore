@@ -23,6 +23,7 @@ artifacts/
 
 # Logs and temp files
 *.log
+results/*.txt
 *.vsconfig
 *.dbmdl
 *.DS_Store

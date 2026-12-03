@@ -1,0 +1,90 @@
+# CODEXPROMPT182 Review
+
+Disposition: `HCP_SEMANTIC_KERNEL_FOUNDATION_READY_FOR_OWNER_REVIEW`
+
+## Scope and baseline
+
+Repository: `radgh1/HealthcarePolicyCopilot`.
+Existing worktree: `.worktrees/h171`, branch `codex/conflict-controls-171`.
+Starting commit: `abae8602b33e737058beee0ffee421117351a269` (local and remote matched before this assignment).
+Published main: `6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07`. No published tag was moved or changed. All five local annotated tags exactly match origin by tag object and peeled commit: `hcp-grounded-answer-completeness-v1` 189c8bbe753f3571ae3267c803a03e06f77cfa09 -> 69a588214892d213d0f7e4ce3ea871d1865f6769; `hcp-multidocument-reasoning-v1` 75dda26e6661fea3e99c68591bc0db165ecd7e35 -> 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07; `hcp-policy-conflict-escalation-v1` d5e026dca4148fc5b0e28d27664ae076d0da0c0c -> 3875b99cb4c548ca0900447f13c90158a85478ba; `hcp-real-evaluation-v1` 2be3f0129a554de0fc574bd18c4ac59e14da5b0a -> c2813bbf4717e313fe443eac51ad885466d13bca; and `hcp-retrieval-relevance-v1` 93ee91183f574015f8e0b5f2d261024d7cb16a33 -> 511594dfcfb201717ee270f9466a709ad13aa1cf.
+
+This change creates a Semantic Kernel integration foundation. It does not provide production LLM reasoning, live inference, or clinical readiness.
+
+## Implementation
+
+- Kept `ILanguageModelService` as the application boundary and the deterministic service as the default. Added strongly typed, validated `LanguageModel` provider options and provider selection for `Deterministic` or `SemanticKernel`.
+- Added an infrastructure-only adapter over Semantic Kernel's `IChatCompletionService`. Its prompt includes bounded question/evidence context and treats retrieved policy text as untrusted data. It applies request cancellation/timeout and output/context limits. It discards model text and returns a safe, explicitly experimental unavailable/abstention result; no generated answer enters the normal question response as a grounded answer.
+- Application and domain contracts expose provider/model attribution and whether token counts are estimated or provider-reported, but no Semantic Kernel types.
+- Evaluation registration supplies the deterministic implementation explicitly. API evaluation endpoints therefore remain deterministic even when the application provider is configured as Semantic Kernel; configured and execution provider identities are separately reported.
+- No connector, credential loader, live chat-completion service, automatic tool/function calling, agent, or network inference path is registered. Live inference configuration is rejected. Missing or invalid provider configuration fails explicitly without fallback.
+- Updated API status, dashboard/trace-facing models, and usage telemetry to report provider identity and token-usage provenance accurately.
+- Added the prompt copy, this review, an architecture decision record, offline adapter/provider-isolation tests, and bounded passing/failure evidence.
+
+Changed source and test paths are limited to `.gitignore`; `src/PolicyCopilot.Api/Contracts/QuestionResponse.cs`; `src/PolicyCopilot.Api/Program.cs`; `src/PolicyCopilot.Application/Models/GroundedModelResponse.cs`; `src/PolicyCopilot.Application/Models/UsageTelemetry.cs`; `src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs`; `src/PolicyCopilot.Domain/Enums/TokenUsageKind.cs`; `src/PolicyCopilot.Domain/Models/GroundedAnswer.cs`; `src/PolicyCopilot.Infrastructure/Configuration/`; `src/PolicyCopilot.Infrastructure/DependencyInjection/ServiceCollectionExtensions.cs`; `src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs`; `src/PolicyCopilot.Infrastructure/PolicyCopilot.Infrastructure.csproj`; `src/PolicyCopilot.Infrastructure/SemanticKernel/`; `src/PolicyCopilot.Web/Components/Pages/Ask.razor`; `src/PolicyCopilot.Web/Components/Pages/SystemStatusPage.razor`; `src/PolicyCopilot.Web/Services/ApiModels.cs`; `src/PolicyCopilot.Web/Services/CapabilityCatalog.cs`; `tests/PolicyCopilot.IntegrationTests/SemanticKernelProviderIsolationTests.cs`; and `tests/PolicyCopilot.UnitTests/PolicyCopilot.UnitTests.csproj` plus `tests/PolicyCopilot.UnitTests/SemanticKernelProviderTests.cs`.
+
+`evals/` and `samples/` remain byte-for-byte unchanged. No scoring rules, fixture content, acceptance threshold, or independent acceptance requirement changed.
+
+## Dependency decision
+
+Selected stable package: `Microsoft.SemanticKernel.Abstractions` 1.22.0, MIT, with NuGet metadata listing `net8.0` and `netstandard2.0` targets. The package is kept in Infrastructure. Its resolved final net8.0 graph includes `Microsoft.Bcl.AsyncInterfaces` 8.0.0, `Microsoft.Bcl.HashCode` 1.1.1, `Microsoft.Extensions.DependencyInjection.Abstractions` 8.0.1, `Microsoft.Extensions.Logging.Abstractions` 8.0.1, `System.Diagnostics.DiagnosticSource` 8.0.1, and direct security pin `System.Text.Json` 8.0.5. All are MIT. The expanded payload for those seven package versions in the shared global NuGet cache measured 18,719,308 bytes; this is the graph's full expanded size, not a claimed net cache increase. A failed compatibility trial also left three package directories in the shared cache: SemanticKernel.Abstractions 1.82.0 (3,381,619 bytes), Connectors.OpenAI 1.82.0 (2,368,664 bytes), and Core 1.82.0 (2,630,799 bytes). They were not removed because the global cache is shared and may be used by other projects; these are not retained in the HCP repository or a duplicate package cache.
+
+An initial `Microsoft.SemanticKernel.Connectors.OpenAI` 1.82.0 trial produced .NET 8 build conflicts with Microsoft.Extensions 10 dependencies. Other stable connector graphs inspected included preview transitive dependencies. Those connectors were rejected; no preview dependency remains in the final graph. Consequently this is an offline integration contract, not a configured live provider.
+
+The final `dotnet list HealthcarePolicyCopilot.sln package --vulnerable --include-transitive` audit found no vulnerable API or Infrastructure package. It reported existing test-only advisories: `System.Net.Http` 4.3.0 (`GHSA-7jgj-8wvc-jh57`), `System.Text.RegularExpressions` 4.3.0 (`GHSA-cmhx-cq75-c4mj`), and `AngleSharp` 1.2.0 (`GHSA-pgww-w46g-26qg`). The selected graph's `System.Text.Json` 8.0.4 request was pinned to fixed version 8.0.5.
+
+## Verification
+
+Release build command:
+
+`dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal`
+
+Result: succeeded; 0 warnings, 0 errors.
+
+Full solution test command:
+
+`dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --logger trx --results-directory results/reviews/CODEXPROMPT182-evidence/passing-trx --verbosity minimal`
+
+Result: 147 passed, 0 failed, 0 skipped. Project totals: Architecture 1, Integration 44, Unit 78, Web 24. All original 134 identities remain present. Original identity digest: `3fbe4f59baa0907545335aa9959ead4ae9db3d4ad4a5a794a6d1d999837fa817`. Expanded inventory: 147 identities, digest `824fb935c6193802b98d87836a62cf70d7818b853403d7bb488cb6a4fb381896`; inventory file digest `a3b22ad77028f521a73c00a41f9a713964a1283320aa3f819a485bda4d440b4d`. Historical 96, 104, and 119 identity inventories and their evidence were preserved unchanged.
+
+An earlier test pass exposed that provider selection captured configuration before the minimal host was fully configured. The registration was corrected to resolve validated options at service resolution; a regression test now covers configured provider selection. The initial failed TRX and provider-selection diagnostic TRX were retained. The final complete suite above is the passing result.
+
+The offline Semantic Kernel adapter tests inject a deterministic synthetic `IChatCompletionService` double. They cover DI/provider selection, bounded request construction, cancellation/timeout, validation and failure handling, attribution and no-fallback behavior. Test and application wiring contain no live connector; actual network inference calls: 0. Synthetic test-double output is not evaluation evidence.
+
+## Unchanged deterministic evaluations
+
+Actual V1/V2 pipelines ran against the deterministic execution provider while application configuration selected `SemanticKernel`. Captured responses record both identities and are retained with the evidence manifest. Fixture hashes are recorded there and the fixture trees were verified unchanged.
+
+- V1: 6/6 scored cases passed. Response SHA-256: `f013ad5ee563e405d2cd6955abb56355d028f88c02ba0db6d25ad9225df4660d`.
+- V2: 10/10 passed. Response SHA-256: `7eb43e633ec7f4dc53cca5c36c0914804a53c831991a9f1e6deac213a284f63e`.
+- V2 acceptance: citation precision 10/10; citation coverage 10/10; explicit precedence 3/3; conflict recognition 2/2; unresolved conflict escalation 2/2; mandatory human review 3/3; no-answer accuracy 4/4; Recall@5 11/11; Q10 fragment correction 1/1. Multi-document completeness 4/4 and unsupported-conclusion rejection 5/5.
+- Relevant passage precision at 5 remains 10/23 (0.4348); it is reported, not altered or hidden.
+
+These are deterministic synthetic-data product evaluations, not LLM evaluations, production validation, or evidence of clinical readiness.
+
+## Safety and limitations
+
+Existing applicability filters, evidence relationships, citation checks, abstention, conflict escalation and pending-human-review behavior remain in the deterministic question path. The adapter does not expose its generated text as a grounded response and has no external actions or function calling. No patient data, credential values, cloud resources, model downloads, paid APIs, or live inference were used. No OrbWeaver runtime was changed. No application was restarted or deployment/publication performed.
+
+Before real grounded LLM output can be considered, a separately authorized change must choose a compatible stable connector, implement an approved credential-source integration, explicitly authorize/configure inference, validate structured answers and citations, distinguish provider-reported token usage from estimates using actual connector metadata, and independently review the existing safety path. No automatic care or authorization decisions are introduced.
+
+## Evidence and retained artifacts
+
+`results/reviews/CODEXPROMPT182-evidence/evidence-manifest.json` authenticates the build/test summary, four passing TRX hashes, preserved historical inventories, expanded inventory, actual V1/V2 response hashes, source/fixture hashes, package footprint/advisories, and offline inference boundary. Its SHA-256 at review preparation: `CE937173CEC87564D84B1612CA76292A839DD1218B5F02809600096B14FF4163`.
+
+Retained under the evidence directory (661,118 file bytes at review preparation):
+
+- `passing-trx/`: four final passing TRX files (1, 44, 78, and 24 tests).
+- `initial-suite-failure-trx/` and `provider-selection-diagnostic-trx/`: reviewed failure and diagnostic records explaining the corrected provider-selection defect.
+- `evaluations/v1-response.json` and `evaluations/v2-response.json`: actual deterministic evaluation responses.
+- `expanded-test-inventory.json` and `evidence-manifest.json`: identity, source, fixture, and run authentication.
+
+Eleven ignored terminal logs remain under `results/` (review/build/restore/test diagnostics), ranging from 974 to 45,512 bytes; these preserve the final outputs and the investigated initial failure. They are not staged. `dotnet clean HealthcarePolicyCopilot.sln -c Release` was run after evidence retention; it reclaimed approximately 61,341,042 bytes of Release build output, with 851,555 bytes of build output left at that measurement.
+
+Thirty-five empty short-named/MSBuildTemp directories created by build/test hosts remain in `.tmp/`; each contains zero files and zero bytes. They were reviewed but retained because their association with completed test/build-host processes could not be established safely while existing build-server diagnostics are preserved. Pre-existing `.tmp/VBCSCompiler` (788,440 bytes) and `.tmp/c180-06f1cec6` diagnostics (308,278 bytes) were preserved as active/pre-existing evidence. Task scratch `.tmp/n182` (package trial scratch) and `.runs/hcp182` (local execution/evaluation host) were removed after logs/evidence were retained; generated `bin/obj` output was reviewed and cleaned after retaining test/build evidence. The 35 empty temp directories and the two preserved pre-existing diagnostics listed above are the retained workspace artifacts; their sizes and retention reasons are recorded here. The global NuGet cache is shared and retained in place, including the three rejected 1.82.0 trial package directories above. No denied C175 deletions were retried.
+
+## Storage and synchronization
+
+Measured before assignment: primary workspace 1,268,037,405 bytes; aggregate OrbWeaver workspace 1,587,751,929 bytes, shared Git database counted once. The accepted aggregate consolidation baseline was 1,509,029,607 bytes. The primary workspace remains under the 3,000,000,000-byte ceiling with at least 500,000,000 bytes reserved. A post-clean measurement before this review file/commit was primary 1,271,832,381 bytes and aggregate 1,591,546,905 bytes. Final post-commit/post-sync values and exact deltas will be recorded at closeout.
+
+The pre-push audit found the local topic branch and `origin/codex/conflict-controls-171` at the authorized starting commit, with no divergence. `origin/main` remained `6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07`. No `.github/workflows` existed on the worktree or `origin/main`, so the changed HCP paths had no Actions workflow trigger. Only the existing topic branch will be synchronized after final review-file and divergence checks; no PR, main publication, or tag change is planned.

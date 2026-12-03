@@ -1,3 +1,5 @@
+using PolicyCopilot.Domain.Enums;
+
 namespace PolicyCopilot.Application.Models;
 
 public sealed record GroundedModelResponse(
@@ -10,4 +12,8 @@ public sealed record GroundedModelResponse(
     string ModelVersion,
     string PromptVersion,
     int InputTokens,
-    int OutputTokens);
+    int OutputTokens)
+{
+    public string ProviderName { get; init; } = "Unspecified";
+    public TokenUsageKind TokenUsageKind { get; init; } = TokenUsageKind.Estimated;
+}

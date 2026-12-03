@@ -6,7 +6,7 @@ public static class CapabilityCatalog
 {
     public static IReadOnlyList<SystemCapability> Create(SystemStatus runtime)
     {
-        var azureOpenAi = runtime.AiProvider.Contains("azure", StringComparison.OrdinalIgnoreCase);
+        var azureOpenAi = runtime.LastExecutionAiProvider.Contains("AzureOpenAI", StringComparison.OrdinalIgnoreCase);
         var azureSearch = runtime.SearchProvider.Contains("azure", StringComparison.OrdinalIgnoreCase);
 
         return
@@ -20,7 +20,7 @@ public static class CapabilityCatalog
                 "Grounded healthcare-policy question answering", "Structured answers are grounded in retrieved policy text and refused when supporting evidence is inadequate.",
                 azureOpenAi ? CapabilityStatus.Operational : CapabilityStatus.LocalSimulation, [Link("Ask a policy question", "/ask"), Link("Inspect AI traces", "/traces")],
                 ["Azure OpenAI", "Structured Output", "Prompt Versioning", "Model Validation"],
-                ["Structured AI responses", "Sufficient-evidence validation", "Evidence refusal", "Model metadata", "Prompt versioning", "Usage accounting", $"Active AI provider: {runtime.AiProvider}"]),
+                ["Structured AI responses", "Sufficient-evidence validation", "Evidence refusal", "Model metadata", "Prompt versioning", "Usage accounting", $"Configured AI provider: {runtime.ConfiguredAiProvider}", $"Last AI execution: {runtime.LastExecutionAiProvider}"]),
             Capability("rag", "Design and implement retrieval-augmented generation using embeddings, vector search and grounded source material.",
                 "Policy-document RAG pipeline", "The active local pipeline demonstrates the RAG workflow with lexical ranking; embeddings, hybrid search and vector search remain Azure-provider targets.",
                 azureSearch ? CapabilityStatus.Operational : CapabilityStatus.LocalSimulation, [Link("Manage policy documents", "/documents"), Link("Run grounded Q&A", "/ask")],

@@ -18,6 +18,9 @@ using PolicyCopilot.Domain.Enums;
 using PolicyCopilot.Domain.Exceptions;
 using PolicyCopilot.Domain.Models;
 using PolicyCopilot.Infrastructure.DependencyInjection;
+using PolicyCopilot.Infrastructure.Configuration;
+using PolicyCopilot.Infrastructure.InMemory;
+using PolicyCopilot.Infrastructure.SemanticKernel;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
@@ -26,10 +29,15 @@ builder.Services.AddHealthChecks();
 builder.Services.AddPolicyCopilotLocalMvp(builder.Configuration);
 
 var app = builder.Build();
+var configuredLanguageModelProvider = builder.Configuration[$"{LanguageModelProviderOptions.SectionName}:Provider"] ?? "Deterministic";
 var evaluationOverrides = builder.Services.Where(descriptor =>
     descriptor.ServiceType == typeof(IPolicySearchService) ||
-    descriptor.ServiceType == typeof(ILanguageModelService)).ToArray();
-var evaluation = new LocalEvaluation(app.Environment.ContentRootPath, app.Configuration, evaluationOverrides);
+    (descriptor.ServiceType == typeof(ILanguageModelService) &&
+     !ServiceCollectionExtensions.IsConfiguredLanguageModelProviderRegistration(descriptor) &&
+     descriptor.ImplementationType != typeof(DeterministicGroundedLanguageModelService) &&
+     descriptor.ImplementationType != typeof(SemanticKernelGroundedLanguageModelService))).ToArray();
+var evaluation = new LocalEvaluation(app.Environment.ContentRootPath, app.Configuration, evaluationOverrides,
+    configuredLanguageModelProvider);
 var applicationStartedAt = DateTimeOffset.UtcNow;
 app.UseExceptionHandler(error => error.Run(async context =>
 {
@@ -37,13 +45,21 @@ app.UseExceptionHandler(error => error.Run(async context =>
     context.Response.StatusCode = exception switch
     {
         ValidationException or ArgumentException or BadHttpRequestException or DomainRuleViolationException => StatusCodes.Status400BadRequest,
+        SemanticKernelInferenceUnavailableException or SemanticKernelRequestTimeoutException => StatusCodes.Status503ServiceUnavailable,
+        SemanticKernelContextLimitException => StatusCodes.Status413PayloadTooLarge,
         KeyNotFoundException => StatusCodes.Status404NotFound,
         _ => StatusCodes.Status500InternalServerError
+    };
+    var title = context.Response.StatusCode switch
+    {
+        StatusCodes.Status500InternalServerError => "An unexpected error occurred.",
+        StatusCodes.Status503ServiceUnavailable => "Experimental language-model provider is unavailable.",
+        _ => exception?.Message
     };
     await context.Response.WriteAsJsonAsync(new ProblemDetails
     {
         Status = context.Response.StatusCode,
-        Title = context.Response.StatusCode == 500 ? "An unexpected error occurred." : exception?.Message
+        Title = title
     });
 }));
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
@@ -132,7 +148,16 @@ app.MapGet("/api/dashboard", async (IPolicyDocumentRepository documents, IPolicy
         recentQuestions = results.Take(5).Select(x => new { x.Question.Id, x.Question.Question, x.Question.SubmittedAt, x.GroundedAnswer.SufficientEvidence }),
         recentDocuments = docs.OrderByDescending(x => x.UploadedAt).Take(5),
         pendingReviewItems = allReviews.Where(x => x.ReviewStatus == ReviewStatus.Pending).Take(5),
-        providers = new { ai = "local-deterministic-rag", search = "in-memory-lexical", storage = "in-memory" }
+        providers = new
+        {
+            ai = new
+            {
+                configured = configuredLanguageModelProvider,
+                lastExecution = results.OrderByDescending(result => result.Question.SubmittedAt)
+                    .FirstOrDefault()?.GroundedAnswer.ProviderName ?? "NotExecuted"
+            },
+            search = "in-memory-lexical", storage = "in-memory"
+        }
     });
 }).WithSummary("Get bounded dashboard summary data");
 
@@ -155,9 +180,27 @@ app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository qu
             latencyMilliseconds = result.GroundedAnswer.RetrievalLatencyMilliseconds,
             results = result.GroundedAnswer.Citations.Select((x, i) => new { rank = i + 1, score = "deterministic lexical", matchedTerms = Array.Empty<string>(), x.ChunkId, x.DocumentTitle, x.Section, contentPreview = x.QuotedText })
         },
-        model = new { provider = "local", name = result.GroundedAnswer.ModelName, result.GroundedAnswer.ModelVersion, result.GroundedAnswer.PromptVersion, result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, latencyMilliseconds = result.GroundedAnswer.ModelLatencyMilliseconds },
+        model = new
+        {
+            configuredProvider = configuredLanguageModelProvider,
+            provider = result.GroundedAnswer.ProviderName,
+            name = result.GroundedAnswer.ModelName,
+            result.GroundedAnswer.ModelVersion,
+            result.GroundedAnswer.PromptVersion,
+            result.GroundedAnswer.InputTokens,
+            result.GroundedAnswer.OutputTokens,
+            tokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString(),
+            latencyMilliseconds = result.GroundedAnswer.ModelLatencyMilliseconds
+        },
         validation = new { result.GroundedAnswer.SufficientEvidence, citationValidation = true, invalidCitationsRejected = true, recommendationIntentDetected = result.Recommendation is not null, result.GroundedAnswer.MissingInformation },
-        usage = new { result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, result.GroundedAnswer.EstimatedCost, result.GroundedAnswer.TotalLatencyMilliseconds },
+        usage = new
+        {
+            result.GroundedAnswer.InputTokens,
+            result.GroundedAnswer.OutputTokens,
+            tokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString(),
+            result.GroundedAnswer.EstimatedCost,
+            result.GroundedAnswer.TotalLatencyMilliseconds
+        },
         audit = events
     });
 }).WithSummary("Get a safe AI trace");
@@ -176,12 +219,17 @@ app.MapGet("/api/system/status", async (IHostEnvironment environment, IPolicyDoc
     IQuestionResultRepository questions, IHumanReviewService reviews, CancellationToken ct) =>
 {
     var reviewItems = await reviews.ListAsync(ct);
+    var questionResults = await questions.ListAsync(ct);
+    var lastExecutionProvider = questionResults.OrderByDescending(result => result.Question.SubmittedAt)
+        .FirstOrDefault()?.GroundedAnswer.ProviderName ?? "NotExecuted";
     return Results.Ok(new
     {
         version = typeof(Program).Assembly.GetName().Version?.ToString() ?? "1.0.0",
         environment = environment.EnvironmentName,
         apiHealth = "Healthy",
-        aiProvider = "local-deterministic-rag",
+        aiProvider = lastExecutionProvider,
+        configuredAiProvider = configuredLanguageModelProvider,
+        lastExecutionAiProvider = lastExecutionProvider,
         searchProvider = "in-memory-lexical",
         storageProvider = "in-memory",
         messagingProvider = "in-memory",
@@ -190,7 +238,7 @@ app.MapGet("/api/system/status", async (IHostEnvironment environment, IPolicyDoc
         applicationStartedAt,
         currentUtcTime = DateTimeOffset.UtcNow,
         documentCount = (await documents.ListAsync(ct)).Count,
-        questionCount = (await questions.ListAsync(ct)).Count,
+        questionCount = questionResults.Count,
         pendingReviewCount = reviewItems.Count(x => x.ReviewStatus == ReviewStatus.Pending)
     });
 }).WithSummary("Get safe local provider and application status");
@@ -205,15 +253,18 @@ static object ToTraceSummary(EvaluatePolicyQuestionResult x) => new
     timestamp = x.Question.SubmittedAt,
     x.GroundedAnswer.SufficientEvidence,
     retrievalResultCount = x.UsageTelemetry.RetrievedChunkCount,
+    provider = x.GroundedAnswer.ProviderName,
     model = x.GroundedAnswer.ModelName,
     totalLatency = x.GroundedAnswer.TotalLatencyMilliseconds,
     estimatedCost = x.GroundedAnswer.EstimatedCost,
+    tokenUsageKind = x.GroundedAnswer.TokenUsageKind.ToString(),
     reviewStatus = x.Recommendation?.ReviewStatus.ToString() ?? "NotRequired"
 };
 
 public partial class Program;
 
-internal sealed class LocalEvaluation(string contentRoot, IConfiguration configuration, ServiceDescriptor[] overrides)
+internal sealed class LocalEvaluation(string contentRoot, IConfiguration configuration, ServiceDescriptor[] overrides,
+    string configuredLanguageModelProvider)
 {
     private const string DatasetPath = "evals/dataset.jsonl";
     private const string ExpectationsPath = "evals/expected-results.json";
@@ -256,6 +307,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 version = catalog.Version,
                 catalog.EvaluationClock,
+                providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
                 fixtureInventory = catalog.Documents!.Select(document => new
                 {
                     document.Manifest.DocumentId,
@@ -292,6 +344,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         return new
         {
             catalog.EvaluationClock,
+            providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
             cases = catalog.Cases.Select(item => new
             {
                 item.Input.Id,
@@ -319,6 +372,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 version = catalog.Version,
                 catalog.EvaluationClock,
+                providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
                 fixtureInventory = catalog.Documents!.Select(document => new
                 {
                     document.Manifest.DocumentId,
@@ -333,7 +387,13 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
                 summary = SummarizeV2(catalog.Cases, rows)
             };
         }
-        return new { catalog.EvaluationClock, results = rows, summary = Summarize(catalog.Cases, rows) };
+        return new
+        {
+            catalog.EvaluationClock,
+            providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
+            results = rows,
+            summary = Summarize(catalog.Cases, rows)
+        };
     }
 
     public async Task<EvaluationRow?> RunOneAsync(string id, CancellationToken ct, string? version = null)
@@ -559,9 +619,14 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
                 var rejected = ScoreRejected(item, model.LastResponse, search.Retrieved, costs, exception, elapsed);
-                rows.Add(catalog.Version == "v2"
+                var assessed = catalog.Version == "v2"
                     ? ApplyV2Assessment(item, rejected, allChunks, catalog.Documents!, minimumRelevanceScore)
-                    : rejected);
+                    : rejected;
+                rows.Add(assessed with
+                {
+                    ConfiguredProvider = configuredLanguageModelProvider,
+                    ExecutionProvider = model.LastResponse.ProviderName
+                });
                 continue;
             }
 
@@ -569,9 +634,14 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             var modelResponse = model.LastResponse
                 ?? throw new InvalidOperationException("The grounded-answer pipeline completed without recording its model response.");
             var scored = Score(item, result, search.Retrieved, observedLatency, modelResponse);
-            rows.Add(catalog.Version == "v2"
+            var scoredAndAssessed = catalog.Version == "v2"
                 ? ApplyV2Assessment(item, scored, allChunks, catalog.Documents!, minimumRelevanceScore)
-                : scored);
+                : scored;
+            rows.Add(scoredAndAssessed with
+            {
+                ConfiguredProvider = configuredLanguageModelProvider,
+                ExecutionProvider = modelResponse.ProviderName
+            });
         }
         return rows.ToArray();
     }
@@ -590,6 +660,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
 
         var searchKey = new object();
         var modelKey = new object();
+        services.AddKeyedSingleton<ILanguageModelService, DeterministicGroundedLanguageModelService>(modelKey);
         foreach (var descriptor in overrides.Where(item => !item.IsKeyedService))
         {
             if (descriptor.ServiceType == typeof(ILanguageModelService))
@@ -1046,5 +1117,9 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         IReadOnlyList<string> FailureExplanations, string[] ExpectedCitations,
         EvaluationCitation[] ActualCitationDetails, string[] ModelCitationChunkIds,
         bool? ModelClaimedSufficientEvidence, string AnswerDisposition, string? PipelineRejection,
-        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] V2CaseAssessment? V2Assessment = null);
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] V2CaseAssessment? V2Assessment = null)
+    {
+        public string ConfiguredProvider { get; init; } = "Deterministic";
+        public string ExecutionProvider { get; init; } = "Unspecified";
+    }
 }

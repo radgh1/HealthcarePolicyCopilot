@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d851bdea-12dc-41c0-aff9-c6117d39d17c" name="idten@LAPTOP-6IUK3MM9 2026-12-03 00:41:47" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T00:41:47.5665692-05:00" queuing="2026-12-03T00:41:47.5665693-05:00" start="2026-12-03T00:41:46.6801438-05:00" finish="2026-12-03T00:41:47.5704804-05:00" />
+  <TestSettings name="default" id="5666917d-b070-41f4-b590-30ebd610d549">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-03_00_41_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="01715e0b-c3ba-48de-8740-cef371a0d193" testId="508bd295-c165-bd30-dcf8-341d6676e7bf" testName="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.2551991" startTime="2026-12-03T00:41:47.4728652-05:00" endTime="2026-12-03T00:41:47.4728782-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01715e0b-c3ba-48de-8740-cef371a0d193">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected fail-closed HTTP 503; received 200: {"questionId":"6f5d24d5-a84e-47ec-bae5-e6836456991d","answer":"The indexed policy documents do not contain sufficient evidence to answer this question.","sufficientEvidence":false,"confidence":"Low","citations":[],"missingInformation":["Relevant policy evidence was not found."],"reviewId":null,"model":{"name":"local-deterministic-rag","version":"1.0","promptVersion":"grounded-answer-v1","providerName":"Deterministic"},"usage":{"inputTokens":9,"outputTokens":22,"estimatedCost":0.000015,"tokenUsageKind":"Estimated"},"latency":{"retrievalMilliseconds":4,"modelMilliseconds":17,"totalMilliseconds":21},"correlationId":"semantic-kernel-offline-test"}</Message>
+          <StackTrace>   at PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\SemanticKernelProviderIsolationTests.cs:line 63&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="508bd295-c165-bd30-dcf8-341d6676e7bf">
+      <Execution id="01715e0b-c3ba-48de-8740-cef371a0d193" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests" name="SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="508bd295-c165-bd30-dcf8-341d6676e7bf" executionId="01715e0b-c3ba-48de-8740-cef371a0d193" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.10]   Discovered:  PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.40]       Expected fail-closed HTTP 503; received 200: {"questionId":"6f5d24d5-a84e-47ec-bae5-e6836456991d","answer":"The indexed policy documents do not contain sufficient evidence to answer this question.","sufficientEvidence":false,"confidence":"Low","citations":[],"missingInformation":["Relevant policy evidence was not found."],"reviewId":null,"model":{"name":"local-deterministic-rag","version":"1.0","promptVersion":"grounded-answer-v1","providerName":"Deterministic"},"usage":{"inputTokens":9,"outputTokens":22,"estimatedCost":0.000015,"tokenUsageKind":"Estimated"},"latency":{"retrievalMilliseconds":4,"modelMilliseconds":17,"totalMilliseconds":21},"correlationId":"semantic-kernel-offline-test"}&#xD;
+[xUnit.net 00:00:00.40]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.40]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\SemanticKernelProviderIsolationTests.cs(63,0): at PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference()&#xD;
+[xUnit.net 00:00:00.40]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.40]   Finished:    PolicyCopilot.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-03T00:41:47.4715919-05:00">
+        <Text>[xUnit.net 00:00:00.40]     PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

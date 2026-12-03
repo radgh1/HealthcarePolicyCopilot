@@ -1,3 +1,5 @@
+using PolicyCopilot.Domain.Enums;
+
 namespace PolicyCopilot.Domain.Models;
 
 public sealed record GroundedAnswer(
@@ -15,4 +17,8 @@ public sealed record GroundedAnswer(
     decimal EstimatedCost,
     long RetrievalLatencyMilliseconds,
     long ModelLatencyMilliseconds,
-    long TotalLatencyMilliseconds);
+    long TotalLatencyMilliseconds)
+{
+    public string ProviderName { get; init; } = "Unspecified";
+    public TokenUsageKind TokenUsageKind { get; init; } = TokenUsageKind.Estimated;
+}

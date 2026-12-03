@@ -1,3 +1,5 @@
+using PolicyCopilot.Domain.Enums;
+
 namespace PolicyCopilot.Application.Models;
 
 public sealed record UsageTelemetry(
@@ -14,4 +16,8 @@ public sealed record UsageTelemetry(
     long ModelLatencyMilliseconds,
     long TotalLatencyMilliseconds,
     bool HumanReviewRequired,
-    bool SufficientEvidence);
+    bool SufficientEvidence)
+{
+    public string ProviderName { get; init; } = "Unspecified";
+    public TokenUsageKind TokenUsageKind { get; init; } = TokenUsageKind.Estimated;
+}

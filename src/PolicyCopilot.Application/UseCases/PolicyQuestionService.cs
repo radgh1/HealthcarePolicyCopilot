@@ -72,9 +72,13 @@ public sealed class PolicyQuestionService
         total.Stop();
         var answer = new GroundedAnswer(question.Id, answerText, citations, response.Confidence, sufficient, missing,
             response.ModelName, response.ModelVersion, response.PromptVersion, response.InputTokens, response.OutputTokens,
-            estimatedCost, retrieval.ElapsedMilliseconds, modelTimer.ElapsedMilliseconds, total.ElapsedMilliseconds);
+            estimatedCost, retrieval.ElapsedMilliseconds, modelTimer.ElapsedMilliseconds, total.ElapsedMilliseconds)
+        {
+            ProviderName = response.ProviderName,
+            TokenUsageKind = response.TokenUsageKind
+        };
         await AuditAsync(sufficient ? "GroundedAnswerCreated" : "InsufficientEvidenceReturned", "GroundedAnswer", question.Id,
-            "local-deterministic-rag", "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
+            response.ProviderName, "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
 
         AuthorizationRecommendation? review = null;
         if (unresolved || unsubstantiatedDisagreement ||
@@ -82,14 +86,18 @@ public sealed class PolicyQuestionService
         {
             var draft = await _recommendations.DraftAsync(question, answer, cancellationToken);
             review = await _reviews.CreatePendingReviewAsync(draft with { ReviewStatus = ReviewStatus.Pending }, correlationId, cancellationToken);
-            await AuditAsync("RecommendationCreated", "AuthorizationRecommendation", review.Id, "local-deterministic-rag", "System",
+            await AuditAsync("RecommendationCreated", "AuthorizationRecommendation", review.Id, response.ProviderName, "System",
                 "Draft recommendation created; human review required.", correlationId, cancellationToken);
         }
 
         var telemetry = new UsageTelemetry(correlationId, Activity.Current?.TraceId.ToString() ?? correlationId,
             answer.ModelName, answer.ModelVersion, answer.PromptVersion, answer.InputTokens, answer.OutputTokens, answer.EstimatedCost,
             searchResults.Count, answer.RetrievalLatencyMilliseconds, answer.ModelLatencyMilliseconds, answer.TotalLatencyMilliseconds,
-            review is not null, sufficient);
+            review is not null, sufficient)
+        {
+            ProviderName = answer.ProviderName,
+            TokenUsageKind = answer.TokenUsageKind
+        };
         var result = new EvaluatePolicyQuestionResult(question, answer, review, telemetry);
         await _results.SaveAsync(result, cancellationToken);
         return result;

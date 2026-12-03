@@ -1,12 +1,15 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using PolicyCopilot.Application.Interfaces;
 using PolicyCopilot.Application.Models;
 using PolicyCopilot.Application.UseCases;
 using PolicyCopilot.Application.Validation;
+using PolicyCopilot.Infrastructure.Configuration;
 using PolicyCopilot.Infrastructure.InMemory;
+using PolicyCopilot.Infrastructure.SemanticKernel;
 
 namespace PolicyCopilot.Infrastructure.DependencyInjection;
 
@@ -16,6 +19,10 @@ public static class ServiceCollectionExtensions
     {
         services.Configure<LocalRagOptions>(configuration.GetSection(LocalRagOptions.SectionName));
         services.AddSingleton(sp => sp.GetRequiredService<IOptions<LocalRagOptions>>().Value);
+        services.AddSingleton<IValidateOptions<LanguageModelProviderOptions>, LanguageModelProviderOptionsValidator>();
+        services.AddOptions<LanguageModelProviderOptions>()
+            .Bind(configuration.GetSection(LanguageModelProviderOptions.SectionName))
+            .ValidateOnStart();
         services.AddSingleton<IPolicyDocumentRepository, InMemoryPolicyDocumentRepository>();
         services.AddSingleton<IPolicyChunkRepository, InMemoryPolicyChunkRepository>();
         services.AddSingleton<IQuestionResultRepository, InMemoryQuestionResultRepository>();
@@ -25,7 +32,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDocumentChunker, SimpleDocumentChunker>();
         services.AddSingleton<IEmbeddingService, FakeEmbeddingService>();
         services.AddSingleton<IPolicySearchService, InMemoryPolicySearchService>();
-        services.AddSingleton<ILanguageModelService, DeterministicGroundedLanguageModelService>();
+        services.AddSingleton<ILanguageModelService>(CreateConfiguredLanguageModelService);
         services.AddSingleton<IRecommendationService, FakeRecommendationService>();
         services.AddSingleton<IMessagePublisher, InMemoryMessagePublisher>();
         services.AddSingleton<IEventPublisher, InMemoryEventPublisher>();
@@ -40,5 +47,21 @@ public static class ServiceCollectionExtensions
         services.AddScoped<DocumentIngestionService>();
 
         return services;
+    }
+
+    public static bool IsConfiguredLanguageModelProviderRegistration(ServiceDescriptor descriptor) =>
+        descriptor.ServiceType == typeof(ILanguageModelService) &&
+        descriptor.ImplementationFactory?.Method == ((Func<IServiceProvider, ILanguageModelService>)CreateConfiguredLanguageModelService).Method;
+
+    private static ILanguageModelService CreateConfiguredLanguageModelService(IServiceProvider serviceProvider)
+    {
+        var provider = serviceProvider.GetRequiredService<IOptions<LanguageModelProviderOptions>>().Value.Provider;
+        return provider switch
+        {
+            "Deterministic" => ActivatorUtilities.CreateInstance<DeterministicGroundedLanguageModelService>(serviceProvider),
+            "SemanticKernel" => ActivatorUtilities.CreateInstance<SemanticKernelGroundedLanguageModelService>(serviceProvider),
+            _ => throw new OptionsValidationException(Options.DefaultName, typeof(LanguageModelProviderOptions),
+                [$"Unsupported language-model provider '{provider}'."])
+        };
     }
 }
