@@ -1,0 +1,481 @@
+{
+  "schema": "healthcarepolicycopilot.c185-retained-artifacts.v1",
+  "assignment": "CODEXPROMPT185",
+  "repositoryWorktree": "OrbWeaver/.worktrees/h171",
+  "noNewSiblingsClonesOrDevelopmentWorktrees": true,
+  "primaryStorageBeforeInferenceBytes": 1343603823,
+  "aggregateStorageBeforeInferenceBytes": 1663318347,
+  "primaryStorageAfterExecutionCleanupBytes": 1278819413,
+  "aggregateStorageAfterExecutionCleanupBytes": 1598533937,
+  "primaryHeadroomAfterBytes": 1721180587,
+  "primaryCeilingBytes": 3000000000,
+  "minimumReserveBytes": 500000000,
+  "storageMeasurementMethod": "Recursive regular-file byte scan over the primary OrbWeaver directory and each OrbWeaver* sibling under Documents/ChatGPT; reparse points skipped; zero enumeration errors; shared Git storage counted once within the primary tree.",
+  "buildOutputCleanup": {
+    "command": "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+    "exitCode": 0,
+    "note": "Release outputs cleaned after committed verification evidence was retained. Exact bytes reclaimed by clean were not separately isolated; net workspace bytes decreased 64,784,410 from pre-inference to post-clean despite new pilot evidence."
+  },
+  "cleanupPolicyResult": "The environment rejected a combined recursive cleanup command before execution. No C185 evidence directories or files were deleted and no alternate deletion method was attempted. The two protected C184 output trees and prior C175 denied deletions were not targeted.",
+  "c185EvidenceFiles": {
+    "count": 38,
+    "bytes": 2395355.0,
+    "items": [
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/actual-pilot-evidence-manifest.json",
+        "bytes": 14325,
+        "sha256": "4166069486394b6f54383b41a1aed6f5684b8eb5187805e85e54cfa956b155de",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/actual-pilot-summary.json",
+        "bytes": 34540,
+        "sha256": "bc966678107372c2e9d6e94476048e3001a323976d6b8e0d8fe3f39d138fdbde",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-deterministic-evaluation-manifest.json",
+        "bytes": 17535,
+        "sha256": "e63b2c4aab957f2ccac486659169f810e62dc0706c6b830a2af65131b9455fa7",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-expanded-test-inventory.json",
+        "bytes": 38290,
+        "sha256": "947a5ab1d56a480f01448b99912c08ffc57dcbbb2f4d0623b18791f1c77496c7",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-evaluations/v1-response.json",
+        "bytes": 29065,
+        "sha256": "daf89aa1d55b228bf88d33ce4d842a774663ce54da0a04298747fede2fe11a3e",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-evaluations/v2-response.json",
+        "bytes": 75375,
+        "sha256": "b7f1ee1838fce81bd562f2dbc1dc79516be90e5c8388469e23eaaf88b911d767",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_54_54_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "d9437c34e4cb01737a721e64fd1d44db6a0b6639971ea6644398ff1dd5b2b851",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_54_54_net8.0[1].trx",
+        "bytes": 37276,
+        "sha256": "5e494e25c4715a8595cda5bedf5d141318db49d9bc85914366492b13c738fad4",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_54_54_net8.0[2].trx",
+        "bytes": 90338,
+        "sha256": "6087abf084699b0f4b3cec5e889c825424ac585f099241ca728462fd0c0a4482",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/committed-release-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_54_54_net8.0[3].trx",
+        "bytes": 262268,
+        "sha256": "d5c6ef7e960163f3050e02ace200e6d37624c20b1d74b1c4c81f71e38d555af0",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/connector-trx-02/idten_LAPTOP-6IUK3MM9_2026-12-03_20_35_06_net8.0.trx",
+        "bytes": 30311,
+        "sha256": "f7bfcffec14e9f9e760c753dffc2ff70ed453d49c38ab6caf9cf981172241600",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/connector-trx-03/idten_LAPTOP-6IUK3MM9_2026-12-03_20_38_15_net8.0.trx",
+        "bytes": 33403,
+        "sha256": "b0ad6cad77b94ebf91f54374e60ec715186f1d1444abfb033b9eea5e28346321",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/connector-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_48_55_net8.0.trx",
+        "bytes": 34907,
+        "sha256": "9295693e256e2d0b38ced96054fac05416af6fe7d123df121b7275aa8ea7270b",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/connector-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_34_50_net8.0.trx",
+        "bytes": 32005,
+        "sha256": "21f6aa0dcf329baa6999653ba72a0948b4f5cd1319c0f54f29df3211b2a0808a",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluation-manifest.json",
+        "bytes": 3860,
+        "sha256": "20890eba554badbce946911dcdb946abfb6aa2aa24fad12e251d3d0c3ce12a48",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations-authoritative/v1-response.json",
+        "bytes": 29062,
+        "sha256": "28a99b95bb6a78d4fa8656d7685f0e5504aadf552876512c61c8fe5f4aad70dd",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations-authoritative/v2-response.json",
+        "bytes": 75387,
+        "sha256": "6983c0645374cf094e73e9c8fa4b971c3c36b4bdf9469c9119b44538991346f0",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations-release-authoritative/v1-response.json",
+        "bytes": 29052,
+        "sha256": "15c5cfd8149f3e9a74735733b9749ac9341bb4c4d6ec52db89cf5ffc97830a9f",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations-release-authoritative/v2-response.json",
+        "bytes": 75386,
+        "sha256": "e81b730784b220b631a2460b5797352f7adf68870a6a48fe603b56d27082b2df",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations/v1-response.json",
+        "bytes": 29052,
+        "sha256": "b165e0fa6a8b63e4e4e16f5008f8255f32032aee06a42cab398322a066ee5d6b",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/deterministic-evaluations/v2-response.json",
+        "bytes": 75376,
+        "sha256": "f6084a0a70362b06a842e13a9f05205a41ac933357e7364bd35dc4376993aecc",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/expanded-test-inventory.json",
+        "bytes": 36623,
+        "sha256": "c6a3d0c5f10ef318c73d311ddb82536d04c42e05611155d407e6691d7ed34195",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_41_11_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "f01df8ad03d6be2f5b468d43524700d72383f4ab580fb429a77e917159e66e50",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_41_11_net8.0[1].trx",
+        "bytes": 37276,
+        "sha256": "a8fceabb2c1086089badaf4f99458e456f05cff584d5099929d6cc6b3877f128",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_41_11_net8.0[2].trx",
+        "bytes": 90338,
+        "sha256": "43eabf710ba7e70074c4a9d7e0d4581bfe3ccf57cac2186da88f427c72d52d87",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_41_11_net8.0[3].trx",
+        "bytes": 260764,
+        "sha256": "f1c96906da3d618ee04e6ba82e9891d70bd3611eceea800b9d77d6c5b959d81d",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-release-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_49_05_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "2ff278af5d433f5be690313c775f3416c6e71d0f3ed65327b232af066908006c",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-release-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_49_05_net8.0[1].trx",
+        "bytes": 37276,
+        "sha256": "573f5e38b70c882f0fa27c53a407c1cd54c29cc0a647316181f07d2dfc94d218",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-release-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_49_05_net8.0[2].trx",
+        "bytes": 90338,
+        "sha256": "e23c020cf55b148c989b112f0b4e76caae6d4d50a01c1ae3ffff2ed0e7a5e284",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx-release-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_20_49_05_net8.0[3].trx",
+        "bytes": 262268,
+        "sha256": "8ca188aad3539d1afb1b51eeb5ef53036e9e3b502a61698cae9aecbb30b6d26e",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_40_38_net8.0.trx",
+        "bytes": 262388,
+        "sha256": "01503be77540b09daec70b2fd0808b3aed1e2513c3acc99cfc4020d96c974705",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_40_39_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "93b3108d85c8e5364a8f529fccbc5f4b2ecaa2b7e099e362c9f07788b98620de",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_40_39_net8.0[1].trx",
+        "bytes": 90338,
+        "sha256": "5ad4456dff521b1c0dbddc73ec58d549002151ceabbcdf36f2a7d3e709790ad2",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/final-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_20_40_40_net8.0.trx",
+        "bytes": 37276,
+        "sha256": "4d7ea315e236e92e75fcaef1ca6414a601c2b004bd6183bdaaefa1b992fc3b66",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/pilot-plan.json",
+        "bytes": 7966,
+        "sha256": "d54851572d9a63df09dd2ef6fd7d6fc65f9bfca9231aaf488a8b57dc9957830d",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/preflight-committed.json",
+        "bytes": 30605,
+        "sha256": "2dcd073f34ba699f790102497fb1e518e790f04e524dd21beb410fdb9354720a",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/preflight.json",
+        "bytes": 30293,
+        "sha256": "3d9623ed8597dc87b9eb438b69e8ba8efd8e5b3ac76af1e23e044bdc7dc83702",
+        "classification": "Superseded/redundant C185 output retained because the environment blocked recursive cleanup; not used for final results",
+        "disposalReviewPoint": "Eligible for owner-reviewed cleanup after the cleanup restriction is resolved; no alternate deletion attempted"
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT185-evidence/request-ledger.json",
+        "bytes": 58725,
+        "sha256": "6087fe925ebba5354fbcf830fdf52a967448d91de77bb1cbf6bf3e15047ad2e3",
+        "classification": "Retained audit or diagnostic evidence",
+        "disposalReviewPoint": "Keep through owner review and any authorized later comparative evaluation; dispose only after evidence retention is explicitly reviewed"
+      }
+    ]
+  },
+  "c185TerminalLogs": {
+    "count": 29,
+    "bytes": 54907.0,
+    "items": [
+      {
+        "path": "results/chatgpt/C185-actual-pilot-execution.txt",
+        "bytes": 545,
+        "sha256": "dc9ab03db564a0e41bc8ec2a66c12643ba33443f78413741852bdcf7bfee10b3",
+        "reason": "Final execution/verification record; retain through owner review"
+      },
+      {
+        "path": "results/chatgpt/C185-clean.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Final execution/verification record; retain through owner review"
+      },
+      {
+        "path": "results/chatgpt/C185-committed-release-build.txt",
+        "bytes": 1929,
+        "sha256": "6e468351b456810b5111ae2faef69097b20871020ea0c7d6f727f40827d0e96f",
+        "reason": "Final execution/verification record; retain through owner review"
+      },
+      {
+        "path": "results/chatgpt/C185-committed-solution-tests-release.txt",
+        "bytes": 2253,
+        "sha256": "d94bb92d2a4fec1dacc6787aa739b2d62167a6bb45a1572653e7e2999b966866",
+        "reason": "Final execution/verification record; retain through owner review"
+      },
+      {
+        "path": "results/chatgpt/C185-connector-tests-02.txt",
+        "bytes": 544,
+        "sha256": "f76f54179088a9843f68a1292d0a2f58c8c7c8313d0d8dd21203231a419abcae",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-connector-tests-03.txt",
+        "bytes": 544,
+        "sha256": "77090fee82e136fa1cb3ed04539484151d72029de7714cb049fa36fd02088dae",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-connector-tests-authoritative.txt",
+        "bytes": 555,
+        "sha256": "59b25b3ca5c670fe88714c23b397f1e10f764a4c1a6c133e7c28f7711920efbb",
+        "reason": "Final execution/verification record; retain through owner review"
+      },
+      {
+        "path": "results/chatgpt/C185-connector-tests.txt",
+        "bytes": 1328,
+        "sha256": "9ce1ddb946eea17566fb9bc2ee6c93ef3250625a46c959bb747f1741dfa9586f",
+        "reason": "Reviewed failed-test diagnostic; retained to document correction history"
+      },
+      {
+        "path": "results/chatgpt/C185-fetch-before-sync.txt",
+        "bytes": 167,
+        "sha256": "3d5d12ea2ce9aa872ac79783d0dca332b7d60c9c1ea511964b433f594133e1e3",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-fifth-build.txt",
+        "bytes": 1929,
+        "sha256": "40dba31fe99fc7349d1620909aae298eb46eae42ea47c37a1fdced18df9e21f5",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-first-build.txt",
+        "bytes": 6183,
+        "sha256": "76c52687efd1e457ecf622080435dbc6245cb9f9230d022703588924e45c2be1",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-fourth-build.txt",
+        "bytes": 1929,
+        "sha256": "b99b848e92a10aaf281d99ff259351162999ab4e59a7a5593dc62645d1501455",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-pilot-build-02.txt",
+        "bytes": 773,
+        "sha256": "c5a4e1e1c9e983a9ee509deb199fdba59f7526e436dffbab186104edac9845e6",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-pilot-build-03.txt",
+        "bytes": 773,
+        "sha256": "a7bce2e127c151f4744f3b50fc0151500be9356feac3016048b3b3e36ec8ec1d",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-pilot-build.txt",
+        "bytes": 773,
+        "sha256": "67792320e7423375f7c3a80230e5f29153abc26745736b6e0e5dc4886944e0f0",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-preflight-02.txt",
+        "bytes": 1774,
+        "sha256": "0e1540752f7f3e6e184333e85893c7bec3c346a0101823dd53c565e5d3fca8e6",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-preflight-03.txt",
+        "bytes": 1774,
+        "sha256": "781b80dad7346080e5b7b24e314dc80edc2587b0c52ae5555a6a6b7210c61578",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-preflight-04.txt",
+        "bytes": 2886,
+        "sha256": "51bbe25eb58152ad3736f4228c412fc786569f2e1103da397d9a30775b5094c5",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-preflight.txt",
+        "bytes": 1116,
+        "sha256": "6f1b972ab5772ce893a83defcd82bb52c970ee7fc921403960d8ba134c87b9c5",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-release-build-authoritative.txt",
+        "bytes": 1929,
+        "sha256": "b503f1349a37fe64f70521771b4ca6ca726c9ee8bfbb4cbbc806c104bc7639da",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-release-build-final.txt",
+        "bytes": 1929,
+        "sha256": "efb2c4f5edafacde2522d7388016b3dd7063fbeded1f06f4df58e2cc0faa61da",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-release-build-postfix.txt",
+        "bytes": 1929,
+        "sha256": "75e8c04ba46993399925d41b3b8bdbce85463dbcee9278674e0f0831c4f851e0",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-restore-02.txt",
+        "bytes": 246,
+        "sha256": "4b9549174f129197cb4538efa510e52288c4474982ea282fdd4b9ca4949ae66b",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-restore.txt",
+        "bytes": 246,
+        "sha256": "fce4adb5f8f14ab9b3a54d76a5569545ceb5bc4d6152c498e644b9cd3ef74979",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-second-build.txt",
+        "bytes": 11392,
+        "sha256": "35ea597bfcf9e396f3d5725c38554bbc767c0dea059ac5d5a5c8e60031ed760f",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-solution-tests-authoritative.txt",
+        "bytes": 2263,
+        "sha256": "f3bae9f0ef41bf39522de08f27d86782a0182931a1ea3679a918acee6f02d50b",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-solution-tests-final.txt",
+        "bytes": 2973,
+        "sha256": "18e82aaa930cb15f277857459800e67051889b35c685813e1cacfe6d1869ce5a",
+        "reason": "Reviewed failed-test diagnostic; retained to document correction history"
+      },
+      {
+        "path": "results/chatgpt/C185-solution-tests-release-authoritative.txt",
+        "bytes": 2296,
+        "sha256": "4e3e1931c7223f6c23b781810e719133cea9e87530e2eb9177e2cf8ac689ac3a",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      },
+      {
+        "path": "results/chatgpt/C185-third-build.txt",
+        "bytes": 1929,
+        "sha256": "1986acaff3dfdb030740cf55aa6d5e02e1971e3d3d50158daebd2cca07fe658f",
+        "reason": "Superseded C185 terminal output retained because the environment blocked cleanup; not used for final results"
+      }
+    ]
+  },
+  "externalSharedModelCache": {
+    "path": "C:\\Users\\idten\\.ollama\\models",
+    "bytesBefore": 3826796295,
+    "bytesAfter": 3826796295,
+    "modelSizeBytes": 3826793677,
+    "duplicatedByAssignment": false,
+    "ownership": "Existing external shared cache; outside OrbWeaver workspace storage."
+  },
+  "manifestSelfReference": "This manifest does not list itself; include its final size and SHA-256 in CODEXPROMPT185-review.txt."
+}
