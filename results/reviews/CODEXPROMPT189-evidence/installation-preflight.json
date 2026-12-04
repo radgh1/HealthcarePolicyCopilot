@@ -1,0 +1,258 @@
+{
+  "schema": "healthcarepolicycopilot.c189-installation-preflight.v1",
+  "assignment": "CODEXPROMPT189",
+  "runId": "c189-qwen3-8b-evidence-selection-2026-12-04-a",
+  "measuredAtLocal": "2026-12-04T17:19:53.574021-05:00",
+  "sourceCommitSha": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+  "offlinePreflight": {
+    "path": "results/reviews/CODEXPROMPT189-evidence/offline-preflight-verified.json",
+    "sha256": "a0bd60a9bdf90ceeb42a18e3e33f1165d2638c4944ace5f80a782149ab918a3d",
+    "passed": true,
+    "scenarios": 9,
+    "generationRequestsSent": 0
+  },
+  "releaseBuild": {
+    "command": "dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "serializedSolutionTests": {
+    "command": "dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore -m:1 --logger trx --results-directory results/reviews/CODEXPROMPT189-evidence/release-trx-01 --verbosity minimal",
+    "total": 250,
+    "passed": 250,
+    "failed": 0,
+    "skipped": 0,
+    "identitySha256": "07698754d05f2830f7b3450bea33f23424e47e467d7c35fc742c04a5f3c416ba"
+  },
+  "deterministicEvaluations": {
+    "inferenceRequests": 0,
+    "baselineComparison": "CODEXPROMPT186",
+    "metricsAndScoredCaseFlagsIdentical": true,
+    "versions": [
+      {
+        "version": "v1",
+        "currentResponsePath": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v1-response.json",
+        "currentResponseBytes": 29054,
+        "currentResponseSha256": "a93ecba0faa664b70c379a3833df5cc9b8977548445188c96181ff4519d964ac",
+        "previousResponsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v1-response.json",
+        "previousResponseSha256": "6abcf77918812bdb867d424439932b58d00a668dada851fd6cdb8bcdc2fbf536",
+        "byteIdenticalToC186": false,
+        "summaryMetricsIdenticalToC186": true,
+        "totalCases": 10,
+        "scoredCases": 6,
+        "passedScoredCases": 6,
+        "unscoredCases": 4,
+        "providers": {
+          "configured": "SemanticKernel",
+          "evaluationExecution": "Deterministic"
+        },
+        "summaryMetrics": {
+          "evidenceAccuracy": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "retrievalHitRate": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          }
+        },
+        "acceptanceMetrics": null
+      },
+      {
+        "version": "v2",
+        "currentResponsePath": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v2-response.json",
+        "currentResponseBytes": 75378,
+        "currentResponseSha256": "315a3c0fb0fc387608f4b06f6a46f347d1c9a21c18472853c425e5a5374638fe",
+        "previousResponsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v2-response.json",
+        "previousResponseSha256": "4776dd4bfe75af33b907111083e77f6d14ccde1a36e6a0dc8d69271ecff1d385",
+        "byteIdenticalToC186": false,
+        "summaryMetricsIdenticalToC186": true,
+        "totalCases": 10,
+        "scoredCases": 10,
+        "passedScoredCases": 10,
+        "unscoredCases": 0,
+        "providers": {
+          "configured": "SemanticKernel",
+          "evaluationExecution": "Deterministic"
+        },
+        "summaryMetrics": {
+          "evidenceAccuracy": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "citationCorrectness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "retrievalHitRate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "recallAt5": {
+            "numerator": 11,
+            "denominator": 11,
+            "value": 1
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "overallPassRate": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          }
+        },
+        "acceptanceMetrics": {
+          "multiDocumentEvidenceCompleteness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "citationPrecision": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          },
+          "citationCoverage": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1
+          },
+          "conflictRecognition": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "explicitPrecedenceHandling": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1
+          },
+          "unresolvedConflictEscalation": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1
+          },
+          "mandatoryHumanReview": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1
+          },
+          "unsupportedConclusionRejection": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1
+          },
+          "answerCoherence": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeSentenceBoundaries": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "relevantPassagePrecisionAt5": {
+            "numerator": 10,
+            "denominator": 23,
+            "value": 0.43478260869565216
+          },
+          "q10LeadingFragmentRegression": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          }
+        }
+      }
+    ]
+  },
+  "c188Inventory": {
+    "identityCount": 249,
+    "identitySha256": "fb33014b9ba63589f7532d04be5c87aa92e183048577b9ec8e9fecd89c3487be",
+    "renamedC187Identity": {
+      "old": "PolicyCopilot.UnitTests.LocalEvidenceSelectionContractTests.C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked",
+      "new": "PolicyCopilot.UnitTests.LocalEvidenceSelectionContractTests.OneSidedC187MriSelectionFailsClosedWithTheConflictAndPendingReview"
+    }
+  },
+  "systemCapacity": {
+    "primaryWorkspaceBytes": 1236624507,
+    "primaryCapacityBeyond500MBReserveBytes": 1263375493,
+    "primaryCeilingBytes": 3000000000,
+    "requiredReserveBytes": 500000000,
+    "aggregateOrbWeaverWorkspaceBytes": 1556338880.0,
+    "systemDriveFreeBytes": 262206984192
+  },
+  "localOllama": {
+    "version": "ollama version is 0.40.19",
+    "inventory": "NAME             ID              SIZE      MODIFIED    \r\nllama2:latest    78e26419b446    3.8 GB    3 weeks ago",
+    "selectedQwenTagAbsentBeforePull": true,
+    "modelCacheRoot": "C:\\Users\\idten\\.ollama\\models",
+    "cacheBytesBeforePull": 3826796295,
+    "totalCacheCapBytes": 10000000000,
+    "maximumModelGrowthBytes": 6000000000,
+    "remainingBytesUnderTotalCap": 6173203705
+  },
+  "availableResources": {
+    "availableRamBytes": 10043891712,
+    "totalRamBytes": 34111545344,
+    "gpuMemory": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, 7365 MiB, 656 MiB"
+  },
+  "selectedOfficialModel": {
+    "tag": "qwen3:8b-q4_K_M",
+    "officialLibraryPage": "https://ollama.com/library/qwen3:8b-q4_K_M",
+    "expectedDownloadSize": "5.2 GB",
+    "modelLibraryIdPrefix": "500a1f067a9f",
+    "parameters": "8.19B",
+    "quantization": "Q4_K_M",
+    "nativeContextSizeTokens": 40960,
+    "source": "Ollama official model library"
+  },
+  "compatibility": {
+    "installedRuntimeVersion": "0.40.19",
+    "officialRuntimeReleasePage": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+    "nativeChatThinkFalseSupportedByOfficialApi": "https://docs.ollama.com/api/chat",
+    "qwen3ThinkingApiSource": "https://ollama.com/blog/thinking",
+    "structuredJsonSchemaFormatDocumented": true,
+    "thinkFalseAndFormatJsonSchemaAssertedByOfflineConnectorTests": true,
+    "requestContextTokens": 4096,
+    "maximumOutputTokens": 256,
+    "toolsDisabled": true,
+    "ollamaUpdateRequired": false
+  },
+  "downloadGate": {
+    "allOfflineGatesPassed": true,
+    "expectedGrowthWithinModelCap": true,
+    "noModelRunDuringInstallVerification": true,
+    "approvedOperation": "one standard pull of qwen3:8b-q4_K_M after this record is retained"
+  },
+  "rawReadOnlyCheckPath": "results/CODEXPROMPT189-pre-download-system-check-terminal.txt"
+}
