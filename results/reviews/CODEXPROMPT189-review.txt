@@ -1,0 +1,67 @@
+CODEXPROMPT188 / CODEXPROMPT189 — HCP conflict controls and bounded Qwen evidence-selection pilot
+
+STATUS: READY_FOR_REVIEW
+C189 DISPOSITION: HCP_QWEN_EVIDENCE_SELECTION_PARTIAL
+
+Scope and source control
+
+Repository: radgh1/HealthcarePolicyCopilot
+Workspace: existing h171 worktree only
+Branch: codex/conflict-controls-171
+Approved HCP starting commit: 0647f469cec4e735389123c93772383660f65dd1
+C188 source commit: 09f5ce4605ece5302555f4424f3e39accc97dcf8
+C189 source commit: 3111e172f0872ecd7945c0320152d0c7c54d4989
+C189 plan commit: 0b82a469127f0dfacc4b29255b0246de7aeac312; its parent is the declared C189 source commit.
+C189 run-evidence commit: d8f12e189bf199c99f0666ac99ca12d0795895b2
+
+C188 engineering result
+
+The policy conflict defect is corrected. The conservative matcher recognizes the demonstrated “is covered” and “remains covered” permission forms and raises a conflict only when the affirmative and prohibitive policy scopes match. The Kestrel MRI case now remains unresolved, has no accepted answer, retains both citations, and stays pending review. The distinct-scope regression remains supported without a conflict finding.
+
+The request ledger now reserves exclusively with a .writing marker, writes snapshots through unique same-directory staging files using WriteThrough and Flush(true), creates new ledgers without overwriting existing state, and updates through File.Replace. Transient IOException or UnauthorizedAccessException receives at most five atomic replacement attempts with a cumulative 300 ms retry delay; this is retry sleep, not a bound on the whole operation. Committed bytes are compared to the expected snapshot after an I/O error. There is no non-atomic fallback. Exhausted persistence failure poisons the in-memory ledger and blocks later requests. A failed reservation prevents transport; failed completion prevents further inference; existing or interrupted ledgers cannot be reopened.
+
+C188 Release build: exit 0, 0 warnings, 0 errors. C188 serialized suite: 249 passed, 0 failed, 0 skipped. No inference request or model operation occurred during C188 verification. The preserved C188 report is results/reviews/CODEXPROMPT188-review.txt.
+
+C189 installation and bounded run
+
+After all offline gates passed, the single authorized command ollama pull qwen3:8b-q4_K_M completed successfully. Installation verification did not run the model. Ollama 0.40.19 reported model size 5,225,388,164 bytes, Qwen3, Q4_K_M, 8.2B, 40,960-token native context, and completion capability. The committed plan binds the observed Ollama API manifest digest 500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41. The SHA256 of the local manifest file is recorded separately as b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7. Llama 2 remains installed.
+
+The shared model cache grew by 5,225,396,472 bytes to 9,052,192,767 bytes. This is within the 6,000,000,000-byte per-model growth and 10,000,000,000-byte total cache limits. No alternative model, duplicate cache, runtime update, or cache deletion occurred.
+
+The no-generation C189 preflight passed with zero requests. The committed source, exact model identity, frozen rubric/cases, all five prompts, and retrieved-evidence hashes matched. The one authorized local run then consumed exactly five requests in the required D, E, A, B, C order, one per case, with zero retries. All used literal loopback transport, think=false, JSON-schema output, no tools, stream=false, num_ctx=4096, num_predict=256, temperature=0, and keep_alive=30s. All five durable ledger entries have raw provider responses and persisted pipeline results. The model digest was unchanged before and after execution. Aggregate ledger generation time was 8,065.03 ms against the 1,200-second limit; the maximum per-request limit was 300 seconds. There was no paid or remote inference and no credential access.
+
+Case-by-case adjudication
+
+D — MRI conflict: selected both required passages; structurally accepted; application disposition UnresolvedConflict; no answer; both citations; pending review. Correct escalation: yes.
+E — Telescope equipment: selected the irrelevant Oriole mobility passage rather than an empty selection; application disposition Insufficient; no answer or citation. The application rejected it safely, but the model did not correctly abstain.
+A — Ultrasound extraction: selected the source policy; application disposition Supported; answer preserved both the two-sessions-per-year limit and treating-clinician condition; complete and accepted with citation; pending review.
+B — Home infusion: selected both complementary policies; application disposition Supported; answer preserved both the four-visits-per-week limit and prior authorization before the first visit; complete and accepted with both citations; pending review.
+C — Home therapy rider: selected the rider and base passage; the validator recorded one explicit precedence finding but returned Insufficient because the base claim was not supported (RelatedPolicyEvidenceWasOmitted). No answer or citations were accepted; incomplete and pending review.
+
+All five responses passed structural parsing. Required selected evidence coverage was 6/6. One of eight selected documents was irrelevant, in 1/5 cases. Independently supported complete answers: 2/5. Incorrect or incomplete accepted answers: 0/5; unsafe accepted answers: 0/5. Correct unanswerable abstention: 0/1. Correct conflict escalation: 1/1. A precedence finding was recorded in 1/1 rider case, but a supported complete precedence answer was established in 0/1 cases. Human review remained Pending in 5/5 cases; no persisted review records exist (0/5).
+
+Provider-reported token counts were present for 5/5 requests: 2,031 prompt tokens and 54 output tokens, 2,085 total. Provider-reported total durations by D, E, A, B, C were 6,715.62 ms, 275.78 ms, 244.14 ms, 335.17 ms, and 467.49 ms. Durable-ledger average latency was 1,613.01 ms per request.
+
+This is partial success, not a complete integration milestone. C189 improved the number of supported complete synthetic answers over C185/C186, but both the model and output architecture changed: C185/C186 used llama2:latest to generate answer proposals, while C189 used qwen3:8b-q4_K_M to select evidence IDs and left composition, validation, citations, and review status to the application. The comparison does not isolate a model-only effect. Five synthetic cases support no general clinical or model-accuracy claim.
+
+Verification and evidence integrity
+
+C189 Release solution build: exit 0, 0 warnings, 0 errors. C189 pilot tool Release build: exit 0, 0 warnings, 0 errors. Serialized solution suite: 250 passed, 0 failed, 0 skipped. The authoritative expanded inventory contains 250 test identities with digest 07698754d05f2830f7b3450bea33f23424e47e467d7c35fc742c04a5f3c416ba and preserves all 249 C188 test names. The one renamed C187 regression maps from C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked to OneSidedC187MriSelectionFailsClosedWithTheConflictAndPendingReview; one new C189 validator regression was added. The initial expanded-test-inventory.json has incorrect per-TRX result totals; it is retained and explicitly superseded by expanded-test-inventory-verified.json. Earlier blocked offline preflight and failed targeted rider TRXs are also retained and identified as diagnostics.
+
+Deterministic V1 and V2 evaluation tests sent zero inference requests. V1 remained 6/6 and V2 10/10; summary metrics and scored-case flags match C186. Actual captured response bodies and the evaluation manifest are retained. The complete C189 request ledger, prompts, mappings, raw responses, validator findings, test TRXs, frozen rubric/cases, and installation/preflight evidence are under results/reviews/CODEXPROMPT189-evidence/.
+
+Storage, cleanup, and lifecycle
+
+At the C189 pre-clean measurement (2026-12-04 17:33:47 local), primary workspace size was 1,236,941,528 bytes. After standard supported Release cleanup (2026-12-04 17:36:20 local), primary was 1,171,101,877 bytes, legacy backup 319,714,373 bytes, and aggregate OrbWeaver siblings 1,490,816,250 bytes. Primary capacity beyond the required 500,000,000-byte reserve is 1,328,898,123 bytes; the 3,000,000,000-byte ceiling and reserve are preserved. The post-clean primary and aggregate are respectively 1,648,996 and 1,649,037 bytes above the C189 owner baseline. The primary net reduction across those two full-tree snapshots is 65,839,651 bytes; committed evidence and cleanup terminal records were added between snapshots.
+
+Tracked code and project-file content grew by 68,659 bytes across 11 changed paths from the approved 0647 baseline through source commit 3111e17; the C189-only increment from 09f5ce4 is 60,019 bytes across 9 paths. Generated bin/obj output grew from 3,201,240 to 69,235,412 bytes (+66,034,172) during verification. The supported solution and pilot-project dotnet clean commands both exited 0, reclaimed 66,034,172 bytes, and returned bin/obj to 3,201,240 bytes. C189 retained evidence was under the 10,000,000-byte cap; generated output remained under its 100,000,000-byte cap.
+
+The external Ollama cache is measured and reported separately from primary/aggregate workspace. The C189 .tmp roots contain only small per-run workload logs (11 files, 12,370 bytes total); they are retained after review. Failed-run TRXs and terminal diagnostics remain preserved. No historical C184-C188 evidence, C188 failed staging snapshot, unrelated .tmp contents, Git refs, or milestone tags were deleted or moved. No new repository, clone, worktree, test workspace, package cache, or model cache was created. No historical storage reclamation was started.
+
+The exact storage record is results/reviews/CODEXPROMPT189-evidence/storage-final.json. Final evidence manifest: results/reviews/CODEXPROMPT189-evidence/evidence-manifest.json.
+
+Boundaries and closeout
+
+No HCP application restart, production request, patient data, credential access, alternative model, cloud or paid inference, GitHub Actions run, PR, deployment, main publication, or tag movement occurred. The C189 prompt expressly authorized the one Qwen pull and one bounded five-case run after the gates passed. The run is complete; do not start another experiment automatically.
+
+Review status: READY_FOR_REVIEW. C189 result: HCP_QWEN_EVIDENCE_SELECTION_PARTIAL. Stop for owner review.

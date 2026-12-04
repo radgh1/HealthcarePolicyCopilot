@@ -1,0 +1,205 @@
+{
+  "schema": "healthcarepolicycopilot.c189-evidence-manifest.v1",
+  "assignment": "CODEXPROMPT189",
+  "reviewStatus": "READY_FOR_REVIEW",
+  "runDisposition": "HCP_QWEN_EVIDENCE_SELECTION_PARTIAL",
+  "sourceCommitSha": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+  "planCommitSha": "0b82a469127f0dfacc4b29255b0246de7aeac312",
+  "runEvidenceCommitSha": "d8f12e189bf199c99f0666ac99ca12d0795895b2",
+  "testInventorySha256": "07698754d05f2830f7b3450bea33f23424e47e467d7c35fc742c04a5f3c416ba",
+  "fileCountBeforeManifest": 28,
+  "bytesBeforeManifest": 1140846,
+  "retainedEvidenceLimitBytes": 10000000,
+  "withinRetainedEvidenceLimit": true,
+  "files": [
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/actual-pilot-summary.json",
+      "bytes": 58635,
+      "sha256": "650f252d573a7e66ef216a16a996e7d7c11f8de8f4207ee23127f08aa3d4e08e",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/c189-pilot-plan.json",
+      "bytes": 10034,
+      "sha256": "057f1b1efc6639ff9492ab2ebf5bd99f3600d8003a9a066789f0cd86e6abd347",
+      "classification": "committed_one_shot_plan"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v1-response.json",
+      "bytes": 29054,
+      "sha256": "a93ecba0faa664b70c379a3833df5cc9b8977548445188c96181ff4519d964ac",
+      "classification": "actual_deterministic_evaluation_response"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v2-response.json",
+      "bytes": 75378,
+      "sha256": "315a3c0fb0fc387608f4b06f6a46f347d1c9a21c18472853c425e5a5374638fe",
+      "classification": "actual_deterministic_evaluation_response"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/deterministic-evaluation-manifest.json",
+      "bytes": 5386,
+      "sha256": "80076a4043c02a3e17a68a4fe5b1772587a6c8de439b68756e70b0ad055ae6af",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/execution-started.json",
+      "bytes": 589,
+      "sha256": "5e801904049109972991ec82daed71e8a246ebfad54b1b61ae5e7ea8500cf1cb",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/expanded-test-inventory-verified.json",
+      "bytes": 113742,
+      "sha256": "02a3dbc6458bf9363cc68659bfab9dc452bf0b99ff6b94f717df8604267ec1ff",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/expanded-test-inventory.json",
+      "bytes": 112454,
+      "sha256": "29a825e904f2d05df460e2bc3343a75246f81aec1ae953fc2dfe56e7c8b4b59e",
+      "classification": "preserved_diagnostic_with_incorrect_per_trx_result_totals_superseded_by_verified_inventory"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/frozen-cases.json",
+      "bytes": 7393,
+      "sha256": "7f28afb2c150abf68a92a58ed0d164dc30568627a3a22fbee8b9ac56757c24c0",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/independent-adjudication.json",
+      "bytes": 7989,
+      "sha256": "fc59ae00c8c04aba2b7dfa6a637771d740a74c589c9b5b66e931822b9662ae13",
+      "classification": "agent_case_level_adjudication_not_human_review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/installation-preflight.json",
+      "bytes": 9229,
+      "sha256": "c35f2da05ab61d3445658a08f7c00a53a0fa554df5e1f327f03df7561887e657",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/installation-verification.json",
+      "bytes": 1970,
+      "sha256": "3d8c828f81e79af5e663c5c6f146f8828f5c2d49712961679c1748d9418c9770",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/offline-preflight-verified.json",
+      "bytes": 66214,
+      "sha256": "a0bd60a9bdf90ceeb42a18e3e33f1165d2638c4944ace5f80a782149ab918a3d",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/offline-preflight.json",
+      "bytes": 63363,
+      "sha256": "97bb281aa0426e64f637fe7e76d7c72d3de0b7e6154fea9bcc904a0aaa460b22",
+      "classification": "preserved_blocked_diagnostic_superseded_by_verified_offline_preflight"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/preflight.json",
+      "bytes": 32711,
+      "sha256": "40d684c9712139e2023abf74f1ddd03d289f55e2369c041ea97c204f73a07cf7",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/preregistered-rubric.json",
+      "bytes": 5292,
+      "sha256": "1edd82fed8c7f154f3f68e3e6e6313d57edaf0d9f5acb15afd4ec15eba918771",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/release-trx-01/idten_LAPTOP-6IUK3MM9_2026-12-04_17_08_07_net8.0.trx",
+      "bytes": 293811,
+      "sha256": "3caff855482797bdcdaecba6ff83a8c563292dafe0703b88a95c3c419509e42b",
+      "classification": "authoritative_serialized_release_suite_results"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/release-trx-01/idten_LAPTOP-6IUK3MM9_2026-12-04_17_08_12_net8.0.trx",
+      "bytes": 90338,
+      "sha256": "8d43db497c65b1596af6e884080c2a37f493bba40769b8d5bf3a9c274e4a530f",
+      "classification": "authoritative_serialized_release_suite_results"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/release-trx-01/idten_LAPTOP-6IUK3MM9_2026-12-04_17_08_15_net8.0.trx",
+      "bytes": 4017,
+      "sha256": "d37277b2a395c73477de62d36e74e5757c1d60571e623df9fe8e7ad00ff75c66",
+      "classification": "authoritative_serialized_release_suite_results"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/release-trx-01/idten_LAPTOP-6IUK3MM9_2026-12-04_17_08_18_net8.0.trx",
+      "bytes": 37276,
+      "sha256": "05a2713697d71c0931fe63340e1ff461dbae757892d077153cc52e26109eb3bb",
+      "classification": "authoritative_serialized_release_suite_results"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/request-ledger.json",
+      "bytes": 79496,
+      "sha256": "6beb1fdeaa8b48e7fe285f015f1e1b839e377506fdbd86c14839f39d0185c17a",
+      "classification": "durable_request_ledger_with_raw_responses"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/rider-correction-trx-03/idten_LAPTOP-6IUK3MM9_2026-12-04_16_54_36_net8.0.trx",
+      "bytes": 5159,
+      "sha256": "78a2cdbccd09bfd3dfe96da0a6021090b7b8bfcf438b49c92ce0d9cd75f72837",
+      "classification": "preserved_failed_targeted_regression_diagnostic"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/rider-correction-trx-04/idten_LAPTOP-6IUK3MM9_2026-12-04_16_56_07_net8.0.trx",
+      "bytes": 5159,
+      "sha256": "5c57fa9213a07daa6680aab143e27a532f3897e746e1e19d6e1b5cc8115e53df",
+      "classification": "preserved_failed_targeted_regression_diagnostic"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/rider-correction-trx-05/idten_LAPTOP-6IUK3MM9_2026-12-04_16_56_56_net8.0.trx",
+      "bytes": 5027,
+      "sha256": "d90246bab0b96c31e6938e7645253fe1c8bcac7c5d2a0b38daef51f5f75d940a",
+      "classification": "preserved_failed_targeted_regression_diagnostic"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/rider-correction-trx/idten_LAPTOP-6IUK3MM9_2026-12-04_16_53_31_net8.0.trx",
+      "bytes": 5169,
+      "sha256": "54ad8376d2d73266a33a1cbd8aadec03a3012ca71da3ef4165cc6a89fcb728fa",
+      "classification": "preserved_failed_targeted_regression_diagnostic"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/rider-regression-06/rider-regression.trx",
+      "bytes": 3218,
+      "sha256": "84df77870797b578e7302e982c9ae208045f4915ab837147534018ab2558084e",
+      "classification": "passing_targeted_regression_result"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/storage-baseline.json",
+      "bytes": 7761,
+      "sha256": "3788b26665968d25f48a42dfc37d0fb50e82c5d50cc02b8c06ad72c2b37a833a",
+      "classification": "authoritative_run_evidence"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/storage-final.json",
+      "bytes": 4982,
+      "sha256": "1d8b50143e7f2f19dfa68dec43cc222602236493b4dc1c8dd40c6b79e0ea597b",
+      "classification": "post_cleanup_storage_record"
+    }
+  ],
+  "relatedOwnerReview": {
+    "path": "results/reviews/CODEXPROMPT189-review.txt",
+    "bytes": 10447,
+    "sha256": "6d2bf4e9f0a199854b30f83b96c2b8112d7a7cda72764a1d975ccfc81dcbd391",
+    "classification": "owner_review_report"
+  },
+  "preservedDiagnosticNotes": [
+    "offline-preflight.json is an earlier blocked preflight and was not overwritten.",
+    "expanded-test-inventory.json has incorrect per-TRX result totals; expanded-test-inventory-verified.json is authoritative.",
+    "Failed targeted rider regression TRXs are retained; rider-regression-06 is the passing correction run."
+  ],
+  "localIgnoredTerminalLogs": [
+    "results/CODEXPROMPT189-pre-download-system-check-terminal.txt",
+    "results/CODEXPROMPT189-ollama-pull-terminal.txt",
+    "results/CODEXPROMPT189-preflight-terminal.txt",
+    "results/CODEXPROMPT189-execute-terminal.txt",
+    "results/CODEXPROMPT189-clean-solution-terminal.txt",
+    "results/CODEXPROMPT189-clean-pilot-terminal.txt"
+  ],
+  "selfPath": "results/reviews/CODEXPROMPT189-evidence/evidence-manifest.json",
+  "selfHash": "omitted to avoid self-reference"
+}
