@@ -384,6 +384,8 @@ public sealed class OllamaLocalPilotConnectorTests
         Assert.Contains("Aster-Choice", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
         Assert.Contains("2026-12-03", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
         Assert.Contains("Home Therapy", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
+        Assert.Equal("Enrolled", root.GetProperty("applicabilityContext").GetProperty("memberConditions")[0]
+            .GetProperty("status").GetString());
         var relationshipEvidenceIndexes = new[]
         {
             relationship.GetProperty("from").GetInt32(), relationship.GetProperty("to").GetInt32()
