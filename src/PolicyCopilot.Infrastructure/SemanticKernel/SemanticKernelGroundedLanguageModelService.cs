@@ -76,7 +76,8 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
         if (validation.Failed)
             throw new SemanticKernelInferenceUnavailableException("The offline synthetic proposal configuration is invalid.");
 
-        var userPayload = BuildPrompt(question, currentRequestEvidence);
+        var userPayload = BuildPrompt(question, currentRequestEvidence,
+            _options.SemanticKernel.ContextSizeLimitTokens, _options.SemanticKernel.MaximumOutputTokens);
         var promptUtf8Bytes = Encoding.UTF8.GetByteCount(SystemInstructions) + Encoding.UTF8.GetByteCount(userPayload);
         var estimatedInputTokens = EstimateInputTokens(promptUtf8Bytes);
         if ((long)estimatedInputTokens + _options.SemanticKernel.MaximumOutputTokens >
@@ -137,8 +138,109 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
             TokenUsageKind.Estimated);
     }
 
+    /// <summary>
+    /// Explicitly invoked only by the isolated C185 local pilot. The normal application method remains
+    /// fail-closed, and the regular API host does not register an Ollama chat completion service.
+    /// </summary>
+    public async Task<LocalStructuredAnswerProposalExecution> GenerateStructuredProposalForAuthorizedLocalPilotAsync(
+        string caseId,
+        string question,
+        IReadOnlyList<PolicySearchResult> currentRequestEvidence,
+        string modelName,
+        int contextSizeLimitTokens,
+        int maximumOutputTokens,
+        IChatCompletionService localCompletionService,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(caseId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelName);
+        ArgumentNullException.ThrowIfNull(localCompletionService);
+        if (maximumOutputTokens is < 1 or > 2_048 || contextSizeLimitTokens <= maximumOutputTokens)
+            throw new SemanticKernelContextLimitException("The isolated local pilot request limits are invalid.");
+
+        cancellationToken.ThrowIfCancellationRequested();
+        var prompt = PrepareStructuredPromptForAuthorizedLocalPilot(
+            question, currentRequestEvidence, modelName, contextSizeLimitTokens, maximumOutputTokens);
+        var history = new ChatHistory();
+        history.AddSystemMessage(prompt.SystemPrompt);
+        history.AddUserMessage(prompt.UserPrompt);
+        var executionSettings = new PromptExecutionSettings
+        {
+            ModelId = modelName,
+            ExtensionData = new Dictionary<string, object>
+            {
+                ["ollama_case_id"] = caseId,
+                ["ollama_num_ctx"] = contextSizeLimitTokens,
+                ["ollama_num_predict"] = maximumOutputTokens,
+                ["ollama_temperature"] = 0
+            }
+        };
+
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        var completions = await localCompletionService.GetChatMessageContentsAsync(
+            history, executionSettings, kernel: null, cancellationToken).ConfigureAwait(false);
+        timer.Stop();
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var rawResponse = ReadRawAssistantText(completions);
+        GroundedAnswerProposal? proposal = null;
+        string? parserFailure = null;
+        try
+        {
+            var responseText = ReadSingleAssistantTextCompletion(completions);
+            proposal = _proposalParser.Parse(responseText, currentRequestEvidence);
+        }
+        catch (StructuredAnswerProposalRejectedException exception)
+        {
+            parserFailure = exception.Message;
+        }
+
+        var usage = completions is { Count: 1 } ? completions[0].InnerContent as OllamaProviderResponseMetadata : null;
+        return new LocalStructuredAnswerProposalExecution(
+            caseId,
+            usage?.PilotRequestId,
+            modelName,
+            prompt.SystemPrompt,
+            prompt.UserPrompt,
+            rawResponse,
+            proposal,
+            parserFailure,
+            usage?.Model,
+            usage?.PromptEvalCount,
+            usage?.EvalCount,
+            usage?.TotalDurationNanoseconds,
+            usage?.LoadDurationNanoseconds,
+            usage?.PromptEvalDurationNanoseconds,
+            usage?.EvalDurationNanoseconds,
+            usage?.DoneReason,
+            timer.Elapsed.TotalMilliseconds);
+    }
+
+    public LocalStructuredAnswerProposalPrompt PrepareStructuredPromptForAuthorizedLocalPilot(
+        string question,
+        IReadOnlyList<PolicySearchResult> currentRequestEvidence,
+        string modelName,
+        int contextSizeLimitTokens,
+        int maximumOutputTokens)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelName);
+        if (maximumOutputTokens is < 1 or > 2_048 || contextSizeLimitTokens <= maximumOutputTokens)
+            throw new SemanticKernelContextLimitException("The isolated local pilot request limits are invalid.");
+        var userPayload = BuildPrompt(question, currentRequestEvidence, contextSizeLimitTokens, maximumOutputTokens);
+        var totalPromptBytes = Encoding.UTF8.GetByteCount(SystemInstructions) + Encoding.UTF8.GetByteCount(userPayload);
+        if ((long)totalPromptBytes + ChatProtocolOverheadTokenEstimate + maximumOutputTokens > contextSizeLimitTokens)
+            throw new SemanticKernelContextLimitException(
+                $"The complete structured prompt exceeds the selected model context; no evidence was omitted or truncated " +
+                $"(prompt UTF-8 bytes={totalPromptBytes}, protocol overhead={ChatProtocolOverheadTokenEstimate}, " +
+                $"output limit={maximumOutputTokens}, context limit={contextSizeLimitTokens}).");
+        return new LocalStructuredAnswerProposalPrompt(modelName, SystemInstructions, userPayload, totalPromptBytes,
+            ChatProtocolOverheadTokenEstimate + totalPromptBytes, maximumOutputTokens, contextSizeLimitTokens);
+    }
+
     private string BuildPrompt(string question,
-        IReadOnlyList<PolicySearchResult> currentRequestEvidence)
+        IReadOnlyList<PolicySearchResult> currentRequestEvidence,
+        int contextSizeLimitTokens,
+        int maximumOutputTokens)
     {
         if (string.IsNullOrWhiteSpace(question) || currentRequestEvidence is null ||
             currentRequestEvidence.Count > MaximumEvidenceItems)
@@ -146,7 +248,7 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
 
         var evidenceBytes = Encoding.UTF8.GetByteCount(question);
         if ((long)evidenceBytes + Encoding.UTF8.GetByteCount(SystemInstructions) + ChatProtocolOverheadTokenEstimate >
-            _options.SemanticKernel.ContextSizeLimitTokens - _options.SemanticKernel.MaximumOutputTokens)
+            contextSizeLimitTokens - maximumOutputTokens)
             throw new SemanticKernelContextLimitException(
                 "The question exceeds the conservative pre-serialization context bound; no evidence was truncated.");
         var suppliedChunkIds = new HashSet<string>(StringComparer.Ordinal);
@@ -162,7 +264,7 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
                 Encoding.UTF8.GetByteCount(hit.Chunk.Content) + Encoding.UTF8.GetByteCount(hit.Chunk.Jurisdiction) +
                 Encoding.UTF8.GetByteCount(hit.Chunk.PlanType));
             if ((long)evidenceBytes + Encoding.UTF8.GetByteCount(SystemInstructions) + ChatProtocolOverheadTokenEstimate >
-                _options.SemanticKernel.ContextSizeLimitTokens - _options.SemanticKernel.MaximumOutputTokens)
+                contextSizeLimitTokens - maximumOutputTokens)
                 throw new SemanticKernelContextLimitException(
                     "The supplied policy evidence exceeds the conservative pre-serialization context bound; no evidence was truncated.");
         }
@@ -187,18 +289,10 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
             }),
             relationships = relationships.Select(relationship => new
             {
-                sourceEvidenceId = relationship.SourceEvidenceId,
-                targetEvidenceId = relationship.TargetEvidenceId,
-                type = relationship.Type.ToString(),
-                jurisdiction = relationship.Jurisdiction,
-                planType = relationship.PlanType,
-                effectiveFrom = relationship.EffectiveFrom,
-                effectiveThrough = relationship.EffectiveThrough,
-                applicabilityConstraints = relationship.ApplicabilityConstraints,
-                sourcePassageReference = relationship.SourcePassageReference,
-                sourceSupportingText = relationship.SourceSupportingText,
-                targetPassageReference = relationship.TargetPassageReference,
-                targetSupportingText = relationship.TargetSupportingText
+                from = relationship.SourceEvidenceId,
+                to = relationship.TargetEvidenceId,
+                relation = relationship.Type.ToString(),
+                applicabilityConstraints = relationship.ApplicabilityConstraints
             })
         }, PromptJsonOptions);
 
@@ -222,6 +316,12 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
         return text;
     }
 
+    private static string? ReadRawAssistantText(IReadOnlyList<ChatMessageContent>? completions) =>
+        completions is { Count: 1 } && completions[0].Items is { Count: 1 } &&
+        completions[0].Items[0] is TextContent textContent
+            ? textContent.Text
+            : null;
+
     private static int EstimateInputTokens(int promptUtf8Bytes) =>
         checked(promptUtf8Bytes + ChatProtocolOverheadTokenEstimate);
 
@@ -231,3 +331,31 @@ public sealed class SemanticKernelGroundedLanguageModelService : ILanguageModelS
 public sealed class SemanticKernelInferenceUnavailableException(string message) : Exception(message);
 public sealed class SemanticKernelRequestTimeoutException(string message) : Exception(message);
 public sealed class SemanticKernelContextLimitException(string message) : Exception(message);
+
+public sealed record LocalStructuredAnswerProposalExecution(
+    string CaseId,
+    string? PilotRequestId,
+    string ConfiguredModelName,
+    string SystemPrompt,
+    string UserPrompt,
+    string? RawResponse,
+    GroundedAnswerProposal? Proposal,
+    string? ParserFailure,
+    string? ProviderReportedModelName,
+    int? ProviderReportedPromptTokens,
+    int? ProviderReportedOutputTokens,
+    long? ProviderReportedTotalDurationNanoseconds,
+    long? ProviderReportedLoadDurationNanoseconds,
+    long? ProviderReportedPromptEvaluationDurationNanoseconds,
+    long? ProviderReportedEvaluationDurationNanoseconds,
+    string? ProviderDoneReason,
+    double ChatCompletionElapsedMilliseconds);
+
+public sealed record LocalStructuredAnswerProposalPrompt(
+    string ModelName,
+    string SystemPrompt,
+    string UserPrompt,
+    int PromptUtf8Bytes,
+    int ConservativeInputTokenBound,
+    int MaximumOutputTokens,
+    int ContextSizeLimitTokens);
