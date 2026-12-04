@@ -1,0 +1,52 @@
+{
+  "schema": "healthcarepolicycopilot.c187-clean-receipt.v1",
+  "assignment": "CODEXPROMPT187",
+  "command": "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+  "exitCode": 0,
+  "commandOutputPath": "results/chatgpt/CODEXPROMPT187-clean.txt",
+  "commandOutputBytes": 0,
+  "generatedBuildOutput": {
+    "beforeBytes": 68903790,
+    "afterBytes": 3201240,
+    "bytesReclaimed": 65702550,
+    "afterFiles": 184,
+    "binAfterBytes": 16814,
+    "binAfterFiles": 6,
+    "objAfterBytes": 3184426,
+    "objAfterFiles": 178
+  },
+  "workspaceMeasurement": {
+    "ownerProvidedBaseline": {
+      "primaryBytes": 1345878249,
+      "aggregateBytes": 1665592773
+    },
+    "measuredBeforeClean": {
+      "primaryBytes": 1347396286,
+      "aggregateBytes": 1667110810,
+      "primaryHeadroomBytes": 1652603714
+    },
+    "measuredAfterClean": {
+      "primaryBytes": 1281694403,
+      "aggregateBytes": 1601408927,
+      "primaryHeadroomBytes": 1718305597
+    },
+    "afterCleanDeltaFromBaseline": {
+      "primaryBytes": -64183846,
+      "aggregateBytes": -64183846
+    },
+    "externalOllamaModelCache": {
+      "beforeBytes": 3826796295,
+      "afterBytes": 3826796295,
+      "deltaBytes": 0
+    },
+    "measurementNote": "After dotnet clean and before final review/retention-manifest files were written; includes C187 plan, blocker, TRX, deterministic response evidence and comparison."
+  },
+  "disposalReview": {
+    "newWorktrees": 0,
+    "newSiblingDirectories": 0,
+    "duplicateClones": 0,
+    "c187TemporaryTestLedgersRemaining": 0,
+    "preExistingBuildServerDiagnosticsRemoved": 0,
+    "historicalC184C185C186EvidenceDeleted": 0
+  }
+}
