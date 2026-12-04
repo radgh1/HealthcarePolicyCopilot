@@ -17,7 +17,11 @@ internal sealed record PilotPlan(
     string? RunId = null,
     string? PromptContractVersion = null,
     string? RubricSha256 = null,
-    string? RubricPath = null);
+    string? RubricPath = null,
+    string? SourceCommitSha = null,
+    string? FrozenCasesSha256 = null,
+    string? OfflinePreflightSha256 = null,
+    IReadOnlyList<PilotCaseHashBinding>? CaseBindings = null);
 
 internal sealed record PilotAuthorization(
     int MaximumGenerationRequests,
@@ -41,7 +45,13 @@ internal sealed record PilotModel(
     string QuantizationLevel,
     int ContextLengthTokens,
     IReadOnlyList<string> Capabilities,
-    int MaximumOutputTokens);
+    int MaximumOutputTokens,
+    int? RequestContextSizeLimitTokens = null);
+
+internal sealed record PilotCaseHashBinding(
+    string CaseId,
+    string RetrievedEvidenceSha256,
+    string PromptSha256);
 
 internal sealed record PilotCase(
     string CaseId,

@@ -281,6 +281,34 @@ public sealed class GroundedAnswerProposalValidationTests
     }
 
     [Fact]
+    public void C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix()
+    {
+        const string question = "What reporting deadline applies to urgent home rehabilitation for a member enrolled in the Home Therapy option?";
+        var basePolicy = Hit("aster-base", "Aster Home Rehabilitation Base Standard",
+            "For urgent home rehabilitation, the member or representative must report the service within 24 hours after the service begins. This base standard remains in force unless a supplemental rider changes a specific reporting requirement.",
+            document: 1, jurisdiction: "Aster-State", planType: "Aster-Choice");
+        var rider = Hit("aster-rider", "Aster Home Therapy Rider",
+            "Scope: This fictional rider applies only to home rehabilitation for members enrolled in the Home Therapy option. For home rehabilitation, this Aster Home Therapy Rider supersedes the Aster Home Rehabilitation Base Standard and changes the reporting deadline to 48 hours after service begins. Every other base requirement continues unchanged.",
+            document: 2, jurisdiction: "Aster-State", planType: "Aster-Choice");
+        var proposal = Proposal(Claim("claim-aster-rider", rider.Chunk.Content, rider.Chunk.Id));
+        var context = new GroundedAnswerValidationContext(question, EvaluationDate, "Aster-State", "Aster-Choice",
+            [basePolicy, rider], [new ExplicitMemberCondition("Home Therapy", ExplicitMemberConditionStatus.Enrolled)]);
+
+        var result = Validator.Validate(proposal, context);
+
+        Assert.True(result.Disposition == GroundedProposalValidationDisposition.Supported,
+            $"Disposition: {result.Disposition}; reasons: {string.Join(",", result.Reasons)}; claim reasons: {string.Join(";", result.ClaimResults.SelectMany(item => item.Reasons))}");
+        Assert.Equal(ReviewStatus.Pending, result.ReviewDisposition);
+        Assert.Contains("48 hours after service begins", result.AcceptedAnswer, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Every other base requirement continues unchanged", result.AcceptedAnswer, StringComparison.Ordinal);
+        Assert.DoesNotContain("24 hours after the service begins", result.AcceptedAnswer, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("aster-rider", Assert.Single(result.PrecedenceFindings).SupersedingEvidenceChunkId);
+        Assert.Equal("aster-base", Assert.Single(result.PrecedenceFindings).SupersededEvidenceChunkId);
+        Assert.Equal(new[] { "aster-base", "aster-rider" }, result.Citations.Select(citation => citation.ChunkId)
+            .Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
     public void UnknownConditionalRiderEnrollmentCannotSelectTheRiderRuleForAMember()
     {
         var evidence = ConditionalPrecedenceEvidence();

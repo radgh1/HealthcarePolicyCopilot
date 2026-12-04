@@ -1,0 +1,155 @@
+{
+  "schema": "healthcarepolicycopilot.c189-storage-baseline.v1",
+  "measuredAtLocal": "2026-12-04T16:42:47.4816371-05:00",
+  "source": "CODEXPROMPT189 owner-supplied baseline",
+  "primaryWorkspaceBytes": 1169452881,
+  "aggregateOrbWeaverWorkspaceBytes": 1489167213,
+  "externalOllamaCacheBytes": 3826796295,
+  "primaryCapacityBeyondReserveBytes": 1330547119,
+  "primaryCeilingBytes": 3000000000,
+  "requiredReserveBytes": 500000000,
+  "systemDriveFreeBytes": 264158560256,
+  "buildOutputBytesBeforeC189": 3201240,
+  "existingCheckout": "h171 only",
+  "newRepositoriesOrWorktrees": 0,
+  "modelDownloadsBeforeOfflineGate": 0,
+  "artifactLifecycle": [
+    {
+      "path": "src/**/bin and obj",
+      "purpose": "Release build and test output",
+      "capBytes": 100000000,
+      "disposal": "Run supported dotnet clean for solution and pilot project after final verification"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence",
+      "purpose": "Compact committed plan, preflight, run ledger, raw responses, evaluations, and review evidence",
+      "disposal": "Retained for owner review; maximum 10000000 bytes"
+    },
+    {
+      "path": "existing Ollama shared model cache",
+      "purpose": "Authorized Qwen model only after all offline gates pass",
+      "disposal": "No deletion authorized; no alternative model or duplicate cache"
+    },
+    {
+      "path": ".tmp/c189-rider01",
+      "purpose": "Unique workspace-local temp root for the targeted C189 validator regression test",
+      "disposal": "After retaining the test TRX and confirming successful test completion",
+      "capBytes": 20000000
+    },
+    {
+      "path": ".tmp/c189-rider02",
+      "purpose": "Unique workspace-local temp root for C189 rider validator regression 2 (failed targeted regression run; TRX and terminal evidence retained for review)",
+      "capBytes": 20000000,
+      "disposal": "After its unique TRX and terminal output are retained and the temp contents are reviewed; preserve anything ambiguous"
+    },
+    {
+      "path": ".tmp/c189-rider03",
+      "purpose": "Unique workspace-local temp root for C189 rider validator regression 3 (failed targeted regression run; TRX and terminal evidence retained for review)",
+      "capBytes": 20000000,
+      "disposal": "After its unique TRX and terminal output are retained and the temp contents are reviewed; preserve anything ambiguous"
+    },
+    {
+      "path": ".tmp/c189-rider04",
+      "purpose": "Unique workspace-local temp root for C189 rider validator regression 4 (failed targeted regression run; TRX and terminal evidence retained for review)",
+      "capBytes": 20000000,
+      "disposal": "After its unique TRX and terminal output are retained and the temp contents are reviewed; preserve anything ambiguous"
+    },
+    {
+      "path": ".tmp/c189-rider05",
+      "purpose": "Unique workspace-local temp root for C189 rider validator regression 5 (failed targeted regression run; TRX and terminal evidence retained for review)",
+      "capBytes": 20000000,
+      "disposal": "After its unique TRX and terminal output are retained and the temp contents are reviewed; preserve anything ambiguous"
+    },
+    {
+      "path": ".tmp/c189-rider06",
+      "purpose": "Unique workspace-local temp root for C189 rider validator regression 6 (new targeted regression run; retain test evidence before final disposal review)",
+      "capBytes": 20000000,
+      "disposal": "After its unique TRX and terminal output are retained and the temp contents are reviewed; preserve anything ambiguous"
+    },
+    {
+      "path": ".tmp/c189-build01",
+      "purpose": "Workspace-local temporary directory for the C189 pilot tool Release build",
+      "capBytes": 20000000,
+      "disposal": "After build outcome and terminal log are retained and contents are reviewed"
+    },
+    {
+      "path": "tools/PolicyCopilot.LocalOllamaPilot/bin and obj",
+      "purpose": "C189 pilot tool Release build outputs",
+      "capBytes": 100000000,
+      "disposal": "Run supported dotnet clean for the pilot project after final verification"
+    },
+    {
+      "path": ".tmp/c189-build02",
+      "purpose": "Workspace-local temporary directory for the corrected C189 pilot tool Release build",
+      "capBytes": 20000000,
+      "disposal": "After build result and terminal output are retained and contents are reviewed"
+    },
+    {
+      "path": ".tmp/c189-suite01",
+      "purpose": "Project-local temporary location for the C189 full Release build and serialized solution suite",
+      "capBytes": 20000000,
+      "disposal": "After the TRX, terminal logs and deterministic response files are retained; review contents before disposal"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/release-trx-01",
+      "purpose": "Unique TRX outputs from the C189 serialized full solution suite",
+      "capBytes": 2000000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/deterministic-01",
+      "purpose": "Actual deterministic V1 and V2 endpoint response bodies captured by the existing offline provider-isolation test",
+      "capBytes": 2000000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": ".tmp/c189-qwen-run01",
+      "purpose": "Single bounded C189 offline/model preflight/execution process temporary root",
+      "capBytes": 20000000,
+      "disposal": "After final ledger, summary and diagnostics are retained; review and remove only known temporary files after the one authorized run closes"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/offline-preflight-verified.json",
+      "purpose": "Successful no-inference application-owned synthetic evidence-selection gate, source-bound to C189 source commit",
+      "capBytes": 250000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/c189-pilot-plan.json",
+      "purpose": "Committed plan binding source, selected Qwen manifest, frozen cases, rubric, offline preflight and prompt/evidence hashes",
+      "capBytes": 100000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/preflight.json",
+      "purpose": "Model identity and prompt/evidence verification before the one-shot local inference run",
+      "capBytes": 500000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/execution-started.json",
+      "purpose": "Non-replayable marker for the authorized C189 one-shot execution",
+      "capBytes": 5000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/request-ledger.json",
+      "purpose": "Durable C189 authorization reservation, raw local provider responses and pipeline results",
+      "capBytes": 2000000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/actual-pilot-summary.json",
+      "purpose": "Compact per-case C189 outcomes, safety metrics, timing and token usage",
+      "capBytes": 2000000,
+      "disposal": "Retain for owner review"
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT189-evidence/CODEXPROMPT189-review.txt",
+      "purpose": "Final owner review and C189 disposition",
+      "capBytes": 100000,
+      "disposal": "Retain for owner review"
+    }
+  ],
+  "notes": "No new repository, worktree, package cache, external temp root, or build environment created. Historical C184-C188 evidence and the blocked C187 preflight remain untouched."
+}

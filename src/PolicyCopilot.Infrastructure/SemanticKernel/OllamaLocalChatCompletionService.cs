@@ -73,6 +73,7 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
             Model = _options.ModelName,
             Messages = messages,
             Stream = false,
+            Think = false,
             Format = settings.Format,
             Options = new OllamaGenerationOptions
             {
@@ -439,6 +440,7 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
         public required string Model { get; init; }
         public required IReadOnlyList<OllamaChatMessage> Messages { get; init; }
         public bool Stream { get; init; }
+        public bool Think { get; init; }
         public JsonElement Format { get; init; }
         public required OllamaGenerationOptions Options { get; init; }
         [JsonPropertyName("keep_alive")] public required string KeepAlive { get; init; }

@@ -222,8 +222,18 @@ public sealed record PolicyEvidence(string DocumentId, string Title, string Text
         var link = Regex.Match(Normalize(source.Text),
             @"\bfor (?<scope>[^,.!?;]+), this " + Regex.Escape(Normalize(source.Title)) +
             @" (?:expressly )?(?:supersedes(?: and controls over)?|overrides) (?:the )?" +
-            Regex.Escape(Normalize(other.Title)) + @"(?=[.!?;])", Rules);
-        return link.Success && Normalize(other.Text).Contains("for " + link.Groups["scope"].Value + ",", StringComparison.Ordinal);
+            Regex.Escape(Normalize(other.Title)) + @"(?=[\s,.!?;])", Rules);
+        if (!link.Success)
+            return false;
+
+        var baseScope = Regex.Match(Normalize(other.Text), @"\bfor (?<scope>[^,.!?;]+),", Rules);
+        if (!baseScope.Success)
+            return false;
+
+        var riderScope = link.Groups["scope"].Value.Trim();
+        var baseScopeText = baseScope.Groups["scope"].Value.Trim();
+        return string.Equals(baseScopeText, riderScope, StringComparison.Ordinal) ||
+            baseScopeText.EndsWith(" " + riderScope, StringComparison.Ordinal);
     }
 
     private static string Normalize(string text) => Regex.Replace(text, @"\s+", " ").Trim().ToLowerInvariant();

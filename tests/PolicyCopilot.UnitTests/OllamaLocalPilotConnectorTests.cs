@@ -73,6 +73,7 @@ public sealed class OllamaLocalPilotConnectorTests
         Assert.Equal(Model, root.GetProperty("model").GetString());
         Assert.False(root.GetProperty("stream").GetBoolean());
         Assert.Equal("object", root.GetProperty("format").GetProperty("type").GetString());
+        Assert.False(root.GetProperty("think").GetBoolean());
         Assert.Contains("hcp-grounded-answer-proposal-v1",
             root.GetProperty("format").GetRawText(), StringComparison.Ordinal);
         Assert.Equal(4096, root.GetProperty("options").GetProperty("num_ctx").GetInt32());
@@ -115,6 +116,7 @@ public sealed class OllamaLocalPilotConnectorTests
         Assert.Equal(90, execution.ProviderReportedPromptTokens);
         Assert.Equal(8, execution.ProviderReportedOutputTokens);
         using var body = JsonDocument.Parse(requestBody!);
+        Assert.False(body.RootElement.GetProperty("think").GetBoolean());
         Assert.Equal(256, body.RootElement.GetProperty("options").GetProperty("num_predict").GetInt32());
         Assert.Equal(4096, body.RootElement.GetProperty("options").GetProperty("num_ctx").GetInt32());
         Assert.False(body.RootElement.TryGetProperty("tools", out _));

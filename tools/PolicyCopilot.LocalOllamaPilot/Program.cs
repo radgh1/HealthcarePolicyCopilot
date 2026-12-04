@@ -55,8 +55,14 @@ internal static partial class Program
             return await C187PreflightAsync(args[1], args[2]).ConfigureAwait(false);
         if (args.Length == 5 && args[0] == "--execute-c187")
             return await C187ExecuteAsync(args[1], args[2], args[3], args[4]).ConfigureAwait(false);
+        if (args.Length == 4 && args[0] == "--offline-preflight-c189")
+            return await C189OfflinePreflightAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+        if (args.Length == 3 && args[0] == "--preflight-c189")
+            return await C189PreflightAsync(args[1], args[2]).ConfigureAwait(false);
+        if (args.Length == 5 && args[0] == "--execute-c189")
+            return await C189ExecuteAsync(args[1], args[2], args[3], args[4]).ConfigureAwait(false);
 
-        Console.Error.WriteLine("C185 and C186 are closed. Usage: --preflight-c186 <plan.json> <preflight.json> | --execute-c186 <plan.json> <preflight.json> <request-ledger.json> <summary.json> | --preflight-c187 <plan.json> <preflight.json> | --execute-c187 <plan.json> <preflight.json> <request-ledger.json> <summary.json>");
+        Console.Error.WriteLine("C185-C187 runs are closed. Usage: --preflight-c186 <plan.json> <preflight.json> | --execute-c186 <plan.json> <preflight.json> <request-ledger.json> <summary.json> | --preflight-c187 <plan.json> <preflight.json> | --execute-c187 <plan.json> <preflight.json> <request-ledger.json> <summary.json> | --offline-preflight-c189 <frozen-cases.json> <rubric.json> <preflight.json> | --preflight-c189 <plan.json> <preflight.json> | --execute-c189 <plan.json> <preflight.json> <request-ledger.json> <summary.json>");
         return 2;
     }
 

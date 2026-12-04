@@ -206,17 +206,21 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
             .OrderBy(hit => hit.Chunk.Id, StringComparer.Ordinal)
             .ToArray();
         var supportedIds = supportedEvidence.Select(hit => hit.Chunk.Id).ToHashSet(StringComparer.Ordinal);
+        var superseding = relationships.FirstOrDefault(relation => relation.Type == PolicyEvidenceRelationshipType.Supersedes);
+        var selectedSuperseding = relationships.FirstOrDefault(relation =>
+            relation.Type == PolicyEvidenceRelationshipType.Supersedes &&
+            supportedIds.Contains(relation.SourceEvidenceId) && !supportedIds.Contains(relation.TargetEvidenceId));
         var omittedMaterialRelationship = relationships.FirstOrDefault(relation =>
             MaterialRelationshipTypes.Contains(relation.Type) &&
             (supportedIds.Contains(relation.SourceEvidenceId) || supportedIds.Contains(relation.TargetEvidenceId)) &&
-            (!supportedIds.Contains(relation.SourceEvidenceId) || !supportedIds.Contains(relation.TargetEvidenceId)));
+            (!supportedIds.Contains(relation.SourceEvidenceId) || !supportedIds.Contains(relation.TargetEvidenceId)) &&
+            !IsCoveredBySelectedSuperseder(relation, selectedSuperseding, supportedIds));
         if (omittedMaterialRelationship is not null)
             return WithIndependentFindings(FailureWithClaims(GroundedProposalValidationDisposition.Insufficient,
                 GroundedProposalValidationReason.RelatedPolicyEvidenceWasOmitted,
                 "A related applicable policy condition, exception, exclusion, or documentation relationship was omitted.",
                 claimResults, conflictFindings));
 
-        var superseding = relationships.FirstOrDefault(relation => relation.Type == PolicyEvidenceRelationshipType.Supersedes);
         if (superseding is not null)
         {
             var usesSupersededEvidence = claimResults.Any(result =>
@@ -266,6 +270,20 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
         return WithIndependentFindings(CreateResult(GroundedProposalValidationDisposition.Supported, claimResults,
             overallReasonCodes.Order().ToArray(), [], [], CitationsForEvidence(completeEvidence), acceptedAnswer,
             "The answer is composed only from independently supported policy passages and remains pending human review."));
+    }
+
+    private static bool IsCoveredBySelectedSuperseder(PolicyEvidenceRelationship relation,
+        PolicyEvidenceRelationship? superseding, IReadOnlySet<string> supportedIds)
+    {
+        if (relation.Type is not (PolicyEvidenceRelationshipType.Modifies or PolicyEvidenceRelationshipType.Supplements) ||
+            superseding is null || !supportedIds.Contains(superseding.SourceEvidenceId) ||
+            supportedIds.Contains(superseding.TargetEvidenceId))
+            return false;
+
+        return (relation.SourceEvidenceId == superseding.SourceEvidenceId &&
+                relation.TargetEvidenceId == superseding.TargetEvidenceId) ||
+               (relation.SourceEvidenceId == superseding.TargetEvidenceId &&
+                relation.TargetEvidenceId == superseding.SourceEvidenceId);
     }
 
     private static (GroundedClaimValidationResult Result, IReadOnlyList<PolicySearchResult> SupportingEvidence) ValidateClaim(
@@ -351,10 +369,14 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
                 GroundedProposalValidationReason.ClaimIsNotAnExactFullPassage);
 
         var supportIds = supporting.Select(hit => hit.Chunk.Id).ToHashSet(StringComparer.Ordinal);
+        var selectedSuperseder = relationships.FirstOrDefault(relation =>
+            relation.Type == PolicyEvidenceRelationshipType.Supersedes &&
+            supportIds.Contains(relation.SourceEvidenceId) && !supportIds.Contains(relation.TargetEvidenceId));
         var omittedMaterialRelationship = relationships.FirstOrDefault(relation =>
             MaterialRelationshipTypes.Contains(relation.Type) &&
             (supportIds.Contains(relation.SourceEvidenceId) || supportIds.Contains(relation.TargetEvidenceId)) &&
-            (!supportIds.Contains(relation.SourceEvidenceId) || !supportIds.Contains(relation.TargetEvidenceId)));
+            (!supportIds.Contains(relation.SourceEvidenceId) || !supportIds.Contains(relation.TargetEvidenceId)) &&
+            !IsCoveredBySelectedSuperseder(relation, selectedSuperseder, supportIds));
         if (omittedMaterialRelationship is not null)
             return ClaimFailure(claim.ClaimId, GroundedClaimValidationDisposition.Insufficient,
                 GroundedProposalValidationReason.RelatedPolicyEvidenceWasOmitted);
@@ -505,6 +527,9 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
                 break;
             }
         }
+        const string genericOptionSuffix = " option";
+        if (normalized.EndsWith(genericOptionSuffix, StringComparison.OrdinalIgnoreCase))
+            normalized = normalized[..^genericOptionSuffix.Length].TrimEnd();
         return normalized;
     }
 
