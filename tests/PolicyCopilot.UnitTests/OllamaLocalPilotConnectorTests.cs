@@ -280,6 +280,20 @@ public sealed class OllamaLocalPilotConnectorTests
     }
 
     [Fact]
+    public void C186LedgerCarriesItsDistinctRunIdentityAndSchemaWithoutInference()
+    {
+        const string runId = "c186-contract-aligned-local-llama2-run-2026-12-03-a";
+        const string schema = "healthcarepolicycopilot.c186-ollama-request-ledger.v1";
+        using var ledger = new LedgerScope(runId, schema);
+
+        using var json = JsonDocument.Parse(File.ReadAllText(ledger.Path));
+
+        Assert.Equal(runId, json.RootElement.GetProperty("RunId").GetString());
+        Assert.Equal(schema, json.RootElement.GetProperty("Schema").GetString());
+        Assert.Equal(0, ledger.Ledger.RequestCount);
+    }
+
+    [Fact]
     public void NormalHostKeepsDeterministicProviderAndDoesNotRegisterChatCompletion()
     {
         var services = new ServiceCollection();
@@ -328,10 +342,10 @@ public sealed class OllamaLocalPilotConnectorTests
         const string question = "What reporting deadline applies to urgent home rehabilitation for a member enrolled in the Home Therapy option?";
         var evidence = new[]
         {
-            new PolicySearchResult(new PolicyChunk("aster-base", Guid.NewGuid(), "Aster Home Rehabilitation Base Standard",
+            new PolicySearchResult(new PolicyChunk("6c20a853b29a0587d30c730a82adb013-0000", Guid.NewGuid(), "Aster Home Rehabilitation Base Standard",
                 basePassage, "Base", 1, 0, new DateOnly(2025, 1, 1), null, "Aster-State", "Aster-Choice"),
                 4.0, ["rehabilitation", "reporting"]),
-            new PolicySearchResult(new PolicyChunk("aster-rider", Guid.NewGuid(), "Aster Home Therapy Rider",
+            new PolicySearchResult(new PolicyChunk("71cbaf2d917f36befc93a9e29ab91dbd-0000", Guid.NewGuid(), "Aster Home Therapy Rider",
                 riderPassage, "Rider", 1, 0, new DateOnly(2025, 1, 1), null, "Aster-State", "Aster-Choice"),
                 4.0, ["rehabilitation", "rider"])
         };
@@ -339,27 +353,55 @@ public sealed class OllamaLocalPilotConnectorTests
             Microsoft.Extensions.Options.Options.Create(new LanguageModelProviderOptions()),
             new FixedClock(new DateTimeOffset(2026, 12, 3, 0, 0, 0, TimeSpan.Zero)));
 
-        var prompt = service.PrepareStructuredPromptForAuthorizedLocalPilot(question, evidence, Model, 4096, 512);
+        var applicabilityContext = new LocalPilotApplicabilityContext(
+            new DateOnly(2026, 12, 3), "Aster-State", "Aster-Choice",
+            [new ExplicitMemberCondition("Home Therapy", ExplicitMemberConditionStatus.Enrolled)]);
+        var prompt = service.PrepareStructuredPromptForAuthorizedLocalPilot(
+            question, evidence, Model, 4096, 1_536, applicabilityContext);
         using var json = JsonDocument.Parse(prompt.UserPrompt);
         var root = json.RootElement;
         var promptEvidence = root.GetProperty("evidence").EnumerateArray().ToArray();
         var relationships = root.GetProperty("relationships").EnumerateArray().ToArray();
+        var sharedConstraints = root.GetProperty("sharedRelationshipConstraints").GetRawText();
         var relationship = Assert.Single(relationships.Where(item =>
             item.GetProperty("relation").GetString() == "Supersedes"));
 
+        Assert.Equal("hcp-local-extractive-v2", SemanticKernelGroundedLanguageModelService.AuthorizedLocalPilotPromptVersion);
+        Assert.Contains("complete substantive passage verbatim", prompt.SystemPrompt, StringComparison.Ordinal);
+        Assert.Contains("Preserve numbers/units, deadlines, conditions, exceptions/exclusions", prompt.SystemPrompt, StringComparison.Ordinal);
+        Assert.Contains("For unresolved conflicts cite both sides", prompt.SystemPrompt, StringComparison.Ordinal);
+        Assert.Contains("If evidence is insufficient, abstain with empty answer/claims", prompt.SystemPrompt, StringComparison.Ordinal);
+        Assert.Contains("Link and condition indexes are zero-based evidence positions", prompt.SystemPrompt, StringComparison.Ordinal);
+        Assert.Contains("shared constraints apply to all links", prompt.SystemPrompt, StringComparison.Ordinal);
         Assert.Equal(2, promptEvidence.Length);
-        Assert.Equal(basePassage, promptEvidence.Single(item => item.GetProperty("chunkId").GetString() == "aster-base")
+        Assert.Equal(basePassage, promptEvidence.Single(item => item.GetProperty("chunkId").GetString() == "6c20a853b29a0587d30c730a82adb013-0000")
             .GetProperty("content").GetString());
-        Assert.Equal(riderPassage, promptEvidence.Single(item => item.GetProperty("chunkId").GetString() == "aster-rider")
+        Assert.Equal(riderPassage, promptEvidence.Single(item => item.GetProperty("chunkId").GetString() == "71cbaf2d917f36befc93a9e29ab91dbd-0000")
             .GetProperty("content").GetString());
-        var relationshipEvidenceIds = new[]
+        Assert.DoesNotContain("jurisdiction", promptEvidence[0].GetRawText(), StringComparison.Ordinal);
+        Assert.DoesNotContain("planType", promptEvidence[0].GetRawText(), StringComparison.Ordinal);
+        Assert.Contains("Aster-State", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
+        Assert.Contains("Aster-Choice", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
+        Assert.Contains("2026-12-03", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
+        Assert.Contains("Home Therapy", root.GetProperty("applicabilityContext").GetRawText(), StringComparison.Ordinal);
+        var relationshipEvidenceIndexes = new[]
         {
-            relationship.GetProperty("from").GetString(), relationship.GetProperty("to").GetString()
+            relationship.GetProperty("from").GetInt32(), relationship.GetProperty("to").GetInt32()
         };
-        Assert.Contains("aster-base", relationshipEvidenceIds);
-        Assert.Contains("aster-rider", relationshipEvidenceIds);
+        Assert.Contains(0, relationshipEvidenceIndexes);
+        Assert.Contains(1, relationshipEvidenceIndexes);
         Assert.Contains("Supersedes", relationship.GetProperty("relation").GetString(), StringComparison.Ordinal);
-        Assert.Contains("Home Therapy", relationship.GetProperty("applicabilityConstraints").GetRawText(), StringComparison.Ordinal);
+        var supersedesConditions = relationship.GetProperty("conditionEvidenceIndexes").EnumerateArray()
+            .Select(item => promptEvidence[item.GetInt32()].GetProperty("chunkId").GetString());
+        Assert.Contains("71cbaf2d917f36befc93a9e29ab91dbd-0000", supersedesConditions);
+        Assert.Contains("Relationship is effective on or after 2025-01-01", sharedConstraints, StringComparison.Ordinal);
+        var supplementsConditions = relationships.Single(item => item.GetProperty("relation").GetString() == "Supplements")
+            .GetProperty("conditionEvidenceIndexes").EnumerateArray()
+            .Select(item => promptEvidence[item.GetInt32()].GetProperty("chunkId").GetString());
+        Assert.Contains("6c20a853b29a0587d30c730a82adb013-0000", supplementsConditions);
+        Assert.Equal(3, relationships.Length);
+        Assert.True(prompt.ConservativeInputTokenBound + prompt.MaximumOutputTokens <= prompt.ContextSizeLimitTokens);
+        Assert.True(prompt.MaximumOutputTokens >= 1_536);
         Assert.Equal(1, CountOccurrences(prompt.UserPrompt, riderPassage));
         Assert.DoesNotContain("sourceSupportingText", prompt.UserPrompt, StringComparison.Ordinal);
     }
@@ -426,13 +468,15 @@ public sealed class OllamaLocalPilotConnectorTests
         public string Path { get; }
         public OllamaGenerationRequestLedger Ledger { get; }
 
-        public LedgerScope()
+        public LedgerScope(string runId = "C185-test",
+            string schema = "healthcarepolicycopilot.c185-ollama-request-ledger.v1")
         {
             var root = FindRepositoryRoot();
             var temp = System.IO.Path.Combine(root, ".tmp");
             Directory.CreateDirectory(temp);
-            Path = System.IO.Path.Combine(temp, $"c185-test-{Guid.NewGuid():N}.json");
-            Ledger = new OllamaGenerationRequestLedger(Path, new string('b', 64), Model, Digest);
+            var prefix = runId.StartsWith("C186", StringComparison.OrdinalIgnoreCase) ? "c186" : "c185";
+            Path = System.IO.Path.Combine(temp, $"{prefix}-test-{Guid.NewGuid():N}.json");
+            Ledger = new OllamaGenerationRequestLedger(Path, new string('b', 64), Model, Digest, runId, schema);
         }
 
         public void Dispose()

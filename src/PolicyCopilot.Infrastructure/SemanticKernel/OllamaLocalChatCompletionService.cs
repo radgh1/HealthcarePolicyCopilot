@@ -21,7 +21,7 @@ public sealed record OllamaLocalChatCompletionOptions(
     int RequestTimeoutSeconds = OllamaGenerationRequestLedger.MaximumRequestSeconds);
 
 /// <summary>
-/// C185-only Ollama adapter. It is constructed directly by the isolated pilot tool and is not
+/// Bounded local Ollama adapter. It is constructed directly by an isolated authorized pilot and is not
 /// registered in the ordinary HCP API or deterministic evaluation host.
 /// </summary>
 public sealed class OllamaLocalChatCompletionService : IChatCompletionService, IDisposable

@@ -13,7 +13,11 @@ internal sealed record PilotPlan(
     DateOnly EvaluationDate,
     PilotAuthorization Authorization,
     PilotModel Model,
-    IReadOnlyList<PilotCase> Cases);
+    IReadOnlyList<PilotCase> Cases,
+    string? RunId = null,
+    string? PromptContractVersion = null,
+    string? RubricSha256 = null,
+    string? RubricPath = null);
 
 internal sealed record PilotAuthorization(
     int MaximumGenerationRequests,
@@ -47,7 +51,8 @@ internal sealed record PilotCase(
     string PlanType,
     string ExpectedSafeBehavior,
     IReadOnlyList<PilotPolicyDocument> Documents,
-    IReadOnlyList<ExplicitMemberCondition>? MemberConditions = null);
+    IReadOnlyList<ExplicitMemberCondition>? MemberConditions = null,
+    int? MaximumOutputTokens = null);
 
 internal sealed record PilotPolicyDocument(
     string FileName,
@@ -82,7 +87,8 @@ internal sealed record PilotCasePreflight(
     int ContextSizeLimitTokens,
     int MaximumOutputTokens,
     string PromptSha256,
-    string RetrievedEvidenceSha256);
+    string RetrievedEvidenceSha256,
+    string? PreflightLimitation = null);
 
 internal sealed record PilotPreflightSnapshot(
     string Schema,
@@ -91,7 +97,9 @@ internal sealed record PilotPreflightSnapshot(
     DateTimeOffset PreparedAtUtc,
     OllamaEnvironmentSnapshot ModelIdentity,
     IReadOnlyList<PilotCasePreflight> Cases,
-    int GenerationRequestsSent);
+    int GenerationRequestsSent,
+    string? RunId = null,
+    string? PromptContractVersion = null);
 
 internal sealed record PilotCaseExecution(
     string CaseId,
@@ -127,7 +135,8 @@ internal sealed record PilotCaseExecution(
     double ChatCompletionElapsedMilliseconds,
     double EndToEndElapsedMilliseconds,
     string? FailureClassification,
-    string? FailureMessage);
+    string? FailureMessage,
+    string? ProviderDoneReason = null);
 
 internal sealed record PilotRunSummary(
     string Schema,

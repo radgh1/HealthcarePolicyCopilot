@@ -17,7 +17,7 @@ public interface IOllamaGenerationRequestLedger
 public sealed record OllamaRequestReservation(string RequestId, string CaseId, TimeSpan Timeout);
 
 /// <summary>
-/// Durable, non-resumable ledger for the C185 local-inference authorization. Each request is written
+/// Durable, non-resumable ledger for a bounded local-inference authorization. Each request is written
 /// before POST /api/chat; an unfinished reservation prevents another attempt.
 /// </summary>
 public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedger
@@ -32,6 +32,8 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
     private readonly string _planSha256;
     private readonly string _modelName;
     private readonly string _modelDigest;
+    private readonly string _runId;
+    private readonly string _schema;
     private readonly List<RequestRecord> _requests = [];
 
     public int RequestCount
@@ -49,16 +51,21 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
         get { lock (_gate) return _requests.Sum(request => request.ElapsedMilliseconds); }
     }
 
-    public OllamaGenerationRequestLedger(string path, string planSha256, string modelName, string modelDigest)
+    public OllamaGenerationRequestLedger(string path, string planSha256, string modelName, string modelDigest,
+        string runId = "C185", string schema = "healthcarepolicycopilot.c185-ollama-request-ledger.v1")
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentException.ThrowIfNullOrWhiteSpace(planSha256);
         ArgumentException.ThrowIfNullOrWhiteSpace(modelName);
         ArgumentException.ThrowIfNullOrWhiteSpace(modelDigest);
+        ArgumentException.ThrowIfNullOrWhiteSpace(runId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(schema);
         _path = Path.GetFullPath(path);
         _planSha256 = planSha256;
         _modelName = modelName;
         _modelDigest = modelDigest;
+        _runId = runId;
+        _schema = schema;
 
         if (File.Exists(_path) || File.Exists(_path + ".writing"))
             throw new InvalidOperationException("An existing or interrupted request ledger prevents replay; do not retry this pilot.");
@@ -138,7 +145,8 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
     private void Persist()
     {
         var snapshot = new LedgerSnapshot(
-            "healthcarepolicycopilot.c185-ollama-request-ledger.v1",
+            _schema,
+            _runId,
             _planSha256,
             _modelName,
             _modelDigest,
@@ -153,6 +161,7 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
 
     private sealed record LedgerSnapshot(
         string Schema,
+        string RunId,
         string PlanSha256,
         string ModelName,
         string ModelDigest,
