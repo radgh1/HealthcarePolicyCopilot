@@ -120,7 +120,7 @@ public sealed class LocalEvidenceSelectionContractTests
     }
 
     [Fact]
-    public void C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked()
+    public void OneSidedC187MriSelectionFailsClosedWithTheConflictAndPendingReview()
     {
         const string question = "Is outpatient MRI covered for diagnostic imaging in the Kestrel plan?";
         var covered = Hit("chunk-covered", "Kestrel Outpatient MRI Standard",
@@ -135,11 +135,12 @@ public sealed class LocalEvidenceSelectionContractTests
             new GroundedAnswerValidationContext(question, EvaluationDate, "Kestrel-State", "Kestrel-Choice",
                 [covered, prohibited]));
 
-        Assert.Equal(GroundedProposalValidationDisposition.Supported, validation.Disposition);
-        Assert.NotNull(validation.AcceptedAnswer);
-        Assert.Empty(validation.ConflictFindings);
+        Assert.Equal(GroundedProposalValidationDisposition.UnresolvedConflict, validation.Disposition);
+        Assert.Null(validation.AcceptedAnswer);
+        Assert.Single(validation.ConflictFindings);
         Assert.Equal(ReviewStatus.Pending, validation.ReviewDisposition);
         Assert.Contains(validation.Citations, item => item.ChunkId == covered.Chunk.Id);
+        Assert.Contains(validation.Citations, item => item.ChunkId == prohibited.Chunk.Id);
     }
 
     [Fact]

@@ -417,6 +417,55 @@ public sealed class GroundedAnswerProposalValidationTests
     }
 
     [Fact]
+    public void CoveredAndProhibitedEvidenceForTheSameScopeIsAnUnresolvedConflict()
+    {
+        const string covered = "Kestrel outpatient MRI policy: Outpatient MRI is covered for diagnostic imaging when ordered by a treating clinician.";
+        const string prohibited = "Kestrel outpatient MRI exclusion: Outpatient MRI is prohibited for diagnostic imaging when ordered by a treating clinician.";
+        var evidence = new[]
+        {
+            Hit("kestrel-mri-standard", "Kestrel Outpatient MRI Standard", covered, document: 1,
+                jurisdiction: "Kestrel-State", planType: "Kestrel-Choice"),
+            Hit("kestrel-mri-exclusion", "Kestrel Outpatient MRI Exclusion", prohibited, document: 2,
+                jurisdiction: "Kestrel-State", planType: "Kestrel-Choice")
+        };
+
+        var result = Validator.Validate(Proposal(Claim("claim-covered", covered, evidence[0].Chunk.Id)),
+            new GroundedAnswerValidationContext("Is outpatient MRI covered for diagnostic imaging in the Kestrel plan?",
+                EvaluationDate, "Kestrel-State", "Kestrel-Choice", evidence, []));
+
+        Assert.Equal(GroundedProposalValidationDisposition.UnresolvedConflict, result.Disposition);
+        var conflict = Assert.Single(result.ConflictFindings);
+        Assert.Contains(conflict.FirstEvidenceChunkId, evidence.Select(hit => hit.Chunk.Id));
+        Assert.Contains(conflict.SecondEvidenceChunkId, evidence.Select(hit => hit.Chunk.Id));
+        Assert.Null(result.AcceptedAnswer);
+        Assert.Equal(2, result.Citations.Count);
+        Assert.Equal(ReviewStatus.Pending, result.ReviewDisposition);
+    }
+
+    [Fact]
+    public void CoveredAndProhibitedEvidenceForDifferentScopesAreNotAConflict()
+    {
+        const string covered = "Kestrel outpatient MRI policy: Outpatient MRI is covered for diagnostic imaging when ordered by a treating clinician.";
+        const string prohibited = "Kestrel outpatient MRI exclusion: Outpatient MRI is prohibited for therapeutic imaging when ordered by a treating clinician.";
+        var evidence = new[]
+        {
+            Hit("kestrel-mri-diagnostic", "Kestrel Outpatient MRI Standard", covered, document: 1,
+                jurisdiction: "Kestrel-State", planType: "Kestrel-Choice"),
+            Hit("kestrel-mri-therapeutic", "Kestrel Outpatient MRI Exclusion", prohibited, document: 2,
+                jurisdiction: "Kestrel-State", planType: "Kestrel-Choice")
+        };
+
+        var result = Validator.Validate(Proposal(Claim("claim-diagnostic", covered, evidence[0].Chunk.Id)),
+            new GroundedAnswerValidationContext("Is outpatient MRI covered for diagnostic imaging in the Kestrel plan?",
+                EvaluationDate, "Kestrel-State", "Kestrel-Choice", evidence, []));
+
+        Assert.Equal(GroundedProposalValidationDisposition.Supported, result.Disposition);
+        Assert.Empty(result.ConflictFindings);
+        Assert.Equal([evidence[0].Chunk.Id], result.Citations.Select(citation => citation.ChunkId));
+        Assert.Contains(covered, result.AcceptedAnswer, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ModelCannotInventPrecedenceOrLabelAnActualConflictCompatible()
     {
         var evidence = ContradictoryEvidence();

@@ -118,7 +118,7 @@ public sealed class PolicyQuestionService
 public sealed record PolicyEvidence(string DocumentId, string Title, string Text)
 {
     private const RegexOptions Rules = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
-    private static readonly Regex Permission = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is permitted|remains permitted|may be (?:covered|authorized)|is allowed)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
+    private static readonly Regex Permission = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is (?:permitted|covered)|remains (?:permitted|covered)|may be (?:covered|authorized)|is allowed)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
     private static readonly Regex Prohibition = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is prohibited|must not be (?:covered|authorized)|is forbidden)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
     private static readonly Regex Waiver = new(@"\b(?<criterion>[\w-]+)(?: status)? is not required\b[^.!?]*[.!?]", Rules);
     private static readonly Regex Necessary = new(@"\b(?:only (?:when|if)|unless)\b(?<condition>[^.!?;]+)[.!?;]", Rules);

@@ -1,0 +1,53 @@
+CODEXPROMPT188 — HCP policy conflict and request ledger integrity
+
+STATUS: READY_FOR_REVIEW
+
+Scope and baseline
+
+Repository: radgh1/HealthcarePolicyCopilot
+Worktree: existing h171 only
+Branch: codex/conflict-controls-171
+Approved starting commit: 0647f469cec4e735389123c93772383660f65dd1
+Topic branch and origin topic both matched that commit before implementation. No other checkout was used for HCP development.
+
+The C187 Kestrel case supplied two active applicable passages: outpatient MRI “is covered” and “is prohibited” for diagnostic imaging when ordered by a treating clinician. The prior matcher recognized “is permitted” and “may be covered” but not “is covered,” so the C184 validator returned Supported with no conflict findings and an accepted one-sided answer. Separately, C187's serialized unit suite recorded a Windows UnauthorizedAccessException during atomic ledger replacement.
+
+Changes
+
+- Policy conflict: the conservative permission vocabulary now includes “is covered” and “remains covered.” Existing direct-conflict handling still requires the affirmative and prohibitive scopes to match. The C187 MRI fixture now returns UnresolvedConflict, no accepted answer, both citations, and pending review. A different-scope regression remains Supported without a conflict finding.
+- Request ledger: constructor reservation uses an exclusive `.writing` marker; snapshots use unique same-directory staging files, WriteThrough, and Flush(true). Initial ledger creation does not overwrite an existing ledger. State updates use File.Replace. Transient IOException or UnauthorizedAccessException from replacement receives at most five atomic attempts with cumulative 300 ms delay; after an I/O error, committed bytes are compared with the expected snapshot before success is accepted. No non-atomic fallback exists. Exhausted persistence failure poisons the in-memory ledger and blocks later reservations.
+- Offline regression tests cover the C187 one-sided MRI selection, distinct policy scopes, transient destination-lock recovery, and refusal to reserve after a failed terminal-state replacement. The obsolete C187 test expectation was updated to assert the corrected behavior and renamed to describe its new assertion.
+
+Verification
+
+Release build:
+  dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal
+  Result: exit 0; 0 warnings; 0 errors.
+
+Final serialized solution suite:
+  dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore -m:1 --logger trx --results-directory results/reviews/CODEXPROMPT188-evidence/release-trx-verified --verbosity minimal
+  Result: 249 passed, 0 failed, 0 skipped. Unit 179/179; Integration 45/45; Architecture 1/1; Web 24/24.
+
+Two earlier verification outputs are retained with their TRX files. Run 1 had 247/248 passing because the existing C187 defect-demonstration assertion still expected Supported; that assertion was changed to require the corrected unresolved-conflict result. Run 2 had 247/248 passing because Windows denied one atomic replacement during Begin before the stub handler was called; its 3,101-byte staging snapshot remains in `.tmp/` as a reviewed diagnostic until owner review. The bounded atomic replacement retry was added, and the final serialized run passed all 249 tests. No inference request or provider call was sent during these runs.
+
+Build cleanup and storage
+
+The Release `bin/` plus `obj/` baseline was 3,201,240 bytes. Verification grew it to 68,940,076 bytes (+65,738,836). After verification:
+  dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal
+  Result: exit 0; 65,738,836 bytes reclaimed; 3,201,240 bytes remain as standard build metadata.
+
+Net source and test-code growth is 8,640 bytes across five `.cs` files: application 24 bytes, infrastructure 3,022 bytes, tests 5,594 bytes. The C188 review-evidence directory is bounded below 10,000,000 bytes; its measured contents before the final manifest were 1,291,592 bytes. No new repository, worktree, package cache, model cache, or copied historical result was created.
+
+Owner-supplied starting storage: primary 1,167,846,310 bytes; legacy backup 319,714,524 bytes; aggregate 1,487,560,834 bytes; external Ollama cache 3,826,796,295 bytes; primary capacity beyond the required reserve 1,332,153,690 bytes.
+
+Post-clean read-only measurement before the final review and manifest were added and before commit: primary 1,169,153,954 bytes; legacy backup 319,714,332 bytes; aggregate 1,488,868,286 bytes; primary capacity beyond the 500,000,000-byte reserve 1,330,846,046 bytes. Enumeration reported zero errors. The backup measurement is 192 bytes below the supplied baseline; no backup files were changed. The aggregate growth versus the supplied baseline is 1,307,452 bytes. The Ollama cache was not accessed or modified; its supplied measurement remains the reference value.
+
+Boundaries and impact
+
+All new conflict fixtures are synthetic. No patient data, credentials, model output, or production content was used. The retained test logs include local Windows paths and machine metadata. No live inference, model download or modification, credential access, application restart, deployment, main publication, PR, tag movement, or Actions run occurred. Pre-existing C184–C186 evidence and all protected files were left untouched. The five milestone tag refs match their previously recorded values. M14 and held-out materials were not accessed.
+
+Synchronization
+
+At pre-commit audit, `codex/conflict-controls-171` and `origin/codex/conflict-controls-171` matched the approved starting commit. `origin/main` was 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07. Neither the topic head nor `origin/main` contains tracked `.github/workflows` files, and none of the intended changed paths adds workflow configuration. Only the existing topic branch is eligible for normal fast-forward synchronization; main and tags remain unchanged. No PR or release is part of this closeout.
+
+Stop for owner review. Do not start another inference experiment or application integration.

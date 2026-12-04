@@ -1,0 +1,36 @@
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.92]     PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.C187UnexpectedToolContentConsumesOneSlotAndFailsClosed [FAIL]
+  Failed PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.C187UnexpectedToolContentConsumesOneSlotAndFailsClosed [28 ms]
+  Error Message:
+   Assert.Throws() Failure: Exception type was not an exact match
+Expected: typeof(PolicyCopilot.Infrastructure.SemanticKernel.OllamaLocalInferenceException)
+Actual:   typeof(System.IO.IOException)
+---- System.IO.IOException : Unable to remove the file to be replaced.
+  Stack Trace:
+     at PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.C187UnexpectedToolContentConsumesOneSlotAndFailsClosed() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\OllamaLocalPilotConnectorTests.cs:line 156
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.IO.FileSystem.ReplaceFile(String sourceFullPath, String destFullPath, String destBackupFullPath, Boolean ignoreMetadataErrors)
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaGenerationRequestLedger.Persist(Boolean createOnly) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaGenerationRequestLedger.cs:line 190
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaGenerationRequestLedger.Begin(String caseId, String requestJson) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaGenerationRequestLedger.cs:line 123
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaLocalChatCompletionService.GetChatMessageContentsAsync(ChatHistory chatHistory, PromptExecutionSettings executionSettings, Kernel kernel, CancellationToken cancellationToken) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaLocalChatCompletionService.cs:line 90
+   at PolicyCopilot.Infrastructure.SemanticKernel.LocalPolicyEvidenceSelectionService.GenerateAsync(String caseId, LocalEvidenceSelectionPrompt prompt, IChatCompletionService localCompletionService, CancellationToken cancellationToken) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\EvidenceSelectionContract.cs:line 235
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx-final\idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_55_net8.0.trx
+
+Failed!  - Failed:     1, Passed:   177, Skipped:     0, Total:   178, Duration: 1 s - PolicyCopilot.UnitTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx-final\idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_58_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 1 s - PolicyCopilot.IntegrationTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.ArchitectureTests\bin\Release\net8.0\PolicyCopilot.ArchitectureTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx-final\idten_LAPTOP-6IUK3MM9_2026-12-04_14_43_02_net8.0.trx
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 22 ms - PolicyCopilot.ArchitectureTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.WebTests\bin\Release\net8.0\PolicyCopilot.WebTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx-final\idten_LAPTOP-6IUK3MM9_2026-12-04_14_43_04_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 487 ms - PolicyCopilot.WebTests.dll (net8.0)

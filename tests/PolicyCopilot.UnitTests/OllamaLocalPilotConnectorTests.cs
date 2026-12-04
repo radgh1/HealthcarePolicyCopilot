@@ -357,6 +357,55 @@ public sealed class OllamaLocalPilotConnectorTests
     }
 
     [Fact]
+    public void FailedLedgerReplacementPoisonsTheLedgerBeforeAnotherReservation()
+    {
+        using var ledger = new LedgerScope("C188-ledger-failure-test", "healthcarepolicycopilot.c188-test-ledger.v1");
+        var reservation = ledger.Ledger.Begin("first-case", "{\"request\":1}");
+        File.Delete(ledger.Path);
+        Directory.CreateDirectory(ledger.Path);
+
+        try
+        {
+            var exception = Record.Exception(() => ledger.Ledger.Complete(reservation.RequestId,
+                "CompletedResponse", TimeSpan.FromMilliseconds(1), "{}", null, null));
+
+            Assert.NotNull(exception);
+            Assert.True(exception is IOException or UnauthorizedAccessException);
+            Assert.Throws<InvalidOperationException>(() => ledger.Ledger.Begin("second-case", "{\"request\":2}"));
+            Assert.Equal(1, ledger.Ledger.RequestCount);
+        }
+        finally
+        {
+            if (Directory.Exists(ledger.Path))
+                Directory.Delete(ledger.Path);
+            foreach (var stagingPath in Directory.GetFiles(Path.GetDirectoryName(ledger.Path)!,
+                         Path.GetFileName(ledger.Path) + ".writing-*"))
+                File.Delete(stagingPath);
+        }
+    }
+
+    [Fact]
+    public async Task LedgerReplacementRecoversFromATransientDestinationLock()
+    {
+        using var ledger = new LedgerScope("C188-transient-lock-test", "healthcarepolicycopilot.c188-test-ledger.v1");
+        var reservation = ledger.Ledger.Begin("locked-case", "{\"request\":1}");
+        using var destinationLock = new FileStream(ledger.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        var releaseLock = Task.Run(async () =>
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(75));
+            destinationLock.Dispose();
+        });
+
+        ledger.Ledger.Complete(reservation.RequestId, "CompletedResponse", TimeSpan.FromMilliseconds(1), "{}", null, null);
+        await releaseLock;
+
+        using var stored = JsonDocument.Parse(File.ReadAllText(ledger.Path));
+        Assert.Equal("CompletedResponse", stored.RootElement.GetProperty("Requests")[0].GetProperty("State").GetString());
+        Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(ledger.Path)!,
+            Path.GetFileName(ledger.Path) + ".writing-*"));
+    }
+
+    [Fact]
     public void C186LedgerCarriesItsDistinctRunIdentityAndSchemaWithoutInference()
     {
         const string runId = "c186-contract-aligned-local-llama2-run-2026-12-03-a";
@@ -553,7 +602,8 @@ public sealed class OllamaLocalPilotConnectorTests
             var root = FindRepositoryRoot();
             var temp = System.IO.Path.Combine(root, ".tmp");
             Directory.CreateDirectory(temp);
-            var prefix = runId.StartsWith("C187", StringComparison.OrdinalIgnoreCase) ? "c187" :
+            var prefix = runId.StartsWith("C188", StringComparison.OrdinalIgnoreCase) ? "c188" :
+                runId.StartsWith("C187", StringComparison.OrdinalIgnoreCase) ? "c187" :
                 runId.StartsWith("C186", StringComparison.OrdinalIgnoreCase) ? "c186" : "c185";
             Path = System.IO.Path.Combine(temp, $"{prefix}-test-{Guid.NewGuid():N}.json");
             Ledger = new OllamaGenerationRequestLedger(Path, new string('b', 64), Model, Digest, runId, schema);

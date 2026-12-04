@@ -1,0 +1,227 @@
+{
+  "schema": "healthcarepolicycopilot.c188-retained-artifacts.v1",
+  "assignment": "CODEXPROMPT188",
+  "approvedStartingCommit": "0647f469cec4e735389123c93772383660f65dd1",
+  "branch": "codex/conflict-controls-171",
+  "baselineStorage": {
+    "primaryBytes": 1167846310,
+    "legacyBackupBytes": 319714524,
+    "aggregateBytes": 1487560834,
+    "externalOllamaCacheBytes": 3826796295,
+    "capacityBeyondReserveBytes": 1332153690,
+    "source": "owner-supplied updated storage baseline"
+  },
+  "postCleanPreReviewMeasurement": {
+    "primaryBytes": 1169153954,
+    "legacyBackupBytes": 319714332,
+    "aggregateBytes": 1488868286,
+    "enumerationErrors": 0,
+    "primaryCapacityBeyond500MBReserveBytes": 1330846046,
+    "measurement": "read-only file walk, before final review and manifest files and before local commit"
+  },
+  "sourceCodeChanges": [
+    {
+      "path": "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs",
+      "baseBytes": 15103,
+      "currentBytes": 15127,
+      "deltaBytes": 24
+    },
+    {
+      "path": "src/PolicyCopilot.Infrastructure/SemanticKernel/OllamaGenerationRequestLedger.cs",
+      "baseBytes": 7944,
+      "currentBytes": 10966,
+      "deltaBytes": 3022
+    },
+    {
+      "path": "tests/PolicyCopilot.UnitTests/GroundedAnswerProposalValidationTests.cs",
+      "baseBytes": 41270,
+      "currentBytes": 44375,
+      "deltaBytes": 3105
+    },
+    {
+      "path": "tests/PolicyCopilot.UnitTests/LocalEvidenceSelectionContractTests.cs",
+      "baseBytes": 10387,
+      "currentBytes": 10469,
+      "deltaBytes": 82
+    },
+    {
+      "path": "tests/PolicyCopilot.UnitTests/OllamaLocalPilotConnectorTests.cs",
+      "baseBytes": 32950,
+      "currentBytes": 35357,
+      "deltaBytes": 2407
+    }
+  ],
+  "sourceCodeNetGrowthBytes": 8640,
+  "buildOutput": {
+    "beforeBytes": 3201240,
+    "peakAfterBuildAndTestBytes": 68940076,
+    "growthBytes": 65738836,
+    "afterDotnetCleanBytes": 3201240,
+    "reclaimedBytes": 65738836,
+    "cleanupCommand": "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+    "cleanupExitCode": 0
+  },
+  "verification": {
+    "releaseBuild": {
+      "command": "dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "finalSolutionTests": {
+      "command": "dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore -m:1 --logger trx --results-directory results/reviews/CODEXPROMPT188-evidence/release-trx-verified --verbosity minimal",
+      "exitCode": 0,
+      "passed": 249,
+      "failed": 0,
+      "skipped": 0,
+      "projects": {
+        "unit": 179,
+        "integration": 45,
+        "architecture": 1,
+        "web": 24
+      }
+    },
+    "priorFailedAttempts": [
+      "247/248 passed: obsolete C187 defect-demonstration assertion expected Supported; corrected to require UnresolvedConflict.",
+      "247/248 passed: Windows denied an atomic ledger replacement in C187UnexpectedToolContentConsumesOneSlotAndFailsClosed before its stub handler was called; bounded atomic retry was added. Both raw TRX and terminal output are retained."
+    ]
+  },
+  "reviewEvidence": [
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/dotnet-clean-output.txt",
+      "bytes": 73,
+      "sha256": "c50d5824827e946e94741d786da011f83f5140aaec0a4da908660a7aadf57919",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-build-output-final.txt",
+      "bytes": 1929,
+      "sha256": "e2a1a39211771582b7ebcb1ef96396ba9535110503b30c58398c66c3145873c2",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-build-output-verified.txt",
+      "bytes": 1929,
+      "sha256": "fc309174392a544f963b206afbb79f870f2c4058531016e17a8323ea0a04ef5e",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-build-output.txt",
+      "bytes": 1929,
+      "sha256": "8c309996a8f29c52a4274eb5ef3f38a646a4f9e3efdb894ee207176520d5e332",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-test-output-final.txt",
+      "bytes": 4593,
+      "sha256": "b0c721ed78f8f80c8033cca435bb782b47256fe1688fd7c206d6613b49cd045a",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-test-output-verified.txt",
+      "bytes": 2240,
+      "sha256": "4b46e4270c0bfd910396178b646911f4217568d40489773ce61dbca71ccdd36e",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-test-output.txt",
+      "bytes": 3179,
+      "sha256": "343d74bbfddabb767b8fe449434a09f9bf1a18734cd20709ecef9b569c818c23",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-final/idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_55_net8.0.trx",
+      "bytes": 295812,
+      "sha256": "68240262d253d12728316ead0e274446e514ff5949378ad93acbb59ae15e0041",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-final/idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_58_net8.0.trx",
+      "bytes": 90338,
+      "sha256": "6f90f77f92d6e27b6b5d422b1b177cbee04552acff65ca76725a452c6ffcfcb1",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-final/idten_LAPTOP-6IUK3MM9_2026-12-04_14_43_02_net8.0.trx",
+      "bytes": 4017,
+      "sha256": "dbb7531633c3cbe7130cb5a73e68c70cd7dcc9f2a116c4cde25661532ce73aa1",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-final/idten_LAPTOP-6IUK3MM9_2026-12-04_14_43_04_net8.0.trx",
+      "bytes": 37276,
+      "sha256": "b960f06f903bcbfb3fc56c783990c8e4d9db0f564c5adb83c876e6a0c0419580",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-verified/idten_LAPTOP-6IUK3MM9_2026-12-04_14_44_34_net8.0.trx",
+      "bytes": 292238,
+      "sha256": "55f374bae5cf059ea0fae1e67e7caa7c31fc7b31277c083b1c82647302ba536e",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-verified/idten_LAPTOP-6IUK3MM9_2026-12-04_14_44_40_net8.0.trx",
+      "bytes": 90338,
+      "sha256": "8d5667dfa64c0daa7036af70712f1aa9660f70f86972d58e8251c0f4782f38e2",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-verified/idten_LAPTOP-6IUK3MM9_2026-12-04_14_44_43_net8.0.trx",
+      "bytes": 4017,
+      "sha256": "ba68332cda83ba4c5ee7a393648e9bdf8da90c5415e4a85ad9b6d7d97b0a0162",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx-verified/idten_LAPTOP-6IUK3MM9_2026-12-04_14_44_45_net8.0.trx",
+      "bytes": 37276,
+      "sha256": "2533cc65856c286c21af9c353afc7d11cb640efe3bfd777bc4418c5bd0cc74ee",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx/idten_LAPTOP-6IUK3MM9_2026-12-04_14_41_50_net8.0.trx",
+      "bytes": 292777,
+      "sha256": "0f71e5385d3d1b0ec33ab908719914bd520310e2e90297ef26d3dd5c429ce5f1",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx/idten_LAPTOP-6IUK3MM9_2026-12-04_14_41_57_net8.0.trx",
+      "bytes": 90338,
+      "sha256": "1b6dd3e4115370ca03458a597e8b26f09a09de3ae6a64ad8413b4bc2168c5abe",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx/idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_01_net8.0.trx",
+      "bytes": 4017,
+      "sha256": "1a822a45fdedd67540a232e157f73b0095eba1927ddd5a7602f6dcd0d1893086",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT188-evidence/release-trx/idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_05_net8.0.trx",
+      "bytes": 37276,
+      "sha256": "d6614637341646d42313a27ba2f199fcefdb2ff336771f9772dec2999ca12ce0",
+      "reason": "Retained C188 build, serialized test, failed-run diagnostic, or cleanup evidence."
+    }
+  ],
+  "reviewEvidenceBytesBeforeManifest": 1291592,
+  "reviewEvidenceCapBytes": 10000000,
+  "prompt": {
+    "path": "docs/prompts/CODEXPROMPT188.md",
+    "bytes": 4302,
+    "sha256": "3d7daaa2beaa391e02702ec91a9d8c2bab6bb24c590fa695e86d670f3df58923"
+  },
+  "ownerReview": {
+    "path": "results/reviews/CODEXPROMPT188-review.txt",
+    "bytes": 6099,
+    "sha256": "4cd4b1676e6ff1a9d94761d7746cd27a44605a4f49ae8b3b708226cfcf7edafb"
+  },
+  "temporaryDiagnostics": [
+    {
+      "path": ".tmp/c187-test-5e75d54d1ec14b58a0864cb1858fe32a.json.writing-4776f62769e74db3bdde8098e6d38d24",
+      "bytes": 3101,
+      "sha256": "678f6f849e2f3aa0fef11ecaa19aa83e3e06f01f78a4be50422b4b708625dab0",
+      "reason": "Failed offline verification run; Windows File.Replace access failure left this bounded staging snapshot. Retained in .tmp until owner review; no provider handler was contacted."
+    }
+  ],
+  "preexistingHistoricalEvidence": "C184-C186 evidence roots and earlier historical files were not modified or staged.",
+  "manifestExcludedFromItsOwnInventory": true
+}

@@ -25,6 +25,8 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
     public const int MaximumRequests = 5;
     public const int MaximumRequestSeconds = 300;
     public const int MaximumAggregateSeconds = 1_200;
+    private static readonly TimeSpan[] AtomicReplaceRetryDelays =
+        [TimeSpan.FromMilliseconds(20), TimeSpan.FromMilliseconds(40), TimeSpan.FromMilliseconds(80), TimeSpan.FromMilliseconds(160)];
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     private readonly object _gate = new();
@@ -35,6 +37,7 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
     private readonly string _runId;
     private readonly string _schema;
     private readonly List<RequestRecord> _requests = [];
+    private bool _persistenceFailed;
 
     public int RequestCount
     {
@@ -67,11 +70,25 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
         _runId = runId;
         _schema = schema;
 
-        if (File.Exists(_path) || File.Exists(_path + ".writing"))
+        var reservationPath = _path + ".writing";
+        if (File.Exists(_path) || File.Exists(reservationPath))
             throw new InvalidOperationException("An existing or interrupted request ledger prevents replay; do not retry this pilot.");
 
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-        Persist();
+        try
+        {
+            using (var reservation = new FileStream(reservationPath, FileMode.CreateNew, FileAccess.Write,
+                       FileShare.None, 1, FileOptions.WriteThrough))
+                reservation.Flush(flushToDisk: true);
+
+            Persist(createOnly: true);
+            File.Delete(reservationPath);
+        }
+        catch (IOException exception) when (File.Exists(_path) || File.Exists(reservationPath))
+        {
+            throw new InvalidOperationException(
+                "An existing or interrupted request ledger reservation prevents replay; do not retry this pilot.", exception);
+        }
     }
 
     public OllamaRequestReservation Begin(string caseId, string requestJson)
@@ -80,6 +97,7 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
         ArgumentNullException.ThrowIfNull(requestJson);
         lock (_gate)
         {
+            ThrowIfPersistenceFailed();
             if (_requests.Count >= MaximumRequests)
                 throw new InvalidOperationException("The authorized five-generation-request limit has been reached.");
             if (_requests.Any(request => request.State == "InFlight"))
@@ -116,6 +134,7 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
         ArgumentException.ThrowIfNullOrWhiteSpace(state);
         lock (_gate)
         {
+            ThrowIfPersistenceFailed();
             var request = _requests.Single(item => item.RequestId == requestId);
             if (request.State != "InFlight")
                 throw new InvalidOperationException("The request ledger entry has already reached a terminal transport state.");
@@ -136,27 +155,87 @@ public sealed class OllamaGenerationRequestLedger : IOllamaGenerationRequestLedg
         ArgumentNullException.ThrowIfNull(pipelineResult);
         lock (_gate)
         {
+            ThrowIfPersistenceFailed();
             var request = _requests.Single(item => item.RequestId == requestId);
             request.PipelineResult = JsonSerializer.SerializeToElement(pipelineResult, pipelineResult.GetType());
             Persist();
         }
     }
 
-    private void Persist()
+    private void Persist(bool createOnly = false)
     {
-        var snapshot = new LedgerSnapshot(
-            _schema,
-            _runId,
-            _planSha256,
-            _modelName,
-            _modelDigest,
-            MaximumRequests,
-            MaximumRequestSeconds,
-            MaximumAggregateSeconds,
-            _requests);
-        var temporaryPath = _path + ".writing";
-        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(snapshot, JsonOptions), new UTF8Encoding(false));
-        File.Move(temporaryPath, _path, overwrite: true);
+        var temporaryPath = Path.Combine(Path.GetDirectoryName(_path)!,
+            Path.GetFileName(_path) + ".writing-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var snapshot = new LedgerSnapshot(
+                _schema,
+                _runId,
+                _planSha256,
+                _modelName,
+                _modelDigest,
+                MaximumRequests,
+                MaximumRequestSeconds,
+                MaximumAggregateSeconds,
+                _requests);
+            var bytes = new UTF8Encoding(false).GetBytes(JsonSerializer.Serialize(snapshot, JsonOptions));
+            using (var temporary = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
+                       FileShare.None, 4096, FileOptions.WriteThrough))
+            {
+                temporary.Write(bytes);
+                temporary.Flush(flushToDisk: true);
+            }
+
+            if (createOnly)
+                File.Move(temporaryPath, _path);
+            else
+                ReplaceCommittedSnapshot(temporaryPath, bytes);
+        }
+        catch
+        {
+            _persistenceFailed = true;
+            throw;
+        }
+    }
+
+    private void ReplaceCommittedSnapshot(string temporaryPath, byte[] expectedSnapshot)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                File.Replace(temporaryPath, _path, destinationBackupFileName: null);
+                return;
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                if (CommittedSnapshotMatches(expectedSnapshot))
+                    return;
+                if (attempt >= AtomicReplaceRetryDelays.Length)
+                    throw;
+
+                Thread.Sleep(AtomicReplaceRetryDelays[attempt]);
+            }
+        }
+    }
+
+    private bool CommittedSnapshotMatches(byte[] expectedSnapshot)
+    {
+        try
+        {
+            return File.Exists(_path) && File.ReadAllBytes(_path).AsSpan().SequenceEqual(expectedSnapshot);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    private void ThrowIfPersistenceFailed()
+    {
+        if (_persistenceFailed)
+            throw new InvalidOperationException(
+                "Request ledger persistence failed; the ledger is unusable and no further request may be reserved.");
     }
 
     private sealed record LedgerSnapshot(

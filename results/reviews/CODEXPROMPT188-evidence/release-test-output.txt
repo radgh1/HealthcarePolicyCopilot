@@ -1,0 +1,30 @@
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.53]     PolicyCopilot.UnitTests.LocalEvidenceSelectionContractTests.C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked [FAIL]
+  Failed PolicyCopilot.UnitTests.LocalEvidenceSelectionContractTests.C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Supported
+Actual:   UnresolvedConflict
+  Stack Trace:
+     at PolicyCopilot.UnitTests.LocalEvidenceSelectionContractTests.C184ValidatorDoesNotRecognizeTheC187MRIConflictFixtureAndSelectionMustRemainBlocked() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\LocalEvidenceSelectionContractTests.cs:line 138
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx\idten_LAPTOP-6IUK3MM9_2026-12-04_14_41_50_net8.0.trx
+
+Failed!  - Failed:     1, Passed:   177, Skipped:     0, Total:   178, Duration: 2 s - PolicyCopilot.UnitTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx\idten_LAPTOP-6IUK3MM9_2026-12-04_14_41_57_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 2 s - PolicyCopilot.IntegrationTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.ArchitectureTests\bin\Release\net8.0\PolicyCopilot.ArchitectureTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx\idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_01_net8.0.trx
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 555 ms - PolicyCopilot.ArchitectureTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.WebTests\bin\Release\net8.0\PolicyCopilot.WebTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT188-evidence\release-trx\idten_LAPTOP-6IUK3MM9_2026-12-04_14_42_05_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 1 s - PolicyCopilot.WebTests.dll (net8.0)
