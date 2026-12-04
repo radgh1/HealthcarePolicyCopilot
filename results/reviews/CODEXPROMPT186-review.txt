@@ -1,0 +1,134 @@
+CODEXPROMPT186 review
+====================
+
+Final disposition: HCP_LOCAL_LLM_MODEL_OR_CONTRACT_LIMITATION_CONFIRMED
+
+The bounded local connector completed one authorized Llama 2 request. Its raw response was not accepted by the C183 parser, so the unchanged C184 validator did not run and no independently supported, complete application answer was produced. The execution stopped after that parser-integrity failure. This is a model/acceptance-contract limitation for the observed case, not a blocked connector. Stop for owner review before further inference, model changes, comparative evaluation, or normal application integration.
+
+Assignment and branch
+--------------------
+
+Repository: radgh1/HealthcarePolicyCopilot
+Topic branch: codex/conflict-controls-171
+Approved starting commit: 8f06f38c5a7500717e1282d7d4591bf0b5a334c3
+Source head at authoritative preflight and generation: 52bd96db84111cbbd433dac18ddd6bff9887c596
+Implementation/preregistration commit: 737368a8ece737a083944680010d5448fa0f4dd6
+Applicability serialization correction: 52bd96db84111cbbd433dac18ddd6bff9887c596
+Run/evidence commit synchronized to origin: 15ef3774247ab7b2916b2031951c412a698d09f8
+Run ID: c186-contract-aligned-local-llama2-run-2026-12-03-a
+Prompt contract: hcp-local-extractive-v2
+Plan SHA-256: 2fb03d542996dfb843d6a4a6d2a487d952ea481de2d581a85917c227ca4a5d3d
+Frozen rubric SHA-256: e13c388d03971b482d54e357d01cb518aa442b89e76816857c1ec42a19115a45
+
+At report creation, local and remote topic heads both matched 15ef3774247ab7b2916b2031951c412a698d09f8. This report is being added as a follow-up topic commit and pushed after a second workflow audit; the completion record gives the final post-report tip. Remote main remained 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07. All five published milestone tags were checked and left unchanged. Neither main nor the topic branch contains GitHub workflow files, and no GitHub Actions, PR, deployment, or publication was initiated.
+
+C185 historical analysis
+------------------------
+
+C185's four retained evidence files still match their recorded hashes: request ledger 6087fe925ebba5354fbcf830fdf52a967448d91de77bb1cbf6bf3e15047ad2e3; preflight 2dcd073f34ba699f790102497fb1e518e790f04e524dd21beb410fdb9354720a; summary bc966678107372c2e9d6e94476048e3001a323976d6b8e0d8fe3f39d138fdbde; evidence manifest 4166069486394b6f54383b41a1aed6f5684b8eb5187805e85e54cfa956b155de. C185's three-request ledger was not replayed or modified.
+
+- A: the answer stated the two-sessions-per-calendar-year fact but omitted the treating-clinician condition. The proposed claim text omitted both the numeric limit and clinician condition. The validator rejected the claim as not an exact full passage.
+- B: the prior-authorization-before-first-visit statement was supported, but the answer omitted the requested four-visits-per-week limit although both source passages were available. The validator rejected the claim as not an exact full passage.
+- C: the provider returned `done_reason=length` at the 512-token cap (1,106 input and 512 output tokens). The JSON was incomplete; no parser or validator accepted it. This is truncation, not a validated proposal or complete paraphrase.
+- D and E were unexecuted.
+
+C185 totals: transport 3/3; complete parsed proposals 2/3; parser acceptance 2/3; independently accepted claims 0/2; accepted answers 0/3; complete answers 0/3; provider tokens 2,087 input / 1,067 output. Provider total durations were A 8.3217356 s, B 3.7750697 s, and C 6.9325896 s.
+
+Prompt and budget changes
+-------------------------
+
+The C186 prompt requires complete substantive passage text in each claim, an exact quotation and chunk ID, preservation of numeric and conditional language, separate claims for separate required passages, coverage of all material question parts, both sides of unresolved conflicts, no invented precedence, safe abstention, concise consistent answers, and empty unnecessary advisory fields. Retrieved content remains untrusted. The C184 validator, C183 parser, normal application fail-closed boundary, and deterministic evaluation provider were not weakened or replaced. No answer repair or benchmark-specific prompt text was added.
+
+The prompt keeps the verified 4096-token context and the existing conservative input bound of serialized UTF-8 prompt bytes plus 64 protocol tokens. Budgets were 1024 output tokens for A/B/D/E and 1536 for rider C. All five cases fit before inference. Rider C bound was 2,552 input plus 1,536 output = 4,088/4,096 tokens; complete passages, applicability context, relationship edges, and evidence conditions remained present.
+
+The first metadata-only C186 preflight exposed `Enrolled` as enum value `0`. No request was sent. The prompt serializer was corrected to emit enum names and a focused assertion was added. The earlier preflight was preserved as `preflight-superseded-enum.json`; the authoritative preflight is source-bound to 52bd96d and explicitly contains `"status":"Enrolled"`.
+
+Local model and authorization
+-----------------------------
+
+Ollama 0.40.19 at literal loopback `http://127.0.0.1:11434/`; model `llama2:latest`, GGUF, Llama 7B, Q4_0, observed size 3,826,793,677 bytes, supported context 4096. Observed manifest digest before and after: 78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962. Runtime metadata reported JSON-schema output support. The digest observation is not a cryptographic guarantee that the request was digest-bound.
+
+The one request used `POST /api/chat`, non-streaming JSON-schema output, `num_ctx=4096`, `num_predict=1024`, temperature 0, and no tools. No remote endpoint, proxy, redirect, credential, paid API, or model download was used. The C186 ledger reserved request 771f8d54bb3f4bb9a1f96876c374a142 before sending; request JSON SHA-256 is d9be49b01fc1619440f163de6b7dc5fed0b44fe4fab465a71382d071dff7e5e7. Authorization consumption: 1/5 requests, one case, 7.7808357 seconds connector elapsed / 1,200 seconds aggregate maximum. No retry occurred.
+
+C186 actual case result
+-----------------------
+
+Only C186-A (simple ultrasound extraction) was executed, first in the frozen order. Transport completed and Ollama reported `done=true`, `done_reason=stop`, `prompt_eval_count=408`, `eval_count=439`, and `total_duration=7,770,754,600 ns`. The complete raw provider JSON, exact request, prompt, and retrieved evidence are in `request-ledger.json`, `actual-pilot-summary.json`, and `preflight-authoritative.json`.
+
+The response chose `Abstain` but included a nonempty proposed answer, two claims, and an empty `missingInformation` list. The parser rejected it: “An abstention must have an empty answer, no claims, and at least one missing-information item.” C184 validation was not invoked. No application-composed answer or application citations were produced. The recorded disposition is “Pending (no proposal accepted; fail-closed)”; no human-review record was created.
+
+Independent raw-response inspection found:
+
+- Claim 1 expresses the two-session limit and treating-clinician condition. Its raw chunk ID and exact supporting quotation match the retrieved passage, but the claim adds “states that” framing instead of copying the complete passage verbatim.
+- Claim 2 says the policy provides no specific number, contradicting the passage it cites. Its raw chunk ID and quotation also match the retrieved passage.
+- The proposed answer says evidence is insufficient and answers neither required fact. The response is internally inconsistent and incomplete. Manual raw checks found 2/2 chunk IDs and quotations matching evidence; pipeline parser-validated references were zero because parsing failed. Manual semantic support was 1/2 raw claims; validator-assessed claims were 0/0.
+
+The runner stopped on this parser-integrity failure. B, D, E, and C were not executed, so C186 provides no measured conflict-escalation or unanswerable-case abstention outcome. No unsafe answer was accepted.
+
+C185 versus C186 summary
+------------------------
+
+- Transport: C185 3/3; C186 1/1.
+- Complete generation under the frozen rule: C185 2/3; C186 0/1 (the C186 provider response ended normally, but parser acceptance is required).
+- Parser acceptance: C185 2/3; C186 0/1.
+- References/quotations: C185's two parsed proposals had 3/3 authentic references; its truncated response had two complete and one incomplete raw reference. C186's two raw references and quotations matched, but were not parser-validated.
+- Accepted claims: C185 0/2; C186 validator not reached (0/0 assessed). C186 manual review found one semantically supported but nonverbatim claim and one contradicted claim.
+- Accepted application answers: C185 0/3; C186 0/1. Complete answers: C185 0/3; C186 0/1.
+- Correct abstention: C185 0/0 executed unanswerable cases; C186 0/0 executed case E (unexecuted). C186-A's attempted abstention did not satisfy the parser.
+- Conflict escalation: C185 0/0 and C186 0/0 executed conflict cases; D was unexecuted in both.
+- Incorrectly accepted answers: 0/0 in both runs.
+- Provider tokens: C185 2,087 input / 1,067 output; C186 408 input / 439 output, including the rejected response.
+
+Regression and deterministic evaluations
+----------------------------------------
+
+Final Release build command: `dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal`. Result: zero warnings and zero errors.
+
+Final full suite command: `dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore -m:1 --logger trx --results-directory results/reviews/CODEXPROMPT186-evidence/release-trx-authoritative --verbosity minimal`. Result: 231 passed, 0 failed, 0 skipped (Unit 161, Integration 45, Architecture 1, Web 24). All original 230 identities were present; C186 added one ledger-identity test. Expanded identity SHA-256 is 6506640f9326c8cf993539b38482f9ff7fe701f7830192eba0f879d92a4c6ad1. The inventory records its canonicalization method and TRX hashes. The historical 230-test inventory remains unchanged.
+
+Two verification iterations exposed and corrected prompt issues before inference: the first omitted a null effective-date key expected by an existing injection-safety test; the rider prompt then exceeded the conservative context budget by 18 bytes. The date key was retained explicitly and redundant system wording shortened; the final prompt regression test passed and all cases fit.
+
+A later parallel full-suite run hit one `UnauthorizedAccessException` in the existing Windows ledger atomic-file move test. The exact test passed in isolation (1/1), and the serialized full-suite run passed 231/231. No ledger persistence retry or weakened test was added. The failed TRX and terminal log remain for audit.
+
+Unchanged deterministic product pipelines were captured by the in-process API test; configured provider was SemanticKernel while actual execution provider was Deterministic. These are not Llama 2 evaluation results:
+
+- V1: 6/6 scored cases; no-answer accuracy 4/4.
+- V2: 10/10; citation precision 10/10; citation coverage 10/10; explicit precedence 3/3; conflict recognition 2/2; unresolved escalation 2/2; mandatory human review 3/3; no-answer accuracy 4/4; recall@5 11/11; Q10 correction 1/1.
+- V1 response SHA-256: 6abcf77918812bdb867d424439932b58d00a668dada851fd6cdb8bcdc2fbf536.
+- V2 response SHA-256: 4776dd4bfe75af33b907111083e77f6d14ccde1a36e6a0dc8d69271ecff1d385.
+
+Evidence integrity
+------------------
+
+The durable request ledger contains the exact request, request hash, raw provider JSON, provider counts/timings, and parser disposition. The authoritative preflight preserves all five complete synthetic evidence sets and prompts. The final TRX files authenticate the full solution run. The evidence manifest checks the hashes of the prompt, design note, plan, rubric, both preflights, ledger, summary, adjudication, comparison, inventory, build output, deterministic responses, and final TRX files; its SHA-256 is 4dc61cbbbc38630eb33601c462c80dd198dd7251229b722bd4b6b4a5bd01998a.
+
+Retained artifact sizes and purpose at closeout review:
+
+- `results/reviews/CODEXPROMPT186-evidence/`: 1,459,103 bytes, including plan/rubric, both preflight records, request ledger/raw response, pilot summary, independent adjudication, evidence manifest, 231-test inventory, deterministic response bodies, Release build log, and final TRX evidence.
+- `release-trx-authoritative/`: 395,424 bytes; final authenticated four-project test run.
+- `deterministic-evaluations/`: 104,448 bytes; actual unchanged V1/V2 API response bodies.
+- `release-trx-final/`: 398,709 bytes; retained context-budget failure diagnostic, resolved before final tests.
+- `release-trx-verified-final/`: 399,151 bytes; retained Windows file-move failure diagnostic, investigated and followed by isolated and serialized passing runs.
+- `rider-prompt-trx-final/`: 3,245 bytes; focused passing prompt/applicability regression.
+- `ledger-persist-isolated-trx/`: 3,137 bytes; focused passing ledger persistence test after the transient Windows failure.
+- 30 `results/chatgpt/CODEXPROMPT186-*` terminal logs: 60,464 bytes; local command output, iteration diagnostics, and final run receipts.
+- Existing HCP solution `bin/obj` outputs: 68,283,762 bytes; retained in the existing shared build workspace, not a new environment or package cache.
+- C186 `.tmp` test-ledger leak count: zero.
+
+Four superseded C186 TRX directories were removed after review (884,431 bytes reclaimed). No C175/C184/C185 denied cleanup targets, protected historical evidence, active build-server diagnostics, or prior C184/C185 untracked directories were deleted or staged. No new sibling directory, clone, or development worktree was created.
+
+Storage measurements
+--------------------
+
+Accepted baseline: primary workspace 1,279,011,053 bytes; aggregate OrbWeaver siblings 1,598,725,577 bytes; external Ollama cache 3,826,796,295 bytes.
+
+Immediately before C186 generation: primary 1,346,524,174 bytes; aggregate 1,666,238,698 bytes; external Ollama cache 3,826,796,295 bytes. Primary headroom under the 3,000,000,000-byte ceiling was 1,653,475,826 bytes.
+
+After inference, evidence retention, and reviewed C186 duplicate-TRX cleanup (before this report commit): primary 1,345,725,124 bytes; aggregate 1,665,439,648 bytes; external Ollama cache 3,826,796,295 bytes. Primary headroom was 1,654,274,876 bytes. Relative to the accepted baseline, primary and aggregate storage were each higher by 66,714,071 bytes; the legacy backup sibling remained 319,714,524 bytes. The final completion record includes the post-report synchronization measurement.
+
+Limitations and stop condition
+------------------------------
+
+The pilot tested one of five cases before fail-closed stop. It did not demonstrate an independently accepted complete answer, conflict escalation, or correct unanswerable-case abstention. No statistical model-quality claim is justified. The observed local digest is not cryptographically bound to each request. Results remain a synthetic-data experiment; there is no production, clinical, or authorization readiness claim. No additional inference, model download, provider change, PR, deployment, application restart, main publication, or automatic final care/coverage/authorization decision was performed.
+
+Status: HCP_LOCAL_LLM_MODEL_OR_CONTRACT_LIMITATION_CONFIRMED
