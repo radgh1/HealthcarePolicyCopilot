@@ -527,7 +527,7 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
         return anchors.Count(evidenceTokens.Contains) >= Math.Min(2, anchors.Length);
     }
 
-    private static string ExtractSubstantivePassage(PolicyChunk chunk)
+    internal static string ExtractSubstantivePassage(PolicyChunk chunk)
     {
         var lines = chunk.Content.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             .Where(line => !string.Equals(line, chunk.DocumentTitle, StringComparison.OrdinalIgnoreCase))

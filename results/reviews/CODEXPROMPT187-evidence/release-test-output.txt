@@ -1,0 +1,31 @@
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.35]     PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.RequestContainsExplicitLocalModelSchemaAndBoundedNonStreamingSettings [FAIL]
+  Failed PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.RequestContainsExplicitLocalModelSchemaAndBoundedNonStreamingSettings [5 ms]
+  Error Message:
+   System.UnauthorizedAccessException : Access to the path is denied.
+  Stack Trace:
+     at System.IO.FileSystem.MoveFile(String sourceFullPath, String destFullPath, Boolean overwrite)
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaGenerationRequestLedger.Persist() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaGenerationRequestLedger.cs:line 159
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaGenerationRequestLedger.Complete(String requestId, String state, TimeSpan elapsed, String providerResponseJson, String failureClassification, String failureMessage) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaGenerationRequestLedger.cs:line 129
+   at PolicyCopilot.Infrastructure.SemanticKernel.OllamaLocalChatCompletionService.GetChatMessageContentsAsync(ChatHistory chatHistory, PromptExecutionSettings executionSettings, Kernel kernel, CancellationToken cancellationToken) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\SemanticKernel\OllamaLocalChatCompletionService.cs:line 189
+   at PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.RequestContainsExplicitLocalModelSchemaAndBoundedNonStreamingSettings() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\OllamaLocalPilotConnectorTests.cs:line 68
+--- End of stack trace from previous location ---
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT187-evidence\release-trx-authoritative\idten_LAPTOP-6IUK3MM9_2026-12-03_23_44_58_net8.0.trx
+
+Failed!  - Failed:     1, Passed:   174, Skipped:     0, Total:   175, Duration: 1 s - PolicyCopilot.UnitTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT187-evidence\release-trx-authoritative\idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_00_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 888 ms - PolicyCopilot.IntegrationTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.ArchitectureTests\bin\Release\net8.0\PolicyCopilot.ArchitectureTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT187-evidence\release-trx-authoritative\idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_02_net8.0.trx
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 258 ms - PolicyCopilot.ArchitectureTests.dll (net8.0)
+Test run for C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.WebTests\bin\Release\net8.0\PolicyCopilot.WebTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\results\reviews\CODEXPROMPT187-evidence\release-trx-authoritative\idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_03_net8.0.trx
+
+Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 296 ms - PolicyCopilot.WebTests.dll (net8.0)

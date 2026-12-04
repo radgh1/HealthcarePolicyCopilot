@@ -14,7 +14,7 @@ using PolicyCopilot.Infrastructure.SemanticKernel;
 
 namespace PolicyCopilot.LocalOllamaPilot;
 
-internal static class Program
+internal static partial class Program
 {
     private static readonly PilotExecutionProfile C186Profile = new(
         "healthcarepolicycopilot.c186-ollama-pilot-plan.v1", "CODEXPROMPT186",
@@ -42,12 +42,21 @@ internal static class Program
             Console.Error.WriteLine("C185 is closed; its historical request ledger cannot be resumed or replayed.");
             return 2;
         }
+        if (args.Length > 0 && (args[0] == "--preflight-c186" || args[0] == "--execute-c186"))
+        {
+            Console.Error.WriteLine("C186 is closed; its consumed authorization and historical request ledger cannot be resumed or replayed.");
+            return 2;
+        }
         if (args.Length == 3 && args[0] == "--preflight-c186")
             return await PreflightAsync(args[1], args[2], C186Profile).ConfigureAwait(false);
         if (args.Length == 5 && args[0] == "--execute-c186")
             return await ExecuteAsync(args[1], args[2], args[3], args[4], C186Profile).ConfigureAwait(false);
+        if (args.Length == 3 && args[0] == "--preflight-c187")
+            return await C187PreflightAsync(args[1], args[2]).ConfigureAwait(false);
+        if (args.Length == 5 && args[0] == "--execute-c187")
+            return await C187ExecuteAsync(args[1], args[2], args[3], args[4]).ConfigureAwait(false);
 
-        Console.Error.WriteLine("C185 is sealed. Usage: --preflight-c186 <plan.json> <preflight.json> | --execute-c186 <plan.json> <preflight.json> <request-ledger.json> <summary.json>");
+        Console.Error.WriteLine("C185 and C186 are closed. Usage: --preflight-c186 <plan.json> <preflight.json> | --execute-c186 <plan.json> <preflight.json> <request-ledger.json> <summary.json> | --preflight-c187 <plan.json> <preflight.json> | --execute-c187 <plan.json> <preflight.json> <request-ledger.json> <summary.json>");
         return 2;
     }
 
@@ -639,8 +648,12 @@ internal static class Program
             LanguageModel = languageModel;
         }
 
-        public static async Task<PilotHcpPipeline> CreateAsync(PilotPlan plan)
+        public static Task<PilotHcpPipeline> CreateAsync(PilotPlan plan) =>
+            CreateAsync(plan, "c185-synthetic-pilot");
+
+        public static async Task<PilotHcpPipeline> CreateAsync(PilotPlan plan, string ingestionSource)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(ingestionSource);
             var clock = new PilotClock(new DateTimeOffset(plan.EvaluationDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero));
             var documents = new InMemoryPolicyDocumentRepository();
             var chunks = new InMemoryPolicyChunkRepository();
@@ -655,7 +668,7 @@ internal static class Program
                 await using var stream = new MemoryStream(content, writable: false);
                 await ingestion.IngestAsync(new DocumentIngestionRequest(policy.FileName, "text/plain", policy.Title,
                     policy.Jurisdiction, policy.PlanType, policy.EffectiveDate, policy.ExpirationDate, stream,
-                    content.Length, "c185-synthetic-pilot", Guid.NewGuid().ToString("N")), CancellationToken.None)
+                    content.Length, ingestionSource, Guid.NewGuid().ToString("N")), CancellationToken.None)
                     .ConfigureAwait(false);
             }
             var search = new InMemoryPolicySearchService(chunks, clock);

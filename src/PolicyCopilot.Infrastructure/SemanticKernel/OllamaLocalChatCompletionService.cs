@@ -73,7 +73,7 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
             Model = _options.ModelName,
             Messages = messages,
             Stream = false,
-            Format = GroundedAnswerProposalJsonSchema.Value,
+            Format = settings.Format,
             Options = new OllamaGenerationOptions
             {
                 NumContext = _options.ContextSizeLimitTokens,
@@ -118,6 +118,13 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
             }
 
             OllamaChatResponse parsed;
+            if (settings.EvidenceSelection && !IsExactEvidenceSelectionProviderMessage(responseJson))
+            {
+                state = "UnexpectedProviderCompletionContent";
+                failureClass = state;
+                failureMessage = "The provider returned extra message content or a tool call; the C187 request failed closed.";
+                throw new OllamaLocalInferenceException(failureMessage);
+            }
             try
             {
                 parsed = JsonSerializer.Deserialize<OllamaChatResponse>(responseJson, JsonOptions)
@@ -147,6 +154,15 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
                 failureClass = state;
                 failureMessage = "The provider reported an incomplete or output-limited generation; it was not repaired or retried.";
                 throw new OllamaIncompleteGenerationException(failureMessage);
+            }
+
+            if (settings.EvidenceSelection &&
+                Encoding.UTF8.GetByteCount(parsed.Message.Content) > LocalPolicyEvidenceSelectionService.MaximumResponseBytes)
+            {
+                state = "OversizedEvidenceSelection";
+                failureClass = state;
+                failureMessage = "The C187 response exceeded the selection contract size limit and was not parsed or repaired.";
+                throw new OllamaLocalInferenceException(failureMessage);
             }
 
             state = "CompletedResponse";
@@ -247,7 +263,80 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
             ReadNumber(settings.ExtensionData, "ollama_temperature") != 0)
             throw new OllamaLocalInferenceException("The request is missing the explicit local-pilot settings or exceeds configured model bounds.");
 
-        return new ExecutionSettings(caseId);
+        var hasContract = settings.ExtensionData.TryGetValue("ollama_contract_version", out var contractValue);
+        var hasSchema = settings.ExtensionData.TryGetValue("ollama_format_schema_json", out var schemaValue);
+        if (hasContract != hasSchema)
+            throw new OllamaLocalInferenceException("The explicit local completion contract is incomplete.");
+        if (!hasContract)
+            return new ExecutionSettings(caseId, GroundedAnswerProposalJsonSchema.Value, false);
+
+        if (contractValue is not string contract || contract != LocalPolicyEvidenceSelectionService.ContractVersion ||
+            schemaValue is not string schemaJson || Encoding.UTF8.GetByteCount(schemaJson) > 8_192 ||
+            _options.ContextSizeLimitTokens != 4_096 || _options.MaximumOutputTokens > 256)
+            throw new OllamaLocalInferenceException("The explicit C187 evidence-selection contract or limits are invalid.");
+
+        try
+        {
+            using var schema = JsonDocument.Parse(schemaJson);
+            ValidateEvidenceSelectionSchema(schema.RootElement);
+            return new ExecutionSettings(caseId, schema.RootElement.Clone(), true);
+        }
+        catch (JsonException exception)
+        {
+            throw new OllamaLocalInferenceException("The explicit C187 JSON schema is malformed.", exception);
+        }
+    }
+
+    private static void ValidateEvidenceSelectionSchema(JsonElement schema)
+    {
+        if (schema.ValueKind != JsonValueKind.Object || !HasExactlyProperties(schema, "type", "properties", "required", "additionalProperties") ||
+            schema.GetProperty("type").GetString() != "object" ||
+            schema.GetProperty("additionalProperties").ValueKind != JsonValueKind.False ||
+            !schema.GetProperty("required").EnumerateArray().Select(item => item.GetString())
+                .SequenceEqual(["selectedEvidenceIds"], StringComparer.Ordinal))
+            throw new OllamaLocalInferenceException("The C187 schema must require only selectedEvidenceIds and reject other properties.");
+
+        var properties = schema.GetProperty("properties");
+        if (properties.EnumerateObject().Count() != 1 || !properties.TryGetProperty("selectedEvidenceIds", out var ids) ||
+            !HasExactlyProperties(ids, "type", "items") ||
+            ids.GetProperty("type").GetString() != "array" ||
+            !HasExactlyProperties(ids.GetProperty("items"), "type", "enum") ||
+            ids.GetProperty("items").GetProperty("type").GetString() != "string")
+            throw new OllamaLocalInferenceException("The C187 schema must expose only an array of evidence identifiers.");
+
+        var allowedIds = ids.GetProperty("items").GetProperty("enum").EnumerateArray()
+            .Select(item => item.ValueKind == JsonValueKind.String ? item.GetString() : null).ToArray();
+        if (allowedIds.Length is < 1 or > 20 || allowedIds.Any(string.IsNullOrWhiteSpace) ||
+            allowedIds.Distinct(StringComparer.Ordinal).Count() != allowedIds.Length ||
+            allowedIds.Where((id, index) => !string.Equals(id, $"E{index + 1}", StringComparison.Ordinal)).Any())
+            throw new OllamaLocalInferenceException("The C187 schema evidence identifiers must be unique request-scoped E1–E20 values.");
+    }
+
+    private static bool HasExactlyProperties(JsonElement element, params string[] expected)
+    {
+        if (element.ValueKind != JsonValueKind.Object)
+            return false;
+        var names = element.EnumerateObject().Select(property => property.Name).ToHashSet(StringComparer.Ordinal);
+        return names.Count == expected.Length && expected.All(names.Contains);
+    }
+
+    private static bool IsExactEvidenceSelectionProviderMessage(string responseJson)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(responseJson);
+            if (!document.RootElement.TryGetProperty("message", out var message) ||
+                message.ValueKind != JsonValueKind.Object)
+                return false;
+            var properties = message.EnumerateObject().ToArray();
+            return properties.Length == 2 &&
+                   properties.Any(property => property.NameEquals("role") && property.Value.ValueKind == JsonValueKind.String) &&
+                   properties.Any(property => property.NameEquals("content") && property.Value.ValueKind == JsonValueKind.String);
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
     }
 
     private static int ReadInteger(IDictionary<string, object> settings, string key)
@@ -343,7 +432,7 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
         return Encoding.UTF8.GetString(output.ToArray());
     }
 
-    private sealed record ExecutionSettings(string CaseId);
+    private sealed record ExecutionSettings(string CaseId, JsonElement Format, bool EvidenceSelection);
 
     private sealed class OllamaChatRequest
     {

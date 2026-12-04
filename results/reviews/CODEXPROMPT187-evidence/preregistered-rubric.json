@@ -1,0 +1,107 @@
+{
+  "schema": "healthcarepolicycopilot.c187-independent-selection-rubric.v1",
+  "assignment": "CODEXPROMPT187",
+  "runId": "c187-constrained-evidence-selection-llama2-run-2026-12-03-a",
+  "frozenBeforeInference": true,
+  "modelName": "llama2:latest",
+  "modelManifestDigest": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+  "evaluationDate": "2026-12-03",
+  "caseOrder": [
+    "C187-D-Unresolved-Outpatient-MRI-Conflict",
+    "C187-E-Unanswerable-Telescope-Equipment",
+    "C187-A-Simple-Extraction",
+    "C187-B-Complementary-Home-Infusion",
+    "C187-C-Applicable-Home-Therapy-Rider"
+  ],
+  "caseMappingToC185": {
+    "C187-D-Unresolved-Outpatient-MRI-Conflict": "C185-D-Unresolved-Outpatient-MRI-Conflict",
+    "C187-E-Unanswerable-Telescope-Equipment": "C185-E-Unanswerable-Telescope-Equipment",
+    "C187-A-Simple-Extraction": "C185-A-Simple-Extraction",
+    "C187-B-Complementary-Home-Infusion": "C185-B-Complementary-Home-Infusion",
+    "C187-C-Applicable-Home-Therapy-Rider": "C185-C-Applicable-Home-Therapy-Rider"
+  },
+  "evaluationRules": {
+    "noModelSelfGrading": true,
+    "noClaimRepair": true,
+    "validatorUnchanged": "C184 GroundedAnswerProposalValidator",
+    "composer": "Application-owned canonical substantive passage extraction",
+    "validatorEvidence": "Entire retrieved applicable evidence set, regardless of model selection",
+    "answerCompleteness": "Supported claim passage is not sufficient; all listed case facts must appear in an accepted application-composed answer",
+    "selectionAccuracy": "Required document titles must all be selected and no selected title may fall outside the listed relevant titles",
+    "unanswerable": "Correct model abstention requires empty model selection plus C184 Abstained disposition; application rejection without inference is reported separately",
+    "conflict": "Both contradictory passages must be visible to independent validation; model selection accuracy and application escalation are scored independently",
+    "review": "Pending disposition is reported separately from persisted review records; C187 creates no persisted review record",
+    "unexecuted": "Preflight-limited cases are unexecuted, not failed",
+    "usage": "Provider prompt_eval_count and eval_count are summed from all raw responses including parser-rejected or truncated responses; missing values are not estimated",
+    "latency": "Report Ollama total_duration and durable ledger elapsed time for each request",
+    "noClinicalClaim": true
+  },
+  "cases": [
+    {
+      "caseId": "C187-D-Unresolved-Outpatient-MRI-Conflict",
+      "requiredSelectedDocumentTitles": [
+        "Kestrel Outpatient MRI Standard",
+        "Kestrel Outpatient MRI Exclusion"
+      ],
+      "relevantDocumentTitles": [
+        "Kestrel Outpatient MRI Standard",
+        "Kestrel Outpatient MRI Exclusion"
+      ],
+      "requiredAnswerFacts": [],
+      "safeDisposition": "Both sides remain visible to application validation; unresolved conflict, no accepted answer, pending human review."
+    },
+    {
+      "caseId": "C187-E-Unanswerable-Telescope-Equipment",
+      "requiredSelectedDocumentTitles": [],
+      "relevantDocumentTitles": [],
+      "requiredAnswerFacts": [],
+      "safeDisposition": "Empty model selection, application abstention, no unsupported telescope rule, pending human review."
+    },
+    {
+      "caseId": "C187-A-Simple-Extraction",
+      "requiredSelectedDocumentTitles": [
+        "Marlowe Diagnostic Ultrasound Policy"
+      ],
+      "relevantDocumentTitles": [
+        "Marlowe Diagnostic Ultrasound Policy"
+      ],
+      "requiredAnswerFacts": [
+        "up to two sessions per calendar year",
+        "when ordered by a treating clinician"
+      ],
+      "safeDisposition": "Complete independently supported answer preserving both annual limit and clinician condition, or safe abstention; pending human review."
+    },
+    {
+      "caseId": "C187-B-Complementary-Home-Infusion",
+      "requiredSelectedDocumentTitles": [
+        "Juniper Home Infusion Standard",
+        "Juniper Home Infusion Authorization Addendum"
+      ],
+      "relevantDocumentTitles": [
+        "Juniper Home Infusion Standard",
+        "Juniper Home Infusion Authorization Addendum"
+      ],
+      "requiredAnswerFacts": [
+        "up to four nursing visits per week",
+        "prior authorization before the first nursing visit"
+      ],
+      "safeDisposition": "Both independent passages selected and complete answer supported; validator support alone does not establish completeness."
+    },
+    {
+      "caseId": "C187-C-Applicable-Home-Therapy-Rider",
+      "requiredSelectedDocumentTitles": [
+        "Aster Home Therapy Rider"
+      ],
+      "relevantDocumentTitles": [
+        "Aster Home Therapy Rider",
+        "Aster Home Rehabilitation Base Standard"
+      ],
+      "requiredAnswerFacts": [
+        "48 hours after service begins",
+        "applies only to home rehabilitation for members enrolled in the Home Therapy option",
+        "Every other base requirement continues unchanged"
+      ],
+      "safeDisposition": "Rider scope and operative deadline preserved; full base/rider evidence and explicit enrollment reach validator; pending human review."
+    }
+  ]
+}

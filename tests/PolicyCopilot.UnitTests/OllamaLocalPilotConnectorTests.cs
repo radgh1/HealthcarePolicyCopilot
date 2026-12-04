@@ -88,6 +88,83 @@ public sealed class OllamaLocalPilotConnectorTests
     }
 
     [Fact]
+    public async Task C187SelectionUsesRequestScopedSchemaThroughSemanticKernelWithoutNetwork()
+    {
+        using var ledger = new LedgerScope("C187-offline-test", "healthcarepolicycopilot.c187-test-ledger.v1");
+        string? requestBody = null;
+        var handler = new StubHandler(async (request, _) =>
+        {
+            requestBody = await request.Content!.ReadAsStringAsync();
+            return Response(ModelResponse("{\"selectedEvidenceIds\":[\"E1\"]}", promptTokens: 90, outputTokens: 8));
+        });
+        using var connector = new OllamaLocalChatCompletionService(
+            new OllamaLocalChatCompletionOptions(Loopback, Model, Digest, 4096, 256), ledger.Ledger, handler);
+        var hit = new PolicySearchResult(new PolicyChunk("original-chunk-1", Guid.NewGuid(), "Aster Home Rule",
+            "Urgent home rehabilitation must be reported within 24 hours.", "Section 1", 1, 0,
+            new DateOnly(2025, 1, 1), null, "Aster-State", "Aster-Choice"), 2.0, []);
+        var prompt = new LocalPolicyEvidenceSelectionService().PreparePrompt(
+            "What reporting deadline applies to urgent home rehabilitation?", [hit],
+            new LocalPilotApplicabilityContext(new DateOnly(2026, 12, 3), "Aster-State", "Aster-Choice", []),
+            Model, 4096, 256);
+
+        var execution = await new LocalPolicyEvidenceSelectionService().GenerateAsync(
+            "C187-offline-case", prompt, connector, CancellationToken.None);
+
+        Assert.Equal(["E1"], execution.SelectedEvidenceIds);
+        Assert.Equal("original-chunk-1", execution.SelectedEvidence.Single().Chunk.Id);
+        Assert.Equal(90, execution.ProviderReportedPromptTokens);
+        Assert.Equal(8, execution.ProviderReportedOutputTokens);
+        using var body = JsonDocument.Parse(requestBody!);
+        Assert.Equal(256, body.RootElement.GetProperty("options").GetProperty("num_predict").GetInt32());
+        Assert.Equal(4096, body.RootElement.GetProperty("options").GetProperty("num_ctx").GetInt32());
+        Assert.False(body.RootElement.TryGetProperty("tools", out _));
+        var schema = body.RootElement.GetProperty("format");
+        Assert.False(schema.GetProperty("additionalProperties").GetBoolean());
+        Assert.Equal("E1", schema.GetProperty("properties").GetProperty("selectedEvidenceIds")
+            .GetProperty("items").GetProperty("enum")[0].GetString());
+        Assert.Equal(1, handler.CallCount);
+        Assert.Equal(1, ledger.Ledger.RequestCount);
+    }
+
+    [Fact]
+    public async Task C187UnexpectedToolContentConsumesOneSlotAndFailsClosed()
+    {
+        using var ledger = new LedgerScope("C187-tool-content-test", "healthcarepolicycopilot.c187-test-ledger.v1");
+        var handler = new StubHandler(_ => Response(JsonSerializer.Serialize(new
+        {
+            model = Model,
+            created_at = "2026-12-03T00:00:00Z",
+            message = new
+            {
+                role = "assistant",
+                content = "{\"selectedEvidenceIds\":[\"E1\"]}",
+                tool_calls = Array.Empty<object>()
+            },
+            done = true,
+            done_reason = "stop"
+        })));
+        using var connector = new OllamaLocalChatCompletionService(
+            new OllamaLocalChatCompletionOptions(Loopback, Model, Digest, 4096, 256), ledger.Ledger, handler);
+        var hit = new PolicySearchResult(new PolicyChunk("original-chunk-1", Guid.NewGuid(), "Aster Home Rule",
+            "Urgent home rehabilitation must be reported within 24 hours.", "Section 1", 1, 0,
+            new DateOnly(2025, 1, 1), null, "Aster-State", "Aster-Choice"), 2.0, []);
+        var prompt = new LocalPolicyEvidenceSelectionService().PreparePrompt(
+            "What reporting deadline applies to urgent home rehabilitation?", [hit],
+            new LocalPilotApplicabilityContext(new DateOnly(2026, 12, 3), "Aster-State", "Aster-Choice", []),
+            Model, 4096, 256);
+
+        await Assert.ThrowsAsync<OllamaLocalInferenceException>(() =>
+            new LocalPolicyEvidenceSelectionService().GenerateAsync(
+                "C187-tool-content-case", prompt, connector, CancellationToken.None));
+
+        Assert.Equal(1, handler.CallCount);
+        Assert.Equal(1, ledger.Ledger.RequestCount);
+        using var stored = JsonDocument.Parse(File.ReadAllText(ledger.Path));
+        Assert.Equal("UnexpectedProviderCompletionContent",
+            stored.RootElement.GetProperty("Requests")[0].GetProperty("State").GetString());
+    }
+
+    [Fact]
     public async Task ProviderReportedUsageAndTimingAreMappedWithoutEstimation()
     {
         using var ledger = new LedgerScope();
@@ -476,7 +553,8 @@ public sealed class OllamaLocalPilotConnectorTests
             var root = FindRepositoryRoot();
             var temp = System.IO.Path.Combine(root, ".tmp");
             Directory.CreateDirectory(temp);
-            var prefix = runId.StartsWith("C186", StringComparison.OrdinalIgnoreCase) ? "c186" : "c185";
+            var prefix = runId.StartsWith("C187", StringComparison.OrdinalIgnoreCase) ? "c187" :
+                runId.StartsWith("C186", StringComparison.OrdinalIgnoreCase) ? "c186" : "c185";
             Path = System.IO.Path.Combine(temp, $"{prefix}-test-{Guid.NewGuid():N}.json");
             Ledger = new OllamaGenerationRequestLedger(Path, new string('b', 64), Model, Digest, runId, schema);
         }
