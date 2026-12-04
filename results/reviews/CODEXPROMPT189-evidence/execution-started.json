@@ -1,0 +1,11 @@
+{
+  "schema": "healthcarepolicycopilot.c189-execution-start.v1",
+  "assignment": "CODEXPROMPT189",
+  "runId": "c189-qwen3-8b-evidence-selection-2026-12-04-a",
+  "planSha256": "057f1b1efc6639ff9492ab2ebf5bd99f3600d8003a9a066789f0cd86e6abd347",
+  "preflightSha256": "40d684c9712139e2023abf74f1ddd03d289f55e2369c041ea97c204f73a07cf7",
+  "sourceCommitSha": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+  "modelName": "qwen3:8b-q4_K_M",
+  "modelManifestDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "startedAtUtc": "2026-12-04T22:27:19.6670809+00:00"
+}

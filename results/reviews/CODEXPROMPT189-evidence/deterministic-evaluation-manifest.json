@@ -1,0 +1,175 @@
+{
+  "schema": "healthcarepolicycopilot.c189-deterministic-evaluation-manifest.v1",
+  "assignment": "CODEXPROMPT189",
+  "sourceCommitSha": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+  "testCapture": "PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider",
+  "inferenceRequests": 0,
+  "comparisonBaseline": "CODEXPROMPT186 unchanged deterministic evaluation response files",
+  "metricsAndScoredCaseFlagsAreIdenticalToC186": true,
+  "responseBytesMayDifferDueToRunSpecificMetadata": true,
+  "evaluations": [
+    {
+      "version": "v1",
+      "currentResponsePath": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v1-response.json",
+      "currentResponseBytes": 29054,
+      "currentResponseSha256": "a93ecba0faa664b70c379a3833df5cc9b8977548445188c96181ff4519d964ac",
+      "previousResponsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v1-response.json",
+      "previousResponseSha256": "6abcf77918812bdb867d424439932b58d00a668dada851fd6cdb8bcdc2fbf536",
+      "byteIdenticalToC186": false,
+      "summaryMetricsIdenticalToC186": true,
+      "totalCases": 10,
+      "scoredCases": 6,
+      "passedScoredCases": 6,
+      "unscoredCases": 4,
+      "providers": {
+        "configured": "SemanticKernel",
+        "evaluationExecution": "Deterministic"
+      },
+      "summaryMetrics": {
+        "evidenceAccuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        }
+      },
+      "acceptanceMetrics": null
+    },
+    {
+      "version": "v2",
+      "currentResponsePath": "results/reviews/CODEXPROMPT189-evidence/deterministic-01/v2-response.json",
+      "currentResponseBytes": 75378,
+      "currentResponseSha256": "315a3c0fb0fc387608f4b06f6a46f347d1c9a21c18472853c425e5a5374638fe",
+      "previousResponsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v2-response.json",
+      "previousResponseSha256": "4776dd4bfe75af33b907111083e77f6d14ccde1a36e6a0dc8d69271ecff1d385",
+      "byteIdenticalToC186": false,
+      "summaryMetricsIdenticalToC186": true,
+      "totalCases": 10,
+      "scoredCases": 10,
+      "passedScoredCases": 10,
+      "unscoredCases": 0,
+      "providers": {
+        "configured": "SemanticKernel",
+        "evaluationExecution": "Deterministic"
+      },
+      "summaryMetrics": {
+        "evidenceAccuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        }
+      },
+      "acceptanceMetrics": {
+        "multiDocumentEvidenceCompleteness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "citationPrecision": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "citationCoverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "conflictRecognition": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "explicitPrecedenceHandling": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unresolvedConflictEscalation": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "mandatoryHumanReview": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unsupportedConclusionRejection": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1
+        },
+        "answerCoherence": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "completeSentenceBoundaries": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "relevantPassagePrecisionAt5": {
+          "numerator": 10,
+          "denominator": 23,
+          "value": 0.43478260869565216
+        },
+        "q10LeadingFragmentRegression": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1
+        }
+      }
+    }
+  ]
+}
