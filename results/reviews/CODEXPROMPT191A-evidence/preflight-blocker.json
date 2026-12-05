@@ -1,0 +1,71 @@
+{
+  "schema": "healthcarepolicycopilot.c191a-preflight-blocker.v1",
+  "assignment": "CODEXPROMPT191A",
+  "recordedAtUtc": "2026-12-05T15:22:17Z",
+  "disposition": "BLOCKED",
+  "repository": "radgh1/HealthcarePolicyCopilot",
+  "branch": "codex/conflict-controls-171",
+  "sourceCommit": "4b2d981cce1b2db94dc7704e95f282a7125099f3",
+  "lifecycle": {
+    "repository": "OrbWeaver",
+    "branch": "codex/codexprompt166b-lifecycle",
+    "commit": "7dca38e4f9fac274b5523f52e18c37b6eca3941b",
+    "utility": "scripts/manage-applications.ps1",
+    "approvedTarget": {
+      "name": "h171",
+      "worktree": ".worktrees/h171",
+      "expectedCommit": "4b2d981cce1b2db94dc7704e95f282a7125099f3"
+    },
+    "defaultTargetPreserved": "g166",
+    "startAttempt": {
+      "app": "HcpApi",
+      "action": "Start",
+      "result": "Rejected before process creation by the execution tool policy.",
+      "statedReason": "blocked by policy"
+    }
+  },
+  "executionPlan": {
+    "runId": "C191-876e8b42f0874f92ba0a614a097a72b9",
+    "path": "results/reviews/CODEXPROMPT191-evidence/c191a-execution-plan.json",
+    "sha256": "4641f685b13689e43701145611135c962fe1e194f342d7e827a2f2583814b204",
+    "authorizationReference": "CODEXPROMPT191",
+    "authorizationPromptSha256": "1749c4f29d76939082bcabfc37d7eca650fd5c0e6fe8238cc820ecf0ed8488b3",
+    "ledgerPath": "results/reviews/CODEXPROMPT191-evidence/c191a-execution-ledger.json",
+    "ledgerCreated": false,
+    "actualGenerationRequests": 0,
+    "authorizedMaximum": 5,
+    "frozenCaseCount": 5,
+    "approvedSyntheticDocumentCount": 8
+  },
+  "provider": {
+    "configuredModel": "qwen3:8b-q4_K_M",
+    "configuredDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "observedManifestDescriptorBeforeAndAfter": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "manifestFileSha256BeforeAndAfter": "b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7",
+    "externalCacheBytesBeforeAndAfter": 9052195323,
+    "providerRequests": 0,
+    "retries": 0
+  },
+  "processes": {
+    "apiPort5154FreeBeforeAndAfter": true,
+    "webPort5174FreeBeforeAndAfter": true,
+    "preexistingOllamaListener": "127.0.0.1:11434",
+    "ollamaPid": 33392,
+    "ollamaStoppedOrRestarted": false,
+    "hcpProcessesStarted": false
+  },
+  "verification": {
+    "releaseBuildFreshAtSourceCommit": "Passed; 0 warnings; 0 errors.",
+    "solutionTests": "272/272 reused from authenticated C191 evidence; HCP production source unchanged.",
+    "deterministicV1": "6/6 reused from authenticated C191 evidence.",
+    "deterministicV2": "10/10 reused from authenticated C191 evidence.",
+    "lifecycleTargetTestsFresh": "Passed; 10 cases.",
+    "liveApplicationApiWebReviewTraceAndRenderedUi": "Not run because the supported process start was rejected."
+  },
+  "historicalEvidence": {
+    "originalC191BlockedReportPreserved": true,
+    "c189ActualPilotSummaryPreserved": true,
+    "c189IndependentAdjudicationPreserved": true,
+    "historicalInferenceReplayedOrRepeated": false
+  }
+}
