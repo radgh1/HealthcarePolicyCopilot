@@ -11,7 +11,13 @@
     "publishedMilestoneTags": 5,
     "trackedSourceChanges": true,
     "c190TestIdentitySha256": "c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828",
-    "offlineImplementationCommitPending": true
+    "offlineImplementationCommitPending": false,
+    "implementationCommit": "65622d93377b2e70cbdc7b6504ec38d8b56830d7",
+    "publishedMainAtCompletion": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+    "topicBranchSynchronized": true,
+    "implementationCommitPushed": "65622d93377b2e70cbdc7b6504ec38d8b56830d7",
+    "remoteMainAtReview": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+    "topicSyncVerified": true
   },
   "modelPreflight": {
     "inventoryCommand": "ollama list (read-only; no generation request)",
@@ -125,5 +131,32 @@
     "sourceGrowthBytes": 40217,
     "primaryNetGrowthSinceStartBytes": 3221341,
     "evidenceTreeBytes": 3014684
+  },
+  "storageAfterCleanBeforeSync": {
+    "primaryWorkspaceBytes": 1176945659,
+    "legacySiblingBytes": 319714373,
+    "aggregateBytes": 1496660032,
+    "headroomBeyondReserveBytes": 1323054341,
+    "externalOllamaCacheBytes": 9052192767,
+    "binBytes": 16814,
+    "objBytes": 3184426,
+    "binObjTotalBytes": 3201240,
+    "preCleanBinObjBytes": 70654345,
+    "generatedOutputBytesReclaimed": 67453105,
+    "primaryBytesReclaimedByClean": 67453105,
+    "sourceGrowthBytes": 40217,
+    "primaryNetGrowthSinceStartBytes": 3221341,
+    "evidenceTreeBytes": 3014684
+  },
+  "storageAfterSyncSnapshot": {
+    "measuredAfterImplementationCommitAndPush": "65622d93377b2e70cbdc7b6504ec38d8b56830d7",
+    "primaryWorkspaceBytes": 1177510295,
+    "legacySiblingBytes": 319714373,
+    "aggregateBytes": 1497224668,
+    "headroomBeyondReserveBytes": 1322489705,
+    "externalOllamaCacheBytes": 9052192767,
+    "incrementFromPreSyncSnapshotBytes": 564636,
+    "note": "Includes the synchronized implementation commit and object/ref growth; generated Release output remained 3,201,240 bytes. Snapshot was taken after implementation push and before this final review receipt update.",
+    "currentEvidenceBytesAfterReceiptUpdate": 3016277
   }
 }
