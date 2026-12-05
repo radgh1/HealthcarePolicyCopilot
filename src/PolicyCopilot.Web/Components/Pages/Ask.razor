@@ -1,8 +1,156 @@
 @page "/ask"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
-<PageTitle>Ask Policy | Policy Copilot</PageTitle><div class="page-heading"><div><p class="eyebrow">Grounded policy Q&amp;A</p><h1>Ask Policy</h1><p>Answers use only indexed synthetic policy evidence.</p></div></div>
+@inject IWebHostEnvironment HostEnvironment
+
+<PageTitle>Ask Policy | Policy Copilot</PageTitle>
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Grounded policy Q&amp;A</p>
+        <h1>Ask Policy</h1>
+        <p>Answers use indexed policy evidence and remain subject to human review.</p>
+    </div>
+</div>
 <PendingReviewGuidance />
-<section class="panel"><div class="form-grid"><div class="span-2"><label for="sample">Sample question</label><select id="sample" class="form-select" @onchange="PickSample"><option value="">Choose a sample…</option>@foreach(var x in samples){<option value="@x">@x</option>}</select></div><div class="span-2"><label for="question">Question</label><textarea id="question" class="form-control" rows="4" @bind="question"></textarea></div><div><label for="user">User ID</label><input id="user" class="form-control" @bind="userId" /></div><div><label for="ask-jurisdiction">Jurisdiction</label><input id="ask-jurisdiction" class="form-control" @bind="jurisdiction" /></div><div><label for="ask-plan">Plan type</label><input id="ask-plan" class="form-control" @bind="planType" /></div><div><label for="correlation">Correlation ID</label><input id="correlation" class="form-control" @bind="correlationId" /></div></div>@if(error is not null){<div class="alert alert-danger">@error</div>}<button data-testid="ask-submit" class="btn btn-primary" disabled="@submitting" @onclick="Submit">@(submitting?"Processing…":"Ask policy")</button></section>
-@if(result is not null){<section class="panel answer-panel"><div class="section-heading"><h2>Answer</h2><div><StatusBadge Text="@(result.SufficientEvidence?"Sufficient":"Insufficient")" /> <StatusBadge Text="@result.Confidence" /></div></div>@if(result.ReviewId is not null){<div class="alert alert-warning"><strong>Draft recommendation—human review required.</strong> This is not a final authorization or denial. <a href="reviews/@result.ReviewId">Open review @result.ReviewId</a></div>}<p class="answer-text">@result.Answer</p></section><section class="panel"><h2>Citations</h2>@if(result.Citations.Length==0){<p class="muted">No citations because evidence was insufficient.</p>}@foreach(var citation in result.Citations){<CitationCard Citation="citation" />}</section>@if(result.MissingInformation.Length>0){<section class="panel"><h2>Missing information</h2><ul>@foreach(var x in result.MissingInformation){<li>@x</li>}</ul></section>}<div class="content-grid"><section class="panel"><h2>Usage</h2><dl class="metadata"><dt>Provider</dt><dd>@result.Model.ProviderName</dd><dt>Model</dt><dd>@result.Model.Name @result.Model.Version</dd><dt>Prompt</dt><dd>@result.Model.PromptVersion</dd><dt>Tokens</dt><dd>@result.Usage.InputTokens in / @result.Usage.OutputTokens out (@result.Usage.TokenUsageKind)</dd><dt>Cost</dt><dd>Estimated: @result.Usage.EstimatedCost.ToString("C6")</dd></dl></section><section class="panel"><h2>Latency</h2><dl class="metadata"><dt>Retrieval</dt><dd>@result.Latency.RetrievalMilliseconds ms</dd><dt>Model</dt><dd>@result.Latency.ModelMilliseconds ms</dd><dt>Total</dt><dd>@result.Latency.TotalMilliseconds ms</dd></dl></section></div><p><a class="btn btn-outline-primary" href="traces/@result.QuestionId">Open AI trace</a> <a href="questions/@result.QuestionId">Question details</a></p>}
-@code { readonly string[] samples=["Does this policy require conservative treatment before an MRI can be authorized?","What documentation is required for physical therapy coverage?","What transplant lodging benefit is available?","Should this MRI authorization be approved?"];string question="",userId="demo-user",jurisdiction="GA",planType="Commercial",correlationId=Guid.NewGuid().ToString("N");bool submitting;string? error;QuestionResponse? result;void PickSample(ChangeEventArgs e)=>question=e.Value?.ToString()??"";async Task Submit(){if(string.IsNullOrWhiteSpace(question)){error="Question is required.";return;}submitting=true;error=null;var r=await Api.AskAsync(new(question,userId,correlationId,jurisdiction,planType));result=r.Value;error=r.Error;submitting=false;} }
+<section class="panel">
+    <div class="form-grid">
+        <div class="span-2">
+            <label for="sample">Sample question</label>
+            <select id="sample" class="form-select" @onchange="PickSample">
+                <option value="">Choose a sample…</option>
+                @foreach (var sample in Samples) { <option value="@sample">@sample</option> }
+            </select>
+        </div>
+        <div class="span-2"><label for="question">Question</label><textarea id="question" class="form-control" rows="4" @bind="question"></textarea></div>
+        <div><label for="user">User ID</label><input id="user" class="form-control" @bind="userId" /></div>
+        <div><label for="ask-jurisdiction">Jurisdiction</label><input id="ask-jurisdiction" class="form-control" @bind="jurisdiction" /></div>
+        <div><label for="ask-plan">Plan type</label><input id="ask-plan" class="form-control" @bind="planType" /></div>
+        <div><label for="correlation">Correlation ID</label><input id="correlation" class="form-control" @bind="correlationId" /></div>
+    </div>
+    @if (HostEnvironment.IsDevelopment())
+    {
+        <section class="panel mt-3" aria-label="Experimental evidence-selection controls">
+            <h2>Local evidence-selection experiment</h2>
+            <p>Available only from a local Development API with its separate feature gate enabled. Use documents explicitly classified as synthetic. The provider returns evidence identifiers; HCP composes and validates any answer.</p>
+            <div class="form-check">
+                <input id="experimental-selection" class="form-check-input" type="checkbox" @bind="useExperimentalEvidenceSelection" />
+                <label class="form-check-label" for="experimental-selection">Use experimental evidence selection for this question</label>
+            </div>
+            @if (useExperimentalEvidenceSelection)
+            {
+                <div class="form-grid mt-3">
+                    <div><label for="member-option">Member option, when relevant</label><input id="member-option" class="form-control" @bind="memberOption" /></div>
+                    <div>
+                        <label for="member-status">Enrollment supplied for this request</label>
+                        <select id="member-status" class="form-select" @bind="memberStatus">
+                            <option value="">Not supplied</option><option value="Enrolled">Enrolled</option><option value="NotEnrolled">Not enrolled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-check mt-3">
+                    <input id="authorize-experimental" class="form-check-input" type="checkbox" @bind="authorizeExperimentalExecution" />
+                    <label class="form-check-label" for="authorize-experimental">I explicitly authorize this experimental request to execute</label>
+                </div>
+                <p class="muted">Authorization applies to this submission only. An unset feature gate, missing synthetic evidence, unavailable provider, or exhausted request ledger must fail closed.</p>
+            }
+        </section>
+    }
+    @if (error is not null) { <div class="alert alert-danger">@error</div> }
+    <button data-testid="ask-submit" class="btn btn-primary" disabled="@submitting" @onclick="Submit">@(submitting ? "Processing…" : "Ask policy")</button>
+</section>
+
+@if (result is not null)
+{
+    <section class="panel answer-panel">
+        <div class="section-heading">
+            <h2>Answer</h2>
+            <div><StatusBadge Text="@(result.SufficientEvidence ? "Sufficient" : "Insufficient")" /> <StatusBadge Text="@result.Confidence" /></div>
+        </div>
+        @if (result.AnswerOrigin == "ApplicationComposed")
+        {
+            <div class="alert alert-info">
+                <strong>Application-composed recommendation.</strong> The displayed prose was composed and validated by HCP; it was not generated as answer text by the model.
+                <div>Provider: @result.Model.ProviderName · response: @SelectionValue("responseOrigin") · validation: @(result.EvidenceSelectionValidationDisposition ?? "Not run")</div>
+                <div>Original selected evidence: @SelectedEvidenceIds</div>
+            </div>
+        }
+        @if (result.ReviewId is not null)
+        {
+            <div class="alert alert-warning"><strong>Draft recommendation—human review required.</strong> This is not a final authorization or denial. <a href="reviews/@result.ReviewId">Open review @result.ReviewId</a></div>
+        }
+        <p class="answer-text">@result.Answer</p>
+    </section>
+    <section class="panel">
+        <h2>Citations</h2>
+        @if (result.Citations.Length == 0) { <p class="muted">No citations because evidence was insufficient or the application abstained.</p> }
+        @foreach (var citation in result.Citations) { <CitationCard Citation="citation" /> }
+    </section>
+    @if (result.MissingInformation.Length > 0)
+    {
+        <section class="panel"><h2>Missing information</h2><ul>@foreach (var item in result.MissingInformation) { <li>@item</li> }</ul></section>
+    }
+    <div class="content-grid">
+        <section class="panel">
+            <h2>Usage</h2>
+            <dl class="metadata">
+                <dt>Provider</dt><dd>@result.Model.ProviderName</dd><dt>Model</dt><dd>@result.Model.Name @result.Model.Version</dd>
+                <dt>Prompt</dt><dd>@result.Model.PromptVersion</dd><dt>Tokens</dt><dd>@result.Usage.InputTokens in / @result.Usage.OutputTokens out (@result.Usage.TokenUsageKind)</dd>
+                <dt>Cost</dt><dd>Estimated: @result.Usage.EstimatedCost.ToString("C6")</dd>
+            </dl>
+        </section>
+        <section class="panel"><h2>Latency</h2><dl class="metadata"><dt>Retrieval</dt><dd>@result.Latency.RetrievalMilliseconds ms</dd><dt>Model</dt><dd>@result.Latency.ModelMilliseconds ms</dd><dt>Total</dt><dd>@result.Latency.TotalMilliseconds ms</dd></dl></section>
+    </div>
+    <p><a class="btn btn-outline-primary" href="traces/@result.QuestionId">Open AI trace</a> <a href="questions/@result.QuestionId">Question details</a></p>
+}
+
+@code {
+    private static readonly string[] Samples =
+    [
+        "Does this policy require conservative treatment before an MRI can be authorized?",
+        "What documentation is required for physical therapy coverage?",
+        "What transplant lodging benefit is available?",
+        "Should this MRI authorization be approved?"
+    ];
+    private string question = "", userId = "demo-user", jurisdiction = "GA", planType = "Commercial";
+    private string correlationId = Guid.NewGuid().ToString("N"), memberOption = "", memberStatus = "";
+    private bool submitting, useExperimentalEvidenceSelection, authorizeExperimentalExecution;
+    private string? error;
+    private QuestionResponse? result;
+
+    private void PickSample(ChangeEventArgs args) => question = args.Value?.ToString() ?? "";
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(question)) { error = "Question is required."; return; }
+        submitting = true;
+        error = null;
+        var memberConditions = useExperimentalEvidenceSelection && !string.IsNullOrWhiteSpace(memberOption) &&
+                              memberStatus is "Enrolled" or "NotEnrolled"
+            ? new[] { new AskMemberCondition(memberOption, memberStatus == "Enrolled" ? 0 : 1) }
+            : [];
+        var request = new AskRequest(question, userId, correlationId, jurisdiction, planType)
+        {
+            UseExperimentalEvidenceSelection = HostEnvironment.IsDevelopment() && useExperimentalEvidenceSelection,
+            AuthorizeExperimentalExecution = HostEnvironment.IsDevelopment() && authorizeExperimentalExecution,
+            MemberConditions = memberConditions
+        };
+        var response = await Api.AskAsync(request);
+        result = response.Value;
+        error = response.Error;
+        authorizeExperimentalExecution = false;
+        submitting = false;
+    }
+
+    private string SelectionValue(string property) =>
+        result?.EvidenceSelection.ValueKind == System.Text.Json.JsonValueKind.Object &&
+        result.EvidenceSelection.TryGetProperty(property, out var value) && value.ValueKind != System.Text.Json.JsonValueKind.Null
+            ? value.ToString()
+            : "Unreported";
+
+    private string SelectedEvidenceIds =>
+        result?.EvidenceSelection.ValueKind == System.Text.Json.JsonValueKind.Object &&
+        result.EvidenceSelection.TryGetProperty("originalSelectedEvidenceIds", out var values) &&
+        values.ValueKind == System.Text.Json.JsonValueKind.Array
+            ? string.Join(", ", values.EnumerateArray().Select(value => value.GetString()))
+            : "None recorded";
+}

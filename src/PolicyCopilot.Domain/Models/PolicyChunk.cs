@@ -11,4 +11,8 @@ public sealed record PolicyChunk(
     DateOnly? EffectiveDate,
     DateOnly? ExpirationDate,
     string Jurisdiction,
-    string PlanType);
+    string PlanType)
+{
+    /// <summary>True only when the uploader explicitly classified this fixture as synthetic.</summary>
+    public bool IsSyntheticData { get; init; }
+}

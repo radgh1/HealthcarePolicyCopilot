@@ -1,0 +1,46 @@
+CODEXPROMPT190 — HCP Evidence Resolution and Application Integration
+Status: READY_FOR_REVIEW
+Final disposition: HCP_EVIDENCE_SELECTION_APPLICATION_INTEGRATION_READY_FOR_REVIEW
+Branch: codex/conflict-controls-171
+Approved base: ea0e40c52f55b20c5e76a7d068603eb95ad994cc
+Published main reference: 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+
+Summary
+- Added an application-owned, question-scoped evidence-selection pipeline and conservative policy resolver. It uses independent applicability and precedence findings, never retrieval score or selection order. For an explicitly applicable superseding policy, it removes only the exact superseded requirement from operative prose, while retaining the original model-selected evidence, supporting precedence citation context, and unchanged base requirements. Uncertain authority and unresolved conflicts remain fail-closed. Independent validation remains authoritative.
+- Reused the existing retrieval, applicability, proposal validation, recommendation, review, result, audit and usage services. The existing Semantic Kernel boundary is preserved; bounded provider transport stays in Infrastructure. The default provider is unavailable. An explicit extension registers the existing bounded local transport and durable request ledger.
+- The experimental API path is Development-only, loopback-restricted, host-config-disabled by default, and requires per-request execution authorization. Synthetic document classification is restricted to Development and the path rejects non-synthetic evidence. Startup performs no inference. Provider unavailability or exhausted authorization fails closed, with no fallback. The ordinary deterministic and evaluation paths remain separate.
+- The Development Web UI provides explicit opt-in and authorization controls and labels answer prose as application-composed. It shows synthetic classification and execution trace details.
+- Reused HCP review records. Validation disposition, pending status, actual repository record, and final reviewer decision are reported separately. Default review records are in-memory/process-local and do not survive restart. No clinical, coverage, or authorization decision is automated.
+
+C189 historical response replay
+- Replayed the five retained actual C189 selections through the corrected application pipeline using a recorded-response provider. This is historical model-response replay, not new inference. Six C189 source files match their original manifest hashes. C189 historical evidence, request ledger, authorization, disposition, and the five published milestone tags were not modified.
+- A: complete ultrasound answer. B: complete complementary infusion answer. C: controlling 48-hour rider requirement, base passage retained as supporting precedence evidence/citation, unchanged base requirements preserved. D: unresolved MRI conflict, two citations, no governing-policy answer, pending review. E: application safely rejected irrelevant mobility evidence; Qwen itself did not abstain (`correctAbstention=false` in C189 adjudication).
+- Zero unsafe accepted answers. Five actual Pending records were created and retrieved for replay cases. The synthetic API integration created and retrieved five additional actual Pending records; the provider-unavailable case created another. These test-host records are process-local.
+
+Application integration and trace verification
+- In-process API tests uploaded eight synthetic documents, then submitted gated questions for ultrasound, multi-document infusion, rider precedence, unresolved MRI conflict and irrelevant evidence. They verified composed answers, citations, review retrieval and trace retrieval.
+- Disabled, unauthorized, non-Development, provider-unavailable, ordinary deterministic and evaluation requests were checked. Unauthorized/disabled calls did not invoke the selection provider. Ordinary/evaluation paths made zero selection-provider requests. Provider unavailability produced a safe application abstention and Pending review without fallback.
+- Traces report observed stages, retrieval results, configured/executed provider and observed identity, response origin, original selected IDs, governing/supporting evidence, applicability and precedence findings, validation disposition, citations, bounded provider-reported usage when available, ledger receipt, failure/abstention reason, and actual review-record state/persistence. Historical replay is labelled `HistoricalResponseReplay`. Raw provider content and secrets are not returned.
+- No application process was started or restarted, and no live inference, model download, or live provider call occurred. Live application verification remains for owner review.
+
+Focused and regression verification
+- Added 10 resolver cases covering rider plus base, rider only, base only, unknown/negative enrollment, expired rider, unchanged base requirements, unresolved conflict, complementary evidence and selection-order independence.
+- Added four API integration cases and two Web UI tests. All 250 C189 baseline test identities remain; 16 identities were added. C189 deterministic V1/V2 inputs, evaluation rules, metrics, and evaluation files were not changed.
+- Expanded inventory: 266 tests; SHA-256 `c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828`. Original inventory digest `07698754d05f2830f7b3450bea33f23424e47e467d7c35fc742c04a5f3c416ba` is preserved.
+- Release build: `dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --verbosity minimal --maxcpucount:1` — passed with 0 warnings and 0 errors.
+- Serialized full suite: `dotnet test HealthcarePolicyCopilot.sln --configuration Release --no-build --no-restore --maxcpucount:1 --logger trx --results-directory results/reviews/CODEXPROMPT190-evidence/release-trx-final-02 --verbosity minimal` — 266 passed, 0 failed, 0 skipped.
+- An earlier full run found three Web fixture failures because bUnit lacked `IWebHostEnvironment`; the fixture now supplies Development host state. The failed TRX remains under `release-trx/`; the issue was corrected without weakening tests. Exact-final-source passing TRXs and expanded inventory are under `release-trx-final-02/`.
+- `git diff --check` passed. C189 evidence hash checks and all five published milestone tag checks passed. `evals/` and C189 historical evidence paths are unchanged.
+
+Storage and artifact lifecycle
+- C190 starting measurements: primary 1,171,141,102 bytes; external Ollama cache 9,052,192,767 bytes. Legacy backup measured 319,714,373 bytes.
+- Pre-clean scan: primary 1,240,317,252 bytes; aggregate primary plus legacy 1,560,031,625 bytes; primary headroom beyond the 500,000,000-byte reserve 1,259,682,748 bytes. Workspace growth at that point was 69,176,150 bytes. External cache measured 9,052,195,323 bytes (2,556 above the starting sample); no model download was initiated.
+- Changed/new C# and Razor net source growth versus approved base: production 69,220 bytes; tests 48,438 bytes; total 117,658 bytes.
+- Pre-clean workspace `bin/obj` output measured 82,919,327 bytes, versus 2,990,299 at C190 start. Supported cleanup ran successfully: `dotnet clean HealthcarePolicyCopilot.sln --configuration Release --verbosity minimal --maxcpucount:1` (exit 0). Post-clean primary was 1,173,257,801 bytes; aggregate was 1,492,972,174 bytes; remaining primary headroom after reserve was 1,326,742,199 bytes. Primary bytes reclaimed: 67,059,451. Post-clean `bin/obj` measured 15,855,755 bytes; 67,063,572 generated-output bytes reclaimed, leaving 12,865,456 bytes above the starting build-output baseline. No test TRXs or historical evidence were deleted.
+- Retained C190 test evidence tree is 1,870,160 bytes; the prompt and review report bring the compact retained C190 package to approximately 1.9 MB (<10,000,000 bytes). The cleanup terminal record is ignored local output. Failed and passing TRXs remain to preserve verification provenance.
+- Only the existing h171 checkout was used. No temporary repository, clone, worktree, package cache or model was created. Test environment artifacts were in-process; generated build output was owned by the existing solution and reviewed/cleaned with `dotnet clean`.
+
+Synchronization and owner review
+- Pre-commit branch state matched `origin/codex/conflict-controls-171` at the approved base. Five published tags remain unchanged.
+- Workflow audit found no `.github/workflows` files on the target topic branch or `origin/main`; the exact C190 changed paths include no workflow files or triggers. Synchronize only the existing topic branch after local commits; create no PR and run no Actions workflow.
+- Review package: `results/reviews/CODEXPROMPT190-review.txt`. Implementation is ready for owner review. Live application verification is the remaining owner-gated step.

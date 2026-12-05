@@ -1,4 +1,5 @@
 using PolicyCopilot.Application.Models;
+using System.Text.RegularExpressions;
 
 namespace PolicyCopilot.Application.Validation;
 
@@ -8,6 +9,8 @@ namespace PolicyCopilot.Application.Validation;
 /// </summary>
 public static class GroundedAnswerProposalComposer
 {
+    private static readonly Regex SentenceBoundary = new(@"(?<=[.!?])\s+", RegexOptions.CultureInvariant);
+
     public static GroundedAnswerProposal ComposeFromEvidenceSelection(
         IReadOnlyList<PolicySearchResult> selectedEvidence)
     {
@@ -50,4 +53,66 @@ public static class GroundedAnswerProposalComposer
             [],
             []);
     }
+
+    /// <summary>
+    /// Composes all selected evidence except exact superseded sentences independently established by the
+    /// question-scoped resolver. Every other sentence from the selected base passage remains in the claim.
+    /// </summary>
+    public static GroundedAnswerProposal ComposeFromResolvedEvidence(
+        IReadOnlyList<PolicySearchResult> selectedEvidence,
+        IReadOnlyDictionary<string, IReadOnlyList<string>> excludedSupersededPassages)
+    {
+        ArgumentNullException.ThrowIfNull(selectedEvidence);
+        ArgumentNullException.ThrowIfNull(excludedSupersededPassages);
+
+        var original = ComposeFromEvidenceSelection(selectedEvidence);
+        if (original.Claims.Count == 0 || excludedSupersededPassages.Count == 0)
+            return original;
+
+        var resolvedClaims = new List<GroundedAnswerClaimProposal>(original.Claims.Count);
+        foreach (var claim in original.Claims)
+        {
+            var chunkId = claim.EvidenceReferences[0].ChunkId;
+            if (!excludedSupersededPassages.TryGetValue(chunkId, out var excluded) || excluded.Count == 0)
+            {
+                resolvedClaims.Add(claim);
+                continue;
+            }
+
+            var segments = SentenceBoundary.Split(claim.Text).Where(segment => !string.IsNullOrWhiteSpace(segment)).ToList();
+            foreach (var passage in excluded)
+            {
+                var matching = segments.FindIndex(segment => Normalize(segment) == Normalize(passage));
+                if (matching < 0 || segments.FindLastIndex(segment => Normalize(segment) == Normalize(passage)) != matching)
+                    throw new InvalidOperationException("The precedence resolver returned a passage that is not one exact sentence in the selected evidence.");
+                segments.RemoveAt(matching);
+            }
+
+            if (segments.Count == 0)
+                continue;
+
+            resolvedClaims.Add(claim with
+            {
+                Text = string.Join(" ", segments),
+                ExcludedSupersededPassages = excluded.ToArray()
+            });
+        }
+
+        if (resolvedClaims.Count == 0)
+            return new GroundedAnswerProposal(
+                original.SchemaVersion,
+                "Abstain",
+                string.Empty,
+                [],
+                ["No operative requirement remained after question-scoped policy resolution."],
+                []);
+
+        return original with
+        {
+            ProposedAnswer = string.Join(" ", resolvedClaims.Select(claim => claim.Text)),
+            Claims = resolvedClaims
+        };
+    }
+
+    private static string Normalize(string text) => Regex.Replace(text, @"\s+", " ", RegexOptions.CultureInvariant).Trim();
 }

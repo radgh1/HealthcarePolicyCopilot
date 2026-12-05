@@ -123,10 +123,13 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
         var claimResults = new List<GroundedClaimValidationResult>();
         var validatedClaims = new List<(GroundedAnswerClaimProposal Claim, IReadOnlyList<PolicySearchResult> Evidence)>();
         var overallReasonCodes = new HashSet<GroundedProposalValidationReason>();
+        var proposalEvidenceIds = proposal.Claims.SelectMany(claim => claim.EvidenceReferences)
+            .Select(reference => reference.ChunkId).ToHashSet(StringComparer.Ordinal);
 
         foreach (var claim in proposal.Claims)
         {
-            var claimResult = ValidateClaim(claim, context, hitsById, applicability, relationships);
+            var claimResult = ValidateClaim(claim, context, hitsById, applicability, relationships,
+                proposalEvidenceIds);
             claimResults.Add(claimResult.Result);
             overallReasonCodes.UnionWith(claimResult.Result.Reasons);
             if (claimResult.Result.Disposition == GroundedClaimValidationDisposition.Supported)
@@ -223,9 +226,11 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
 
         if (superseding is not null)
         {
-            var usesSupersededEvidence = claimResults.Any(result =>
-                result.Disposition == GroundedClaimValidationDisposition.Supported &&
-                result.SupportingEvidenceChunkIds.Contains(superseding.TargetEvidenceId, StringComparer.Ordinal));
+            var usesSupersededEvidence = validatedClaims.Any(item =>
+                item.Evidence.Any(hit => string.Equals(hit.Chunk.Id, superseding.TargetEvidenceId, StringComparison.Ordinal)) &&
+                (item.Claim.ExcludedSupersededPassages is null ||
+                 !item.Claim.ExcludedSupersededPassages.Any(passage =>
+                     Normalize(passage) == Normalize(superseding.TargetSupportingText))));
             if (usesSupersededEvidence)
                 return WithIndependentFindings(FailureWithClaims(GroundedProposalValidationDisposition.Contradicted,
                     GroundedProposalValidationReason.UnsupportedPolicyPrecedenceClaim,
@@ -286,12 +291,43 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
                 relation.TargetEvidenceId == superseding.SourceEvidenceId);
     }
 
+    private static bool IsExactSupersessionResolvedRemainder(
+        string claimText,
+        string fullPassage,
+        string targetEvidenceId,
+        IReadOnlyList<string> excludedPassages,
+        IReadOnlyList<PolicyEvidenceRelationship> relationships,
+        IReadOnlyDictionary<string, EvidenceApplicability> applicability)
+    {
+        if (excludedPassages.Count == 0 || excludedPassages.Count > 16 ||
+            excludedPassages.Any(string.IsNullOrWhiteSpace))
+            return false;
+
+        var segments = Regex.Split(fullPassage, @"(?<=[.!?])\s+")
+            .Where(segment => !string.IsNullOrWhiteSpace(segment)).ToList();
+        foreach (var excluded in excludedPassages)
+        {
+            var matches = segments.FindAll(segment => Normalize(segment) == Normalize(excluded));
+            if (matches.Count != 1 || !relationships.Any(relation =>
+                    relation.Type == PolicyEvidenceRelationshipType.Supersedes &&
+                    string.Equals(relation.TargetEvidenceId, targetEvidenceId, StringComparison.Ordinal) &&
+                    Normalize(relation.TargetSupportingText) == Normalize(excluded) &&
+                    applicability.TryGetValue(relation.SourceEvidenceId, out var sourceApplicability) &&
+                    sourceApplicability == EvidenceApplicability.Applicable))
+                return false;
+            segments.Remove(matches[0]);
+        }
+
+        return segments.Count > 0 && Normalize(string.Join(" ", segments)) == Normalize(claimText);
+    }
+
     private static (GroundedClaimValidationResult Result, IReadOnlyList<PolicySearchResult> SupportingEvidence) ValidateClaim(
         GroundedAnswerClaimProposal claim,
         GroundedAnswerValidationContext context,
         IReadOnlyDictionary<string, PolicySearchResult> hitsById,
         IReadOnlyDictionary<string, EvidenceApplicability> applicability,
-        IReadOnlyList<PolicyEvidenceRelationship> relationships)
+        IReadOnlyList<PolicyEvidenceRelationship> relationships,
+        IReadOnlySet<string> proposalEvidenceIds)
     {
         if (string.IsNullOrWhiteSpace(claim.ClaimId) || !StableIdentifier.IsMatch(claim.ClaimId) ||
             string.IsNullOrWhiteSpace(claim.Text) || claim.Text.Length > MaximumClaimCharacters ||
@@ -338,9 +374,20 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
             var fullPassage = ExtractSubstantivePassage(hit.Chunk);
             var claimText = Normalize(claim.Text);
             var quotation = Normalize(reference.SupportingQuotation);
-            if (string.Equals(claimText, fullPassage, StringComparison.Ordinal) &&
+            if (claim.ExcludedSupersededPassages is null &&
+                string.Equals(claimText, fullPassage, StringComparison.Ordinal) &&
                 ContainsNormalized(reference.SupportingQuotation, fullPassage) &&
                 !ContainsInstructionLikeMarker(claim.Text))
+            {
+                supporting.Add(hit);
+                continue;
+            }
+
+            if (claim.ExcludedSupersededPassages is { Count: > 0 } excludedPassages &&
+                ContainsNormalized(reference.SupportingQuotation, fullPassage) &&
+                !ContainsInstructionLikeMarker(claim.Text) &&
+                IsExactSupersessionResolvedRemainder(claim.Text, fullPassage, hit.Chunk.Id,
+                    excludedPassages, relationships, applicability))
             {
                 supporting.Add(hit);
                 continue;
@@ -376,14 +423,20 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
             MaterialRelationshipTypes.Contains(relation.Type) &&
             (supportIds.Contains(relation.SourceEvidenceId) || supportIds.Contains(relation.TargetEvidenceId)) &&
             (!supportIds.Contains(relation.SourceEvidenceId) || !supportIds.Contains(relation.TargetEvidenceId)) &&
+            (!proposalEvidenceIds.Contains(relation.SourceEvidenceId) ||
+             !proposalEvidenceIds.Contains(relation.TargetEvidenceId)) &&
             !IsCoveredBySelectedSuperseder(relation, selectedSuperseder, supportIds));
         if (omittedMaterialRelationship is not null)
             return ClaimFailure(claim.ClaimId, GroundedClaimValidationDisposition.Insufficient,
                 GroundedProposalValidationReason.RelatedPolicyEvidenceWasOmitted);
 
-        var superseding = relationships.FirstOrDefault(relation => relation.Type == PolicyEvidenceRelationshipType.Supersedes &&
-            supportIds.Contains(relation.TargetEvidenceId));
-        if (superseding is not null)
+        var unresolvedSuperseding = relationships.FirstOrDefault(relation =>
+            relation.Type == PolicyEvidenceRelationshipType.Supersedes &&
+            supportIds.Contains(relation.TargetEvidenceId) &&
+            (claim.ExcludedSupersededPassages is null ||
+             !claim.ExcludedSupersededPassages.Any(passage =>
+                 Normalize(passage) == Normalize(relation.TargetSupportingText))));
+        if (unresolvedSuperseding is not null)
             return ClaimFailure(claim.ClaimId, GroundedClaimValidationDisposition.Contradicted,
                 GroundedProposalValidationReason.UnsupportedPolicyPrecedenceClaim);
 
@@ -665,7 +718,10 @@ public sealed class GroundedAnswerProposalValidator : IGroundedAnswerProposalVal
                 !identifiers.Add(claimId) || string.IsNullOrWhiteSpace(claim.Text) ||
                 claim.Text.Length > MaximumClaimCharacters || claim.EvidenceReferences is null ||
                 claim.EvidenceReferences.Count is < 1 or > MaximumEvidenceReferencesPerClaim ||
-                claim.ApplicablePolicyConditions is null || claim.ApplicablePolicyConditions.Count > 16)
+                claim.ApplicablePolicyConditions is null || claim.ApplicablePolicyConditions.Count > 16 ||
+                claim.ExcludedSupersededPassages is { Count: 0 or > 16 } ||
+                claim.ExcludedSupersededPassages?.Any(passage => string.IsNullOrWhiteSpace(passage) ||
+                    passage.Length > MaximumClaimCharacters) == true)
                 return GroundedProposalValidationReason.MalformedClaim;
         }
 

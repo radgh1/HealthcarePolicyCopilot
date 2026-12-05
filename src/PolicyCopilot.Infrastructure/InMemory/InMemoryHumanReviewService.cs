@@ -6,8 +6,9 @@ using PolicyCopilot.Domain.Models;
 
 namespace PolicyCopilot.Infrastructure.InMemory;
 
-public sealed class InMemoryHumanReviewService : IHumanReviewService
+public sealed class InMemoryHumanReviewService : IHumanReviewService, IReviewRecordPersistenceInfo
 {
+    public string PersistenceDescription => "process-local in-memory; not durable across restarts";
     private readonly ConcurrentDictionary<Guid, AuthorizationRecommendation> _recommendations = new();
     private readonly IAuditService _auditService;
     private readonly IClock _clock;

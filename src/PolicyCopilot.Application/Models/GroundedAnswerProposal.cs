@@ -15,7 +15,8 @@ public sealed record GroundedAnswerClaimProposal(
     string ClaimId,
     string Text,
     IReadOnlyList<GroundedAnswerEvidenceReference> EvidenceReferences,
-    IReadOnlyList<string> ApplicablePolicyConditions);
+    IReadOnlyList<string> ApplicablePolicyConditions,
+    IReadOnlyList<string>? ExcludedSupersededPassages = null);
 
 public sealed record GroundedAnswerEvidenceReference(
     string ChunkId,

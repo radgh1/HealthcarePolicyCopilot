@@ -33,6 +33,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IEmbeddingService, FakeEmbeddingService>();
         services.AddSingleton<IPolicySearchService, InMemoryPolicySearchService>();
         services.AddSingleton<ILanguageModelService>(CreateConfiguredLanguageModelService);
+        services.TryAddSingleton<IGroundedAnswerProposalValidator, GroundedAnswerProposalValidator>();
+        services.TryAddSingleton<IEvidenceSelectionResponseProvider, UnavailableEvidenceSelectionResponseProvider>();
         services.AddSingleton<IRecommendationService, FakeRecommendationService>();
         services.AddSingleton<IMessagePublisher, InMemoryMessagePublisher>();
         services.AddSingleton<IEventPublisher, InMemoryEventPublisher>();
@@ -44,6 +46,7 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<IValidator<EvaluatePolicyQuestionRequest>, EvaluatePolicyQuestionRequestValidator>();
         services.AddScoped<PolicyQuestionService>();
+        services.AddScoped<EvidenceSelectionQuestionService>();
         services.AddScoped<DocumentIngestionService>();
 
         return services;
@@ -52,6 +55,22 @@ public static class ServiceCollectionExtensions
     public static bool IsConfiguredLanguageModelProviderRegistration(ServiceDescriptor descriptor) =>
         descriptor.ServiceType == typeof(ILanguageModelService) &&
         descriptor.ImplementationFactory?.Method == ((Func<IServiceProvider, ILanguageModelService>)CreateConfiguredLanguageModelService).Method;
+
+    /// <summary>
+    /// Installs the existing bounded local selection transport for an explicitly configured host.
+    /// The default API registration intentionally leaves the provider unavailable.
+    /// </summary>
+    public static IServiceCollection AddLocalOllamaEvidenceSelectionProvider(
+        this IServiceCollection services,
+        LocalOllamaEvidenceSelectionProviderOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        services.AddSingleton(options);
+        services.AddSingleton<LocalPolicyEvidenceSelectionService>();
+        services.Replace(ServiceDescriptor.Singleton<IEvidenceSelectionResponseProvider,
+            LocalOllamaEvidenceSelectionResponseProvider>());
+        return services;
+    }
 
     private static ILanguageModelService CreateConfiguredLanguageModelService(IServiceProvider serviceProvider)
     {

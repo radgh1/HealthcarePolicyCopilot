@@ -41,17 +41,22 @@ public sealed class DocumentIngestionService
         var uri = await _storage.UploadAsync(request.FileName, request.ContentType, copy, cancellationToken);
         var documentId = CreateDocumentId(text, request);
         var document = new PolicyDocument(documentId, request.FileName, request.Title.Trim(), request.ContentType, _clock.UtcNow,
-            request.EffectiveDate, request.ExpirationDate, PolicyDocumentStatus.Active, uri, request.Jurisdiction, request.PlanType);
+            request.EffectiveDate, request.ExpirationDate, PolicyDocumentStatus.Active, uri, request.Jurisdiction, request.PlanType)
+        {
+            IsSyntheticData = request.IsSyntheticData
+        };
         await _documents.AddAsync(document, cancellationToken);
         var chunks = _chunker.Chunk(document.Id, document.Title, text, document.Jurisdiction, document.PlanType,
-            document.EffectiveDate, document.ExpirationDate);
-        if (chunks.Count == 0) throw new InvalidOperationException("No searchable chunks could be created.");
+            document.EffectiveDate, document.ExpirationDate)
+            .Select(chunk => chunk with { IsSyntheticData = request.IsSyntheticData })
+            .ToArray();
+        if (chunks.Length == 0) throw new InvalidOperationException("No searchable chunks could be created.");
         await _chunks.AddRangeAsync(chunks, cancellationToken);
         await AuditAsync("DocumentUploaded", "PolicyDocument", document.Id.ToString(), request.ActorId, "User",
             $"FileName={document.FileName}; Bytes={request.Length}", request.CorrelationId, cancellationToken);
         await AuditAsync("DocumentChunked", "PolicyDocument", document.Id.ToString(), request.ActorId, "User",
-            $"ChunkCount={chunks.Count}", request.CorrelationId, cancellationToken);
-        return new(document.Id, document.Status.ToString(), chunks.Count, request.CorrelationId);
+            $"ChunkCount={chunks.Length}", request.CorrelationId, cancellationToken);
+        return new(document.Id, document.Status.ToString(), chunks.Length, request.CorrelationId);
     }
 
     private Task AuditAsync(string action, string type, string id, string actor, string role, string details, string correlationId, CancellationToken ct) =>

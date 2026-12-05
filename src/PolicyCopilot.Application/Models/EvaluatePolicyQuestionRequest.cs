@@ -5,4 +5,7 @@ public sealed record EvaluatePolicyQuestionRequest(
     string UserId,
     string? CorrelationId,
     string? Jurisdiction,
-    string? PlanType);
+    string? PlanType)
+{
+    public IReadOnlyList<ExplicitMemberCondition>? MemberConditions { get; init; }
+}

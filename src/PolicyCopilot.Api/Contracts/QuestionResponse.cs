@@ -15,7 +15,16 @@ public sealed record QuestionResponse(Guid QuestionId, string Answer, bool Suffi
         new UsageResponse(result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, result.GroundedAnswer.EstimatedCost)
         { TokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString() },
         new(result.GroundedAnswer.RetrievalLatencyMilliseconds, result.GroundedAnswer.ModelLatencyMilliseconds,
-            result.GroundedAnswer.TotalLatencyMilliseconds), result.UsageTelemetry.CorrelationId);
+            result.GroundedAnswer.TotalLatencyMilliseconds), result.UsageTelemetry.CorrelationId)
+    {
+        AnswerOrigin = result.EvidenceSelectionTrace is null ? "ConfiguredQuestionService" : "ApplicationComposed",
+        EvidenceSelection = result.EvidenceSelectionTrace,
+        EvidenceSelectionValidationDisposition = result.EvidenceSelectionTrace?.ValidationDisposition?.ToString()
+    };
+
+    public string AnswerOrigin { get; init; } = "ConfiguredQuestionService";
+    public EvidenceSelectionApplicationTrace? EvidenceSelection { get; init; }
+    public string? EvidenceSelectionValidationDisposition { get; init; }
 }
 public sealed record ModelResponse(string Name, string Version, string PromptVersion)
 {

@@ -13,4 +13,8 @@ public sealed record PolicyDocument(
     PolicyDocumentStatus Status,
     Uri BlobUri,
     string Jurisdiction,
-    string PlanType);
+    string PlanType)
+{
+    /// <summary>True only when the uploader explicitly classified this fixture as synthetic.</summary>
+    public bool IsSyntheticData { get; init; }
+}
