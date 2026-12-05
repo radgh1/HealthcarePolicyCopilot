@@ -9,6 +9,11 @@ public interface IHumanReviewService
         string correlationId,
         CancellationToken cancellationToken);
 
+    Task<AuthorizationRecommendation> UpdatePendingReviewAsync(
+        Guid recommendationId,
+        AuthorizationRecommendation replacement,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<AuthorizationRecommendation>> ListAsync(CancellationToken cancellationToken);
 
     Task<AuthorizationRecommendation?> GetByIdAsync(Guid id, CancellationToken cancellationToken);

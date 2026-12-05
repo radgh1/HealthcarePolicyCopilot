@@ -7,7 +7,8 @@ namespace PolicyCopilot.Infrastructure.SemanticKernel;
 public sealed record LocalOllamaEvidenceSelectionProviderOptions(
     string ModelName,
     int ContextSizeLimitTokens = 4096,
-    int MaximumOutputTokens = 256);
+    int MaximumOutputTokens = 256,
+    string? PlanObservedManifestDigest = null);
 
 /// <summary>
 /// Adapts the reusable application request to the existing bounded local selection contract and
@@ -60,7 +61,8 @@ public sealed class LocalOllamaEvidenceSelectionResponseProvider : IEvidenceSele
                 execution.ProviderReportedModelName, prompt.ContractVersion,
                 "LiveProviderResponse", execution.ProviderReportedPromptTokens,
                 execution.ProviderReportedOutputTokens, Math.Max(0, (long)execution.ChatCompletionElapsedMilliseconds),
-                execution.PilotRequestId);
+                execution.PilotRequestId, _options.ModelName, _options.PlanObservedManifestDigest,
+                "Unavailable");
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

@@ -25,7 +25,10 @@ public sealed record EvidenceSelectionProviderResponse(
     int? ProviderReportedInputTokens,
     int? ProviderReportedOutputTokens,
     long ElapsedMilliseconds,
-    string? ProviderRequestId = null);
+    string? ProviderRequestId = null,
+    string? ConfiguredModelIdentity = null,
+    string? PlanObservedManifestDigest = null,
+    string? CryptographicExecutionBinding = null);
 
 public sealed record EvidenceSelectionPipelineReceipt(
     string ContractVersion,
@@ -97,4 +100,7 @@ public sealed record EvidenceSelectionApplicationTrace(
     Guid? ReviewRecordId,
     string? ReviewStatus,
     string ReviewRecordPersistence,
-    string? FailureOrAbstentionReason);
+    string? FailureOrAbstentionReason,
+    string? ConfiguredModelIdentity = null,
+    string? PlanObservedManifestDigest = null,
+    string? CryptographicExecutionBinding = null);

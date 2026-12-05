@@ -53,7 +53,8 @@ public sealed class OllamaLocalChatCompletionService : IChatCompletionService, I
             ["provider"] = "OllamaLocal",
             ["endpoint"] = _options.Endpoint.AbsoluteUri,
             ["model_id"] = _options.ModelName,
-            ["model_digest_observed"] = _options.ExpectedModelDigest
+            ["model_digest_configured"] = _options.ExpectedModelDigest,
+            ["cryptographic_execution_binding"] = "Unavailable"
         };
     }
 

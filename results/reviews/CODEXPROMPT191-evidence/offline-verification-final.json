@@ -1,0 +1,74 @@
+{
+  "schema": "healthcarepolicycopilot.c191-offline-verification-final.v2",
+  "assignment": "CODEXPROMPT191",
+  "approvedBaseCommit": "143f0f4d7610d6469c574327e7bcbf0fbca552a7",
+  "sourceCodeChanged": true,
+  "offlineCorrections": [
+    "disabled-by-default live provider registration with explicit Development, literal-loopback and host opt-ins",
+    "default-deny source/model/prompt/case/corpus-bound owner execution plan with bounded one-request-per-case authorization",
+    "pre-transport peer and request-plan rejection",
+    "approved synthetic corpus hash enforcement",
+    "safe pending review placeholder when pipeline receipt persistence fails",
+    "configured/provider-reported/model-manifest/cryptographic-binding telemetry kept distinct"
+  ],
+  "liveInference": {
+    "requests": 0,
+    "slotsConsumed": 0,
+    "providerReportedModelName": null,
+    "providerReportedTokenUsage": null,
+    "providerLatency": null,
+    "durableLedgerCreated": false,
+    "applicationProcessesStarted": false
+  },
+  "releaseBuild": {
+    "command": "dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --verbosity minimal --maxcpucount:1",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "solutionTest": {
+    "command": "dotnet test HealthcarePolicyCopilot.sln --configuration Release --no-build --no-restore --maxcpucount:1 --logger trx --results-directory results/reviews/CODEXPROMPT191-evidence/release-trx-final --verbosity minimal",
+    "total": 272,
+    "passed": 272,
+    "failed": 0,
+    "skipped": 0,
+    "identitySha256": "8790f6ded1d670b47ec6f87168bdabc2b874ac1464457927044c0284029ab852",
+    "c190IdentitiesPreserved": 266,
+    "addedFocusedIdentities": 6,
+    "providerRequests": 0
+  },
+  "deterministicEvaluations": {
+    "command": "dotnet test tests/PolicyCopilot.IntegrationTests/PolicyCopilot.IntegrationTests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~RealEvaluationAcceptanceTests|FullyQualifiedName~EvaluationV2FixtureContractTests|FullyQualifiedName~EvaluationV2ConflictEscalationAcceptanceTests --logger trx --results-directory results/reviews/CODEXPROMPT191-evidence/evaluation-api-verification-final --verbosity minimal",
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "v1": "6/6; overallPassRate 1.0",
+    "v2": "10/10; overallPassRate 1.0"
+  },
+  "providerIdentityObservation": {
+    "configuredModel": "qwen3:8b-q4_K_M",
+    "approvedManifestDescriptorSha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "observedBeforeAndAfter": true,
+    "localManifestFileSha256": "b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7",
+    "providerReportedModelName": null,
+    "cryptographicExecutionBinding": null
+  },
+  "lifecycleBlocker": {
+    "supportedUtility": "scripts/manage-applications.ps1",
+    "configuredWorktree": ".worktrees/g166",
+    "pinnedCommit": "69a588214892d213d0f7e4ce3ea871d1865f6769",
+    "observedG166Commit": "72706aa088d55acab20f13e2c9087ce7e91cd828",
+    "requestedWorktree": ".worktrees/h171",
+    "reason": "No supported h171/C191 target; do not bypass with ad hoc dotnet launch. HCP API/Web remained stopped; no unrelated process was interrupted."
+  },
+  "applicationIntegration": {
+    "uploadAndQuestionEndpointsVerified": "offline application tests and test doubles only; no live process",
+    "liveResponses": 0,
+    "liveReviewRecords": 0,
+    "liveTraceRecords": 0,
+    "renderedUiVerified": false,
+    "uiComponentTestsPassed": true
+  },
+  "disposition": "BLOCKED_BEFORE_LIVE_EXECUTION"
+}

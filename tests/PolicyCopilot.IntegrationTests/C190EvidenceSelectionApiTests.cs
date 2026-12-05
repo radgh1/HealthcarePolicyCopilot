@@ -280,6 +280,64 @@ public sealed class C190EvidenceSelectionApiTests
         Assert.Equal(JsonValueKind.Null, trace.GetProperty("review").GetProperty("finalReviewerDecision").ValueKind);
     }
 
+    [Fact]
+    public async Task ReceiptAttachmentFailureLeavesOnlyASafePendingPlaceholder()
+    {
+        var replay = LoadC189ReplayCases();
+        var item = replay.Single(value => value.CaseId.Split('-')[1] == "A");
+        var provider = new ReceiptAttachmentFailureProvider(item);
+        using var factory = new EvidenceSelectionApiFactory(true, provider, new HistoricalReplaySearch(replay));
+        using var client = factory.CreateClient();
+
+        var response = await AskExperimental(client, item.Question, item.Jurisdiction, item.PlanType,
+            item.MemberConditions);
+        Assert.False(response.GetProperty("sufficientEvidence").GetBoolean());
+        Assert.Empty(response.GetProperty("citations").EnumerateArray());
+        Assert.Contains("could not persist its execution receipt", response.GetProperty("answer").GetString(),
+            StringComparison.OrdinalIgnoreCase);
+
+        var reviewId = response.GetProperty("reviewId").GetGuid();
+        var review = await client.GetFromJsonAsync<JsonElement>($"/api/reviews/{reviewId}");
+        Assert.Equal((int)ReviewStatus.Pending, review.GetProperty("reviewStatus").GetInt32());
+        Assert.Empty(review.GetProperty("supportingCitations").EnumerateArray());
+        Assert.Contains("do not act", review.GetProperty("recommendation").GetString(),
+            StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ExecutionReceiptPending",
+            review.GetProperty("riskFlags").EnumerateArray().Select(value => value.GetString()));
+
+        var trace = await client.GetFromJsonAsync<JsonElement>(
+            $"/api/traces/{response.GetProperty("questionId").GetGuid()}");
+        Assert.Equal("AttachFailed", trace.GetProperty("selection").GetProperty("requestLedgerReceipt").GetString());
+        Assert.Equal("RequestLedgerPipelineReceiptFailed",
+            trace.GetProperty("validation").GetProperty("failureOrAbstentionReason").GetString());
+        Assert.True(trace.GetProperty("review").GetProperty("recordCreated").GetBoolean());
+        Assert.True(trace.GetProperty("review").GetProperty("currentRecordFound").GetBoolean());
+    }
+
+    [Fact]
+    public async Task ExecutionPlanRejectsCallerIntentForAnUnlistedQuestionBeforeProviderInvocation()
+    {
+        var provider = new SelectAllEvidenceTestProvider();
+        using var factory = new EvidenceSelectionApiFactory(true, provider,
+            executionPlan: new RejectingEvidenceSelectionExecutionPlan());
+        using var client = factory.CreateClient();
+
+        var response = await client.PostAsJsonAsync("/api/questions", new
+        {
+            question = "An unlisted question",
+            userId = "C191-unauthorized",
+            correlationId = "C191-unauthorized",
+            jurisdiction = "State-A",
+            planType = "Plan-A",
+            useExperimentalEvidenceSelection = true,
+            authorizeExperimentalExecution = true,
+            experimentalExecutionCaseId = "CASE-UNKNOWN"
+        }, RequestJson);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Equal(0, provider.Invocations);
+    }
+
     private static async Task<JsonElement> AskExperimental(HttpClient client, string question,
         string jurisdiction, string planType, IReadOnlyList<ExplicitMemberCondition>? memberConditions = null)
     {
@@ -497,11 +555,53 @@ public sealed class C190EvidenceSelectionApiTests
         }
     }
 
+    private sealed class ReceiptAttachmentFailureProvider(ReplayCase item) :
+        IEvidenceSelectionResponseProvider, IEvidenceSelectionPipelineReceiptWriter
+    {
+        public string ProviderName => "ReceiptFailureTestDouble";
+
+        public Task<EvidenceSelectionProviderResponse> SelectAsync(EvidenceSelectionProviderRequest request,
+            CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new EvidenceSelectionProviderResponse(item.SelectedEvidenceIds,
+                "ReceiptFailureTestDouble", "ReceiptFailureTestDouble", "selection-test-double-v1",
+                "test-double/v1", "hcp-policy-evidence-selection-v1", "TestDouble", null, null, 1,
+                "receipt-failure-test-request"));
+        }
+
+        public void AttachPipelineResult(EvidenceSelectionProviderResponse response,
+            EvidenceSelectionPipelineReceipt receipt) =>
+            throw new IOException("The test ledger receipt attachment is intentionally unavailable.");
+    }
+
+    private sealed class RejectingEvidenceSelectionExecutionPlan : IEvidenceSelectionExecutionPlan
+    {
+        public EvidenceSelectionExecutionAuthorization Authorize(bool operatorIntent,
+            EvaluatePolicyQuestionRequest request) =>
+            new(false, null, "RequestIsOutsideTheOwnerApprovedExecutionPlan");
+
+        public bool IsApprovedSyntheticDocument(string title, string jurisdiction, string planType,
+            DateOnly? effectiveDate, DateOnly? expirationDate, string contentSha256) => false;
+    }
+
+    private sealed class TestEvidenceSelectionExecutionPlan : IEvidenceSelectionExecutionPlan
+    {
+        public EvidenceSelectionExecutionAuthorization Authorize(bool operatorIntent,
+            EvaluatePolicyQuestionRequest request) => operatorIntent
+            ? new(true, request.ExperimentalExecutionCaseId ?? "C190-test-double", "IntegrationTestPlan")
+            : new(false, null, "OperatorExecutionIntentRequired");
+
+        public bool IsApprovedSyntheticDocument(string title, string jurisdiction, string planType,
+            DateOnly? effectiveDate, DateOnly? expirationDate, string contentSha256) => true;
+    }
+
     private sealed class EvidenceSelectionApiFactory(
         bool enabled,
         IEvidenceSelectionResponseProvider provider,
         IPolicySearchService? search = null,
-        string environment = "Development") : WebApplicationFactory<Program>
+        string environment = "Development",
+        IEvidenceSelectionExecutionPlan? executionPlan = null) : WebApplicationFactory<Program>
     {
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -515,6 +615,8 @@ public sealed class C190EvidenceSelectionApiTests
             {
                 services.RemoveAll<IEvidenceSelectionResponseProvider>();
                 services.AddSingleton<IEvidenceSelectionResponseProvider>(provider);
+                services.RemoveAll<IEvidenceSelectionExecutionPlan>();
+                services.AddSingleton(executionPlan ?? new TestEvidenceSelectionExecutionPlan());
                 if (search is not null)
                 {
                     services.RemoveAll<IPolicySearchService>();

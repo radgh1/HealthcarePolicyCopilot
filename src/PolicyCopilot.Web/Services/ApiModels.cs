@@ -14,6 +14,7 @@ public sealed record AskRequest(string Question, string UserId, string? Correlat
 {
     public bool UseExperimentalEvidenceSelection { get; init; }
     public bool AuthorizeExperimentalExecution { get; init; }
+    public string? ExperimentalExecutionCaseId { get; init; }
     public IReadOnlyList<AskMemberCondition> MemberConditions { get; init; } = [];
 }
 public sealed record AskMemberCondition(string OptionName, int Status);

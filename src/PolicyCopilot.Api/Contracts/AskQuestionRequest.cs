@@ -11,5 +11,6 @@ public sealed record AskQuestionRequest(
 {
     public bool UseExperimentalEvidenceSelection { get; init; }
     public bool AuthorizeExperimentalExecution { get; init; }
+    public string? ExperimentalExecutionCaseId { get; init; }
     public IReadOnlyList<ExplicitMemberCondition>? MemberConditions { get; init; }
 }

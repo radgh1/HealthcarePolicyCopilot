@@ -26,6 +26,7 @@ public sealed class EvidenceSelectionQuestionService
     private readonly IUsageCostCalculator _costs;
     private readonly IAuditService _audit;
     private readonly IClock _clock;
+    private readonly IEvidenceSelectionExecutionPlan _executionPlan;
 
     public EvidenceSelectionQuestionService(
         IValidator<EvaluatePolicyQuestionRequest> validator,
@@ -37,7 +38,8 @@ public sealed class EvidenceSelectionQuestionService
         IQuestionResultRepository results,
         IUsageCostCalculator costs,
         IAuditService audit,
-        IClock clock)
+        IClock clock,
+        IEvidenceSelectionExecutionPlan executionPlan)
     {
         _validator = validator;
         _search = search;
@@ -49,6 +51,7 @@ public sealed class EvidenceSelectionQuestionService
         _costs = costs;
         _audit = audit;
         _clock = clock;
+        _executionPlan = executionPlan;
     }
 
     public async Task<EvaluatePolicyQuestionResult> EvaluateAsync(
@@ -56,7 +59,8 @@ public sealed class EvidenceSelectionQuestionService
         bool explicitlyAuthorized,
         CancellationToken cancellationToken)
     {
-        if (!explicitlyAuthorized)
+        var authorization = _executionPlan.Authorize(explicitlyAuthorized, request);
+        if (!authorization.Authorized || string.IsNullOrWhiteSpace(authorization.ExecutionCaseId))
             throw new EvidenceSelectionAuthorizationRequiredException();
         await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
@@ -110,7 +114,7 @@ public sealed class EvidenceSelectionQuestionService
                 try
                 {
                     providerResponse = await _selectionProvider.SelectAsync(new EvidenceSelectionProviderRequest(
-                        question.Id.ToString("N"), correlationId, question.Question, candidates, asOf,
+                        authorization.ExecutionCaseId!, correlationId, question.Question, candidates, asOf,
                         request.Jurisdiction, request.PlanType, request.MemberConditions), cancellationToken);
                     providerTimer.Stop();
                     var validationFailure = ValidateProviderResponse(providerResponse, candidates);
@@ -219,9 +223,25 @@ public sealed class EvidenceSelectionQuestionService
         };
 
         var recommendationDraft = await _recommendations.DraftAsync(question, answer, cancellationToken);
-        var review = await _reviews.CreatePendingReviewAsync(
-            recommendationDraft with { ReviewStatus = ReviewStatus.Pending }, correlationId, cancellationToken);
-        var storedReview = await _reviews.GetByIdAsync(review.Id, cancellationToken);
+        var receiptWriter = _selectionProvider as IEvidenceSelectionPipelineReceiptWriter;
+        var liveReceiptRequired = providerResponse?.ResponseOrigin == "LiveProviderResponse";
+        var pipelineReceiptRequired = liveReceiptRequired ||
+                                      (providerResponse?.ProviderRequestId is not null && receiptWriter is not null);
+        var reviewToCreate = pipelineReceiptRequired
+            ? CreateReceiptPendingReview(recommendationDraft)
+            : recommendationDraft with { ReviewStatus = ReviewStatus.Pending };
+        AuthorizationRecommendation? storedReview = null;
+        try
+        {
+            var createdReview = await _reviews.CreatePendingReviewAsync(reviewToCreate, correlationId, cancellationToken);
+            storedReview = await _reviews.GetByIdAsync(createdReview.Id, cancellationToken);
+            if (storedReview is null)
+                failure = "ReviewRecordCouldNotBeVerified";
+        }
+        catch (Exception)
+        {
+            failure = "ReviewRecordCreationFailed";
+        }
         await AuditAsync("RecommendationCreated", question,
             $"ReviewRecordCreated={storedReview is not null}; ReviewStatus={storedReview?.ReviewStatus.ToString() ?? "Unavailable"}; EvidenceSelectionPath=true",
             cancellationToken);
@@ -229,8 +249,7 @@ public sealed class EvidenceSelectionQuestionService
         var requestLedgerReceipt = providerResponse is null ? "NoGenerationRequest" :
             providerResponse.ResponseOrigin == "HistoricalResponseReplay" ? "HistoricalReplayNotReattached" :
             providerResponse.ResponseOrigin == "TestDouble" ? "TestDoubleNotApplicable" : "MissingRequestLedgerId";
-        if (providerResponse?.ProviderRequestId is not null &&
-            _selectionProvider is IEvidenceSelectionPipelineReceiptWriter receiptWriter)
+        if (providerResponse?.ProviderRequestId is not null && receiptWriter is not null)
         {
             try
             {
@@ -244,24 +263,39 @@ public sealed class EvidenceSelectionQuestionService
                     string.IsNullOrEmpty(failure) ? null : BoundReason(failure), storedReview?.Id,
                     storedReview?.ReviewStatus.ToString(), persistence));
                 requestLedgerReceipt = "Attached";
+                if (storedReview is not null && string.IsNullOrEmpty(failure))
+                {
+                    storedReview = await _reviews.UpdatePendingReviewAsync(storedReview.Id,
+                        recommendationDraft with { ReviewStatus = ReviewStatus.Pending }, cancellationToken);
+                }
             }
             catch (Exception)
             {
                 requestLedgerReceipt = "AttachFailed";
                 failure = "RequestLedgerPipelineReceiptFailed";
-                sufficient = false;
-                answerText = Refusal;
-                citations = [];
-                missing = ["The local request ledger did not retain the application result; no answer was returned."];
-                answer = answer with
-                {
-                    Answer = answerText,
-                    Citations = citations,
-                    SufficientEvidence = false,
-                    Confidence = "PendingReview",
-                    MissingInformation = missing
-                };
             }
+        }
+        else if (liveReceiptRequired)
+        {
+            failure = "DurableRequestLedgerReceiptProtectionUnavailable";
+        }
+
+        if (!string.IsNullOrEmpty(failure) && sufficient)
+        {
+            sufficient = false;
+            answerText = failure == "RequestLedgerPipelineReceiptFailed"
+                ? "The application could not persist its execution receipt. No answer is returned; review remains pending."
+                : Refusal;
+            citations = [];
+            missing = ["The evidence-selection pipeline did not complete all required authorization, ledger, and review steps."];
+            answer = answer with
+            {
+                Answer = answerText,
+                Citations = citations,
+                SufficientEvidence = false,
+                Confidence = "PendingReview",
+                MissingInformation = missing
+            };
         }
 
         total.Stop();
@@ -310,7 +344,10 @@ public sealed class EvidenceSelectionQuestionService
             storedReview?.Id,
             storedReview?.ReviewStatus.ToString(),
             (_reviews as IReviewRecordPersistenceInfo)?.PersistenceDescription ?? "repository-managed; persistence not declared",
-            string.IsNullOrEmpty(failure) ? null : BoundReason(failure));
+            string.IsNullOrEmpty(failure) ? null : BoundReason(failure),
+            providerResponse?.ConfiguredModelIdentity is null ? null : SafeMetadataOr(providerResponse.ConfiguredModelIdentity, "Unreported"),
+            providerResponse?.PlanObservedManifestDigest is null ? null : SafeMetadataOr(providerResponse.PlanObservedManifestDigest, "Unreported"),
+            providerResponse?.CryptographicExecutionBinding is null ? null : SafeMetadataOr(providerResponse.CryptographicExecutionBinding, "Unreported"));
 
         var result = new EvaluatePolicyQuestionResult(question, answer, storedReview, telemetry)
         {
@@ -326,6 +363,21 @@ public sealed class EvidenceSelectionQuestionService
         await _audit.RecordAsync(new AuditEntry(Guid.NewGuid(), question.CorrelationId, action,
             "PolicyQuestion", question.Id.ToString(), "evidence-selection-application", "System",
             _clock.UtcNow, details), cancellationToken);
+
+    private static AuthorizationRecommendation CreateReceiptPendingReview(
+        AuthorizationRecommendation recommendation) => recommendation with
+    {
+        Summary = "Recommendation withheld until the durable execution receipt is attached.",
+        Recommendation = "DRAFT ONLY — do not act on an unverified evidence-selection result; obtain human review.",
+        SupportingCitations = [],
+        MissingInformation = ["The durable evidence-selection receipt has not yet been attached."],
+        RiskFlags = recommendation.RiskFlags.Concat(["ExecutionReceiptPending"]).Distinct(StringComparer.Ordinal).ToArray(),
+        ReviewStatus = ReviewStatus.Pending,
+        ReviewedAt = null,
+        ReviewerId = null,
+        ReviewerRole = null,
+        ReviewerComments = null
+    };
 
     private static EvidenceSelectionRetrievalTrace ToRetrievalTrace(
         PolicySearchResult hit,

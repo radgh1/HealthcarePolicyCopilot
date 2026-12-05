@@ -7,6 +7,8 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using PolicyCopilot.Api.Contracts;
@@ -27,8 +29,20 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options => options.OperationFilter<RequestExamplesOperationFilter>());
 builder.Services.AddHealthChecks();
 builder.Services.AddPolicyCopilotLocalMvp(builder.Configuration);
+var c191LiveProviderEnabled = builder.Configuration.GetValue<bool>(
+    "Hcp:ExperimentalEvidenceSelection:LiveProviderEnabled");
+C191LiveEvidenceSelectionHostOptions? c191LiveHostOptions = null;
+if (c191LiveProviderEnabled)
+{
+    c191LiveHostOptions = C191LiveEvidenceSelectionConfiguration.Load(builder.Configuration,
+        builder.Environment, builder.Environment.ContentRootPath);
+    builder.WebHost.UseUrls(c191LiveHostOptions.ApiListenAddress.AbsoluteUri);
+    builder.Services.AddC191LiveOllamaEvidenceSelection(c191LiveHostOptions);
+}
 
 var app = builder.Build();
+if (c191LiveHostOptions is not null)
+    _ = app.Services.GetRequiredService<IOllamaGenerationRequestLedger>();
 var configuredLanguageModelProvider = builder.Configuration[$"{LanguageModelProviderOptions.SectionName}:Provider"] ?? "Deterministic";
 var evaluationOverrides = builder.Services.Where(descriptor =>
     descriptor.ServiceType == typeof(IPolicySearchService) ||
@@ -68,11 +82,24 @@ app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).WithSummary("Check API health");
 
 app.MapPost("/api/documents", async ([FromForm] DocumentUploadRequest request, HttpContext context,
-    IHostEnvironment environment, DocumentIngestionService service, CancellationToken ct) =>
+    IHostEnvironment environment, IConfiguration configuration, LocalRagOptions ragOptions,
+    IEvidenceSelectionExecutionPlan executionPlan, DocumentIngestionService service, CancellationToken ct) =>
 {
     if (request.SyntheticForDevelopment && !environment.IsDevelopment())
         return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
             title: "Synthetic development classification is only accepted in the Development environment.");
+    if (request.SyntheticForDevelopment && configuration.GetValue<bool>("Hcp:ExperimentalEvidenceSelection:Enabled"))
+    {
+        if (request.File.Length > ragOptions.MaximumFileSizeBytes)
+            return Results.Problem(statusCode: StatusCodes.Status413PayloadTooLarge,
+                title: "The synthetic document exceeds the configured ingestion limit.");
+        await using var verificationStream = request.File.OpenReadStream();
+        var contentSha256 = Convert.ToHexString(await SHA256.HashDataAsync(verificationStream, ct)).ToLowerInvariant();
+        if (!executionPlan.IsApprovedSyntheticDocument(request.Title, request.Jurisdiction,
+                request.PlanType, request.EffectiveDate, request.ExpirationDate, contentSha256))
+            return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "The synthetic document is not part of the owner-approved experimental corpus.");
+    }
     var correlationId = context.Request.Headers["X-Correlation-ID"].FirstOrDefault() ?? Guid.NewGuid().ToString("N");
     await using var stream = request.File.OpenReadStream();
     var result = await service.IngestAsync(new DocumentIngestionRequest(request.File.FileName, request.File.ContentType,
@@ -114,13 +141,13 @@ app.MapGet("/api/documents/{id:guid}", async (Guid id, IPolicyDocumentRepository
 
 app.MapPost("/api/questions", async (AskQuestionRequest request, HttpContext httpContext, IHostEnvironment environment,
     IConfiguration configuration, PolicyQuestionService service, EvidenceSelectionQuestionService evidenceSelectionService,
-    CancellationToken ct) =>
+    IEvidenceSelectionExecutionPlan executionPlan, IServer server, CancellationToken ct) =>
 {
     if (request.UseExperimentalEvidenceSelection)
     {
         if (!environment.IsDevelopment() ||
-            (httpContext.Connection.RemoteIpAddress is { } remoteAddress &&
-             !System.Net.IPAddress.IsLoopback(remoteAddress)) ||
+            !C191LiveEvidenceSelectionConfiguration.IsRemoteAddressAllowed(
+                httpContext.Connection.RemoteIpAddress, c191LiveHostOptions is not null) ||
             !configuration.GetValue<bool>("Hcp:ExperimentalEvidenceSelection:Enabled"))
             return Results.Problem(statusCode: StatusCodes.Status404NotFound,
                 title: "The experimental evidence-selection path is only available from an enabled local Development host.");
@@ -128,9 +155,23 @@ app.MapPost("/api/questions", async (AskQuestionRequest request, HttpContext htt
             return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
                 title: "Explicit per-request experimental execution authorization is required.");
 
+        if (c191LiveHostOptions is not null && !IsOnlyConfiguredLoopbackAddress(server,
+                c191LiveHostOptions.ApiListenAddress))
+            return Results.Problem(statusCode: StatusCodes.Status404NotFound,
+                title: "The live experimental provider is not available on the configured literal loopback listener.");
+
+        var applicationRequest = new EvaluatePolicyQuestionRequest(request.Question, request.UserId,
+            request.CorrelationId, request.Jurisdiction, request.PlanType)
+        {
+            MemberConditions = request.MemberConditions,
+            ExperimentalExecutionCaseId = request.ExperimentalExecutionCaseId
+        };
+        var authorization = executionPlan.Authorize(request.AuthorizeExperimentalExecution, applicationRequest);
+        if (!authorization.Authorized)
+            return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "The request is not covered by the owner-approved execution plan.");
         var experimentalResult = await evidenceSelectionService.EvaluateAsync(
-            new EvaluatePolicyQuestionRequest(request.Question, request.UserId, request.CorrelationId,
-                request.Jurisdiction, request.PlanType) { MemberConditions = request.MemberConditions },
+            applicationRequest,
             request.AuthorizeExperimentalExecution, ct);
         return Results.Ok(QuestionResponse.From(experimentalResult));
     }
@@ -245,6 +286,9 @@ app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository qu
                 executedProvider = selectionTrace.ExecutedProvider,
                 modelName = selectionTrace.ModelName,
                 observedModelIdentity = selectionTrace.ObservedModelIdentity,
+                configuredModelIdentity = selectionTrace.ConfiguredModelIdentity,
+                planObservedManifestDigest = selectionTrace.PlanObservedManifestDigest,
+                cryptographicExecutionBinding = selectionTrace.CryptographicExecutionBinding,
                 contractVersion = selectionTrace.ContractVersion,
                 responseOrigin = selectionTrace.ResponseOrigin,
                 originalSelectedEvidenceIds = selectionTrace.OriginalSelectedEvidenceIds,
@@ -398,6 +442,16 @@ static object ToTraceSummary(EvaluatePolicyQuestionResult x) => new
     tokenUsageKind = x.GroundedAnswer.TokenUsageKind.ToString(),
     reviewStatus = x.Recommendation?.ReviewStatus.ToString() ?? "NotRequired"
 };
+
+static bool IsOnlyConfiguredLoopbackAddress(IServer server, Uri configuredAddress)
+{
+    var addresses = server.Features.Get<IServerAddressesFeature>()?.Addresses;
+    return addresses is { Count: 1 } && Uri.TryCreate(addresses.Single(), UriKind.Absolute, out var actual) &&
+           actual.Scheme == Uri.UriSchemeHttp &&
+           System.Net.IPAddress.TryParse(actual.Host, out var ip) && System.Net.IPAddress.IsLoopback(ip) &&
+           string.Equals(actual.GetLeftPart(UriPartial.Authority) + "/", configuredAddress.AbsoluteUri,
+               StringComparison.OrdinalIgnoreCase);
+}
 
 public partial class Program;
 

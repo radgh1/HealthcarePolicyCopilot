@@ -77,6 +77,7 @@ public sealed class WebUiTests : TestContext
         cut.Find("textarea").Change("What reporting deadline applies?");
         cut.Find("#experimental-selection").Change(true);
         cut.Markup.Should().Contain("I explicitly authorize this experimental request to execute");
+        cut.Find("#execution-case").Change("C191-A");
         cut.Find("#member-option").Change("Home Therapy option");
         cut.Find("#member-status").Change("Enrolled");
         cut.Find("#authorize-experimental").Change(true);
@@ -85,6 +86,7 @@ public sealed class WebUiTests : TestContext
         cut.WaitForAssertion(() => api.LastAskRequest.Should().NotBeNull());
         api.LastAskRequest!.UseExperimentalEvidenceSelection.Should().BeTrue();
         api.LastAskRequest.AuthorizeExperimentalExecution.Should().BeTrue();
+        api.LastAskRequest.ExperimentalExecutionCaseId.Should().Be("C191-A");
         api.LastAskRequest.MemberConditions.Should().ContainSingle()
             .Which.Should().Be(new AskMemberCondition("Home Therapy option", 0));
         cut.Markup.Should().Contain("Application-composed recommendation");

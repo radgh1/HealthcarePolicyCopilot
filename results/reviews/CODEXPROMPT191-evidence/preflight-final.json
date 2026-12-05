@@ -1,0 +1,129 @@
+{
+  "schema": "healthcarepolicycopilot.c191-preflight-final.v2",
+  "assignment": "CODEXPROMPT191",
+  "disposition": "BLOCKED",
+  "approvedBaseline": {
+    "repository": "radgh1/HealthcarePolicyCopilot",
+    "branch": "codex/conflict-controls-171",
+    "commit": "143f0f4d7610d6469c574327e7bcbf0fbca552a7",
+    "originTopicCommitAtInspection": "143f0f4d7610d6469c574327e7bcbf0fbca552a7",
+    "publishedMain": "6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07",
+    "publishedMilestoneTags": 5,
+    "trackedSourceChanges": true,
+    "c190TestIdentitySha256": "c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828",
+    "offlineImplementationCommitPending": true
+  },
+  "modelPreflight": {
+    "inventoryCommand": "ollama list (read-only; no generation request)",
+    "installedName": "qwen3:8b-q4_K_M",
+    "ollamaListIdPrefix": "500a1f067a9f",
+    "ollamaListSize": "5.2 GB",
+    "expectedManifestDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "observedManifestDescriptor": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "manifestFileSha256": "b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7",
+    "manifestFileBytes": 1022,
+    "providerReportedModelName": null,
+    "liveConfiguredIdentity": "qwen3:8b-q4_K_M; digest descriptor observed read-only before/after offline work",
+    "cryptographicExecutionBinding": null,
+    "inventoryRecheckedAfterBlock": true,
+    "sameNameAndDigestAfterBlock": true,
+    "ollamaTransportListener": {
+      "address": "127.0.0.1",
+      "port": 11434,
+      "process": "ollama.exe"
+    },
+    "downloadOrModelMutation": false,
+    "generationRequests": 0
+  },
+  "applicationLifecycle": {
+    "supportedUtility": "C:/Users/idten/Documents/ChatGPT/OrbWeaver/scripts/manage-applications.ps1",
+    "utilityConfiguredHcpWorktree": ".worktrees/g166",
+    "utilityPinnedHcpCommit": "69a588214892d213d0f7e4ce3ea871d1865f6769",
+    "utilityObservedHcpWorktreeCommit": "72706aa088d55acab20f13e2c9087ce7e91cd828",
+    "requestedHcpWorktree": ".worktrees/h171",
+    "requestedHcpCommit": "143f0f4d7610d6469c574327e7bcbf0fbca552a7",
+    "statusAndHealthCheck": "HcpApi and HcpUi not running; no process IDs/listeners on ports 5154/5174; health unhealthy; no listeners shown on 5153/5173 or Mission Control 8765",
+    "startAttempted": false,
+    "hcpApiOrUiStarted": false,
+    "missionControlStarted": false,
+    "unrelatedProcessesStopped": false,
+    "reason": "The supported utility is hard-pinned to the g166 checkout and commit and has no supported h171/C191 target. HCP API and Web were not running and their required ports were unowned, but no supported path could launch the approved h171 source. No ad hoc dotnet launch was used."
+  },
+  "safetyInspection": {
+    "defaultEvidenceSelectionProvider": "UnavailableEvidenceSelectionResponseProvider unless all C191 development gates and the approved execution plan pass",
+    "defaultEnabled": false,
+    "liveRegistration": "Limited to Development, literal loopback API/Web/Ollama addresses, explicit host opt-in, approved Qwen identity, current committed source, and the C191 plan",
+    "executionPlan": "Implemented as default-deny; binds unique run, exact approved questions/applicability and document hashes, prompt hash, source commit, model identity, and request/output/context/duration bounds",
+    "unknownOrNonLoopbackPeer": "Rejected before live provider transport",
+    "syntheticCorpus": "Caller-supplied synthetic classification alone cannot authorize an upload; approved document hashes are checked",
+    "receiptConsistency": "On terminal receipt attachment failure, return an abstention and leave only a safe pending placeholder without an actionable draft",
+    "focusedOfflineTests": "Passed; no live Ollama request was used",
+    "liveExecutionPlanInstanceCreated": false,
+    "newC191DurableLedgerCreated": false,
+    "c189LedgerReused": false,
+    "authorizationSlotsAllowed": 5,
+    "authorizationSlotsConsumed": 0,
+    "remainingBlocker": "Supported lifecycle utility cannot start h171; no live application execution is safe through the currently supported lifecycle path."
+  },
+  "offlineVerification": {
+    "releaseBuild": {
+      "command": "dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --verbosity minimal --maxcpucount:1",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "serializedSolutionSuite": {
+      "command": "dotnet test HealthcarePolicyCopilot.sln --configuration Release --no-build --no-restore --maxcpucount:1 --logger trx --results-directory results/reviews/CODEXPROMPT191-evidence/release-trx-final --verbosity minimal",
+      "total": 272,
+      "passed": 272,
+      "failed": 0,
+      "skipped": 0,
+      "identitySha256": "8790f6ded1d670b47ec6f87168bdabc2b874ac1464457927044c0284029ab852",
+      "preservedC190Identities": 266,
+      "addedFocusedIdentities": 6
+    },
+    "deterministicEvaluationVerification": {
+      "resultCount": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "v1": "6/6; overallPassRate 1.0",
+      "v2": "10/10; overallPassRate 1.0"
+    },
+    "providerRequests": 0,
+    "testsUsedOnlyOfflineProvidersOrDoubles": true
+  },
+  "applicationDemonstration": {
+    "liveQuestionsSubmitted": 0,
+    "liveResponses": [],
+    "authorizationSlotsConsumed": 0,
+    "actualDemoReviewRecordsCreated": 0,
+    "liveTracesRetrieved": 0,
+    "webUiRenderedAndVerified": false,
+    "screenshots": [],
+    "shutdownReceipt": "None; C191-owned application processes were never started."
+  },
+  "storageBeforeC191Artifacts": {
+    "primaryWorkspaceBytes": 1173724293,
+    "aggregateWorkspaceBytes": 1493438666,
+    "primaryHeadroomBeyond500MBReserveBytes": 1326275707,
+    "externalOllamaCacheBytes": 9052195323,
+    "existingBinObjBytes": 15855755
+  },
+  "storageAfterBlockedPreflight": {
+    "primaryWorkspaceBytes": 1176945659,
+    "legacySiblingBytes": 319714373,
+    "aggregateBytes": 1496660032,
+    "headroomBeyondReserveBytes": 1323054341,
+    "externalOllamaCacheBytes": 9052192767,
+    "binBytes": 16814,
+    "objBytes": 3184426,
+    "binObjTotalBytes": 3201240,
+    "preCleanBinObjBytes": 70654345,
+    "generatedOutputBytesReclaimed": 67453105,
+    "primaryBytesReclaimedByClean": 67453105,
+    "sourceGrowthBytes": 40217,
+    "primaryNetGrowthSinceStartBytes": 3221341,
+    "evidenceTreeBytes": 3014684
+  }
+}

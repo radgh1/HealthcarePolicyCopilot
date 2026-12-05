@@ -35,6 +35,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ILanguageModelService>(CreateConfiguredLanguageModelService);
         services.TryAddSingleton<IGroundedAnswerProposalValidator, GroundedAnswerProposalValidator>();
         services.TryAddSingleton<IEvidenceSelectionResponseProvider, UnavailableEvidenceSelectionResponseProvider>();
+        services.TryAddSingleton<IEvidenceSelectionExecutionPlan, DisabledEvidenceSelectionExecutionPlan>();
         services.AddSingleton<IRecommendationService, FakeRecommendationService>();
         services.AddSingleton<IMessagePublisher, InMemoryMessagePublisher>();
         services.AddSingleton<IEventPublisher, InMemoryEventPublisher>();
@@ -69,6 +70,29 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<LocalPolicyEvidenceSelectionService>();
         services.Replace(ServiceDescriptor.Singleton<IEvidenceSelectionResponseProvider,
             LocalOllamaEvidenceSelectionResponseProvider>());
+        return services;
+    }
+
+    /// <summary>Registers the C191 local provider only after an explicit, source-bound plan is validated.</summary>
+    public static IServiceCollection AddC191LiveOllamaEvidenceSelection(
+        this IServiceCollection services,
+        C191LiveEvidenceSelectionHostOptions hostOptions)
+    {
+        ArgumentNullException.ThrowIfNull(hostOptions);
+        services.Replace(ServiceDescriptor.Singleton<IEvidenceSelectionExecutionPlan>(
+            new C191EvidenceSelectionExecutionPlan(hostOptions.Plan)));
+        services.AddSingleton<IOllamaGenerationRequestLedger>(_ => new OllamaGenerationRequestLedger(
+            hostOptions.LedgerPath, hostOptions.PlanSha256, hostOptions.Plan.ModelName,
+            hostOptions.Plan.ConfiguredModelDigest, hostOptions.Plan.RunId,
+            "healthcarepolicycopilot.c191-ollama-request-ledger.v1"));
+        services.Replace(ServiceDescriptor.Singleton<Microsoft.SemanticKernel.ChatCompletion.IChatCompletionService>(sp =>
+            new OllamaLocalChatCompletionService(new OllamaLocalChatCompletionOptions(
+                hostOptions.OllamaEndpoint, hostOptions.Plan.ModelName, hostOptions.Plan.ConfiguredModelDigest,
+                ContextSizeLimitTokens: 4096, MaximumOutputTokens: 256, RequestTimeoutSeconds: 300),
+                sp.GetRequiredService<IOllamaGenerationRequestLedger>())));
+        services.AddLocalOllamaEvidenceSelectionProvider(new LocalOllamaEvidenceSelectionProviderOptions(
+            hostOptions.Plan.ModelName, ContextSizeLimitTokens: 4096, MaximumOutputTokens: 256,
+            PlanObservedManifestDigest: hostOptions.Plan.ObservedManifestDigest));
         return services;
     }
 

@@ -50,6 +50,10 @@ public sealed class RealEvaluationAcceptanceTests
         Assert.Equal(10, summary.GetProperty("totalCases").GetInt32());
         Assert.Equal(6, summary.GetProperty("scoredCases").GetInt32());
         Assert.Equal(4, summary.GetProperty("unscoredCases").GetInt32());
+        var v1PassRate = summary.GetProperty("metrics").GetProperty("overallPassRate");
+        Assert.Equal(6, v1PassRate.GetProperty("numerator").GetInt32());
+        Assert.Equal(6, v1PassRate.GetProperty("denominator").GetInt32());
+        Assert.Equal(1d, v1PassRate.GetProperty("value").GetDouble());
         Assert.Equal(2, summary.GetProperty("metrics").GetProperty("retrievalHitRate").GetProperty("denominator").GetInt32());
         Assert.Equal(2, summary.GetProperty("metrics").GetProperty("recallAt5").GetProperty("denominator").GetInt32());
         Assert.Equal(8, summary.GetProperty("emptyRelevanceSetCases").GetInt32());

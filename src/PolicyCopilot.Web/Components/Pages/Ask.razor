@@ -31,7 +31,7 @@
     {
         <section class="panel mt-3" aria-label="Experimental evidence-selection controls">
             <h2>Local evidence-selection experiment</h2>
-            <p>Available only from a local Development API with its separate feature gate enabled. Use documents explicitly classified as synthetic. The provider returns evidence identifiers; HCP composes and validates any answer.</p>
+            <p>Available only from a local Development API with its separate feature gate and owner-approved execution plan enabled. Use only allowlisted synthetic documents. The provider returns evidence identifiers; HCP composes and validates any answer.</p>
             <div class="form-check">
                 <input id="experimental-selection" class="form-check-input" type="checkbox" @bind="useExperimentalEvidenceSelection" />
                 <label class="form-check-label" for="experimental-selection">Use experimental evidence selection for this question</label>
@@ -39,6 +39,7 @@
             @if (useExperimentalEvidenceSelection)
             {
                 <div class="form-grid mt-3">
+                    <div><label for="execution-case">Authorized case ID</label><input id="execution-case" class="form-control" @bind="experimentalExecutionCaseId" /></div>
                     <div><label for="member-option">Member option, when relevant</label><input id="member-option" class="form-control" @bind="memberOption" /></div>
                     <div>
                         <label for="member-status">Enrollment supplied for this request</label>
@@ -51,7 +52,7 @@
                     <input id="authorize-experimental" class="form-check-input" type="checkbox" @bind="authorizeExperimentalExecution" />
                     <label class="form-check-label" for="authorize-experimental">I explicitly authorize this experimental request to execute</label>
                 </div>
-                <p class="muted">Authorization applies to this submission only. An unset feature gate, missing synthetic evidence, unavailable provider, or exhausted request ledger must fail closed.</p>
+                <p class="muted">The checkbox records operator intent only. The API also checks the exact question, case ID, applicability inputs, source-bound execution plan, and single-use request ledger. An unset gate or failed check must reject the request before generation.</p>
             }
         </section>
     }
@@ -112,7 +113,7 @@
         "Should this MRI authorization be approved?"
     ];
     private string question = "", userId = "demo-user", jurisdiction = "GA", planType = "Commercial";
-    private string correlationId = Guid.NewGuid().ToString("N"), memberOption = "", memberStatus = "";
+    private string correlationId = Guid.NewGuid().ToString("N"), memberOption = "", memberStatus = "", experimentalExecutionCaseId = "";
     private bool submitting, useExperimentalEvidenceSelection, authorizeExperimentalExecution;
     private string? error;
     private QuestionResponse? result;
@@ -132,6 +133,7 @@
         {
             UseExperimentalEvidenceSelection = HostEnvironment.IsDevelopment() && useExperimentalEvidenceSelection,
             AuthorizeExperimentalExecution = HostEnvironment.IsDevelopment() && authorizeExperimentalExecution,
+            ExperimentalExecutionCaseId = experimentalExecutionCaseId,
             MemberConditions = memberConditions
         };
         var response = await Api.AskAsync(request);
