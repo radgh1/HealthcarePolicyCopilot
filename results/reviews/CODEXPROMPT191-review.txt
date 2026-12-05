@@ -1,0 +1,33 @@
+CODEXPROMPT191 — HCP Live AI Application Demonstration
+
+Status: BLOCKED
+Final disposition: BLOCKED
+Repository/branch: radgh1/HealthcarePolicyCopilot — codex/conflict-controls-171
+Approved baseline: 143f0f4d7610d6469c574327e7bcbf0fbca552a7
+
+Decision
+No live generation request was issued and no C191 application process was started. The five-request authorization remains unused (0/5). The C190 source remains unchanged. The available supported lifecycle manager cannot launch the approved h171 checkout, and code inspection found safety defects that must be corrected and tested before enabling a live provider.
+
+Preflight findings
+- The local model inventory contains `qwen3:8b-q4_K_M` (Ollama list ID prefix `500a1f067a9f`, 5.2 GB). The installed manifest descriptor is `sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`, matching the user-supplied expected digest. The separate SHA-256 of the 1,022-byte manifest file is `b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7`; this is a different value and is not presented as the model descriptor digest. A second read-only inventory check after blocking found the same model and digest. Ollama listens on literal loopback `127.0.0.1:11434`. No provider-reported model name or cryptographic execution binding exists because there was no generation request.
+- Supported `manage-applications.ps1` status/health checks show HCP API and Web are not running, no PIDs/listeners on 5154 or 5174, and no listeners on 5153/5173 or Mission Control 8765. The utility is configured for `.worktrees/g166` and hard-pins `69a588214892d213d0f7e4ce3ea871d1865f6769`; it currently observes g166 at `72706aa088d55acab20f13e2c9087ce7e91cd828`. C191 targets h171 at `143f0f4d7610d6469c574327e7bcbf0fbca552a7`. The utility has no supported h171 target and rejects revision mismatches before start. I did not attempt a start or use an ad hoc process command. No operator process state changed.
+
+Unresolved live-execution safety defects
+1. C190 API gating rejects a non-loopback remote address only when one is present; a null/unknown `RemoteIpAddress` currently passes that check. C191 live-provider requests must fail closed on unknown peers.
+2. `AuthorizeExperimentalExecution` is a caller-supplied Boolean. C190 has no C191 execution-plan authority binding the approved source, model digest, frozen questions/applicability inputs, evidence/prompt hashes, unique run, and one-request-per-case allowance.
+3. The upload path accepts caller-supplied `SyntheticForDevelopment`; the live selection path has no frozen-corpus content-hash allowlist. A synthetic label alone cannot authorize a document for C191.
+4. `EvidenceSelectionQuestionService` creates the review record before attaching the terminal pipeline receipt. If attachment fails, it downgrades the returned answer but leaves the stored review recommendation unchanged. That can leave an apparently validated actionable recommendation after a ledger integrity failure. This path needs a fail-safe review-record disposition and offline fault-injection coverage before live execution.
+5. C190 registers `UnavailableEvidenceSelectionResponseProvider` by default. The local provider extension is not wired to a bounded C191 plan/ledger at API startup. No C191 live registration, plan, or ledger was created.
+
+Offline verification and boundaries
+- Release build passed: 0 warnings, 0 errors.
+- Serialized full solution suite passed: 266/266, 0 failed, 0 skipped. The executed identity digest is `c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828`, matching all C190 identities. Existing in-process deterministic V1/V2 endpoint acceptance tests passed within this suite; their frozen evaluation inputs were not changed. No separate C191 evaluation result was retained.
+- These are baseline checks only: no C191 source changes or focused C191 safety tests were made. No application endpoint was started, no question submitted, no C191 review record or trace created, and no rendered UI/screenshot verified. The live acceptance cases remain unexecuted.
+- `dotnet clean HealthcarePolicyCopilot.sln --configuration Release --verbosity minimal --maxcpucount:1` completed with exit 0. `bin/obj` returned to 15,855,755 bytes, equal to its C191 starting measurement; net retained build-output growth is 0 bytes. C191 made no source changes. Release TRXs and compact preflight evidence are retained under `results/reviews/CODEXPROMPT191-evidence/`; the ignored preflight/build/test/clean terminal records remain under `results/`.
+- Post-clean storage snapshot (before this final report amendment and its Git objects): primary 1,174,211,174 bytes; aggregate 1,493,925,547 bytes; headroom beyond reserve 1,325,788,826 bytes. Primary growth from C191 start is 486,881 bytes, all source growth is 0. `bin` is 4,364,629 bytes and `obj` is 11,491,126 bytes (15,855,755 total, unchanged from start). The measured pre-clean peak was 82,919,315 bytes; standard cleanup reclaimed 67,063,560 generated-output bytes and 67,063,509 primary-workspace bytes. C191 evidence tree is 458,022 bytes (<10 MB). The cache remains 9,052,195,323 bytes; no model download occurred.
+- Pre-artifact storage measurement: primary 1,173,724,293 bytes; aggregate 1,493,438,666 bytes; primary headroom beyond the 500,000,000-byte reserve 1,326,275,707 bytes; external Ollama cache 9,052,195,323 bytes. No model was downloaded, replaced, updated, or deleted. The five published milestone tags and C185–C190 evidence remain unchanged.
+
+Resume condition
+The owner must provide or authorize a supported lifecycle path that starts only the h171 C191 commit while preserving identity, port, and loopback checks. Then the C191 live registration, plan-bound authorization, frozen-document allowlist, unknown-peer rejection, and review/receipt failure handling must pass focused offline fault tests before any of the already-authorized five requests can be sent. No additional inference authorization is requested by this report; the existing five-request authorization was not consumed.
+
+No PR, Actions workflow, deployment, main publication, tag change, app restart, cloud call, or live inference occurred. Stop here for owner review.

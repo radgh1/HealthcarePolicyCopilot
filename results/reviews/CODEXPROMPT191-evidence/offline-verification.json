@@ -1,0 +1,54 @@
+{
+  "schema": "healthcarepolicycopilot.c191-offline-verification.v1",
+  "assignment": "CODEXPROMPT191",
+  "approvedBaseCommit": "143f0f4d7610d6469c574327e7bcbf0fbca552a7",
+  "sourceCodeChanged": false,
+  "releaseBuild": {
+    "command": "dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --verbosity minimal --maxcpucount:1",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "solutionTest": {
+    "command": "dotnet test HealthcarePolicyCopilot.sln --configuration Release --no-build --no-restore --maxcpucount:1 --logger trx --results-directory results/reviews/CODEXPROMPT191-evidence/release-trx-c191-1766be1c --verbosity minimal",
+    "total": 266,
+    "passed": 266,
+    "failed": 0,
+    "skipped": 0,
+    "other": 0,
+    "identitySha256": "c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828",
+    "matchesC190Inventory": true,
+    "c190IdentitySha256": "c606de3f73782745253cb0a762a02f15a6f85dff53c76ac439b1b02230a62828",
+    "allOriginalIdentitiesPreserved": true,
+    "trxFiles": [
+      {
+        "file": "idten_LAPTOP-6IUK3MM9_2026-12-05_02_02_37_net8.0.trx",
+        "bytes": 309823,
+        "sha256": "bef2d81b0f1d878e3d343a6dfdac704f13ca3706b9f94ac83590c55a7c395c78",
+        "results": 190
+      },
+      {
+        "file": "idten_LAPTOP-6IUK3MM9_2026-12-05_02_02_42_net8.0.trx",
+        "bytes": 96770,
+        "sha256": "d4828e988d55b687407380a96bdf9983c51c11a1a662c2a85e60016c5035c048",
+        "results": 49
+      },
+      {
+        "file": "idten_LAPTOP-6IUK3MM9_2026-12-05_02_02_45_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "80a2d8fa530028cd39628bcc2f44904c4c28c432caac287a18e9ede3bf94fc12",
+        "results": 1
+      },
+      {
+        "file": "idten_LAPTOP-6IUK3MM9_2026-12-05_02_02_47_net8.0.trx",
+        "bytes": 40195,
+        "sha256": "41c54e6020aeae204a417b028ea0a7279337308a69747723d1dfc216dafa1b5b",
+        "results": 26
+      }
+    ]
+  },
+  "liveInferenceRequests": 0,
+  "applicationProcessesStarted": 0,
+  "provider": "No provider requests; tests run in offline hosts using existing test doubles",
+  "disposition": "BLOCKED_BEFORE_LIVE_EXECUTION"
+}
