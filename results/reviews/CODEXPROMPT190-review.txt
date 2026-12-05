@@ -41,6 +41,6 @@ Storage and artifact lifecycle
 - Only the existing h171 checkout was used. No temporary repository, clone, worktree, package cache or model was created. Test environment artifacts were in-process; generated build output was owned by the existing solution and reviewed/cleaned with `dotnet clean`.
 
 Synchronization and owner review
-- Pre-commit branch state matched `origin/codex/conflict-controls-171` at the approved base. Five published tags remain unchanged.
-- Workflow audit found no `.github/workflows` files on the target topic branch or `origin/main`; the exact C190 changed paths include no workflow files or triggers. Synchronize only the existing topic branch after local commits; create no PR and run no Actions workflow.
+- Implementation and evidence were committed locally as `553e2209d0f84089402b8f12a068f0f32327acb1` on `codex/conflict-controls-171`. The pre-commit branch matched its origin tracking ref at the approved base; all five published tags remain unchanged.
+- Workflow audit found no `.github/workflows` files on the target topic branch or `origin/main`; the exact C190 changed paths contain no workflow files. The existing topic branch is synchronized after the fast-forward push; no PR or Actions workflow was created or run.
 - Review package: `results/reviews/CODEXPROMPT190-review.txt`. Implementation is ready for owner review. Live application verification is the remaining owner-gated step.
