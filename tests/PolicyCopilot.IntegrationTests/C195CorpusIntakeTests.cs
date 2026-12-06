@@ -278,7 +278,7 @@ public sealed class C195CorpusIntakeTests
             }
         });
 
-    private static C191ExecutionPlan LoadC192Plan(string root)
+    internal static C191ExecutionPlan LoadC192Plan(string root)
     {
         var path = Path.Combine(root, RetainedPlanRelativePath);
         if (File.Exists(path))
@@ -385,7 +385,7 @@ public sealed class C195CorpusIntakeTests
         }
     }
 
-    private sealed record IntakeRequestRecord(
+    internal sealed record IntakeRequestRecord(
         string ContentType,
         string FileName,
         string FileContentType,
@@ -399,7 +399,7 @@ public sealed class C195CorpusIntakeTests
         string ExpirationDate,
         string SyntheticForDevelopment);
 
-    private sealed record DocumentAuthorizationAttempt(
+    internal sealed record DocumentAuthorizationAttempt(
         string Title,
         string Jurisdiction,
         string PlanType,
@@ -409,7 +409,7 @@ public sealed class C195CorpusIntakeTests
         bool Authorized,
         IReadOnlyList<string> FailedPredicates);
 
-    private sealed class IntakeCapture
+    internal sealed class IntakeCapture
     {
         private readonly ConcurrentQueue<IntakeRequestRecord> _records = new();
         private readonly ConcurrentQueue<string> _logs = new();
@@ -419,7 +419,7 @@ public sealed class C195CorpusIntakeTests
         public void AddLog(string message) => _logs.Enqueue(message);
     }
 
-    private sealed class RecordingExecutionPlan(C191ExecutionPlan plan) : IEvidenceSelectionExecutionPlan,
+    internal sealed class RecordingExecutionPlan(C191ExecutionPlan plan) : IEvidenceSelectionExecutionPlan,
         IC191SyntheticDocumentAuthorizationDiagnostics
     {
         private readonly C191EvidenceSelectionExecutionPlan _matcher = new(plan);
@@ -447,7 +447,7 @@ public sealed class C195CorpusIntakeTests
             jurisdiction, planType, effectiveDate, expirationDate, contentSha256);
     }
 
-    private sealed class CorpusApiFactory(
+    internal sealed class CorpusApiFactory(
         IEvidenceSelectionExecutionPlan matcher,
         IntakeCapture capture) : WebApplicationFactory<Program>
     {
