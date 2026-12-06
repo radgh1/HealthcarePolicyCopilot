@@ -53,7 +53,8 @@ public sealed record C191LiveEvidenceSelectionHostOptions(
     string PlanSha256,
     C191ExecutionPlan Plan);
 
-public sealed class C191EvidenceSelectionExecutionPlan : IEvidenceSelectionExecutionPlan
+public sealed class C191EvidenceSelectionExecutionPlan : IEvidenceSelectionExecutionPlan,
+    IC191SyntheticDocumentAuthorizationDiagnostics
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly C191ExecutionPlan _plan;
@@ -89,6 +90,30 @@ public sealed class C191EvidenceSelectionExecutionPlan : IEvidenceSelectionExecu
             document.EffectiveDate == effectiveDate &&
             document.ExpirationDate == expirationDate &&
             string.Equals(document.ContentSha256, contentSha256, StringComparison.OrdinalIgnoreCase));
+
+    public IReadOnlyList<string> GetSyntheticDocumentAuthorizationFailurePredicates(
+        string title, string jurisdiction, string planType, DateOnly? effectiveDate,
+        DateOnly? expirationDate, string contentSha256)
+    {
+        var failures = new List<string>();
+        if (!_plan.Documents.Any(document => string.Equals(document.Title, title, StringComparison.Ordinal)))
+            failures.Add("title");
+        if (!_plan.Documents.Any(document => string.Equals(document.Jurisdiction, jurisdiction, StringComparison.Ordinal)))
+            failures.Add("jurisdiction");
+        if (!_plan.Documents.Any(document => string.Equals(document.PlanType, planType, StringComparison.Ordinal)))
+            failures.Add("planType");
+        if (!_plan.Documents.Any(document => document.EffectiveDate == effectiveDate))
+            failures.Add("effectiveDate");
+        if (!_plan.Documents.Any(document => document.ExpirationDate == expirationDate))
+            failures.Add("expirationDate");
+        if (!_plan.Documents.Any(document => string.Equals(document.ContentSha256, contentSha256,
+                StringComparison.OrdinalIgnoreCase)))
+            failures.Add("contentSha256");
+        if (failures.Count == 0 && !IsApprovedSyntheticDocument(title, jurisdiction, planType,
+                effectiveDate, expirationDate, contentSha256))
+            failures.Add("approvedDocumentTuple");
+        return failures;
+    }
 
     private static bool SameConditions(IReadOnlyList<ExplicitMemberCondition>? expected,
         IReadOnlyList<ExplicitMemberCondition>? actual) =>

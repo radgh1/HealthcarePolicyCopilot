@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PolicyCopilot.Api\PolicyCopilot.Api.csproj" />
+    <ProjectReference Include="..\..\src\PolicyCopilot.Web\PolicyCopilot.Web.csproj" />
   </ItemGroup>
 
 </Project>

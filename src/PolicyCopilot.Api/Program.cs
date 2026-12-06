@@ -97,8 +97,19 @@ app.MapPost("/api/documents", async ([FromForm] DocumentUploadRequest request, H
         var contentSha256 = Convert.ToHexString(await SHA256.HashDataAsync(verificationStream, ct)).ToLowerInvariant();
         if (!executionPlan.IsApprovedSyntheticDocument(request.Title, request.Jurisdiction,
                 request.PlanType, request.EffectiveDate, request.ExpirationDate, contentSha256))
+        {
+            if (executionPlan is IC191SyntheticDocumentAuthorizationDiagnostics diagnostics)
+            {
+                var failedPredicates = diagnostics.GetSyntheticDocumentAuthorizationFailurePredicates(
+                    request.Title, request.Jurisdiction, request.PlanType, request.EffectiveDate,
+                    request.ExpirationDate, contentSha256);
+                app.Logger.LogWarning(
+                    "C191 synthetic document intake rejected by corpus authorization. Failed predicates: {FailedPredicates}",
+                    string.Join(",", failedPredicates));
+            }
             return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
                 title: "The synthetic document is not part of the owner-approved experimental corpus.");
+        }
     }
     var correlationId = context.Request.Headers["X-Correlation-ID"].FirstOrDefault() ?? Guid.NewGuid().ToString("N");
     await using var stream = request.File.OpenReadStream();
