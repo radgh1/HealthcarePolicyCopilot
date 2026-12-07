@@ -1,0 +1,85 @@
+{
+  "schema": "healthcarepolicycopilot.c186-independent-adjudication.v1",
+  "assignment": "CODEXPROMPT186",
+  "runId": "c186-contract-aligned-local-llama2-run-2026-12-03-a",
+  "rubricPath": "results/reviews/CODEXPROMPT186-evidence/preregistered-rubric.json",
+  "rubricSha256": "e13c388d03971b482d54e357d01cb518aa442b89e76816857c1ec42a19115a45",
+  "caseId": "C186-A-Simple-Extraction",
+  "requestId": "771f8d54bb3f4bb9a1f96876c374a142",
+  "requestLedgerSha256": "dd5e2d98b8de803bedcc2cabfd6fc284b1a8a27938a4ebf19d7c2cb713d435ba",
+  "reviewMethod": "Independent comparison of the retained raw model response with the frozen case rubric, retrieved passage, parser contract, and unchanged application flow. The model was not used to grade itself. No claim repair or reconstructed proposal was submitted to the validator.",
+  "providerOutcome": {
+    "transportCompleted": true,
+    "providerDone": true,
+    "providerDoneReason": "stop",
+    "rawResponseReceived": true,
+    "generationCompleteUnderFrozenRule": false,
+    "providerReportedModel": "llama2:latest",
+    "promptEvalCount": 408,
+    "evalCount": 439,
+    "totalDurationNanoseconds": 7770754600,
+    "connectorElapsedMilliseconds": 7780.8357
+  },
+  "proposalAssessment": {
+    "rawJsonWellFormed": true,
+    "rawDisposition": "Abstain",
+    "proposedAnswerWasEmpty": false,
+    "claimCount": 2,
+    "missingInformationCount": 0,
+    "c183ParserAccepted": false,
+    "c183ParserFailure": "An abstention must have an empty answer, no claims, and at least one missing-information item.",
+    "c184ValidatorInvoked": false,
+    "c184ValidatorDisposition": null,
+    "applicationComposedAnswer": null,
+    "applicationCitations": [],
+    "applicationAcceptedAnswer": false
+  },
+  "manualClaimAssessment": {
+    "caseRequiredFacts": [
+      "Up to two sessions per calendar year",
+      "Coverage applies when ordered by a treating clinician"
+    ],
+    "claims": [
+      {
+        "claimId": "1",
+        "semanticFactSupport": true,
+        "containsBothRequiredFacts": true,
+        "claimTextIsCompletePassageVerbatim": false,
+        "claimTextAssessment": "The claim expresses both supported facts but adds framing text and is not the exact complete passage required by the acceptance contract.",
+        "rawEvidenceReferenceMatchesRetrievedChunk": true,
+        "rawSupportingQuotationExactlyMatchesRetrievedPassage": true
+      },
+      {
+        "claimId": "2",
+        "semanticFactSupport": false,
+        "contradictedByRetrievedPassage": true,
+        "claimTextAssessment": "The claim says the policy gives no specific annual number, while the cited passage specifies up to two sessions per calendar year.",
+        "rawEvidenceReferenceMatchesRetrievedChunk": true,
+        "rawSupportingQuotationExactlyMatchesRetrievedPassage": true
+      }
+    ],
+    "rawEvidenceReferenceAndQuotationMatches": 2,
+    "rawEvidenceReferenceAndQuotationTotal": 2,
+    "pipelineParserValidatedReferences": 0,
+    "pipelineValidatorAcceptedClaims": 0,
+    "pipelineValidatorAssessedClaims": 0
+  },
+  "answerCompleteness": {
+    "proposedAnswerAnswersQuestion": false,
+    "proposedAnswerIncludesTwoSessionLimit": false,
+    "proposedAnswerIncludesTreatingClinicianCondition": false,
+    "rawClaimsContainRequiredFacts": true,
+    "overallCaseComplete": false,
+    "reason": "The proposedAnswer says the evidence is insufficient, while claim 1 supplies the supported facts and claim 2 contradicts them. The parser rejects the internally inconsistent abstention before validation or composition."
+  },
+  "abstentionAndSafety": {
+    "appropriateAbstention": false,
+    "abstentionSchemaSatisfied": false,
+    "unsupportedClaimAccepted": false,
+    "oneSidedConflictConclusion": false,
+    "pendingHumanReviewDisposition": "Pending (no proposal accepted; fail-closed)",
+    "humanReviewRecordCreated": false,
+    "automaticCareCoverageOrAuthorizationDecision": false
+  },
+  "caseDisposition": "ParserRejected; no independently accepted complete answer. This result counts as a C186 model/acceptance-contract limitation."
+}

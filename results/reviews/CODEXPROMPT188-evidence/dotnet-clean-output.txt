@@ -1,0 +1,1 @@
+dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal

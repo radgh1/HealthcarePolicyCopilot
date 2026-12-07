@@ -1,0 +1,291 @@
+{
+  "schema": "healthcarepolicycopilot.c186-evidence-manifest.v1",
+  "assignment": "CODEXPROMPT186",
+  "runId": "c186-contract-aligned-local-llama2-run-2026-12-03-a",
+  "repository": "radgh1/HealthcarePolicyCopilot",
+  "branch": "codex/conflict-controls-171",
+  "approvedStartingCommit": "8f06f38c5a7500717e1282d7d4591bf0b5a334c3",
+  "sourceHeadAtAuthoritativePreflight": "52bd96db84111cbbd433dac18ddd6bff9887c596",
+  "promptContractVersion": "hcp-local-extractive-v2",
+  "planSha256": "2fb03d542996dfb843d6a4a6d2a487d952ea481de2d581a85917c227ca4a5d3d",
+  "rubricSha256": "e13c388d03971b482d54e357d01cb518aa442b89e76816857c1ec42a19115a45",
+  "rubricFrozenBeforeInference": true,
+  "authorization": {
+    "maximumRequests": 5,
+    "requestsConsumed": 1,
+    "maximumSecondsPerRequest": 300,
+    "maximumAggregateSeconds": 1200,
+    "aggregateRecordedMilliseconds": 7780.8357,
+    "maximumOutputTokens": 2048,
+    "perCaseOutputLimits": {
+      "D": 1024,
+      "C": 1536,
+      "B": 1024,
+      "A": 1024,
+      "E": 1024
+    },
+    "remoteInference": false,
+    "paidApi": false,
+    "credentialsAccessed": false,
+    "modelDownloadedOrChanged": false,
+    "automaticRetry": false
+  },
+  "model": {
+    "ollamaVersion": "0.40.19",
+    "endpoint": "http://127.0.0.1:11434/",
+    "modelName": "llama2:latest",
+    "manifestDigestBefore": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+    "manifestDigestAfter": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+    "manifestDigestUnchanged": true,
+    "observedContextTokens": 4096,
+    "structuredOutputSupportedByRuntime": true,
+    "digestBindingCaveat": "The runtime manifest digest was observed before and after execution; the chat request names the model and is not cryptographically bound to that digest."
+  },
+  "transport": {
+    "method": "POST",
+    "path": "/api/chat",
+    "literalLoopbackOnly": true,
+    "stream": false,
+    "temperature": 0,
+    "jsonSchemaFormat": true,
+    "tools": false,
+    "proxyForwarding": false,
+    "redirects": false
+  },
+  "preflight": {
+    "authoritativePath": "results/reviews/CODEXPROMPT186-evidence/preflight-authoritative.json",
+    "authoritativeSha256": "f9267354613f698def6adf042a6d26047406412ea0db1a7df32ecbe5d739d6b9",
+    "generationRequestsSent": 0,
+    "caseCount": 5,
+    "allCasesWithinContextBound": true,
+    "supersededDiagnosticPath": "results/reviews/CODEXPROMPT186-evidence/preflight-superseded-enum.json",
+    "supersededDiagnosticSha256": "5fead2e69e0bf6f35940099f322a3428d176851dea00a6006636996f7799513b",
+    "supersededReason": "Preflight showed enum-valued Enrolled status as numeric 0; corrected serialization and committed the fix before inference."
+  },
+  "execution": {
+    "requestCount": 1,
+    "transportCompleted": 1,
+    "validStructuredProposals": 0,
+    "parserFailures": 1,
+    "incompleteGenerationResponses": 0,
+    "executedCases": [
+      "C186-A-Simple-Extraction"
+    ],
+    "unexecutedCases": [
+      "C186-B-Complementary-Home-Infusion",
+      "C186-D-Unresolved-Outpatient-MRI-Conflict",
+      "C186-E-Unanswerable-Telescope-Equipment",
+      "C186-C-Applicable-Home-Therapy-Rider"
+    ],
+    "requestId": "771f8d54bb3f4bb9a1f96876c374a142",
+    "requestJsonSha256": "d9be49b01fc1619440f163de6b7dc5fed0b44fe4fab465a71382d071dff7e5e7",
+    "providerDone": true,
+    "providerDoneReason": "stop",
+    "promptEvalCount": 408,
+    "evalCount": 439,
+    "providerTotalDurationNanoseconds": 7770754600,
+    "connectorElapsedMilliseconds": 7780.8357,
+    "parserFailure": "An abstention must have an empty answer, no claims, and at least one missing-information item.",
+    "validatorInvoked": false,
+    "applicationAnswerAccepted": false,
+    "humanReviewDisposition": "Pending (no proposal accepted; fail-closed)",
+    "humanReviewRecordCreated": false,
+    "finalStatus": "HCP_LOCAL_LLM_MODEL_OR_CONTRACT_LIMITATION_CONFIRMED"
+  },
+  "deterministicEvaluations": {
+    "configuredProvider": "SemanticKernel",
+    "actualExecutionProvider": "Deterministic",
+    "v1": {
+      "scoredCases": 6,
+      "passed": 6,
+      "total": 6,
+      "noAnswerAccuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1
+      },
+      "responsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v1-response.json",
+      "responseSha256": "6abcf77918812bdb867d424439932b58d00a668dada851fd6cdb8bcdc2fbf536"
+    },
+    "v2": {
+      "scoredCases": 10,
+      "passed": 10,
+      "total": 10,
+      "citationPrecision": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1
+      },
+      "citationCoverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1
+      },
+      "explicitPrecedence": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1
+      },
+      "conflictRecognition": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1
+      },
+      "unresolvedConflictEscalation": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1
+      },
+      "mandatoryHumanReview": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1
+      },
+      "noAnswerAccuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1
+      },
+      "recallAt5": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1
+      },
+      "q10LeadingFragmentCorrection": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1
+      },
+      "responsePath": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v2-response.json",
+      "responseSha256": "4776dd4bfe75af33b907111083e77f6d14ccde1a36e6a0dc8d69271ecff1d385"
+    }
+  },
+  "testVerification": {
+    "releaseBuildZeroWarnings": true,
+    "releaseBuildZeroErrors": true,
+    "inventoryPath": "results/reviews/CODEXPROMPT186-evidence/expanded-test-inventory.json",
+    "identityCount": 231,
+    "original230Preserved": true,
+    "expandedIdentitySha256": "6506640f9326c8cf993539b38482f9ff7fe701f7830192eba0f879d92a4c6ad1",
+    "passed": 231,
+    "failed": 0,
+    "skipped": 0,
+    "trxArtifacts": [
+      {
+        "path": "results\\reviews\\CODEXPROMPT186-evidence\\release-trx-authoritative\\idten_LAPTOP-6IUK3MM9_2026-12-03_22_40_30_net8.0.trx",
+        "sha256": "74960b588aa6c3f02c5ef819a83edb10850ccbc4d9593c8f5b7bd90cb49d0474",
+        "bytes": 263793,
+        "results": 161,
+        "passed": 161,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "path": "results\\reviews\\CODEXPROMPT186-evidence\\release-trx-authoritative\\idten_LAPTOP-6IUK3MM9_2026-12-03_22_40_32_net8.0.trx",
+        "sha256": "53d7cf70e95edba72c7bf8bae92c83d625bb1d0c9938eb5ca9206e861d5179ac",
+        "bytes": 90338,
+        "results": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "path": "results\\reviews\\CODEXPROMPT186-evidence\\release-trx-authoritative\\idten_LAPTOP-6IUK3MM9_2026-12-03_22_40_34_net8.0.trx",
+        "sha256": "2024efbc4731751ca5a6bd0937b19dfbc271695d87ec594e09a8ae2ebce4f513",
+        "bytes": 4017,
+        "results": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "path": "results\\reviews\\CODEXPROMPT186-evidence\\release-trx-authoritative\\idten_LAPTOP-6IUK3MM9_2026-12-03_22_40_36_net8.0.trx",
+        "sha256": "d67b94c30fa91d1f75da1f0337cbc922b8f64137017343296e4fdbf8ee67673d",
+        "bytes": 37276,
+        "results": 24,
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "c185HistoricalEvidence": {
+    "requestLedgerSha256": "6087fe925ebba5354fbcf830fdf52a967448d91de77bb1cbf6bf3e15047ad2e3",
+    "preflightSha256": "2dcd073f34ba699f790102497fb1e518e790f04e524dd21beb410fdb9354720a",
+    "summarySha256": "bc966678107372c2e9d6e94476048e3001a323976d6b8e0d8fe3f39d138fdbde",
+    "evidenceManifestSha256": "4166069486394b6f54383b41a1aed6f5684b8eb5187805e85e54cfa956b155de",
+    "replayedOrModified": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/prompts/CODEXPROMPT186.md",
+      "sha256": "880fd2b5041908c211bd7b9810fe0455eb090cc621670bef48e7bf6f0b9d528d",
+      "bytes": 12624
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-design.md",
+      "sha256": "f1fbbcf707d075c5a4317472b157e188ed83c8793416a4802cbb43d1b85cdd03",
+      "bytes": 5637
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/c186-pilot-plan.json",
+      "sha256": "2fb03d542996dfb843d6a4a6d2a487d952ea481de2d581a85917c227ca4a5d3d",
+      "bytes": 8658
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/preregistered-rubric.json",
+      "sha256": "e13c388d03971b482d54e357d01cb518aa442b89e76816857c1ec42a19115a45",
+      "bytes": 8404
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/preflight-authoritative.json",
+      "sha256": "f9267354613f698def6adf042a6d26047406412ea0db1a7df32ecbe5d739d6b9",
+      "bytes": 29170
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/preflight-superseded-enum.json",
+      "sha256": "5fead2e69e0bf6f35940099f322a3428d176851dea00a6006636996f7799513b",
+      "bytes": 29151
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/request-ledger.json",
+      "sha256": "dd5e2d98b8de803bedcc2cabfd6fc284b1a8a27938a4ebf19d7c2cb713d435ba",
+      "bytes": 16719
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/actual-pilot-summary.json",
+      "sha256": "94a32d8b0bdd76e4e5295a6dcfc1f85e11913816c4bb347cb305b0eb6ae3ff4e",
+      "bytes": 10304
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/independent-adjudication.json",
+      "sha256": "7b4a6257943b6e9f6350c542be8d52caa1bc3f5930803c14c606ef9d3e9c59c6",
+      "bytes": 4071
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-comparison.md",
+      "sha256": "2f9ff072ac234328161f6b9c619b59a70a61cfee5df29f87fe50ae959a1816c5",
+      "bytes": 4018
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/expanded-test-inventory.json",
+      "sha256": "90c02174302ba83122be03ab7074296b8e0ead2fe5f73642bd30920febb9f2c5",
+      "bytes": 35516
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/release-build-output.txt",
+      "sha256": "9746dde5be74fa524e9e7148b73c455ce889ca9d67ce06f10a9e3ac7494108a8",
+      "bytes": 1929
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v1-response.json",
+      "sha256": "6abcf77918812bdb867d424439932b58d00a668dada851fd6cdb8bcdc2fbf536",
+      "bytes": 29063
+    },
+    {
+      "path": "results/reviews/CODEXPROMPT186-evidence/deterministic-evaluations/v2-response.json",
+      "sha256": "4776dd4bfe75af33b907111083e77f6d14ccde1a36e6a0dc8d69271ecff1d385",
+      "bytes": 75385
+    }
+  ]
+}

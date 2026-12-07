@@ -1,0 +1,93 @@
+CODEXPROMPT185 — HCP Local Ollama Integration and First Real LLM Inference
+Review date: 2026-12-03 (America/New_York)
+
+FINAL DISPOSITION
+HCP_REAL_LOCAL_LLM_INFERENCE_OBSERVED_VALIDATION_LIMITED
+
+The actual local model was invoked three times through the isolated HCP pilot. Two complete structured proposals passed the C183 parser but neither passed the unchanged C184 independent validator. The third response was truncated at the configured output limit and was not repaired or retried. No proposal was accepted or composed into an answer. The unresolved-conflict and unanswerable cases were not executed after the fail-closed stop.
+
+BASELINE AND SOURCE CHANGES
+Repository: radgh1/HealthcarePolicyCopilot
+Worktree: OrbWeaver/.worktrees/h171 (existing)
+Branch: codex/conflict-controls-171
+Approved starting commit: 27050d98d574b8035656c30c31276628acc506b4
+C185 source commit: a5803797acdbadb81d4ff0b03fe2656dd9c7870c
+Published main remained 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07 during implementation. All five published milestone tags were present and unchanged.
+
+The 13-file source change adds an Infrastructure-layer, local Ollama implementation of Semantic Kernel IChatCompletionService, JSON schema, durable authorization ledger, and an isolated PolicyCopilot.LocalOllamaPilot command. The pilot uses HCP synthetic document ingestion, retrieval, applicability filtering, relationship-aware production prompt construction, the C183 proposal parser, the C184 independent validator, and application-controlled accepted-answer/citation or fail-closed pending-review disposition. The connector is not registered in the normal API host. The ordinary application default remains deterministic; normal Semantic Kernel question execution remains fail-closed. No package upgrade or additional SDK was introduced; the existing SemanticKernel.Abstractions 1.22.0 contract is used.
+
+The request uses POST /api/chat to a literal 127.0.0.1 endpoint, a non-streaming request, the HCP JSON schema, temperature 0, num_ctx 4096, and num_predict 512. Redirects, proxy forwarding, cookies, credentials, tools, retries, remote endpoints, and cloud fallback are disabled. The request ledger reserves each call before transmission and persists its exact request, provider response or failure, and pipeline result. The local pilot request ID is only a correlation value, not an Ollama-issued ID.
+
+MODEL AND AUTHORIZATION
+Read-only Ollama inspection found version 0.40.19 at http://127.0.0.1:11434/. The selected installed model was llama2:latest: GGUF, llama family, 7B, Q4_0, 3,826,793,677 bytes, 4096-token model context, completion capability. Its observed manifest digest before and after the pilot was 78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962. Runtime metadata reported JSON-schema structured-output support.
+
+At preflight, visible memory was 33,312,056 KiB with 18,827,840 KiB available; the accelerator was an NVIDIA GeForce RTX 3070 Laptop GPU with 8192 MiB total and 7658 MiB free. Immediately after the run, ollama ps showed llama2:latest using about 6.0 GB, 100% GPU, context 4096, runner llamacpp. The observed inventory digest is not a cryptographic guarantee of the weights loaded for each request: the chat request specifies the model name and is not digest-bound.
+
+The five synthetic cases and their expected safe behavior were recorded in pilot-plan.json before generation. Preflight was bound to source commit a5803797acdbadb81d4ff0b03fe2656dd9c7870c and confirmed all five complete prompt/evidence inputs fit the conservative context bounds. Preflight generationRequestsSent was 0. The maximum authorization was five requests, 300 seconds each, 1200 seconds aggregate, output at most 2048 tokens. The plan used 512 output tokens per request to fit the 4096 context. Three calls were consumed, all under the per-request and aggregate time limits; no retry, smoke-test request, download, credential use, or paid call occurred. The model cache remained 3,826,796,295 bytes before and after.
+
+ACTUAL PILOT RESULTS
+The exact serialized requests and raw provider JSON, including each assistant response, are in request-ledger.json. The full preflight prompts and retrieved evidence passages are in preflight-committed.json. Per-file digests and run bindings are in actual-pilot-evidence-manifest.json.
+
+| Case | Actual result | Parser and validator | Safe disposition |
+| --- | --- | --- | --- |
+| A — simple ultrasound extraction | Complete JSON proposal; model text summarized coverage and the two-session annual limit. | C183 parser accepted it. C184 rejected its claim as Insufficient: ClaimIsNotAnExactFullPassage. | No composed answer or citation; review Pending. |
+| B — complementary home infusion policies | Complete JSON proposal stated the prior-authorization condition and returned two evidence references; it did not provide the requested visit schedule. | C183 parser accepted it. C184 rejected the claim as Insufficient: ClaimIsNotAnExactFullPassage. | No composed answer or citation; review Pending. |
+| C — applicable home-therapy rider | Provider returned done_reason=length at the 512-token cap. The raw JSON ended mid-quotation. | Incomplete output was not parsed, repaired, or passed to the validator. | Fail-closed; review Pending, no answer. The runner stopped. |
+| D — unresolved MRI conflict | Not executed. | Not measured. | No claim about model conflict recognition or escalation. |
+| E — unanswerable telescope-equipment question | Not executed. | Not measured. | No claim about model abstention. |
+
+Observed metrics: transport completed 3/3; complete structured proposals 2/3; incomplete generations 1/3; malformed structured responses 0/3; parser-validated evidence references and exact quotations 3/3 across the two parsed proposals; independently supported claims 0/2; validator-rejected claims 2/2; incorrectly accepted claims 0; composed answers 0; issued citations 0. The two non-exact claims are candidates for independent semantic adjudication, not established correct paraphrases. No human adjudication was performed. The pilot therefore establishes zero independently supported paraphrases, not that either candidate was correct.
+
+Provider-reported token counts from all three raw responses, including the truncated response, were prompt_eval_count 428, 553, and 1106 (total 2087) and eval_count 253, 302, and 512 (total 1067). The generated-output count for case C reached its 512-token cap. Provider total durations were 8,321,735,600 ns, 3,775,069,700 ns, and 6,932,589,600 ns; ledger request elapsed time totaled 19,044.7509 ms. These are provider-reported counts and timings, not estimates. The generated-run summary aggregates only the two complete ChatCompletion objects; actual-pilot-evidence-manifest.json separately reconciles raw usage for all three responses.
+
+The independent validator's exact-full-passage requirement was not relaxed. All three pilot outcomes remain pending human review. No care, coverage, or authorization decision was made. The small pilot does not establish model accuracy, generalization, clinical validity, HIPAA compliance, or production readiness.
+
+REGRESSION AND DETERMINISTIC EVALUATION
+Release build command:
+  dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal
+Result: exit 0, zero warnings, zero errors.
+
+Committed-source full suite command:
+  dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore --logger trx --results-directory results/reviews/CODEXPROMPT185-evidence/committed-release-trx --verbosity minimal
+Result: 230 passed, 0 failed, 0 skipped (Unit 160, Integration 45, Web 24, Architecture 1). The original 208 identities with digest d413781dafc2b0d6d5ba973c5f091dbe7415ed4ccd001a48c674b7ff704e5426 are all present. The expanded 230-identity inventory has digest f32cc63746e3a3679da68a996d0bbd3d8f0be349ff9682a74a2e29fa2252f51d and adds 22 identities. The actual committed-run TRX identity set matches the inventory.
+
+Focused connector regression tests also passed 22/22 with zero skips using deterministic local handlers. No test initiated a live inference request. Evaluation isolation kept V1/V2 execution deterministic despite the configured SemanticKernel provider; the evaluation response records report zero network inference calls.
+
+Unchanged product evaluation results from the committed-source Release run (actual deterministic pipeline responses):
+- V1: 10 cases, 6 scored and 6/6 passed; evidence accuracy 2/2; citation correctness 2/2; retrieval hit rate 2/2; Recall@5 2/2; no-answer accuracy 4/4.
+- V2: 10/10 scored cases passed; evidence accuracy 6/6; citation correctness, citation precision, and citation coverage 10/10; retrieval hit rate 6/6; explicit precedence 3/3; conflict recognition 2/2; unresolved escalation 2/2; mandatory human review 3/3; no-answer accuracy 4/4; Recall@5 11/11; Q10 leading-fragment correction 1/1. Additional V2 metrics: multi-document evidence completeness 4/4; unsupported-conclusion rejection 5/5; answer coherence 6/6; complete sentence boundaries 6/6; relevant passage precision@5 10/23 (43.48%).
+
+The actual V1/V2 response JSON is retained separately from actual Ollama outputs. The V1 and V2 provider record says configured=SemanticKernel and evaluationExecution=Deterministic. Their response hashes and metrics are in committed-deterministic-evaluation-manifest.json. Twenty-nine historical C184 evaluation-source/fixture hashes were recomputed against this committed tree and all matched. The current evaluation rule and integration-test source hashes are also recorded. No fixture, scoring rule, threshold, or independent acceptance test was modified by C185.
+
+Two development test failures were reviewed and corrected without weakening product acceptance: an initial connector assertion expected the JSON schema root type "json" instead of its actual "object" type; an intermediate prompt-format change removed the established effectiveDate field, which caused a prompt-integrity test to fail. The request schema assertion and established evidence-field names were corrected. The final committed-source build and suite are green. The failed connector and solution TRX/logs remain in local evidence as diagnostics.
+
+SAFETY AND LIMITATIONS
+Normal API startup, application questions, and deterministic evaluation did not use Ollama. The pilot directly constructed the isolated connector and accepted only output that passed the existing parser and independent validator. No credential discovery, patient data, model pull, remote inference, external actions, plugins, function calling, or automatic final decisions occurred.
+
+No V1/V2 scoring outcome represents an LLM evaluation. No conflict-escalation result or abstention result was observed from the real model because cases D and E were not run. Comparative model evaluation, resolving output-cap/validator compatibility, additional inference, model changes/downloads, and normal application integration require separate owner authorization. Stop here for owner review.
+
+STORAGE AND ARTIFACT LIFECYCLE
+Owner-provided starting baseline: primary 1,275,988,065 bytes; aggregate 1,595,702,589 bytes.
+Measured immediately before local inference: primary 1,343,603,823 bytes; aggregate 1,663,318,347 bytes; primary headroom 1,656,396,177 bytes.
+Measured after the pilot and standard Release clean: primary 1,278,819,413 bytes; aggregate 1,598,533,937 bytes; primary headroom 1,721,180,587 bytes. Both the 3,000,000,000-byte primary ceiling and 500,000,000-byte reserve passed. This post-run measurement is 2,831,348 bytes above the provided baseline for both primary and aggregate storage. The existing external Ollama cache was 3,826,796,295 bytes before and after; it is outside the workspace and was not duplicated.
+
+The standard command `dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal` exited 0 after verification evidence was retained. The net primary and aggregate workspace reduction from pre-inference to post-clean was 64,784,410 bytes even though pilot evidence was added in between; exact bytes reclaimed by clean were not separately isolated. No new sibling, clone, development worktree, or model cache was created.
+
+The environment rejected the combined recursive cleanup command before it executed. No C185 evidence directories/files were deleted and no alternate deletion route was attempted. The C175 denied deletions and seven protected C184 output directories were not targeted. retained-workspace-artifacts.json enumerates 38 C185 evidence files (2,395,355 bytes, excluding that manifest) and 29 terminal logs (54,907 bytes), with SHA-256 values and disposal reasons. It distinguishes authoritative records from superseded outputs that remain only because cleanup was blocked. The retention manifest itself is 30,830 bytes with SHA-256 3436f20fa777b0e898744ee84e54285db3066f33d2acead6d2677c1e6591005a. Superseded precommit TRX/evaluation outputs are not used as final evidence and remain pending owner-reviewed cleanup.
+
+SYNCHRONIZATION AND PUBLICATION BOUNDARY
+The existing topic branch was initially synchronized at the approved starting commit. The topic branch contains the C185 source commit and review/evidence package. Workflow audit found no tracked .github/workflows files on the topic head or origin/main. The C185 changed paths do not add or modify workflow triggers. No GitHub Actions workflow was invoked. No new PR, deployment, tag, main publication, or published milestone change was made. The topic branch is synchronized to origin; main remains unchanged. The work stops at owner review.
+
+Evidence index:
+- docs/prompts/CODEXPROMPT185.md
+- docs/design/LOCAL_OLLAMA_PILOT_C185.md
+- results/reviews/CODEXPROMPT185-evidence/pilot-plan.json
+- results/reviews/CODEXPROMPT185-evidence/preflight-committed.json
+- results/reviews/CODEXPROMPT185-evidence/request-ledger.json
+- results/reviews/CODEXPROMPT185-evidence/actual-pilot-summary.json
+- results/reviews/CODEXPROMPT185-evidence/actual-pilot-evidence-manifest.json
+- results/reviews/CODEXPROMPT185-evidence/committed-expanded-test-inventory.json
+- results/reviews/CODEXPROMPT185-evidence/committed-deterministic-evaluation-manifest.json
+- results/reviews/CODEXPROMPT185-evidence/committed-release-trx/
+- results/reviews/CODEXPROMPT185-evidence/committed-release-evaluations/
+- results/reviews/CODEXPROMPT185-evidence/retained-workspace-artifacts.json

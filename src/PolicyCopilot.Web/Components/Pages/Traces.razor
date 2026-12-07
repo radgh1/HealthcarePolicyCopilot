@@ -1,6 +1,30 @@
 @page "/traces"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
-<PageTitle>AI Traces | Policy Copilot</PageTitle><div class="page-heading"><div><p class="eyebrow">Safe observability</p><h1>AI Traces</h1><p>Inspect deterministic retrieval, validation, usage, and audit activity.</p></div><button class="btn btn-outline-primary" @onclick="Load">Refresh</button></div><UiComponents Loading="loading" Error="@error" Empty="@(items.Length==0)" EmptyMessage="No AI traces have been recorded." />
-@if(items.Length>0){<div class="table-responsive panel"><table class="table"><thead><tr><th>Question</th><th>Correlation</th><th>Evidence</th><th>Retrieved</th><th>Model</th><th>Latency</th><th>Cost</th><th>Review</th></tr></thead><tbody>@foreach(var x in items){<tr><td><a href="traces/@x.QuestionId">@x.Question</a><small>@x.Timestamp.LocalDateTime.ToString("g")</small></td><td><code>@x.CorrelationId</code></td><td><StatusBadge Text="@(x.SufficientEvidence?"Sufficient":"Insufficient")" /></td><td>@x.RetrievalResultCount</td><td>@x.Model</td><td>@x.TotalLatency ms</td><td>@x.EstimatedCost.ToString("C6")</td><td>@x.ReviewStatus</td></tr>}</tbody></table></div>}
+<PageTitle>AI Traces | Policy Copilot</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">Safe observability</p><h1>AI Traces</h1><p>Inspect observed retrieval, evidence selection, validation, usage, and audit activity.</p></div><button class="btn btn-outline-primary" @onclick="Load">Refresh</button></div>
+<UiComponents Loading="loading" Error="@error" Empty="@(items.Length == 0)" EmptyMessage="No AI traces have been recorded." />
+@if (items.Length > 0)
+{
+    <div class="table-responsive panel">
+        <table class="table">
+            <thead><tr><th>Question</th><th>Execution path</th><th>Provider / model</th><th>Validation</th><th>Evidence</th><th>Latency</th><th>Cost</th><th>Review</th></tr></thead>
+            <tbody>
+                @foreach (var item in items)
+                {
+                    <tr>
+                        <td><a href="traces/@item.QuestionId">@item.Question</a><small>@item.Timestamp.LocalDateTime.ToString("g")</small><small>@item.CorrelationId</small></td>
+                        <td>@item.ExecutionPath</td>
+                        <td>@(item.ExecutedSelectionProvider ?? item.Model)</td>
+                        <td>@(item.SelectionValidationDisposition ?? (item.SufficientEvidence ? "Supported" : "Not reported"))</td>
+                        <td>@(item.SufficientEvidence ? "Sufficient" : "Insufficient") · @item.RetrievalResultCount retrieved</td>
+                        <td>@item.TotalLatency ms</td>
+                        <td>@item.EstimatedCost.ToString("C6")</td>
+                        <td>@item.ReviewStatus</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 @code{TraceSummary[] items=[];bool loading;string? error;protected override Task OnInitializedAsync()=>Load();async Task Load(){loading=true;var r=await Api.TracesAsync();items=r.Value??[];error=r.Error;loading=false;}}

@@ -1,6 +1,99 @@
 @page "/traces/{Id:guid}"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
-<PageTitle>AI trace detail | Policy Copilot</PageTitle><p><a href="traces">← AI Traces</a></p><h1>AI trace pipeline</h1><UiComponents Loading="loading" Error="@error" />
-@if(data.ValueKind!=System.Text.Json.JsonValueKind.Undefined){var s=data.GetProperty("summary");<section class="panel"><h2>@s.GetProperty("question").GetString()</h2><p><code>@s.GetProperty("correlationId").GetString()</code></p><ol class="pipeline">@foreach(var step in data.GetProperty("pipeline").EnumerateArray()){<li>@step.GetString()</li>}</ol></section><div class="trace-grid"><section class="panel"><h2>Request</h2><dl class="metadata">@Rows(data.GetProperty("request"))</dl></section><section class="panel"><h2>Retrieval</h2><dl class="metadata">@Rows(data.GetProperty("retrieval"),"results")</dl>@foreach(var x in data.GetProperty("retrieval").GetProperty("results").EnumerateArray()){<details class="citation-card"><summary>Rank @x.GetProperty("rank") · @x.GetProperty("documentTitle").GetString()</summary><p>@x.GetProperty("contentPreview").GetString()</p></details>}</section><section class="panel"><h2>Model</h2><dl class="metadata">@Rows(data.GetProperty("model"))</dl></section><section class="panel"><h2>Validation</h2><dl class="metadata">@Rows(data.GetProperty("validation"))</dl></section><section class="panel"><h2>Usage &amp; latency</h2><dl class="metadata">@Rows(data.GetProperty("usage"))</dl></section><section class="panel"><h2>Audit timeline</h2>@foreach(var x in data.GetProperty("audit").EnumerateArray()){<div class="timeline-item"><strong>@x.GetProperty("action").GetString()</strong><span>@x.GetProperty("occurredAt").GetDateTimeOffset().LocalDateTime.ToString("g")</span><p>@x.GetProperty("details").GetString()</p></div>}</section></div>}
-@code{[Parameter]public Guid Id{get;set;}bool loading=true;string? error;System.Text.Json.JsonElement data;protected override async Task OnParametersSetAsync(){var r=await Api.TraceAsync(Id);data=r.Value;error=r.Error;loading=false;}static RenderFragment Rows(System.Text.Json.JsonElement x,string? skip=null)=>b=>{var i=0;foreach(var p in x.EnumerateObject().Where(p=>p.Name!=skip)){b.OpenElement(i++,"dt");b.AddContent(i++,p.Name);b.CloseElement();b.OpenElement(i++,"dd");b.AddContent(i++,p.Value.ToString());b.CloseElement();}};}
+
+<PageTitle>AI trace detail | Policy Copilot</PageTitle>
+<p><a href="traces">← AI Traces</a></p>
+<h1>AI trace pipeline</h1>
+<UiComponents Loading="loading" Error="@error" />
+@if (data.ValueKind == System.Text.Json.JsonValueKind.Object)
+{
+    var summary = data.GetProperty("summary");
+    var retrieval = data.GetProperty("retrieval");
+    var results = retrieval.GetProperty("results");
+    var hasSelection = data.TryGetProperty("selection", out var selection);
+    var hasModel = data.TryGetProperty("model", out var model);
+    <section class="panel">
+        <h2>@summary.GetProperty("question").GetString()</h2>
+        <p><code>@summary.GetProperty("correlationId").GetString()</code></p>
+        <ol class="pipeline">@foreach (var step in data.GetProperty("pipeline").EnumerateArray()) { <li>@step.GetString()</li> }</ol>
+    </section>
+    <div class="trace-grid">
+        <section class="panel"><h2>Request</h2><dl class="metadata">@Rows(data.GetProperty("request"))</dl></section>
+        <section class="panel">
+            <h2>Retrieval</h2>
+            <dl class="metadata">@Rows(retrieval, "results")</dl>
+            @foreach (var item in results.EnumerateArray())
+            {
+                <details class="citation-card">
+                    <summary>Rank @item.GetProperty("rank") · @item.GetProperty("documentTitle").GetString()</summary>
+                    @if (item.TryGetProperty("contentPreview", out var preview)) { <p>@preview.GetString()</p> }
+                    @if (item.TryGetProperty("applicabilityReason", out var reason) && reason.ValueKind != System.Text.Json.JsonValueKind.Null) { <p>Applicability: @reason.ToString()</p> }
+                    @if (item.TryGetProperty("syntheticData", out var synthetic)) { <p>Explicitly synthetic: @synthetic.ToString()</p> }
+                </details>
+            }
+        </section>
+        @if (hasModel) { <section class="panel"><h2>Model</h2><dl class="metadata">@Rows(model)</dl></section> }
+        @if (hasSelection)
+        {
+            <section class="panel">
+                <h2>Evidence selection</h2>
+                <dl class="metadata">@Rows(selection, "originalSelectedEvidenceIds")</dl>
+                <h3>Original selected evidence IDs</h3><p>@ArrayText(selection, "originalSelectedEvidenceIds")</p>
+                <h3>Governing evidence IDs</h3><p>@ArrayText(selection, "governingEvidenceIds")</p>
+                <h3>Supporting precedence evidence IDs</h3><p>@ArrayText(selection, "supportingEvidenceIds")</p>
+            </section>
+        }
+        <section class="panel"><h2>Validation</h2><dl class="metadata">@Rows(data.GetProperty("validation"))</dl></section>
+        @if (data.TryGetProperty("answer", out var answer))
+        {
+            <section class="panel"><h2>Application answer</h2><dl class="metadata">@Rows(answer, "citations")</dl><p class="answer-text">@answer.GetProperty("answer").GetString()</p></section>
+        }
+        @if (data.TryGetProperty("review", out var review))
+        {
+            <section class="panel"><h2>Review record</h2><dl class="metadata">@Rows(review)</dl><p>The record is process-local when the configured repository is in memory.</p></section>
+        }
+        <section class="panel"><h2>Usage &amp; latency</h2><dl class="metadata">@Rows(data.GetProperty("usage"))</dl></section>
+        <section class="panel">
+            <h2>Audit timeline</h2>
+            @foreach (var item in data.GetProperty("audit").EnumerateArray())
+            {
+                <div class="timeline-item"><strong>@item.GetProperty("action").GetString()</strong><span>@item.GetProperty("occurredAt").GetDateTimeOffset().LocalDateTime.ToString("g")</span><p>@item.GetProperty("details").GetString()</p></div>
+            }
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private bool loading = true;
+    private string? error;
+    private System.Text.Json.JsonElement data;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var response = await Api.TraceAsync(Id);
+        data = response.Value;
+        error = response.Error;
+        loading = false;
+    }
+
+    private static string ArrayText(System.Text.Json.JsonElement source, string property) =>
+        source.TryGetProperty(property, out var values) && values.ValueKind == System.Text.Json.JsonValueKind.Array
+            ? string.Join(", ", values.EnumerateArray().Select(value => value.ToString()))
+            : "None observed";
+
+    private static RenderFragment Rows(System.Text.Json.JsonElement source, string? skip = null) => builder =>
+    {
+        var sequence = 0;
+        foreach (var property in source.EnumerateObject().Where(property => property.Name != skip))
+        {
+            builder.OpenElement(sequence++, "dt");
+            builder.AddContent(sequence++, property.Name);
+            builder.CloseElement();
+            builder.OpenElement(sequence++, "dd");
+            builder.AddContent(sequence++, property.Value.ToString());
+            builder.CloseElement();
+        }
+    };
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "healthcarepolicycopilot.c187-deterministic-evaluation-manifest.v1",
+  "assignment": "CODEXPROMPT187",
+  "executionMode": "Unchanged deterministic product evaluation; not a local LLM evaluation",
+  "providerAttribution": {
+    "configured": "SemanticKernel",
+    "actualEvaluationExecution": "Deterministic"
+  },
+  "v1": {
+    "totalCases": 10,
+    "scoredCases": 6,
+    "passed": 6,
+    "pass": "6/6",
+    "noAnswerAccuracy": "4/4",
+    "evidenceAccuracy": "2/2",
+    "citationCorrectness": "2/2",
+    "retrievalHitRate": "2/2",
+    "recallAt5": "2/2",
+    "responsePath": "results/reviews/CODEXPROMPT187-evidence/deterministic-evaluations/v1-response.json",
+    "responseBytes": 29053,
+    "responseSha256": "a34b0884d05d0f820b65b55ea3bd61a91a908ca2650eac6d1c16a82a5ebede4c"
+  },
+  "v2": {
+    "totalCases": 10,
+    "scoredCases": 10,
+    "passed": 10,
+    "pass": "10/10",
+    "citationPrecision": "10/10",
+    "citationCoverage": "10/10",
+    "explicitPrecedence": "3/3",
+    "conflictRecognition": "2/2",
+    "unresolvedConflictEscalation": "2/2",
+    "mandatoryHumanReview": "3/3",
+    "noAnswerAccuracy": "4/4",
+    "recallAt5": "11/11",
+    "q10Correction": "1/1",
+    "responsePath": "results/reviews/CODEXPROMPT187-evidence/deterministic-evaluations/v2-response.json",
+    "responseBytes": 75375,
+    "responseSha256": "a1043f8a0af5c82db51efbacc1f35077050646e23ef41351727bc01f69b05eb6"
+  },
+  "fixturesOrScoringChanged": false
+}

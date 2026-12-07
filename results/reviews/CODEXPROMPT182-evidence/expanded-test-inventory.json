@@ -1,0 +1,72 @@
+{
+  "schema": "healthcarepolicycopilot.test-inventory-expansion.v1",
+  "assignment": "CODEXPROMPT182",
+  "approvedStartingCommit": "abae8602b33e737058beee0ffee421117351a269",
+  "testCommand": "dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --logger trx --results-directory results/reviews/CODEXPROMPT182-evidence/passing-trx --verbosity minimal",
+  "historical134": {
+    "source": "results/reviews/CODEXPROMPT180-test-evidence/test-inventory-final.json",
+    "inventoryFileSha256": "97724ef0495d0e78bb0b3bd1313ffaa21dd3ccaa1c3d24a0f406d60bc950b1cb",
+    "identityCount": 134,
+    "identitySha256": "3fbe4f59baa0907545335aa9959ead4ae9db3d4ad4a5a794a6d1d999837fa817",
+    "allIdentitiesPreserved": true
+  },
+  "expanded147": {
+    "identityCount": 147,
+    "identitySha256": "824fb935c6193802b98d87836a62cf70d7818b853403d7bb488cb6a4fb381896",
+    "originalIdentitiesPreserved": true,
+    "addedIdentityCount": 13,
+    "addedIdentities": [
+      "PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider",
+      "PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.ApplicationConfigurationCannotEnableLiveInference",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.CallerCancellationIsPropagatedToSemanticKernel",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.ContextOverflowFailsWithoutTruncatingRetrievedEvidence",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.DefaultConfigurationResolvesDeterministicProviderWithoutChatClient",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.ExplicitSemanticKernelSelectionResolvesButFailsClosedWithoutChatClient",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.IncompleteSemanticKernelConfigurationIsRejected",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.MissingProviderUsageMetadataIsExplicitlyEstimated",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.ProviderFailureIsSanitizedAndDoesNotFallBack",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.RequestTimeoutIsEnforcedWhenChatServiceIgnoresCancellation",
+      "PolicyCopilot.UnitTests.SemanticKernelProviderTests.UnknownProviderIsRejectedInsteadOfFallingBack"
+    ],
+    "testResults": [
+      {
+        "trx": "results/reviews/CODEXPROMPT182-evidence/passing-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_00_45_27_net8.0.trx",
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "0a7271c68f586e7ba3a7197efca28c37b8438f7b7497027afa943c155ce6fc67"
+      },
+      {
+        "trx": "results/reviews/CODEXPROMPT182-evidence/passing-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_00_45_27_net8.0[1].trx",
+        "total": 44,
+        "passed": 44,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "45b6d4c47c41000d19d7744ba853f8b2eecb723d7ee56b67d4f2a573df7a4362"
+      },
+      {
+        "trx": "results/reviews/CODEXPROMPT182-evidence/passing-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_00_45_27_net8.0[2].trx",
+        "total": 78,
+        "passed": 78,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "c34fb04033dd96d5c9000290b4fd33bfc4753d831973db1d28f9ed6d08914610"
+      },
+      {
+        "trx": "results/reviews/CODEXPROMPT182-evidence/passing-trx/idten_LAPTOP-6IUK3MM9_2026-12-03_00_45_28_net8.0.trx",
+        "total": 24,
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "9e72fa5c07a902df50430801428a0f57acf840f99cad84c8c5594339a7069a30"
+      }
+    ],
+    "total": 147,
+    "passed": 147,
+    "failed": 0,
+    "skipped": 0
+  }
+}

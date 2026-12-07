@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b5ca5b07-8714-468a-abb4-4e6b78a4dba2" name="idten@LAPTOP-6IUK3MM9 2026-12-03 13:20:43" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T13:20:43.2567233-05:00" queuing="2026-12-03T13:20:43.2567244-05:00" start="2026-12-03T13:20:41.6740467-05:00" finish="2026-12-03T13:20:44.3999905-05:00" />
+  <TestSettings name="default" id="e4213fdf-d57d-49e1-a9f8-219695b0666e">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-03_13_20_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="faa2903c-aade-4745-852e-ce473e398091" testId="6b29801b-431d-99f1-cb4a-494cc5d57ef0" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.RetrievedPromptInjectionRemainsInUntrustedUserData" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.1640793" startTime="2026-12-03T13:20:43.1639221-05:00" endTime="2026-12-03T13:20:43.1639354-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="faa2903c-aade-4745-852e-ce473e398091" />
+    <UnitTestResult executionId="bf134b39-f136-4f23-9e52-f370dea27d05" testId="86528a35-8fec-31fd-0913-14bd63856353" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MultipleCompletionsAreRejectedInsteadOfConcatenated" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0014802" startTime="2026-12-03T13:20:43.1727700-05:00" endTime="2026-12-03T13:20:43.1727702-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf134b39-f136-4f23-9e52-f370dea27d05" />
+    <UnitTestResult executionId="e129535b-857f-41a9-b0e9-3e131899008e" testId="3a91265f-2d36-d302-5993-81caa1c23b7f" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MalformedOrMultipleRootJsonValuesAreRejected(json: &quot;{} {}&quot;)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0008794" startTime="2026-12-03T13:20:43.1796808-05:00" endTime="2026-12-03T13:20:43.1796809-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e129535b-857f-41a9-b0e9-3e131899008e" />
+    <UnitTestResult executionId="d85e0115-5ced-459b-aef1-83acd272a96c" testId="a7ef5201-2615-0fb4-7c67-35d52ac1278c" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.CallerCancellationIsPropagatedToSemanticKernel" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0051996" startTime="2026-12-03T13:20:44.2536618-05:00" endTime="2026-12-03T13:20:44.2536621-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d85e0115-5ced-459b-aef1-83acd272a96c" />
+    <UnitTestResult executionId="d442f991-2cb7-4ec6-8111-1767e13086a4" testId="0c7ad896-5c62-c8fb-775d-8ebf9e449182" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MissingRequiredFieldsAndUnknownFieldsAreRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0020915" startTime="2026-12-03T13:20:43.2212929-05:00" endTime="2026-12-03T13:20:43.2212932-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d442f991-2cb7-4ec6-8111-1767e13086a4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(PolicyCopilot.Infrastructure.SemanticKernel.StructuredAnswerProposalRejectedException)</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.AssertRejected(String response, IReadOnlyList`1 evidence) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs:line 218&#xD;
+   at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MissingRequiredFieldsAndUnknownFieldsAreRejected() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs:line 90&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3b4e6a83-b8b6-4671-8492-edc9a4990b8a" testId="d2f8de12-f518-3651-5c96-e5b4b29738b9" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ProposalContractContainsNoSemanticKernelTypes" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0021030" startTime="2026-12-03T13:20:43.1761160-05:00" endTime="2026-12-03T13:20:43.1761163-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b4e6a83-b8b6-4671-8492-edc9a4990b8a" />
+    <UnitTestResult executionId="71e3604e-9d0d-4b99-b8ea-586f789fc0a8" testId="49e9ab77-8725-836e-9bf6-b614c664fa73" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MultipleUnexpectedCompletionContentItemsAreRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0039183" startTime="2026-12-03T13:20:43.2215779-05:00" endTime="2026-12-03T13:20:43.2215779-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71e3604e-9d0d-4b99-b8ea-586f789fc0a8" />
+    <UnitTestResult executionId="8cc47a10-ba8a-44ff-ad15-55417e04f8f1" testId="091c0029-cf04-fb35-bc08-70d97f4d6532" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.UnknownProviderIsRejectedInsteadOfFallingBack" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0019830" startTime="2026-12-03T13:20:44.2467377-05:00" endTime="2026-12-03T13:20:44.2467380-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8cc47a10-ba8a-44ff-ad15-55417e04f8f1" />
+    <UnitTestResult executionId="136c9ad6-47d1-4e7d-95f5-4e52210210f8" testId="782d14e1-db2c-ccc8-5952-959a6830b5dc" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ValidStructuredProposalIsDeserializedWithDistinctEvidencePerClaim" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0025575" startTime="2026-12-03T13:20:43.2235894-05:00" endTime="2026-12-03T13:20:43.2235896-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="136c9ad6-47d1-4e7d-95f5-4e52210210f8" />
+    <UnitTestResult executionId="7d415fb6-25a8-4141-88b3-3aa27b23832b" testId="d569ee53-8405-ab55-95f3-8899f039fe44" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ContextOverflowFailsWithoutTruncatingRetrievedEvidence" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0050214" startTime="2026-12-03T13:20:44.1937158-05:00" endTime="2026-12-03T13:20:44.1937162-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d415fb6-25a8-4141-88b3-3aa27b23832b" />
+    <UnitTestResult executionId="00f56d06-00e6-4d64-9aef-5f85815bb2da" testId="3600d005-ebf2-b4df-1924-a0b441130362" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.DuplicateAndCaseAmbiguousPropertiesAreRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0021453" startTime="2026-12-03T13:20:43.2236381-05:00" endTime="2026-12-03T13:20:43.2236382-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00f56d06-00e6-4d64-9aef-5f85815bb2da" />
+    <UnitTestResult executionId="68f6cba5-2e44-4b65-bf81-aebddf94ef00" testId="a08b4c56-a57f-9fd4-46cb-8218cc5b43b4" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.OversizedOutputIsRejectedBeforeJsonParsing" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0016511" startTime="2026-12-03T13:20:43.2215027-05:00" endTime="2026-12-03T13:20:43.2215027-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68f6cba5-2e44-4b65-bf81-aebddf94ef00" />
+    <UnitTestResult executionId="1f0c7d67-9280-4b17-bf9e-7e18e2f64162" testId="3b4dc061-5418-3d1b-f9e2-f32476f8f6d9" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.IncompleteSemanticKernelConfigurationIsRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0008019" startTime="2026-12-03T13:20:44.2481975-05:00" endTime="2026-12-03T13:20:44.2481981-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f0c7d67-9280-4b17-bf9e-7e18e2f64162" />
+    <UnitTestResult executionId="39219858-e335-49d0-ab95-e71a44101d75" testId="a4a93eda-cb9a-61d4-9f79-4d1929b024b9" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.FabricatedSupportingQuotationIsRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0076323" startTime="2026-12-03T13:20:43.1711923-05:00" endTime="2026-12-03T13:20:43.1711931-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39219858-e335-49d0-ab95-e71a44101d75" />
+    <UnitTestResult executionId="a685400c-cb5a-40a8-9426-7e2b70ef7426" testId="06481114-e2fd-8013-989d-2a8e7a671b07" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ValidAbstentionHasNoClaimsAndRetainsMissingInformation" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0031511" startTime="2026-12-03T13:20:43.2215399-05:00" endTime="2026-12-03T13:20:43.2215400-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a685400c-cb5a-40a8-9426-7e2b70ef7426" />
+    <UnitTestResult executionId="5cd874ce-345a-4a25-86e9-672aa6696a2f" testId="9a867e7d-afc8-cd9a-c56a-ae647b3b4170" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.DefaultConfigurationResolvesDeterministicProviderWithoutChatClient" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0031308" startTime="2026-12-03T13:20:44.2444203-05:00" endTime="2026-12-03T13:20:44.2444206-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5cd874ce-345a-4a25-86e9-672aa6696a2f" />
+    <UnitTestResult executionId="b276c836-aa2b-4838-a2e2-25d1f332901f" testId="3a33507a-4162-ef5a-e968-b319ce0cf94e" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ContradictoryDispositionAndProposalFieldsAreRejected(disposition: &quot;ProposeAnswer&quot;, proposedAnswer: &quot;&quot;, claims: &quot;[]&quot;, missingInformation: &quot;[]&quot;)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0037252" startTime="2026-12-03T13:20:43.2216006-05:00" endTime="2026-12-03T13:20:43.2216006-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b276c836-aa2b-4838-a2e2-25d1f332901f" />
+    <UnitTestResult executionId="2202b455-84e8-4caf-8684-3e3919298059" testId="3f5a3be1-0852-c813-161b-c34deb3015c3" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.MissingProviderUsageMetadataIsExplicitlyEstimated" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.1679636" startTime="2026-12-03T13:20:43.1677199-05:00" endTime="2026-12-03T13:20:43.1677200-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2202b455-84e8-4caf-8684-3e3919298059" />
+    <UnitTestResult executionId="49db929f-c33c-44de-a9e2-63cda6f31903" testId="41d00891-02b6-33d0-eacc-dc0c49d81ed2" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedClaimsWithoutEvidenceReferencesAreRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0020117" startTime="2026-12-03T13:20:43.2221534-05:00" endTime="2026-12-03T13:20:43.2221537-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49db929f-c33c-44de-a9e2-63cda6f31903">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(PolicyCopilot.Infrastructure.SemanticKernel.StructuredAnswerProposalRejectedException)</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.AssertRejected(String response, IReadOnlyList`1 evidence) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs:line 218&#xD;
+   at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedClaimsWithoutEvidenceReferencesAreRejected() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs:line 101&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2531cf0d-3be4-47ca-94ec-fda0116badd4" testId="faaf1d15-49e1-aec0-c1c9-6e0c6264efa2" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0067650" startTime="2026-12-03T13:20:44.2038846-05:00" endTime="2026-12-03T13:20:44.2038850-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2531cf0d-3be4-47ca-94ec-fda0116badd4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Sub-string not found&#xD;
+String:    "Draft an untrusted, structured healthcare"···&#xD;
+Not found: "untrusted evidence"</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelProviderTests.cs:line 112&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="47c3ca0b-0f4b-4fe6-87d9-9bb6152a0c10" testId="4a751ebc-5bad-305d-c564-c7ca68e63d55" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ApplicationConfigurationCannotEnableLiveInference" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0015262" startTime="2026-12-03T13:20:44.2553316-05:00" endTime="2026-12-03T13:20:44.2553319-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47c3ca0b-0f4b-4fe6-87d9-9bb6152a0c10" />
+    <UnitTestResult executionId="3e0cf669-8083-49d5-b55e-625efd6435e0" testId="05f1ca5d-1cd0-3a0f-d8e3-baef8ea01bee" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedSchemaVersionIsRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0010298" startTime="2026-12-03T13:20:43.1738893-05:00" endTime="2026-12-03T13:20:43.1738896-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e0cf669-8083-49d5-b55e-625efd6435e0" />
+    <UnitTestResult executionId="d8f91f26-668e-4235-ae9e-d061bbaa6076" testId="11a2a2a3-b592-ac26-73cd-14be7e45972c" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MalformedOrMultipleRootJsonValuesAreRejected(json: &quot;{not-json&quot;)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0024929" startTime="2026-12-03T13:20:43.1787220-05:00" endTime="2026-12-03T13:20:43.1787223-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8f91f26-668e-4235-ae9e-d061bbaa6076" />
+    <UnitTestResult executionId="f56baa1a-ed61-4ffa-ba18-008315850bb9" testId="513ab7ff-a717-2a5b-05a3-13c972bac0a7" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ProviderFailureIsSanitizedAndDoesNotFallBack" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0100547" startTime="2026-12-03T13:20:44.2406635-05:00" endTime="2026-12-03T13:20:44.2406640-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f56baa1a-ed61-4ffa-ba18-008315850bb9" />
+    <UnitTestResult executionId="75ac3689-32e2-4bbe-96d2-6b90c7d77f5c" testId="3c208ea6-123d-fd01-e6d4-f6fa7479b404" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnknownOrInapplicableEvidenceIdsAreRejected" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0019452" startTime="2026-12-03T13:20:43.2214764-05:00" endTime="2026-12-03T13:20:43.2214765-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75ac3689-32e2-4bbe-96d2-6b90c7d77f5c" />
+    <UnitTestResult executionId="ceee4979-6974-4193-a943-25f46ab01178" testId="cf9c080c-be14-4fa0-c3a6-4b4337a5f6a0" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.RequestTimeoutIsEnforcedWhenChatServiceIgnoresCancellation" computerName="LAPTOP-6IUK3MM9" duration="00:00:01.0179886" startTime="2026-12-03T13:20:44.1867172-05:00" endTime="2026-12-03T13:20:44.1867186-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ceee4979-6974-4193-a943-25f46ab01178" />
+    <UnitTestResult executionId="c592b48a-57f7-4c45-96e9-5141519ba891" testId="bab52dab-ff3c-88a1-b307-a82465d1d0f6" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ContradictoryDispositionAndProposalFieldsAreRejected(disposition: &quot;Abstain&quot;, proposedAnswer: &quot;A policy answer&quot;, claims: &quot;[]&quot;, missingInformation: &quot;[\&quot;Need more information.\&quot;]&quot;)" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0024438" startTime="2026-12-03T13:20:43.2216188-05:00" endTime="2026-12-03T13:20:43.2216188-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c592b48a-57f7-4c45-96e9-5141519ba891" />
+    <UnitTestResult executionId="7988aca9-9539-4bf7-a843-835c9f02aa04" testId="a20d7362-1b06-eab8-7050-7de578885de3" testName="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.OfflineExecutionDoesNotRequireOrEnableLiveInference" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0009567" startTime="2026-12-03T13:20:43.2169806-05:00" endTime="2026-12-03T13:20:43.2169808-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7988aca9-9539-4bf7-a843-835c9f02aa04" />
+    <UnitTestResult executionId="dc147562-009a-4673-83a9-8720e43cb571" testId="a67462f7-dc76-1cd1-921e-74db17ef15f7" testName="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ExplicitSemanticKernelSelectionResolvesButFailsClosedWithoutChatClient" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0283817" startTime="2026-12-03T13:20:44.2299764-05:00" endTime="2026-12-03T13:20:44.2299770-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc147562-009a-4673-83a9-8720e43cb571" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.UnknownProviderIsRejectedInsteadOfFallingBack" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="091c0029-cf04-fb35-bc08-70d97f4d6532">
+      <Execution id="8cc47a10-ba8a-44ff-ad15-55417e04f8f1" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="UnknownProviderIsRejectedInsteadOfFallingBack" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ValidStructuredProposalIsDeserializedWithDistinctEvidencePerClaim" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="782d14e1-db2c-ccc8-5952-959a6830b5dc">
+      <Execution id="136c9ad6-47d1-4e7d-95f5-4e52210210f8" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="ValidStructuredProposalIsDeserializedWithDistinctEvidencePerClaim" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ContradictoryDispositionAndProposalFieldsAreRejected(disposition: &quot;ProposeAnswer&quot;, proposedAnswer: &quot;&quot;, claims: &quot;[]&quot;, missingInformation: &quot;[]&quot;)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3a33507a-4162-ef5a-e968-b319ce0cf94e">
+      <Execution id="b276c836-aa2b-4838-a2e2-25d1f332901f" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="ContradictoryDispositionAndProposalFieldsAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MultipleCompletionsAreRejectedInsteadOfConcatenated" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="86528a35-8fec-31fd-0913-14bd63856353">
+      <Execution id="bf134b39-f136-4f23-9e52-f370dea27d05" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="MultipleCompletionsAreRejectedInsteadOfConcatenated" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.IncompleteSemanticKernelConfigurationIsRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3b4dc061-5418-3d1b-f9e2-f32476f8f6d9">
+      <Execution id="1f0c7d67-9280-4b17-bf9e-7e18e2f64162" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="IncompleteSemanticKernelConfigurationIsRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MalformedOrMultipleRootJsonValuesAreRejected(json: &quot;{} {}&quot;)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3a91265f-2d36-d302-5993-81caa1c23b7f">
+      <Execution id="e129535b-857f-41a9-b0e9-3e131899008e" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="MalformedOrMultipleRootJsonValuesAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MultipleUnexpectedCompletionContentItemsAreRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="49e9ab77-8725-836e-9bf6-b614c664fa73">
+      <Execution id="71e3604e-9d0d-4b99-b8ea-586f789fc0a8" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="MultipleUnexpectedCompletionContentItemsAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.OversizedOutputIsRejectedBeforeJsonParsing" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a08b4c56-a57f-9fd4-46cb-8218cc5b43b4">
+      <Execution id="68f6cba5-2e44-4b65-bf81-aebddf94ef00" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="OversizedOutputIsRejectedBeforeJsonParsing" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ContradictoryDispositionAndProposalFieldsAreRejected(disposition: &quot;Abstain&quot;, proposedAnswer: &quot;A policy answer&quot;, claims: &quot;[]&quot;, missingInformation: &quot;[\&quot;Need more information.\&quot;]&quot;)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="bab52dab-ff3c-88a1-b307-a82465d1d0f6">
+      <Execution id="c592b48a-57f7-4c45-96e9-5141519ba891" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="ContradictoryDispositionAndProposalFieldsAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.RetrievedPromptInjectionRemainsInUntrustedUserData" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="6b29801b-431d-99f1-cb4a-494cc5d57ef0">
+      <Execution id="faa2903c-aade-4745-852e-ce473e398091" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="RetrievedPromptInjectionRemainsInUntrustedUserData" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ApplicationConfigurationCannotEnableLiveInference" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="4a751ebc-5bad-305d-c564-c7ca68e63d55">
+      <Execution id="47c3ca0b-0f4b-4fe6-87d9-9bb6152a0c10" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="ApplicationConfigurationCannotEnableLiveInference" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedClaimsWithoutEvidenceReferencesAreRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="41d00891-02b6-33d0-eacc-dc0c49d81ed2">
+      <Execution id="49db929f-c33c-44de-a9e2-63cda6f31903" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="UnsupportedClaimsWithoutEvidenceReferencesAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.DuplicateAndCaseAmbiguousPropertiesAreRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3600d005-ebf2-b4df-1924-a0b441130362">
+      <Execution id="00f56d06-00e6-4d64-9aef-5f85815bb2da" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="DuplicateAndCaseAmbiguousPropertiesAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedSchemaVersionIsRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="05f1ca5d-1cd0-3a0f-d8e3-baef8ea01bee">
+      <Execution id="3e0cf669-8083-49d5-b55e-625efd6435e0" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="UnsupportedSchemaVersionIsRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.FabricatedSupportingQuotationIsRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a4a93eda-cb9a-61d4-9f79-4d1929b024b9">
+      <Execution id="39219858-e335-49d0-ab95-e71a44101d75" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="FabricatedSupportingQuotationIsRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.CallerCancellationIsPropagatedToSemanticKernel" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a7ef5201-2615-0fb4-7c67-35d52ac1278c">
+      <Execution id="d85e0115-5ced-459b-aef1-83acd272a96c" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="CallerCancellationIsPropagatedToSemanticKernel" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.RequestTimeoutIsEnforcedWhenChatServiceIgnoresCancellation" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="cf9c080c-be14-4fa0-c3a6-4b4337a5f6a0">
+      <Execution id="ceee4979-6974-4193-a943-25f46ab01178" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="RequestTimeoutIsEnforcedWhenChatServiceIgnoresCancellation" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.MissingProviderUsageMetadataIsExplicitlyEstimated" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3f5a3be1-0852-c813-161b-c34deb3015c3">
+      <Execution id="2202b455-84e8-4caf-8684-3e3919298059" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="MissingProviderUsageMetadataIsExplicitlyEstimated" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnknownOrInapplicableEvidenceIdsAreRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="3c208ea6-123d-fd01-e6d4-f6fa7479b404">
+      <Execution id="75ac3689-32e2-4bbe-96d2-6b90c7d77f5c" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="UnknownOrInapplicableEvidenceIdsAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ContextOverflowFailsWithoutTruncatingRetrievedEvidence" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="d569ee53-8405-ab55-95f3-8899f039fe44">
+      <Execution id="7d415fb6-25a8-4141-88b3-3aa27b23832b" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="ContextOverflowFailsWithoutTruncatingRetrievedEvidence" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ProposalContractContainsNoSemanticKernelTypes" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="d2f8de12-f518-3651-5c96-e5b4b29738b9">
+      <Execution id="3b4e6a83-b8b6-4671-8492-edc9a4990b8a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="ProposalContractContainsNoSemanticKernelTypes" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MalformedOrMultipleRootJsonValuesAreRejected(json: &quot;{not-json&quot;)" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="11a2a2a3-b592-ac26-73cd-14be7e45972c">
+      <Execution id="d8f91f26-668e-4235-ae9e-d061bbaa6076" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="MalformedOrMultipleRootJsonValuesAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.OfflineExecutionDoesNotRequireOrEnableLiveInference" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a20d7362-1b06-eab8-7050-7de578885de3">
+      <Execution id="7988aca9-9539-4bf7-a843-835c9f02aa04" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="OfflineExecutionDoesNotRequireOrEnableLiveInference" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="faaf1d15-49e1-aec0-c1c9-6e0c6264efa2">
+      <Execution id="2531cf0d-3be4-47ca-94ec-fda0116badd4" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MissingRequiredFieldsAndUnknownFieldsAreRejected" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="0c7ad896-5c62-c8fb-775d-8ebf9e449182">
+      <Execution id="d442f991-2cb7-4ec6-8111-1767e13086a4" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="MissingRequiredFieldsAndUnknownFieldsAreRejected" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.ValidAbstentionHasNoClaimsAndRetainsMissingInformation" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="06481114-e2fd-8013-989d-2a8e7a671b07">
+      <Execution id="a685400c-cb5a-40a8-9426-7e2b70ef7426" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests" name="ValidAbstentionHasNoClaimsAndRetainsMissingInformation" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.DefaultConfigurationResolvesDeterministicProviderWithoutChatClient" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="9a867e7d-afc8-cd9a-c56a-ae647b3b4170">
+      <Execution id="5cd874ce-345a-4a25-86e9-672aa6696a2f" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="DefaultConfigurationResolvesDeterministicProviderWithoutChatClient" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ExplicitSemanticKernelSelectionResolvesButFailsClosedWithoutChatClient" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="a67462f7-dc76-1cd1-921e-74db17ef15f7">
+      <Execution id="dc147562-009a-4673-83a9-8720e43cb571" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="ExplicitSemanticKernelSelectionResolvesButFailsClosedWithoutChatClient" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.UnitTests.SemanticKernelProviderTests.ProviderFailureIsSanitizedAndDoesNotFallBack" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="513ab7ff-a717-2a5b-05a3-13c972bac0a7">
+      <Execution id="f56baa1a-ed61-4ffa-ba18-008315850bb9" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.SemanticKernelProviderTests" name="ProviderFailureIsSanitizedAndDoesNotFallBack" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6b29801b-431d-99f1-cb4a-494cc5d57ef0" executionId="faa2903c-aade-4745-852e-ce473e398091" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86528a35-8fec-31fd-0913-14bd63856353" executionId="bf134b39-f136-4f23-9e52-f370dea27d05" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a91265f-2d36-d302-5993-81caa1c23b7f" executionId="e129535b-857f-41a9-b0e9-3e131899008e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7ef5201-2615-0fb4-7c67-35d52ac1278c" executionId="d85e0115-5ced-459b-aef1-83acd272a96c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c7ad896-5c62-c8fb-775d-8ebf9e449182" executionId="d442f991-2cb7-4ec6-8111-1767e13086a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2f8de12-f518-3651-5c96-e5b4b29738b9" executionId="3b4e6a83-b8b6-4671-8492-edc9a4990b8a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49e9ab77-8725-836e-9bf6-b614c664fa73" executionId="71e3604e-9d0d-4b99-b8ea-586f789fc0a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="091c0029-cf04-fb35-bc08-70d97f4d6532" executionId="8cc47a10-ba8a-44ff-ad15-55417e04f8f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="782d14e1-db2c-ccc8-5952-959a6830b5dc" executionId="136c9ad6-47d1-4e7d-95f5-4e52210210f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d569ee53-8405-ab55-95f3-8899f039fe44" executionId="7d415fb6-25a8-4141-88b3-3aa27b23832b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3600d005-ebf2-b4df-1924-a0b441130362" executionId="00f56d06-00e6-4d64-9aef-5f85815bb2da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a08b4c56-a57f-9fd4-46cb-8218cc5b43b4" executionId="68f6cba5-2e44-4b65-bf81-aebddf94ef00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b4dc061-5418-3d1b-f9e2-f32476f8f6d9" executionId="1f0c7d67-9280-4b17-bf9e-7e18e2f64162" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4a93eda-cb9a-61d4-9f79-4d1929b024b9" executionId="39219858-e335-49d0-ab95-e71a44101d75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06481114-e2fd-8013-989d-2a8e7a671b07" executionId="a685400c-cb5a-40a8-9426-7e2b70ef7426" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a867e7d-afc8-cd9a-c56a-ae647b3b4170" executionId="5cd874ce-345a-4a25-86e9-672aa6696a2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a33507a-4162-ef5a-e968-b319ce0cf94e" executionId="b276c836-aa2b-4838-a2e2-25d1f332901f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f5a3be1-0852-c813-161b-c34deb3015c3" executionId="2202b455-84e8-4caf-8684-3e3919298059" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41d00891-02b6-33d0-eacc-dc0c49d81ed2" executionId="49db929f-c33c-44de-a9e2-63cda6f31903" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="faaf1d15-49e1-aec0-c1c9-6e0c6264efa2" executionId="2531cf0d-3be4-47ca-94ec-fda0116badd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a751ebc-5bad-305d-c564-c7ca68e63d55" executionId="47c3ca0b-0f4b-4fe6-87d9-9bb6152a0c10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05f1ca5d-1cd0-3a0f-d8e3-baef8ea01bee" executionId="3e0cf669-8083-49d5-b55e-625efd6435e0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11a2a2a3-b592-ac26-73cd-14be7e45972c" executionId="d8f91f26-668e-4235-ae9e-d061bbaa6076" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="513ab7ff-a717-2a5b-05a3-13c972bac0a7" executionId="f56baa1a-ed61-4ffa-ba18-008315850bb9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c208ea6-123d-fd01-e6d4-f6fa7479b404" executionId="75ac3689-32e2-4bbe-96d2-6b90c7d77f5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf9c080c-be14-4fa0-c3a6-4b4337a5f6a0" executionId="ceee4979-6974-4193-a943-25f46ab01178" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bab52dab-ff3c-88a1-b307-a82465d1d0f6" executionId="c592b48a-57f7-4c45-96e9-5141519ba891" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a20d7362-1b06-eab8-7050-7de578885de3" executionId="7988aca9-9539-4bf7-a843-835c9f02aa04" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a67462f7-dc76-1cd1-921e-74db17ef15f7" executionId="dc147562-009a-4673-83a9-8720e43cb571" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="29" executed="29" passed="26" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.32]   Discovering: PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.39]   Discovered:  PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.40]   Starting:    PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.69]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:00.69]       Expected: typeof(PolicyCopilot.Infrastructure.SemanticKernel.StructuredAnswerProposalRejectedException)&#xD;
+[xUnit.net 00:00:00.69]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.69]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs(218,0): at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.AssertRejected(String response, IReadOnlyList`1 evidence)&#xD;
+[xUnit.net 00:00:00.69]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs(90,0): at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MissingRequiredFieldsAndUnknownFieldsAreRejected()&#xD;
+[xUnit.net 00:00:00.69]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.69]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:00.69]       Expected: typeof(PolicyCopilot.Infrastructure.SemanticKernel.StructuredAnswerProposalRejectedException)&#xD;
+[xUnit.net 00:00:00.69]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.69]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs(218,0): at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.AssertRejected(String response, IReadOnlyList`1 evidence)&#xD;
+[xUnit.net 00:00:00.69]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelStructuredProposalTests.cs(101,0): at PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedClaimsWithoutEvidenceReferencesAreRejected()&#xD;
+[xUnit.net 00:00:00.69]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.67]       Assert.Contains() Failure: Sub-string not found&#xD;
+[xUnit.net 00:00:01.67]       String:    "Draft an untrusted, structured healthcare"···&#xD;
+[xUnit.net 00:00:01.67]       Not found: "untrusted evidence"&#xD;
+[xUnit.net 00:00:01.67]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.67]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\SemanticKernelProviderTests.cs(112,0): at PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer()&#xD;
+[xUnit.net 00:00:01.67]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.73]   Finished:    PolicyCopilot.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-03T13:20:43.2691216-05:00">
+        <Text>[xUnit.net 00:00:00.69]     PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.MissingRequiredFieldsAndUnknownFieldsAreRejected [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-03T13:20:43.2698072-05:00">
+        <Text>[xUnit.net 00:00:00.69]     PolicyCopilot.UnitTests.SemanticKernelStructuredProposalTests.UnsupportedClaimsWithoutEvidenceReferencesAreRejected [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-03T13:20:44.2021169-05:00">
+        <Text>[xUnit.net 00:00:01.67]     PolicyCopilot.UnitTests.SemanticKernelProviderTests.OfflineChatCompletionBuildsBoundedRequestAndDiscardsSyntheticAnswer [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

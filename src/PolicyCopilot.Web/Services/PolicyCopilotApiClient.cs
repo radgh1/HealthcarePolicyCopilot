@@ -9,7 +9,7 @@ public interface IPolicyCopilotApiClient
     Task<ApiResult<DashboardSummary>> DashboardAsync(CancellationToken ct = default);
     Task<ApiResult<DocumentItem[]>> DocumentsAsync(CancellationToken ct = default);
     Task<ApiResult<JsonElement>> DocumentAsync(Guid id, CancellationToken ct = default);
-    Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction, string planType, DateOnly? effective, DateOnly? expiration, string correlationId, CancellationToken ct = default);
+    Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction, string planType, DateOnly? effective, DateOnly? expiration, string correlationId, CancellationToken ct = default, bool syntheticForDevelopment = false);
     Task<ApiResult<QuestionResponse>> AskAsync(AskRequest request, CancellationToken ct = default);
     Task<ApiResult<JsonElement>> QuestionAsync(Guid id, CancellationToken ct = default);
     Task<ApiResult<ReviewItem[]>> ReviewsAsync(CancellationToken ct = default);
@@ -43,13 +43,15 @@ public sealed class PolicyCopilotApiClient(HttpClient http) : IPolicyCopilotApiC
     public Task<ApiResult<SystemStatus>> SystemStatusAsync(CancellationToken ct = default) => Get<SystemStatus>("/api/system/status", ct);
 
     public async Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction,
-        string planType, DateOnly? effective, DateOnly? expiration, string correlationId, CancellationToken ct = default)
+        string planType, DateOnly? effective, DateOnly? expiration, string correlationId,
+        CancellationToken ct = default, bool syntheticForDevelopment = false)
     {
         using var form = new MultipartFormDataContent(); using var content = new StreamContent(file);
         content.Headers.ContentType = new("text/plain"); form.Add(content, "file", fileName); form.Add(new StringContent(title), "title");
         form.Add(new StringContent(jurisdiction), "jurisdiction"); form.Add(new StringContent(planType), "planType");
         if (effective is not null) form.Add(new StringContent(effective.Value.ToString("O")), "effectiveDate");
         if (expiration is not null) form.Add(new StringContent(expiration.Value.ToString("O")), "expirationDate");
+        if (syntheticForDevelopment) form.Add(new StringContent("true"), "syntheticForDevelopment");
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/documents") { Content = form };
         request.Headers.Add("X-Correlation-ID", correlationId); return await Send<UploadResult>(request, ct);
     }

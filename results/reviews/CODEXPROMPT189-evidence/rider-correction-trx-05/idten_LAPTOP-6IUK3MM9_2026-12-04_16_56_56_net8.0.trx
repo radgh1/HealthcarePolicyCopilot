@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5402108e-f53f-4ccf-9813-25c7af1d9064" name="idten@LAPTOP-6IUK3MM9 2026-12-04 16:56:56" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T16:56:56.6862388-05:00" queuing="2026-12-04T16:56:56.6862393-05:00" start="2026-12-04T16:56:55.1978489-05:00" finish="2026-12-04T16:56:56.6938911-05:00" />
+  <TestSettings name="default" id="1070bb79-fbe6-4a2c-916d-c29ee353c268">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-04_16_56_56" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a51fb1aa-9603-429e-bc0f-b9019ea5115a" testId="b83a778a-9375-a370-e76d-7452ad7f9fa4" testName="PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests.C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0995396" startTime="2026-12-04T16:56:56.5354569-05:00" endTime="2026-12-04T16:56:56.5354697-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a51fb1aa-9603-429e-bc0f-b9019ea5115a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests.C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\GroundedAnswerProposalValidationTests.cs:line 305&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests.C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.unittests\bin\release\net8.0\policycopilot.unittests.dll" id="b83a778a-9375-a370-e76d-7452ad7f9fa4">
+      <Execution id="a51fb1aa-9603-429e-bc0f-b9019ea5115a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests" name="C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b83a778a-9375-a370-e76d-7452ad7f9fa4" executionId="a51fb1aa-9603-429e-bc0f-b9019ea5115a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.43]   Discovering: PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.49]   Discovered:  PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.49]   Starting:    PolicyCopilot.UnitTests&#xD;
+[xUnit.net 00:00:00.64]       Assert.Single() Failure: The collection was empty&#xD;
+[xUnit.net 00:00:00.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.64]         C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\GroundedAnswerProposalValidationTests.cs(305,0): at PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests.C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix()&#xD;
+[xUnit.net 00:00:00.64]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.65]   Finished:    PolicyCopilot.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAPTOP-6IUK3MM9" outcome="Error" timestamp="2026-12-04T16:56:56.5338980-05:00">
+        <Text>[xUnit.net 00:00:00.64]     PolicyCopilot.UnitTests.GroundedAnswerProposalValidationTests.C189EnrollmentConditionMatchesPolicyWordingThatAddsTheGenericOptionSuffix [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

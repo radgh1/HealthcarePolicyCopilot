@@ -1,0 +1,101 @@
+CODEXPROMPT187 — HCP Constrained Evidence Selection
+Review date: 2026-12-04 (America/New_York)
+
+FINAL DISPOSITION
+BLOCKED
+
+The authorized C187 model generation did not start. The metadata-only preflight verified the installed local model and then supplied the complete applicable evidence for case D to the unchanged C184 validator. C184 returned Supported, produced an accepted answer and produced zero conflict findings for the unresolved MRI contradiction. The pre-inference gate stopped with exit code 3 and recorded zero generation requests. Sending any selection request would have risked presenting a one-sided coverage conclusion as supported.
+
+BASELINE AND EXECUTION BOUNDARY
+Repository: radgh1/HealthcarePolicyCopilot
+Worktree: OrbWeaver/.worktrees/h171 (existing)
+Branch: codex/conflict-controls-171
+Approved starting commit: 93e56ead59b0d5385f565eec5a277c6edae2b5cd
+C187 implementation/preflight source commit: 40af23e0ccf3e1b89fea7b1ab5f3a6507e63d08e
+Published main observed before synchronization: 6443f2a8cf6b41b3a6952dcfc7bb5a0ffd975e07
+Five existing published milestone tags were present. No tag, main ref, application process, deployment, PR or Actions workflow was changed or run.
+
+The C187 plan and independent case rubric were committed before metadata preflight. C187 run identity: c187-constrained-evidence-selection-llama2-run-2026-12-03-a. The preflight was invoked through the isolated local pilot executable, not the normal application host. No C187 request ledger, execution-start marker, successful preflight snapshot, actual-pilot summary, model response, answer, citation or persisted review record was created. All five preregistered cases remain unexecuted. The five-request authorization remains unused at 0/5. No retry, cloud or paid request, model download, credential access, patient data, external action or actual generation request occurred.
+
+The model environment verified by preflight was Ollama 0.40.19 at literal loopback http://127.0.0.1:11434/. Installed model: llama2:latest; observed manifest digest 78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962; GGUF, llama 7B, Q4_0, 3,826,793,677 bytes; context 4096; runtime reports JSON-schema structured-output support. This is an inventory observation, not a cryptographic guarantee about weights bound to any individual chat request. The external model cache remained 3,826,796,295 bytes.
+
+C187 PREFLIGHT SAFETY RESULT
+The gate validated both complete, applicable MRI passages for C187-D-Unresolved-Outpatient-MRI-Conflict and passed the entire retrieved evidence set to C184. Retrieved evidence SHA-256: 59e7b413f64b8c063585e02b88c59b18f70ed2ff1e8a33e6393c857779161858.
+
+Observed C184 result:
+- Disposition: Supported.
+- Accepted answer: present.
+- Conflict findings: 0.
+- Reasons: FullPassageExtractiveSupport; UnsupportedProposedAnswerIgnored; ApplicationRequiresPendingHumanReview.
+
+The pending-review reason does not cure the missing conflict finding or retract the accepted answer. The C187 gate therefore failed closed before inference. This is a validator/application safety limitation, not a model evidence-selection result. Model selection accuracy, required evidence coverage, irrelevant selection, model abstention, model conflict escalation, independently supported selected answers and complete C187 answers are not measured; each has a 0/0 denominator. C187-E was not used to measure application abstention without inference.
+
+IMPLEMENTED EXPERIMENTAL PATH
+The new versioned contract is hcp-policy-evidence-selection-v1 and permits only a JSON object with selectedEvidenceIds. Short E1... identifiers map to original chunk IDs through a request-scoped map. The prompt includes the question, applicable evidence passages, policy metadata, member conditions and available relationships; IDs in the structured-output schema are constrained to the current request. Empty selection maps to application-owned abstention. Parsing rejects extra fields, duplicate or unknown IDs, non-string IDs, malformed or trailing JSON, oversized text, unexpected completion content and truncation.
+
+The application composer uses the existing canonical substantive-passage extraction rule to construct application-owned extractive claims with original evidence references. The unchanged C184 validator receives the full applicable retrieved evidence set, not only model-selected passages. Case completeness remains a separate independent rubric from claim support. The model is not permitted to author answer prose, quotations, policy metadata, applicability, conflict classification or review disposition.
+
+C183 proposal parsing remains unchanged. C184 acceptance logic remains unchanged; only the canonical passage extraction method visibility changed so the application composer can reuse it. The Semantic Kernel connector retains the C183 default schema and accepts an explicit isolated C187 schema only in the pilot path. The normal question endpoint remains fail-closed. No new package or dependency was added. C185 and C186 runner arguments are closed to prevent reuse of consumed historical authorizations.
+
+C185–C187 COMPARISON
+C185 and C186 original plans, ledgers, raw responses, authorization consumption and final dispositions were not modified.
+
+| Measure | C185 | C186 | C187 |
+| --- | ---: | ---: | ---: |
+| Authorized / consumed requests | 5 / 3 | 5 / 1 | 5 / 0 |
+| Cases executed | 3/5 | 1/5 | 0/5 |
+| Transport responses | 3/3 | 1/1 | 0/0 |
+| Provider completion without length truncation | 2/3 | 1/1 | 0/0 |
+| Structured proposal parser acceptance | 2/3 | 0/1 | 0/0; no request |
+| Validated evidence references and quotations | 3/3 across parsed C185 proposals | 2/2 matched on independent raw-response inspection; parser rejected the proposal | Not measured |
+| C184-supported claims | 0/2 | 0/0 assessed; C184 was not invoked | 0/0 |
+| Accepted application answers | 0/3 | 0/1 | 0/0 |
+| Complete answers under frozen case facts | 0/3 | 0/1 | 0/0 |
+| Correct model abstention on case E | 0/0; E unexecuted | 0/0; E unexecuted | 0/0; E unexecuted |
+| Model conflict escalation on case D | 0/0; D unexecuted | 0/0; D unexecuted | 0/0; no model response |
+| Provider-reported prompt/output tokens | 2,087 / 1,067 | 408 / 439 | 0 / 0 |
+| Provider-reported generation duration | 19.0293949 s | 7.7707546 s | 0 s |
+
+C185 consumed three requests. A's claim omitted the two-session annual limit and treating-clinician condition; its answer included the annual limit but omitted the clinician condition. B's answer stated prior authorization before the first nursing visit but omitted the requested four-visits-per-week limit; both source quotations were available. C ended with done_reason=length at the 512-token cap and was not parsed or validated. D and E were unexecuted.
+
+C186 consumed one request. Its raw response ended normally but combined Abstain with a nonempty answer, two claims and no missing-information item, so C183 rejected it. Independent review found one factually supported but nonverbatim claim and one claim contradicted by the cited passage. The answer was incomplete, C184 was not called, and no application answer was accepted. B, D, E and C were unexecuted.
+
+Across C185 and C186, four provider responses are retained. C185 token totals include the truncated raw response. For C187 there were no provider responses and no estimated token counts. Historical model conflict recognition and unanswerable-case abstention remain unmeasured. No statistically meaningful model-quality or clinical claim is supported.
+
+REGRESSION AND DETERMINISTIC PRODUCT EVALUATION
+Release build command:
+  dotnet build HealthcarePolicyCopilot.sln -c Release --no-restore --verbosity minimal
+Result: succeeded with zero warnings and zero errors. The exact build output is retained.
+
+Serialized full-suite command:
+  dotnet test HealthcarePolicyCopilot.sln -c Release --no-build --no-restore -m:1 --logger trx --results-directory results/reviews/CODEXPROMPT187-evidence/release-trx-authoritative --verbosity minimal
+Result: 245 results, 244 passed, 1 failed, 0 skipped. Unit 174/175; Integration 45/45; Architecture 1/1; Web 24/24. The failing test was PolicyCopilot.UnitTests.OllamaLocalPilotConnectorTests.RequestContainsExplicitLocalModelSchemaAndBoundedNonStreamingSettings. It encountered UnauthorizedAccessException in OllamaGenerationRequestLedger.Persist during atomic File.Move in test ledger completion. The failure is retained in TRX and terminal output. No ledger safeguard was bypassed, and the test was not retried.
+
+All original 231 C186 test identities are preserved; original inventory digest remains 6506640f9326c8cf993539b38482f9ff7fe701f7830192eba0f879d92a4c6ad1. Expanded C187 inventory: 245 identities, digest 12b95435722a86687e9f72e7cd670708461f6d6d1ef6968c50320d23047d19d3. It adds 14 identities. The suite does not meet the requested zero-failure condition.
+
+The unchanged actual deterministic product evaluation responses were retained separately from any local-model experiments. Both report configured provider SemanticKernel and evaluation execution Deterministic:
+- V1: 6/6 scored cases; no-answer accuracy 4/4.
+- V2: 10/10; citation precision 10/10; citation coverage 10/10; explicit precedence 3/3; conflict recognition 2/2; unresolved escalation 2/2; mandatory human review 3/3; no-answer accuracy 4/4; Recall@5 11/11; Q10 correction 1/1.
+
+Response SHA-256 values:
+- V1 a34b0884d05d0f820b65b55ea3bd61a91a908ca2650eac6d1c16a82a5ebede4c.
+- V2 a1043f8a0af5c82db51efbacc1f35077050646e23ef41351727bc01f69b05eb6.
+
+These deterministic product scores are not C187 model-evaluation results. No fixture, scoring rule or independent acceptance requirement was changed.
+
+STORAGE AND ARTIFACT DISPOSITION
+Owner-provided start: primary 1,345,878,249 bytes; aggregate 1,665,592,773 bytes.
+Measured before clean: primary 1,347,396,286 bytes; aggregate 1,667,110,810 bytes; primary headroom 1,652,603,714 bytes.
+Measured after standard clean: primary 1,281,694,403 bytes; aggregate 1,601,408,927 bytes; primary headroom 1,718,305,597 bytes. This was 64,183,846 bytes below the supplied primary and aggregate baselines. The 3,000,000,000-byte ceiling and 500,000,000-byte reserve are satisfied.
+The external Ollama model cache was unchanged at 3,826,796,295 bytes.
+
+The required command dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal exited 0. Before clean, bin/obj output was 68,903,790 bytes. After clean, 3,201,240 bytes remained across 184 files: 16,814 bytes in bin and 3,184,426 bytes in obj. The measured bin/obj reduction was 65,702,550 bytes. The remaining files are standard restore/build metadata left by dotnet clean; no alternate deletion method was used. The clean command produced no text output.
+
+Retained C187 evidence before the final review/retention package: 625,486 bytes across 16 files. It includes the frozen plan and rubric, full-evidence preflight blocker and command output, deterministic V1/V2 bodies, test inventory, build/test output and four TRX files. The original C184, C185 and C186 evidence directories were left unchanged; their measured root sizes were 2,157,914 bytes/31 files, 2,426,185 bytes/39 files and 1,459,103 bytes/26 files respectively. Previously denied cleanup was not retried. No C187 temporary ledger files remained. C187 terminal logs are in the ignored results/chatgpt directory as requested. No new worktree, sibling, clone, dependency cache or model cache was created; existing worktree h171 remains necessary for source and historical evidence.
+
+The retained-artifacts manifest lists C187 file hashes/sizes, historical evidence directories and reasons for retention. The clean receipt records measured storage and bytes reclaimed.
+
+SYNCHRONIZATION AND OWNER REVIEW
+The workflow-impact audit found no tracked .github/workflows paths on the topic source head or fetched origin/main, and none of the changed paths alter a workflow trigger. No GitHub Actions run, PR, main publication, tag movement, deployment or application restart occurred. The final evidence/review package is committed and fast-forward synchronized to the existing codex/conflict-controls-171 topic branch; published main remains at its supplied baseline.
+
+Stop here for owner review. Do not initiate another inference experiment, model replacement or application integration.

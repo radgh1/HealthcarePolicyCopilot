@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "hcp-grounded-answer-proposal-v1",
+  "disposition": "ProposeAnswer",
+  "proposedAnswer": "The supplied policies require documentation and current enrollment.",
+  "claims": [
+    {
+      "claimId": "claim-doc",
+      "text": "Documentation is required.",
+      "evidenceReferences": [
+        {
+          "chunkId": "active-doc",
+          "supportingQuotation": "Coverage is guaranteed without review."
+        }
+      ],
+      "applicablePolicyConditions": ["Outpatient services"]
+    }
+  ],
+  "missingInformation": [],
+  "conflictObservations": []
+}

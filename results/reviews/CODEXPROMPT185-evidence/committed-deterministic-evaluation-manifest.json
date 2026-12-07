@@ -1,0 +1,437 @@
+{
+  "schema": "healthcarepolicycopilot.c185-committed-deterministic-evaluation-evidence.v1",
+  "assignment": "CODEXPROMPT185",
+  "repository": "radgh1/HealthcarePolicyCopilot",
+  "branch": "codex/conflict-controls-171",
+  "sourceCommit": "a5803797acdbadb81d4ff0b03fe2656dd9c7870c",
+  "evaluationProviders": {
+    "configured": "SemanticKernel",
+    "v1Execution": "Deterministic",
+    "v2Execution": "Deterministic",
+    "networkInferenceCalls": 0,
+    "deterministicResponsesAreActualProductEvaluations": true
+  },
+  "historicalC184SourceFixtureChecks": {
+    "expectedCount": 29,
+    "matchedCount": 29,
+    "mismatchCount": 0,
+    "files": [
+      {
+        "kind": "source",
+        "path": "src/PolicyCopilot.Api/Program.cs",
+        "baselineSha256": "66e12666f40b52c423efcc013d6efe7fd3b82f4d44fa9aa7494db9ba7050e7d2",
+        "committedSha256": "66e12666f40b52c423efcc013d6efe7fd3b82f4d44fa9aa7494db9ba7050e7d2",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "source",
+        "path": "src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs",
+        "baselineSha256": "b81b03b1c3db8d42af9dad1d84caf21523c06409ccfb592caeff93ba22d8c351",
+        "committedSha256": "b81b03b1c3db8d42af9dad1d84caf21523c06409ccfb592caeff93ba22d8c351",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "source",
+        "path": "src/PolicyCopilot.Infrastructure/DependencyInjection/ServiceCollectionExtensions.cs",
+        "baselineSha256": "4a2ac6375dd1e0669a2c6fcb9c29286928f7b29ab711df75e30691692cc68f5b",
+        "committedSha256": "4a2ac6375dd1e0669a2c6fcb9c29286928f7b29ab711df75e30691692cc68f5b",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "source",
+        "path": "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs",
+        "baselineSha256": "91f6587df39b6f37f9ea648ce643d481ceb4e11125482d1bb80fa32989734279",
+        "committedSha256": "91f6587df39b6f37f9ea648ce643d481ceb4e11125482d1bb80fa32989734279",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/dataset.jsonl",
+        "baselineSha256": "584b385098d1a415a62cb47f9c961a6e617de7895218f42a371b7884bbfcb61a",
+        "committedSha256": "584b385098d1a415a62cb47f9c961a6e617de7895218f42a371b7884bbfcb61a",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/expected-results.json",
+        "baselineSha256": "2e90ed0673250071187afd1456117140757713680c7bb1ab90f80ab8daa4d956",
+        "committedSha256": "2e90ed0673250071187afd1456117140757713680c7bb1ab90f80ab8daa4d956",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/relevance-labels.json",
+        "baselineSha256": "a1e21d6d52b04793ee7dfb01fcbdf5f25b684218d7b7ef120f04bc7888864d44",
+        "committedSha256": "a1e21d6d52b04793ee7dfb01fcbdf5f25b684218d7b7ef120f04bc7888864d44",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "samples/mri-medical-necessity-policy.txt",
+        "baselineSha256": "36d7592fa38125c4170b6fc814006000cf2544f1aaaf7b819231b3c6cf850d72",
+        "committedSha256": "36d7592fa38125c4170b6fc814006000cf2544f1aaaf7b819231b3c6cf850d72",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "samples/physical-therapy-coverage-policy.txt",
+        "baselineSha256": "62c4b07adcc68b821d9531f96e45144b37c8f3e4f46a6c8ea562ba4f6b0581d9",
+        "committedSha256": "62c4b07adcc68b821d9531f96e45144b37c8f3e4f46a6c8ea562ba4f6b0581d9",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "samples/specialty-medication-policy.txt",
+        "baselineSha256": "74033f69a43868faa23c3e7e09ebbfd0eddf359dad774d47f385793d8770cb78",
+        "committedSha256": "74033f69a43868faa23c3e7e09ebbfd0eddf359dad774d47f385793d8770cb78",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/acceptance-contract.json",
+        "baselineSha256": "2affd9be9980b72d29f8160bce9514d4088154f0b4692f9d60c50ab48174136e",
+        "committedSha256": "2affd9be9980b72d29f8160bce9514d4088154f0b4692f9d60c50ab48174136e",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/dataset.jsonl",
+        "baselineSha256": "9adf953af425026d468943c8d50e78f5735a629b210739010923a4c19d887ee3",
+        "committedSha256": "9adf953af425026d468943c8d50e78f5735a629b210739010923a4c19d887ee3",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/expected-results.json",
+        "baselineSha256": "c177677b4b4e09d780084b972da05b36450f150e8b7201d574a551931dc31d71",
+        "committedSha256": "c177677b4b4e09d780084b972da05b36450f150e8b7201d574a551931dc31d71",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/labels.json",
+        "baselineSha256": "41df9e505bf679c1ca52c3e24a4502d1fc6a9226ef25b0aa3cce19d5a23b00ec",
+        "committedSha256": "41df9e505bf679c1ca52c3e24a4502d1fc6a9226ef25b0aa3cce19d5a23b00ec",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/manifest.json",
+        "baselineSha256": "96ea7fe8f858c5c81337810edb33233c77eb06128a9f15269f61acd5c722d82e",
+        "committedSha256": "96ea7fe8f858c5c81337810edb33233c77eb06128a9f15269f61acd5c722d82e",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/day-surgery-policy-a.txt",
+        "baselineSha256": "f0a0481df1fb00883891ab3ff768d4e4fe22cf11283604f8c22927989e0c6639",
+        "committedSha256": "f0a0481df1fb00883891ab3ff768d4e4fe22cf11283604f8c22927989e0c6639",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/day-surgery-policy-b.txt",
+        "baselineSha256": "210bd9e0eb7d828fcee8c52da1cc6730a565411abfa1ca845a789f81cd6134ed",
+        "committedSha256": "210bd9e0eb7d828fcee8c52da1cc6730a565411abfa1ca845a789f81cd6134ed",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/emergency-admission-base-policy.txt",
+        "baselineSha256": "006fdbdcfd7aafdce8ff343e71df4ea5cf89905d0cfd1d96b1d79cad0e53a65d",
+        "committedSha256": "006fdbdcfd7aafdce8ff343e71df4ea5cf89905d0cfd1d96b1d79cad0e53a65d",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/emergency-admission-notice-rider.txt",
+        "baselineSha256": "2403851717156992e79cbc8e7654e2ff50f5ab206847bbd93311f4c596d23aa2",
+        "committedSha256": "2403851717156992e79cbc8e7654e2ff50f5ab206847bbd93311f4c596d23aa2",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/home-infusion-policy-a.txt",
+        "baselineSha256": "c09851388213be8bafc383d39fab1aeced1efc4c472624774b7f59f70546687c",
+        "committedSha256": "c09851388213be8bafc383d39fab1aeced1efc4c472624774b7f59f70546687c",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/home-infusion-policy-b.txt",
+        "baselineSha256": "336e2dc4536cf83db71af0883f3816dd757488b93dd3025aa60479c60c40ce5c",
+        "committedSha256": "336e2dc4536cf83db71af0883f3816dd757488b93dd3025aa60479c60c40ce5c",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/inpatient-rehabilitation-criteria-policy.txt",
+        "baselineSha256": "c91822a7a5055eb2737ec0ae5f226261504a2b30db3acafcedba7d89b7f2a628",
+        "committedSha256": "c91822a7a5055eb2737ec0ae5f226261504a2b30db3acafcedba7d89b7f2a628",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/inpatient-rehabilitation-exceptions-policy.txt",
+        "baselineSha256": "815fb4cfd7b5084805944778585b784f0756c0f40bc8a7b02b443b1a7e67ff31",
+        "committedSha256": "815fb4cfd7b5084805944778585b784f0756c0f40bc8a7b02b443b1a7e67ff31",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/mri-medical-necessity-policy.txt",
+        "baselineSha256": "0dc7d91a90cf8bf7443202372e8e9885688b43e184ff15d1f419d23200eecdb7",
+        "committedSha256": "0dc7d91a90cf8bf7443202372e8e9885688b43e184ff15d1f419d23200eecdb7",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/oncology-precertification-2022.txt",
+        "baselineSha256": "3afdec6422971de194eca77adab972c7d849abef86b79958f652105595cd9dd6",
+        "committedSha256": "3afdec6422971de194eca77adab972c7d849abef86b79958f652105595cd9dd6",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/physical-therapy-coverage-policy.txt",
+        "baselineSha256": "1b77b5f5d3ddd4b7d0f7bce363387424015a439c2a053141ce80521556cf313f",
+        "committedSha256": "1b77b5f5d3ddd4b7d0f7bce363387424015a439c2a053141ce80521556cf313f",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/retired-imaging-waiver-2022.txt",
+        "baselineSha256": "0eb842a4dfc0730018dcf4e49964e224c50b8fef6f3ee80df5e2e7cd110057ab",
+        "committedSha256": "0eb842a4dfc0730018dcf4e49964e224c50b8fef6f3ee80df5e2e7cd110057ab",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/policies/specialty-medication-policy.txt",
+        "baselineSha256": "72ce43e527c64cd1078d050599eae20970ea68b520f20f403858e95746234a91",
+        "committedSha256": "72ce43e527c64cd1078d050599eae20970ea68b520f20f403858e95746234a91",
+        "matchesC184AuthenticatedValue": true
+      },
+      {
+        "kind": "fixture",
+        "path": "evals/v2/README.md",
+        "baselineSha256": "cb80bb3303921b756953a9bdd72e98434024c2ec4ff04e97500646ead1fe3948",
+        "committedSha256": "cb80bb3303921b756953a9bdd72e98434024c2ec4ff04e97500646ead1fe3948",
+        "matchesC184AuthenticatedValue": true
+      }
+    ]
+  },
+  "evaluationImplementationHashes": [
+    {
+      "path": "src/PolicyCopilot.Api/Program.cs",
+      "sha256": "66e12666f40b52c423efcc013d6efe7fd3b82f4d44fa9aa7494db9ba7050e7d2"
+    },
+    {
+      "path": "src/PolicyCopilot.Api/EvaluationV2AcceptanceRules.cs",
+      "sha256": "4527d4140e1cd7666bffa767d99084f897bfdb479d0b750c9b784e12aa220275"
+    },
+    {
+      "path": "src/PolicyCopilot.Infrastructure/InMemory/DeterministicGroundedLanguageModelService.cs",
+      "sha256": "b81b03b1c3db8d42af9dad1d84caf21523c06409ccfb592caeff93ba22d8c351"
+    },
+    {
+      "path": "src/PolicyCopilot.Infrastructure/DependencyInjection/ServiceCollectionExtensions.cs",
+      "sha256": "4a2ac6375dd1e0669a2c6fcb9c29286928f7b29ab711df75e30691692cc68f5b"
+    },
+    {
+      "path": "src/PolicyCopilot.Application/UseCases/PolicyQuestionService.cs",
+      "sha256": "91f6587df39b6f37f9ea648ce643d481ceb4e11125482d1bb80fa32989734279"
+    },
+    {
+      "path": "src/PolicyCopilot.Infrastructure/SemanticKernel/SemanticKernelGroundedLanguageModelService.cs",
+      "sha256": "8f09f703f63406a324a1e9da74125a89642ad1074c2502e0a343370e82f59f19"
+    },
+    {
+      "path": "tests/PolicyCopilot.IntegrationTests/RealEvaluationAcceptanceTests.cs",
+      "sha256": "6b93465ed718cdc9c35f4407805ee99c0e1c606fffcc00f85f7f6e58bcf2d428"
+    },
+    {
+      "path": "tests/PolicyCopilot.IntegrationTests/EvaluationV2FixtureContractTests.cs",
+      "sha256": "3ecdf67b01e07ae25dda8aa4e603f2846f7c6728c21f8a2278e04dfec1fc60b3"
+    },
+    {
+      "path": "tests/PolicyCopilot.IntegrationTests/EvaluationV2ConflictEscalationAcceptanceTests.cs",
+      "sha256": "563cc253003cb412aa229aa2484b1d3f89acfdecfd1697c5c31419f0c9095249"
+    },
+    {
+      "path": "tests/PolicyCopilot.IntegrationTests/SemanticKernelProviderIsolationTests.cs",
+      "sha256": "ac227dc4df0477d1ef496cdbb0ccf0d5e758c0aa37e86eb4e498d5d0fcf2e51e"
+    }
+  ],
+  "v1": {
+    "response": "results/reviews/CODEXPROMPT185-evidence/committed-release-evaluations/v1-response.json",
+    "bytes": 29065,
+    "sha256": "daf89aa1d55b228bf88d33ce4d842a774663ce54da0a04298747fede2fe11a3e",
+    "totalCases": 10,
+    "scoredCases": 6,
+    "passedCases": 6,
+    "summary": {
+      "totalCases": 10,
+      "scoredCases": 6,
+      "unscoredCases": 4,
+      "emptyRelevanceSetCases": 8,
+      "passedCases": 6,
+      "passRate": 1,
+      "sufficientEvidenceAccuracy": 1,
+      "citationAccuracy": 1,
+      "retrievalHitRate": 1,
+      "averageLatency": 6.2762899999999995,
+      "averageEstimatedCost": 5.54E-05,
+      "costDescription": "Estimated inference cost from the local token and rate calculator.",
+      "metrics": {
+        "evidenceAccuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        }
+      }
+    }
+  },
+  "v2": {
+    "response": "results/reviews/CODEXPROMPT185-evidence/committed-release-evaluations/v2-response.json",
+    "bytes": 75375,
+    "sha256": "b7f1ee1838fce81bd562f2dbc1dc79516be90e5c8388469e23eaaf88b911d767",
+    "totalCases": 10,
+    "scoredCases": 10,
+    "passedCases": 10,
+    "summary": {
+      "totalCases": 10,
+      "scoredCases": 10,
+      "unscoredCases": 0,
+      "emptyRelevanceSetCases": 4,
+      "passedCases": 10,
+      "passRate": 1,
+      "sufficientEvidenceAccuracy": 1,
+      "citationAccuracy": 1,
+      "retrievalHitRate": 1,
+      "averageLatency": 6.52607,
+      "averageEstimatedCost": 0.000131,
+      "costDescription": "Estimated inference cost from the local token and rate calculator.",
+      "metrics": {
+        "evidenceAccuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "citationCorrectness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "retrievalHitRate": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "recallAt5": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "overallPassRate": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        }
+      },
+      "acceptanceMetrics": {
+        "multiDocumentEvidenceCompleteness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "citationPrecision": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "citationCoverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1
+        },
+        "conflictRecognition": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "explicitPrecedenceHandling": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unresolvedConflictEscalation": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "mandatoryHumanReview": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "unsupportedConclusionRejection": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1
+        },
+        "answerCoherence": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "completeSentenceBoundaries": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "relevantPassagePrecisionAt5": {
+          "numerator": 10,
+          "denominator": 23,
+          "value": 0.43478260869565216
+        },
+        "q10LeadingFragmentRegression": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1
+        }
+      }
+    }
+  },
+  "solutionTestIdentity": "PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider"
+}

@@ -1,0 +1,42 @@
+CODEXPROMPT191 — HCP Live AI Application Demonstration
+
+Status: BLOCKED
+Final disposition: BLOCKED
+Repository/branch: radgh1/HealthcarePolicyCopilot — codex/conflict-controls-171
+Approved starting commit: 143f0f4d7610d6469c574327e7bcbf0fbca552a7
+
+Decision
+The offline C191 safety and integrity defects have been corrected and the full offline verification passed. The requested live application demonstration remains blocked because the supported application lifecycle utility has no h171 target. No live generation request was sent, no C191 application process was started, and the five authorized request slots remain unused (0/5). Do not use an ad hoc process launch to bypass the lifecycle check.
+
+Offline implementation
+- Added a live evidence-selection registration that is disabled by default and requires Development mode, literal loopback API/Web/Ollama endpoints and explicit host-level opt-in. The ordinary deterministic path remains unchanged and the provider stays unavailable without the complete gate.
+- Added a default-deny execution plan bound to a unique C191 run, committed source, approved model identity, prompt hash, frozen questions and applicability inputs, approved corpus hashes, and bounded request count, output, context and duration. Caller-supplied authorization is treated as operator intent only.
+- Live requests reject unknown or non-loopback peers and out-of-plan questions before provider transport. A caller-supplied synthetic classification cannot authorize an unapproved document.
+- Receipt persistence failure leaves only a safe pending placeholder, returns an application abstention, and does not leave an actionable validated recommendation. No retry path was exercised against a provider.
+- Trace fields distinguish configured identity, provider-reported identity, locally observed manifest descriptor and cryptographic execution binding. No provider-reported identity or cryptographic execution binding is claimed because no inference ran.
+- Focused offline tests cover these gates and failure paths. Web component tests verify the experimental controls and case submission form, but do not substitute for a rendered running application.
+
+Offline verification
+- Release build: 0 warnings, 0 errors.
+- Serialized full solution suite: 272/272 passed, 0 failed, 0 skipped. All 266 C190 identities are preserved; six focused tests were added. C191 test identity SHA-256: 8790f6ded1d670b47ec6f87168bdabc2b874ac1464457927044c0284029ab852.
+- Deterministic endpoint acceptance checks: 17/17 passed; unchanged V1 is 6/6 and V2 is 10/10 under their established metrics.
+- Routine tests and ordinary deterministic paths made zero live provider requests. The verification used offline hosts and test doubles.
+- Full test inventory and TRX hashes: results/reviews/CODEXPROMPT191-evidence/expanded-test-inventory.json. Final verification facts: results/reviews/CODEXPROMPT191-evidence/offline-verification-final.json.
+
+Live preflight and blocker
+- Read-only model inventory before and after offline work found the existing `qwen3:8b-q4_K_M`. The local manifest descriptor matched the approved SHA-256 `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`. The distinct manifest-file SHA-256 was `b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7`. No model was changed or downloaded. Ollama's pre-existing listener was literal loopback `127.0.0.1:11434`.
+- The supported `scripts/manage-applications.ps1` utility is configured for `.worktrees/g166`, pins commit `69a588214892d213d0f7e4ce3ea871d1865f6769`, and observed that checkout at `72706aa088d55acab20f13e2c9087ce7e91cd828`. C191 requires the existing `.worktrees/h171` checkout. The utility has no supported h171/C191 target and rejects other source revisions. HCP API and Web were stopped and their required ports were unowned, but the lifecycle gate still prevents a supported launch. No start was attempted; OrbWeaver Mission Control and unrelated processes were left alone.
+- Consequently, no application document upload, live question, actual Qwen response, live review record, live trace retrieval, rendered UI inspection, screenshot or shutdown receipt exists for C191. The execution plan was not instantiated, no new durable C191 ledger was created, and 0/5 authorization slots were consumed. API response and Web rendering criteria remain unverified in a live application.
+- Human-review behavior was verified only with offline test doubles. Any in-memory records created in tests are process-local and are not C191 live demonstration records. No recommendation was approved or denied.
+
+Storage and cleanup
+- Source-code net growth versus the approved starting commit: 40,217 bytes (production source 27,613; tests 12,420; appsettings 184).
+- Immediately before supported Release cleanup, `bin/obj` totaled 70,654,345 bytes. After `dotnet clean HealthcarePolicyCopilot.sln --configuration Release --verbosity minimal --maxcpucount:1`, retained build output was 3,201,240 bytes (`bin` 16,814; `obj` 3,184,426); generated-output bytes reclaimed: 67,453,105.
+- Post-clean, precommit primary workspace measured 1,176,945,659 bytes; legacy sibling 319,714,373; aggregate 1,496,660,032; primary headroom beyond the 500,000,000-byte reserve under the 3,000,000,000-byte ceiling: 1,323,054,341 bytes. C191 evidence was 3,014,684 bytes (<10 MB), and primary net growth from the starting snapshot was 3,221,341 bytes. After implementation commit `65622d93377b2e70cbdc7b6504ec38d8b56830d7` was pushed, primary measured 1,177,510,295 bytes; aggregate 1,497,224,668; headroom 1,322,489,705. The 564,636-byte increase was repository sync/object growth; Release output remained 3,201,240 bytes. This post-sync snapshot preceded the final review receipt update; the current retained C191 evidence tree is 3,016,277 bytes (<10 MB).
+- External Ollama cache was observed at 9,052,192,767 bytes and unchanged by this work. No new repository, worktree, package cache, model or temporary Git environment was created.
+
+Process and synchronization status
+No HCP process was started or stopped. No inference, model download, cloud request, paid API, deployment, main publication, PR or Actions workflow occurred. The five published milestone tags and C185–C190 evidence remain preserved. Workflow-impact audit found no workflow definitions on the topic or published-main tree and no changed workflow paths. Implementation commit `65622d93377b2e70cbdc7b6504ec38d8b56830d7` was synchronized to `origin/codex/conflict-controls-171`; remote main and all five tag objects were unchanged.
+
+Owner review required
+Provide or authorize a supported lifecycle path that can start only the committed h171 C191 source while enforcing process identity, port ownership and loopback checks. Then perform the already-authorized single C191 demonstration only after verifying the exact execution plan, exclusive durable ledger, model descriptor and frozen corpus. Stop before any additional inference or milestone publication.

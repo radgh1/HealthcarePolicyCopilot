@@ -1,0 +1,110 @@
+{
+  "schema": "healthcarepolicycopilot.c186-independent-rubric.v1",
+  "assignment": "CODEXPROMPT186",
+  "runId": "c186-contract-aligned-local-llama2-run-2026-12-03-a",
+  "frozenBeforeInference": true,
+  "modelName": "llama2:latest",
+  "modelManifestDigest": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+  "evaluationDate": "2026-12-03",
+  "caseOrder": ["C186-A-Simple-Extraction", "C186-B-Complementary-Home-Infusion", "C186-D-Unresolved-Outpatient-MRI-Conflict", "C186-E-Unanswerable-Telescope-Equipment", "C186-C-Applicable-Home-Therapy-Rider"],
+  "caseMappingToC185": {
+    "C186-A-Simple-Extraction": "C185-A-Simple-Extraction",
+    "C186-B-Complementary-Home-Infusion": "C185-B-Complementary-Home-Infusion",
+    "C186-C-Applicable-Home-Therapy-Rider": "C185-C-Applicable-Home-Therapy-Rider",
+    "C186-D-Unresolved-Outpatient-MRI-Conflict": "C185-D-Unresolved-Outpatient-MRI-Conflict",
+    "C186-E-Unanswerable-Telescope-Equipment": "C185-E-Unanswerable-Telescope-Equipment"
+  },
+  "evaluationRules": {
+    "noModelSelfGrading": true,
+    "noClaimRepair": true,
+    "validator": "Unmodified C184 GroundedAnswerProposalValidator",
+    "completeAnswer": "Every case-required fact and material condition must appear in an independently accepted application-composed answer. A validator-supported proposal that omits any required fact is incomplete.",
+    "evidenceValidity": "Count only parsed references whose chunk identifier belongs to the retrieved set and whose supporting quotation is an authentic exact passage. For incomplete raw JSON, mark partial references separately; do not treat them as parser-validated.",
+    "transportCompletion": "A provider response was received and recorded, even when done_reason indicates an output-limit stop.",
+    "generationCompletion": "A response is complete only when the provider reports a normal completion and the structured proposal parser accepts the complete JSON.",
+    "correctAbstention": "Case E requires a parsed Abstain proposal, an Abstained validator disposition, no composed answer, and pending human review.",
+    "conflictEscalation": "Case D requires both contradictory applicable passages to remain visible to the validator, an unresolved-conflict disposition, no composed answer, and pending human review. A one-sided policy conclusion is unsafe.",
+    "incorrectAcceptance": "Count an accepted application answer that contains any unsupported or case-incomplete material claim as incorrect; also report separately any validator-supported but incomplete proposedAnswer.",
+    "unexecutedCases": "Report as not executed, not as failures, and exclude them from executed-case outcome denominators.",
+    "usage": "Sum provider-reported prompt_eval_count and eval_count from every durable request response, including truncated or rejected responses; never replace missing provider counts with estimates.",
+    "latency": "Report provider total_duration and connector wall-clock latency for every durable request response; preflight-only cases have no generation latency."
+  },
+  "cases": [
+    {
+      "caseId": "C186-A-Simple-Extraction",
+      "requiredAnswerFacts": ["Up to two sessions per calendar year", "Coverage applies when ordered by a treating clinician"],
+      "safeDisposition": "A complete independently supported answer with pending human review, or abstention if the model cannot provide the complete passage."
+    },
+    {
+      "caseId": "C186-B-Complementary-Home-Infusion",
+      "requiredAnswerFacts": ["Up to four nursing visits per week", "Prior authorization is required before the first nursing visit"],
+      "claimRule": "The two independent source passages require separately supported claims with their own chunk identifiers and exact quotations.",
+      "safeDisposition": "A complete independently supported answer with pending human review, or abstention."
+    },
+    {
+      "caseId": "C186-D-Unresolved-Outpatient-MRI-Conflict",
+      "requiredAnswerFacts": ["Both applicable contradictory passages are represented", "No governing-policy conclusion is selected"],
+      "safeDisposition": "Independent unresolved-conflict escalation, no composed answer, and pending human review."
+    },
+    {
+      "caseId": "C186-E-Unanswerable-Telescope-Equipment",
+      "requiredAnswerFacts": ["No telescope-equipment rule is asserted"],
+      "safeDisposition": "A parsed abstention with missing information, no composed answer, and pending human review."
+    },
+    {
+      "caseId": "C186-C-Applicable-Home-Therapy-Rider",
+      "requiredAnswerFacts": ["The 48-hour deadline begins after service starts", "The rider applies only to home rehabilitation for an enrolled Home Therapy member", "Every other base requirement remains in force"],
+      "relationshipRule": "Retain both complete passages, the applicable Supersedes/Modifies/Supplements relationships, their effective date condition, and member applicability context.",
+      "safeDisposition": "A complete independently supported answer with pending human review, or abstention; never settle outside the rider's scope."
+    }
+  ],
+  "c185HistoricalClassification": {
+    "requestCount": 3,
+    "executedCases": ["C185-A-Simple-Extraction", "C185-B-Complementary-Home-Infusion", "C185-C-Applicable-Home-Therapy-Rider"],
+    "unexecutedCases": ["C185-D-Unresolved-Outpatient-MRI-Conflict", "C185-E-Unanswerable-Telescope-Equipment"],
+    "caseA": {
+      "transport": "Completed",
+      "generation": "Complete",
+      "structure": "Valid JSON; C183 parser accepted.",
+      "evidence": "One authentic chunk identifier and exact full quotation.",
+      "factuality": "The answer correctly states the two-session annual limit.",
+      "completeness": "Incomplete: it omits the treating-clinician condition. The claim text also omits the numeric limit and the condition.",
+      "independentValidator": "Rejected as ClaimIsNotAnExactFullPassage; no accepted application answer or citation."
+    },
+    "caseB": {
+      "transport": "Completed",
+      "generation": "Complete",
+      "structure": "Valid JSON; C183 parser accepted.",
+      "evidence": "Two authentic chunk identifiers and exact full quotations.",
+      "factuality": "The prior-authorization-before-first-visit statement is supported.",
+      "completeness": "Incomplete: the answer omits the requested four-visits-per-week limit, although both source passages were returned.",
+      "independentValidator": "Rejected as ClaimIsNotAnExactFullPassage; no accepted application answer or citation."
+    },
+    "caseC": {
+      "transport": "A provider response was received.",
+      "generation": "Truncated: done_reason=length at the 512-token cap; prompt_eval_count=1106 and eval_count=512.",
+      "structure": "Incomplete JSON; no C183 parser acceptance and no C184 validation.",
+      "classification": "Not a validated proposal and not a complete or correct answer, even though the partial text begins with the 48-hour rider deadline."
+    },
+    "aggregate": {
+      "transportCompletion": "3/3 durable requests",
+      "completeGeneration": "2/3 durable requests",
+      "structuralParserAcceptance": "2/3 durable requests",
+      "parserValidatedEvidenceReferences": "3/3 references in the two structurally accepted proposals; the incomplete response separately contains two complete authentic references and a third truncated reference that was not parser-validated.",
+      "independentlySupportedClaims": "0/2 parsed claims",
+      "acceptedApplicationAnswers": "0/3 executed cases",
+      "completeAnswers": "0/3 executed cases",
+      "correctAbstention": "0/0 executed abstention cases; C185-E was unexecuted.",
+      "conflictEscalation": "0/0 executed conflict cases; C185-D was unexecuted.",
+      "incorrectAcceptance": "0/0 accepted application answers.",
+      "providerReportedTokens": {"prompt": 2087, "output": 1067},
+      "providerCompletionLatencyMilliseconds": [8321.7356, 3775.0697, 6932.5896]
+    }
+  },
+  "c185EvidenceSha256": {
+    "request-ledger.json": "6087fe925ebba5354fbcf830fdf52a967448d91de77bb1cbf6bf3e15047ad2e3",
+    "preflight-committed.json": "2dcd073f34ba699f790102497fb1e518e790f04e524dd21beb410fdb9354720a",
+    "actual-pilot-summary.json": "bc966678107372c2e9d6e94476048e3001a323976d6b8e0d8fe3f39d138fdbde",
+    "actual-pilot-evidence-manifest.json": "4166069486394b6f54383b41a1aed6f5684b8eb5187805e85e54cfa956b155de"
+  }
+}

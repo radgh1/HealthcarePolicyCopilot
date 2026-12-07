@@ -72,9 +72,13 @@ public sealed class PolicyQuestionService
         total.Stop();
         var answer = new GroundedAnswer(question.Id, answerText, citations, response.Confidence, sufficient, missing,
             response.ModelName, response.ModelVersion, response.PromptVersion, response.InputTokens, response.OutputTokens,
-            estimatedCost, retrieval.ElapsedMilliseconds, modelTimer.ElapsedMilliseconds, total.ElapsedMilliseconds);
+            estimatedCost, retrieval.ElapsedMilliseconds, modelTimer.ElapsedMilliseconds, total.ElapsedMilliseconds)
+        {
+            ProviderName = response.ProviderName,
+            TokenUsageKind = response.TokenUsageKind
+        };
         await AuditAsync(sufficient ? "GroundedAnswerCreated" : "InsufficientEvidenceReturned", "GroundedAnswer", question.Id,
-            "local-deterministic-rag", "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
+            response.ProviderName, "System", $"Citations={citations.Count}; SufficientEvidence={sufficient}", correlationId, cancellationToken);
 
         AuthorizationRecommendation? review = null;
         if (unresolved || unsubstantiatedDisagreement ||
@@ -82,14 +86,18 @@ public sealed class PolicyQuestionService
         {
             var draft = await _recommendations.DraftAsync(question, answer, cancellationToken);
             review = await _reviews.CreatePendingReviewAsync(draft with { ReviewStatus = ReviewStatus.Pending }, correlationId, cancellationToken);
-            await AuditAsync("RecommendationCreated", "AuthorizationRecommendation", review.Id, "local-deterministic-rag", "System",
+            await AuditAsync("RecommendationCreated", "AuthorizationRecommendation", review.Id, response.ProviderName, "System",
                 "Draft recommendation created; human review required.", correlationId, cancellationToken);
         }
 
         var telemetry = new UsageTelemetry(correlationId, Activity.Current?.TraceId.ToString() ?? correlationId,
             answer.ModelName, answer.ModelVersion, answer.PromptVersion, answer.InputTokens, answer.OutputTokens, answer.EstimatedCost,
             searchResults.Count, answer.RetrievalLatencyMilliseconds, answer.ModelLatencyMilliseconds, answer.TotalLatencyMilliseconds,
-            review is not null, sufficient);
+            review is not null, sufficient)
+        {
+            ProviderName = answer.ProviderName,
+            TokenUsageKind = answer.TokenUsageKind
+        };
         var result = new EvaluatePolicyQuestionResult(question, answer, review, telemetry);
         await _results.SaveAsync(result, cancellationToken);
         return result;
@@ -110,7 +118,7 @@ public sealed class PolicyQuestionService
 public sealed record PolicyEvidence(string DocumentId, string Title, string Text)
 {
     private const RegexOptions Rules = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
-    private static readonly Regex Permission = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is permitted|remains permitted|may be (?:covered|authorized)|is allowed)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
+    private static readonly Regex Permission = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is (?:permitted|covered)|remains (?:permitted|covered)|may be (?:covered|authorized)|is allowed)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
     private static readonly Regex Prohibition = new(@"\b(?<subject>[\w-]+(?: +[\w-]+){0,7}) +(?:is prohibited|must not be (?:covered|authorized)|is forbidden)\b(?<scope>[^.!?;]*)[.!?;]", Rules);
     private static readonly Regex Waiver = new(@"\b(?<criterion>[\w-]+)(?: status)? is not required\b[^.!?]*[.!?]", Rules);
     private static readonly Regex Necessary = new(@"\b(?:only (?:when|if)|unless)\b(?<condition>[^.!?;]+)[.!?;]", Rules);
@@ -214,8 +222,18 @@ public sealed record PolicyEvidence(string DocumentId, string Title, string Text
         var link = Regex.Match(Normalize(source.Text),
             @"\bfor (?<scope>[^,.!?;]+), this " + Regex.Escape(Normalize(source.Title)) +
             @" (?:expressly )?(?:supersedes(?: and controls over)?|overrides) (?:the )?" +
-            Regex.Escape(Normalize(other.Title)) + @"(?=[.!?;])", Rules);
-        return link.Success && Normalize(other.Text).Contains("for " + link.Groups["scope"].Value + ",", StringComparison.Ordinal);
+            Regex.Escape(Normalize(other.Title)) + @"(?=[\s,.!?;])", Rules);
+        if (!link.Success)
+            return false;
+
+        var baseScope = Regex.Match(Normalize(other.Text), @"\bfor (?<scope>[^,.!?;]+),", Rules);
+        if (!baseScope.Success)
+            return false;
+
+        var riderScope = link.Groups["scope"].Value.Trim();
+        var baseScopeText = baseScope.Groups["scope"].Value.Trim();
+        return string.Equals(baseScopeText, riderScope, StringComparison.Ordinal) ||
+            baseScopeText.EndsWith(" " + riderScope, StringComparison.Ordinal);
     }
 
     private static string Normalize(string text) => Regex.Replace(text, @"\s+", " ").Trim().ToLowerInvariant();

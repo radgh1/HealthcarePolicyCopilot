@@ -1,0 +1,117 @@
+{
+  "schema": "healthcarepolicycopilot.c189-storage-final.v1",
+  "assignment": "CODEXPROMPT189",
+  "measuredAtLocal": "2026-12-04T17:36:20.6185483-05:00",
+  "measurementScope": "Primary OrbWeaver directory including the shared Git object database once; h171 is a registered worktree and contributes only its pointer file. Legacy backup is measured separately.",
+  "baselines": {
+    "C188OwnerUpdated": {
+      "primaryWorkspaceBytes": 1167846310,
+      "legacyBackupBytes": 319714524,
+      "aggregateWorkspaceBytes": 1487560834,
+      "externalOllamaCacheBytes": 3826796295,
+      "primaryCapacityBeyondReserveBytes": 1332153690
+    },
+    "C189OwnerSupplied": {
+      "primaryWorkspaceBytes": 1169452881,
+      "aggregateWorkspaceBytes": 1489167213,
+      "externalOllamaCacheBytes": 3826796295,
+      "primaryCapacityBeyondReserveBytes": 1330547119
+    }
+  },
+  "beforeCleanup": {
+    "measuredAtLocal": "2026-12-04T17:33:47.4374759-05:00",
+    "primaryWorkspaceBytes": 1236941528,
+    "primaryFileCount": 216352,
+    "primaryCapacityBeyondReserveBytes": 1263058472,
+    "generatedBinObjBytes": 69235412,
+    "aggregateWorkspaceBytes": null
+  },
+  "afterCleanup": {
+    "measuredAtLocal": "2026-12-04T17:36:20.6185483-05:00",
+    "primaryWorkspaceBytes": 1171101877,
+    "legacyBackupBytes": 319714373,
+    "aggregateWorkspaceBytes": 1490816250,
+    "primaryCapacityBeyondReserveBytes": 1328898123,
+    "primaryCeilingBytes": 3000000000,
+    "requiredReserveBytes": 500000000,
+    "primaryWorkspaceUnderCeiling": true,
+    "reservePreserved": true,
+    "generatedBinObjBytes": 3201240,
+    "generatedBytesReclaimed": 66034172,
+    "primaryNetBytesRemovedDuringCleanupWindow": 65839651,
+    "systemDriveFreeBytes": 256604946432
+  },
+  "growthSinceC189Baseline": {
+    "primaryWorkspaceBytes": 1648996,
+    "aggregateWorkspaceBytes": 1649037
+  },
+  "sourceCodeGrowth": {
+    "comparisonFrom": "0647f469cec4e735389123c93772383660f65dd1",
+    "throughSourceCommit": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+    "trackedCodeAndProjectPaths": 11,
+    "trackedSourceCodeBytesAtBase": 219640,
+    "trackedSourceCodeBytesAtHead": 288299,
+    "netGrowthBytes": 68659,
+    "C189Only": {
+      "from": "09f5ce4605ece5302555f4424f3e39accc97dcf8",
+      "trackedCodeAndProjectPaths": 9,
+      "trackedSourceCodeBytesAtBase": 206845,
+      "trackedSourceCodeBytesAtHead": 266864,
+      "netGrowthBytes": 60019
+    }
+  },
+  "externalOllamaCache": {
+    "path": "C:\\Users\\idten\\.ollama\\models",
+    "beforeBytes": 3826796295,
+    "afterBytes": 9052192767,
+    "growthBytes": 5225396472,
+    "perModelGrowthLimitBytes": 6000000000,
+    "remainingPerModelGrowthAllowance": 774603528,
+    "totalCacheLimitBytes": 10000000000,
+    "remainingUnderTotalCacheLimitBytes": 947807233,
+    "withinBothLimits": true,
+    "selectedModelTag": "qwen3:8b-q4_K_M",
+    "selectedModelApiSizeBytes": 5225388164,
+    "manifestDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "manifestFileSha256": "b3d9ba7c899cfd112df2574c6a91458a70b724c5e4e50dfffd75574b2d1648e7"
+  },
+  "retainedEvidence": {
+    "c189EvidenceFilesBeforeThisRecord": 27,
+    "c189EvidenceBytesBeforeThisRecord": 1135864,
+    "maximumBytes": 10000000,
+    "withinLimit": true,
+    "disposableTempRoots": [
+      "c189-build01",
+      "c189-build02",
+      "c189-qwen-run01",
+      "c189-rider01",
+      "c189-rider02",
+      "c189-rider03",
+      "c189-rider04",
+      "c189-rider05",
+      "c189-rider06",
+      "c189-suite01"
+    ],
+    "tempLogFileCount": 11,
+    "tempLogBytes": 12370,
+    "tempDisposition": "Retained the ten C189 workspace-local roots after review because each contains only a small per-run Microsoft.NET.Workload diagnostic log; failed-run TRX and terminal evidence remain preserved. Other ambiguous .tmp contents were not touched."
+  },
+  "buildCleanup": {
+    "commands": [
+      "dotnet clean HealthcarePolicyCopilot.sln -c Release --verbosity minimal",
+      "dotnet clean tools/PolicyCopilot.LocalOllamaPilot/PolicyCopilot.LocalOllamaPilot.csproj -c Release --verbosity minimal"
+    ],
+    "solutionExitCode": 0,
+    "pilotExitCode": 0,
+    "buildOutputBeforeBytes": 69235412,
+    "buildOutputAfterBytes": 3201240,
+    "reclaimedBytes": 66034172,
+    "assignmentBaselineBytes": 3201240,
+    "returnedToBaseline": true
+  },
+  "notes": [
+    "The assignment-level net primary and aggregate growth includes source, committed evidence, Git objects and retained diagnostics; generated build output is reported separately.",
+    "The primary net reduction between the pre-clean and post-clean whole-tree measurements is lower than bin/obj reclamation because the C189 evidence commit and cleanup terminal records were added between those snapshots.",
+    "No historical evidence, model cache, repository, worktree, Git ref, or milestone tag was deleted or moved."
+  ]
+}

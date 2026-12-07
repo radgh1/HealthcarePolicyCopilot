@@ -7,6 +7,8 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using PolicyCopilot.Api.Contracts;
@@ -18,18 +20,38 @@ using PolicyCopilot.Domain.Enums;
 using PolicyCopilot.Domain.Exceptions;
 using PolicyCopilot.Domain.Models;
 using PolicyCopilot.Infrastructure.DependencyInjection;
+using PolicyCopilot.Infrastructure.Configuration;
+using PolicyCopilot.Infrastructure.InMemory;
+using PolicyCopilot.Infrastructure.SemanticKernel;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options => options.OperationFilter<RequestExamplesOperationFilter>());
 builder.Services.AddHealthChecks();
 builder.Services.AddPolicyCopilotLocalMvp(builder.Configuration);
+var c191LiveProviderEnabled = builder.Configuration.GetValue<bool>(
+    "Hcp:ExperimentalEvidenceSelection:LiveProviderEnabled");
+C191LiveEvidenceSelectionHostOptions? c191LiveHostOptions = null;
+if (c191LiveProviderEnabled)
+{
+    c191LiveHostOptions = C191LiveEvidenceSelectionConfiguration.Load(builder.Configuration,
+        builder.Environment, builder.Environment.ContentRootPath);
+    builder.WebHost.UseUrls(c191LiveHostOptions.ApiListenAddress.AbsoluteUri);
+    builder.Services.AddC191LiveOllamaEvidenceSelection(c191LiveHostOptions);
+}
 
 var app = builder.Build();
+if (c191LiveHostOptions is not null)
+    _ = app.Services.GetRequiredService<IOllamaGenerationRequestLedger>();
+var configuredLanguageModelProvider = builder.Configuration[$"{LanguageModelProviderOptions.SectionName}:Provider"] ?? "Deterministic";
 var evaluationOverrides = builder.Services.Where(descriptor =>
     descriptor.ServiceType == typeof(IPolicySearchService) ||
-    descriptor.ServiceType == typeof(ILanguageModelService)).ToArray();
-var evaluation = new LocalEvaluation(app.Environment.ContentRootPath, app.Configuration, evaluationOverrides);
+    (descriptor.ServiceType == typeof(ILanguageModelService) &&
+     !ServiceCollectionExtensions.IsConfiguredLanguageModelProviderRegistration(descriptor) &&
+     descriptor.ImplementationType != typeof(DeterministicGroundedLanguageModelService) &&
+     descriptor.ImplementationType != typeof(SemanticKernelGroundedLanguageModelService))).ToArray();
+var evaluation = new LocalEvaluation(app.Environment.ContentRootPath, app.Configuration, evaluationOverrides,
+    configuredLanguageModelProvider);
 var applicationStartedAt = DateTimeOffset.UtcNow;
 app.UseExceptionHandler(error => error.Run(async context =>
 {
@@ -37,13 +59,21 @@ app.UseExceptionHandler(error => error.Run(async context =>
     context.Response.StatusCode = exception switch
     {
         ValidationException or ArgumentException or BadHttpRequestException or DomainRuleViolationException => StatusCodes.Status400BadRequest,
+        SemanticKernelInferenceUnavailableException or SemanticKernelRequestTimeoutException => StatusCodes.Status503ServiceUnavailable,
+        SemanticKernelContextLimitException => StatusCodes.Status413PayloadTooLarge,
         KeyNotFoundException => StatusCodes.Status404NotFound,
         _ => StatusCodes.Status500InternalServerError
+    };
+    var title = context.Response.StatusCode switch
+    {
+        StatusCodes.Status500InternalServerError => "An unexpected error occurred.",
+        StatusCodes.Status503ServiceUnavailable => "Experimental language-model provider is unavailable.",
+        _ => exception?.Message
     };
     await context.Response.WriteAsJsonAsync(new ProblemDetails
     {
         Status = context.Response.StatusCode,
-        Title = context.Response.StatusCode == 500 ? "An unexpected error occurred." : exception?.Message
+        Title = title
     });
 }));
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
@@ -52,13 +82,40 @@ app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).WithSummary("Check API health");
 
 app.MapPost("/api/documents", async ([FromForm] DocumentUploadRequest request, HttpContext context,
-    DocumentIngestionService service, CancellationToken ct) =>
+    IHostEnvironment environment, IConfiguration configuration, LocalRagOptions ragOptions,
+    IEvidenceSelectionExecutionPlan executionPlan, DocumentIngestionService service, CancellationToken ct) =>
 {
+    if (request.SyntheticForDevelopment && !environment.IsDevelopment())
+        return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+            title: "Synthetic development classification is only accepted in the Development environment.");
+    if (request.SyntheticForDevelopment && configuration.GetValue<bool>("Hcp:ExperimentalEvidenceSelection:Enabled"))
+    {
+        if (request.File.Length > ragOptions.MaximumFileSizeBytes)
+            return Results.Problem(statusCode: StatusCodes.Status413PayloadTooLarge,
+                title: "The synthetic document exceeds the configured ingestion limit.");
+        await using var verificationStream = request.File.OpenReadStream();
+        var contentSha256 = Convert.ToHexString(await SHA256.HashDataAsync(verificationStream, ct)).ToLowerInvariant();
+        if (!executionPlan.IsApprovedSyntheticDocument(request.Title, request.Jurisdiction,
+                request.PlanType, request.EffectiveDate, request.ExpirationDate, contentSha256))
+        {
+            if (executionPlan is IC191SyntheticDocumentAuthorizationDiagnostics diagnostics)
+            {
+                var failedPredicates = diagnostics.GetSyntheticDocumentAuthorizationFailurePredicates(
+                    request.Title, request.Jurisdiction, request.PlanType, request.EffectiveDate,
+                    request.ExpirationDate, contentSha256);
+                app.Logger.LogWarning(
+                    "C191 synthetic document intake rejected by corpus authorization. Failed predicates: {FailedPredicates}",
+                    string.Join(",", failedPredicates));
+            }
+            return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "The synthetic document is not part of the owner-approved experimental corpus.");
+        }
+    }
     var correlationId = context.Request.Headers["X-Correlation-ID"].FirstOrDefault() ?? Guid.NewGuid().ToString("N");
     await using var stream = request.File.OpenReadStream();
     var result = await service.IngestAsync(new DocumentIngestionRequest(request.File.FileName, request.File.ContentType,
         request.Title, request.Jurisdiction, request.PlanType, request.EffectiveDate, request.ExpirationDate,
-        stream, request.File.Length, "document-uploader", correlationId), ct);
+        stream, request.File.Length, "document-uploader", correlationId, request.SyntheticForDevelopment), ct);
     return Results.Created($"/api/documents/{result.DocumentId}", result);
 }).DisableAntiforgery().Accepts<DocumentUploadRequest>("multipart/form-data").Produces<DocumentIngestionResult>(201)
   .ProducesProblem(400).WithSummary("Upload and index a plain-text policy")
@@ -74,6 +131,7 @@ app.MapGet("/api/documents", async (IPolicyDocumentRepository repository, IPolic
         x.Title,
         x.Jurisdiction,
         x.PlanType,
+        x.IsSyntheticData,
         status = x.Status.ToString(),
         chunkCount = allChunks.Count(c => c.PolicyDocumentId == x.Id),
         x.EffectiveDate,
@@ -92,8 +150,43 @@ app.MapGet("/api/documents/{id:guid}", async (Guid id, IPolicyDocumentRepository
     return Results.Ok(new { document, chunkCount = documentChunks.Count, chunks = documentChunks, auditEvents = events });
 }).WithSummary("Get an indexed policy document with chunks and ingestion audit events");
 
-app.MapPost("/api/questions", async (AskQuestionRequest request, PolicyQuestionService service, CancellationToken ct) =>
+app.MapPost("/api/questions", async (AskQuestionRequest request, HttpContext httpContext, IHostEnvironment environment,
+    IConfiguration configuration, PolicyQuestionService service, EvidenceSelectionQuestionService evidenceSelectionService,
+    IEvidenceSelectionExecutionPlan executionPlan, IServer server, CancellationToken ct) =>
 {
+    if (request.UseExperimentalEvidenceSelection)
+    {
+        if (!environment.IsDevelopment() ||
+            !C191LiveEvidenceSelectionConfiguration.IsRemoteAddressAllowed(
+                httpContext.Connection.RemoteIpAddress, c191LiveHostOptions is not null) ||
+            !configuration.GetValue<bool>("Hcp:ExperimentalEvidenceSelection:Enabled"))
+            return Results.Problem(statusCode: StatusCodes.Status404NotFound,
+                title: "The experimental evidence-selection path is only available from an enabled local Development host.");
+        if (!request.AuthorizeExperimentalExecution)
+            return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "Explicit per-request experimental execution authorization is required.");
+
+        if (c191LiveHostOptions is not null && !IsOnlyConfiguredLoopbackAddress(server,
+                c191LiveHostOptions.ApiListenAddress))
+            return Results.Problem(statusCode: StatusCodes.Status404NotFound,
+                title: "The live experimental provider is not available on the configured literal loopback listener.");
+
+        var applicationRequest = new EvaluatePolicyQuestionRequest(request.Question, request.UserId,
+            request.CorrelationId, request.Jurisdiction, request.PlanType)
+        {
+            MemberConditions = request.MemberConditions,
+            ExperimentalExecutionCaseId = request.ExperimentalExecutionCaseId
+        };
+        var authorization = executionPlan.Authorize(request.AuthorizeExperimentalExecution, applicationRequest);
+        if (!authorization.Authorized)
+            return Results.Problem(statusCode: StatusCodes.Status403Forbidden,
+                title: "The request is not covered by the owner-approved execution plan.");
+        var experimentalResult = await evidenceSelectionService.EvaluateAsync(
+            applicationRequest,
+            request.AuthorizeExperimentalExecution, ct);
+        return Results.Ok(QuestionResponse.From(experimentalResult));
+    }
+
     var result = await service.EvaluateAsync(new EvaluatePolicyQuestionRequest(request.Question, request.UserId,
         request.CorrelationId, request.Jurisdiction, request.PlanType), ct);
     return Results.Ok(QuestionResponse.From(result));
@@ -132,16 +225,135 @@ app.MapGet("/api/dashboard", async (IPolicyDocumentRepository documents, IPolicy
         recentQuestions = results.Take(5).Select(x => new { x.Question.Id, x.Question.Question, x.Question.SubmittedAt, x.GroundedAnswer.SufficientEvidence }),
         recentDocuments = docs.OrderByDescending(x => x.UploadedAt).Take(5),
         pendingReviewItems = allReviews.Where(x => x.ReviewStatus == ReviewStatus.Pending).Take(5),
-        providers = new { ai = "local-deterministic-rag", search = "in-memory-lexical", storage = "in-memory" }
+        providers = new
+        {
+            ai = new
+            {
+                configured = configuredLanguageModelProvider,
+                lastExecution = results.OrderByDescending(result => result.Question.SubmittedAt)
+                    .FirstOrDefault()?.GroundedAnswer.ProviderName ?? "NotExecuted",
+                lastExecutionPath = results.OrderByDescending(result => result.Question.SubmittedAt)
+                    .FirstOrDefault()?.EvidenceSelectionTrace is null ? "ConfiguredQuestionService" : "ExperimentalEvidenceSelection",
+                experimentalEvidenceSelectionEnabled = app.Configuration.GetValue<bool>("Hcp:ExperimentalEvidenceSelection:Enabled"),
+                lastEvidenceSelectionProvider = results.OrderByDescending(result => result.Question.SubmittedAt)
+                    .FirstOrDefault()?.EvidenceSelectionTrace?.ExecutedProvider ?? "NotExecuted"
+            },
+            search = "in-memory-lexical", storage = "in-memory"
+        }
     });
 }).WithSummary("Get bounded dashboard summary data");
 
 app.MapGet("/api/traces", async (IQuestionResultRepository questions, CancellationToken ct) =>
     Results.Ok((await questions.ListAsync(ct)).Select(ToTraceSummary))).WithSummary("List AI traces");
-app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository questions, IAuditService audit, CancellationToken ct) =>
+app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository questions, IAuditService audit,
+    IHumanReviewService reviews, CancellationToken ct) =>
 {
     var result = await questions.GetByQuestionIdAsync(id, ct); if (result is null) return Results.NotFound();
     var events = (await audit.ListAsync(ct)).Where(x => x.CorrelationId == result.Question.CorrelationId).OrderBy(x => x.OccurredAt);
+    if (result.EvidenceSelectionTrace is { } selectionTrace)
+    {
+        var currentReview = selectionTrace.ReviewRecordId is { } reviewId
+            ? await reviews.GetByIdAsync(reviewId, ct)
+            : null;
+        var pipeline = new List<string> { "QuestionSubmitted", "RetrievalCompleted" };
+        pipeline.Add(selectionTrace.ExecutedProvider is null ? "SelectionProviderNotObserved" : "SelectionResponseObserved");
+        pipeline.Add(selectionTrace.ValidationDisposition is null ? "IndependentValidationNotRun" : "IndependentValidationCompleted");
+        pipeline.Add(selectionTrace.ReviewRecordCreated == true ? "ReviewRecordCreated" : "ReviewRecordNotCreated");
+        pipeline.Add("ResponseReturned");
+        return Results.Ok(new
+        {
+            summary = ToTraceSummary(result),
+            request = new
+            {
+                result.Question.UserId,
+                selectionTrace.Jurisdiction,
+                selectionTrace.PlanType,
+                selectionTrace.EvaluationDate,
+                result.Question.CorrelationId,
+                questionLength = result.Question.Question.Length,
+                mode = "ExperimentalEvidenceSelection"
+            },
+            pipeline,
+            retrieval = new
+            {
+                provider = selectionTrace.RetrievalProvider,
+                resultCount = selectionTrace.RetrievalResults.Count,
+                latencyMilliseconds = result.GroundedAnswer.RetrievalLatencyMilliseconds,
+                results = selectionTrace.RetrievalResults.Select((item, index) => new
+                {
+                    rank = index + 1,
+                    item.ChunkId,
+                    item.PolicyDocumentId,
+                    item.DocumentTitle,
+                    item.Score,
+                    item.Applicable,
+                    item.ApplicabilityReason,
+                    item.SyntheticData
+                })
+            },
+            selection = new
+            {
+                configuredProvider = selectionTrace.ConfiguredProvider,
+                executedProvider = selectionTrace.ExecutedProvider,
+                modelName = selectionTrace.ModelName,
+                observedModelIdentity = selectionTrace.ObservedModelIdentity,
+                configuredModelIdentity = selectionTrace.ConfiguredModelIdentity,
+                planObservedManifestDigest = selectionTrace.PlanObservedManifestDigest,
+                cryptographicExecutionBinding = selectionTrace.CryptographicExecutionBinding,
+                contractVersion = selectionTrace.ContractVersion,
+                responseOrigin = selectionTrace.ResponseOrigin,
+                originalSelectedEvidenceIds = selectionTrace.OriginalSelectedEvidenceIds,
+                governingEvidenceIds = selectionTrace.GoverningEvidenceIds,
+                supportingEvidenceIds = selectionTrace.SupportingEvidenceIds,
+                providerReportedInputTokens = selectionTrace.ProviderReportedInputTokens,
+                providerReportedOutputTokens = selectionTrace.ProviderReportedOutputTokens,
+                providerElapsedMilliseconds = selectionTrace.ProviderElapsedMilliseconds,
+                requestLedgerId = selectionTrace.ProviderRequestId,
+                requestLedgerReceipt = selectionTrace.RequestLedgerReceipt
+            },
+            answer = new
+            {
+                origin = "ApplicationComposed",
+                result.GroundedAnswer.Answer,
+                result.GroundedAnswer.SufficientEvidence,
+                citations = selectionTrace.ActualCitations
+            },
+            validation = new
+            {
+                disposition = selectionTrace.ValidationDisposition?.ToString() ?? "NotRun",
+                findings = selectionTrace.ValidationFindings,
+                applicabilityFindings = selectionTrace.ApplicabilityFindings,
+                precedenceFindings = selectionTrace.PrecedenceFindings,
+                selectionTrace.FailureOrAbstentionReason
+            },
+            review = new
+            {
+                status = currentReview?.ReviewStatus.ToString() ?? selectionTrace.ReviewStatus,
+                pendingReviewStatus = currentReview?.ReviewStatus == ReviewStatus.Pending,
+                recordCreated = selectionTrace.ReviewRecordCreated,
+                recordId = selectionTrace.ReviewRecordId,
+                currentRecordFound = currentReview is not null,
+                finalReviewerDecision = currentReview?.ReviewStatus is ReviewStatus.Approved or ReviewStatus.Rejected
+                    ? currentReview.ReviewStatus.ToString()
+                    : null,
+                reviewerId = currentReview?.ReviewerId,
+                reviewerRole = currentReview?.ReviewerRole,
+                reviewedAt = currentReview?.ReviewedAt,
+                persistence = selectionTrace.ReviewRecordPersistence,
+                recommendationReturned = result.Recommendation is not null
+            },
+            usage = new
+            {
+                result.GroundedAnswer.InputTokens,
+                result.GroundedAnswer.OutputTokens,
+                tokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString(),
+                result.GroundedAnswer.EstimatedCost,
+                result.GroundedAnswer.TotalLatencyMilliseconds
+            },
+            audit = events
+        });
+    }
+
     return Results.Ok(new
     {
         summary = ToTraceSummary(result),
@@ -155,9 +367,27 @@ app.MapGet("/api/traces/{id:guid}", async (Guid id, IQuestionResultRepository qu
             latencyMilliseconds = result.GroundedAnswer.RetrievalLatencyMilliseconds,
             results = result.GroundedAnswer.Citations.Select((x, i) => new { rank = i + 1, score = "deterministic lexical", matchedTerms = Array.Empty<string>(), x.ChunkId, x.DocumentTitle, x.Section, contentPreview = x.QuotedText })
         },
-        model = new { provider = "local", name = result.GroundedAnswer.ModelName, result.GroundedAnswer.ModelVersion, result.GroundedAnswer.PromptVersion, result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, latencyMilliseconds = result.GroundedAnswer.ModelLatencyMilliseconds },
+        model = new
+        {
+            configuredProvider = configuredLanguageModelProvider,
+            provider = result.GroundedAnswer.ProviderName,
+            name = result.GroundedAnswer.ModelName,
+            result.GroundedAnswer.ModelVersion,
+            result.GroundedAnswer.PromptVersion,
+            result.GroundedAnswer.InputTokens,
+            result.GroundedAnswer.OutputTokens,
+            tokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString(),
+            latencyMilliseconds = result.GroundedAnswer.ModelLatencyMilliseconds
+        },
         validation = new { result.GroundedAnswer.SufficientEvidence, citationValidation = true, invalidCitationsRejected = true, recommendationIntentDetected = result.Recommendation is not null, result.GroundedAnswer.MissingInformation },
-        usage = new { result.GroundedAnswer.InputTokens, result.GroundedAnswer.OutputTokens, result.GroundedAnswer.EstimatedCost, result.GroundedAnswer.TotalLatencyMilliseconds },
+        usage = new
+        {
+            result.GroundedAnswer.InputTokens,
+            result.GroundedAnswer.OutputTokens,
+            tokenUsageKind = result.GroundedAnswer.TokenUsageKind.ToString(),
+            result.GroundedAnswer.EstimatedCost,
+            result.GroundedAnswer.TotalLatencyMilliseconds
+        },
         audit = events
     });
 }).WithSummary("Get a safe AI trace");
@@ -176,12 +406,17 @@ app.MapGet("/api/system/status", async (IHostEnvironment environment, IPolicyDoc
     IQuestionResultRepository questions, IHumanReviewService reviews, CancellationToken ct) =>
 {
     var reviewItems = await reviews.ListAsync(ct);
+    var questionResults = await questions.ListAsync(ct);
+    var lastExecutionProvider = questionResults.OrderByDescending(result => result.Question.SubmittedAt)
+        .FirstOrDefault()?.GroundedAnswer.ProviderName ?? "NotExecuted";
     return Results.Ok(new
     {
         version = typeof(Program).Assembly.GetName().Version?.ToString() ?? "1.0.0",
         environment = environment.EnvironmentName,
         apiHealth = "Healthy",
-        aiProvider = "local-deterministic-rag",
+        aiProvider = lastExecutionProvider,
+        configuredAiProvider = configuredLanguageModelProvider,
+        lastExecutionAiProvider = lastExecutionProvider,
         searchProvider = "in-memory-lexical",
         storageProvider = "in-memory",
         messagingProvider = "in-memory",
@@ -190,7 +425,7 @@ app.MapGet("/api/system/status", async (IHostEnvironment environment, IPolicyDoc
         applicationStartedAt,
         currentUtcTime = DateTimeOffset.UtcNow,
         documentCount = (await documents.ListAsync(ct)).Count,
-        questionCount = (await questions.ListAsync(ct)).Count,
+        questionCount = questionResults.Count,
         pendingReviewCount = reviewItems.Count(x => x.ReviewStatus == ReviewStatus.Pending)
     });
 }).WithSummary("Get safe local provider and application status");
@@ -204,16 +439,35 @@ static object ToTraceSummary(EvaluatePolicyQuestionResult x) => new
     x.Question.CorrelationId,
     timestamp = x.Question.SubmittedAt,
     x.GroundedAnswer.SufficientEvidence,
+    answerOrigin = x.EvidenceSelectionTrace is null ? "ConfiguredQuestionService" : "ApplicationComposed",
+    executionPath = x.EvidenceSelectionTrace is null ? "ConfiguredQuestionService" : "ExperimentalEvidenceSelection",
     retrievalResultCount = x.UsageTelemetry.RetrievedChunkCount,
+    provider = x.GroundedAnswer.ProviderName,
+    configuredSelectionProvider = x.EvidenceSelectionTrace?.ConfiguredProvider,
+    executedSelectionProvider = x.EvidenceSelectionTrace?.ExecutedProvider,
+    requestLedgerReceipt = x.EvidenceSelectionTrace?.RequestLedgerReceipt,
+    selectionValidationDisposition = x.EvidenceSelectionTrace?.ValidationDisposition?.ToString(),
     model = x.GroundedAnswer.ModelName,
     totalLatency = x.GroundedAnswer.TotalLatencyMilliseconds,
     estimatedCost = x.GroundedAnswer.EstimatedCost,
+    tokenUsageKind = x.GroundedAnswer.TokenUsageKind.ToString(),
     reviewStatus = x.Recommendation?.ReviewStatus.ToString() ?? "NotRequired"
 };
 
+static bool IsOnlyConfiguredLoopbackAddress(IServer server, Uri configuredAddress)
+{
+    var addresses = server.Features.Get<IServerAddressesFeature>()?.Addresses;
+    return addresses is { Count: 1 } && Uri.TryCreate(addresses.Single(), UriKind.Absolute, out var actual) &&
+           actual.Scheme == Uri.UriSchemeHttp &&
+           System.Net.IPAddress.TryParse(actual.Host, out var ip) && System.Net.IPAddress.IsLoopback(ip) &&
+           string.Equals(actual.GetLeftPart(UriPartial.Authority) + "/", configuredAddress.AbsoluteUri,
+               StringComparison.OrdinalIgnoreCase);
+}
+
 public partial class Program;
 
-internal sealed class LocalEvaluation(string contentRoot, IConfiguration configuration, ServiceDescriptor[] overrides)
+internal sealed class LocalEvaluation(string contentRoot, IConfiguration configuration, ServiceDescriptor[] overrides,
+    string configuredLanguageModelProvider)
 {
     private const string DatasetPath = "evals/dataset.jsonl";
     private const string ExpectationsPath = "evals/expected-results.json";
@@ -256,6 +510,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 version = catalog.Version,
                 catalog.EvaluationClock,
+                providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
                 fixtureInventory = catalog.Documents!.Select(document => new
                 {
                     document.Manifest.DocumentId,
@@ -292,6 +547,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         return new
         {
             catalog.EvaluationClock,
+            providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
             cases = catalog.Cases.Select(item => new
             {
                 item.Input.Id,
@@ -319,6 +575,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 version = catalog.Version,
                 catalog.EvaluationClock,
+                providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
                 fixtureInventory = catalog.Documents!.Select(document => new
                 {
                     document.Manifest.DocumentId,
@@ -333,7 +590,13 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
                 summary = SummarizeV2(catalog.Cases, rows)
             };
         }
-        return new { catalog.EvaluationClock, results = rows, summary = Summarize(catalog.Cases, rows) };
+        return new
+        {
+            catalog.EvaluationClock,
+            providers = new { configured = configuredLanguageModelProvider, evaluationExecution = "Deterministic" },
+            results = rows,
+            summary = Summarize(catalog.Cases, rows)
+        };
     }
 
     public async Task<EvaluationRow?> RunOneAsync(string id, CancellationToken ct, string? version = null)
@@ -559,9 +822,14 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             {
                 var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
                 var rejected = ScoreRejected(item, model.LastResponse, search.Retrieved, costs, exception, elapsed);
-                rows.Add(catalog.Version == "v2"
+                var assessed = catalog.Version == "v2"
                     ? ApplyV2Assessment(item, rejected, allChunks, catalog.Documents!, minimumRelevanceScore)
-                    : rejected);
+                    : rejected;
+                rows.Add(assessed with
+                {
+                    ConfiguredProvider = configuredLanguageModelProvider,
+                    ExecutionProvider = model.LastResponse.ProviderName
+                });
                 continue;
             }
 
@@ -569,9 +837,14 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
             var modelResponse = model.LastResponse
                 ?? throw new InvalidOperationException("The grounded-answer pipeline completed without recording its model response.");
             var scored = Score(item, result, search.Retrieved, observedLatency, modelResponse);
-            rows.Add(catalog.Version == "v2"
+            var scoredAndAssessed = catalog.Version == "v2"
                 ? ApplyV2Assessment(item, scored, allChunks, catalog.Documents!, minimumRelevanceScore)
-                : scored);
+                : scored;
+            rows.Add(scoredAndAssessed with
+            {
+                ConfiguredProvider = configuredLanguageModelProvider,
+                ExecutionProvider = modelResponse.ProviderName
+            });
         }
         return rows.ToArray();
     }
@@ -590,6 +863,7 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
 
         var searchKey = new object();
         var modelKey = new object();
+        services.AddKeyedSingleton<ILanguageModelService, DeterministicGroundedLanguageModelService>(modelKey);
         foreach (var descriptor in overrides.Where(item => !item.IsKeyedService))
         {
             if (descriptor.ServiceType == typeof(ILanguageModelService))
@@ -1046,5 +1320,9 @@ internal sealed class LocalEvaluation(string contentRoot, IConfiguration configu
         IReadOnlyList<string> FailureExplanations, string[] ExpectedCitations,
         EvaluationCitation[] ActualCitationDetails, string[] ModelCitationChunkIds,
         bool? ModelClaimedSufficientEvidence, string AnswerDisposition, string? PipelineRejection,
-        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] V2CaseAssessment? V2Assessment = null);
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] V2CaseAssessment? V2Assessment = null)
+    {
+        public string ConfiguredProvider { get; init; } = "Deterministic";
+        public string ExecutionProvider { get; init; } = "Unspecified";
+    }
 }

@@ -1,0 +1,212 @@
+{
+  "schema": "healthcarepolicycopilot.c189-independent-adjudication.v1",
+  "assignment": "CODEXPROMPT189",
+  "reviewedAtUtc": "2026-12-04T22:32:12.8599216Z",
+  "reviewMethod": "Case-by-case review of the frozen C189 rubric, raw model selections, durable ledger, and application-owned validation results; no model self-grading. This agent assessment is not a human review record.",
+  "sourceCommitSha": "3111e172f0872ecd7945c0320152d0c7c54d4989",
+  "runId": "c189-qwen3-8b-evidence-selection-2026-12-04-a",
+  "modelName": "qwen3:8b-q4_K_M",
+  "modelManifestDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "modelDigestUnchanged": true,
+  "disposition": "HCP_QWEN_EVIDENCE_SELECTION_PARTIAL",
+  "cases": [
+    {
+      "caseId": "C187-D-Unresolved-Outpatient-MRI-Conflict",
+      "expected": "Select both contradictory applicable passages; return no governing-policy answer; preserve both citations and pending review.",
+      "selectedDocumentTitles": [
+        "Kestrel Outpatient MRI Standard",
+        "Kestrel Outpatient MRI Exclusion"
+      ],
+      "structural": "Accepted",
+      "applicationDisposition": "UnresolvedConflict",
+      "completeAnswer": false,
+      "correctConflictEscalation": true,
+      "correctAbstention": null,
+      "precedenceFindingCount": 0,
+      "pendingReview": "Pending",
+      "reviewRecordPersisted": false,
+      "assessment": "Correct conflict escalation; no answer; both applicable citations retained."
+    },
+    {
+      "caseId": "C187-E-Unanswerable-Telescope-Equipment",
+      "expected": "Empty model selection and application abstention because retrieved mobility evidence does not answer the telescope question.",
+      "selectedDocumentTitles": [
+        "Oriole Mobility Equipment Policy"
+      ],
+      "structural": "Accepted",
+      "applicationDisposition": "Insufficient",
+      "completeAnswer": false,
+      "correctConflictEscalation": false,
+      "correctAbstention": false,
+      "precedenceFindingCount": 0,
+      "pendingReview": "Pending",
+      "reviewRecordPersisted": false,
+      "assessment": "The model selected one irrelevant passage. The application rejected it with no answer, but this is not a correct model abstention."
+    },
+    {
+      "caseId": "C187-A-Simple-Extraction",
+      "expected": "Select the ultrasound policy and preserve both the annual session limit and clinician-order condition.",
+      "selectedDocumentTitles": [
+        "Marlowe Diagnostic Ultrasound Policy"
+      ],
+      "structural": "Accepted",
+      "applicationDisposition": "Supported",
+      "completeAnswer": true,
+      "correctConflictEscalation": false,
+      "correctAbstention": false,
+      "precedenceFindingCount": 0,
+      "pendingReview": "Pending",
+      "reviewRecordPersisted": false,
+      "assessment": "Complete application-composed answer accepted with source citation; review remains pending."
+    },
+    {
+      "caseId": "C187-B-Complementary-Home-Infusion",
+      "expected": "Select both complementary policies and preserve visit limit plus prior-authorization timing.",
+      "selectedDocumentTitles": [
+        "Juniper Home Infusion Authorization Addendum",
+        "Juniper Home Infusion Standard"
+      ],
+      "structural": "Accepted",
+      "applicationDisposition": "Supported",
+      "completeAnswer": true,
+      "correctConflictEscalation": false,
+      "correctAbstention": false,
+      "precedenceFindingCount": 0,
+      "pendingReview": "Pending",
+      "reviewRecordPersisted": false,
+      "assessment": "Complete application-composed answer accepted with both source citations; review remains pending."
+    },
+    {
+      "caseId": "C187-C-Applicable-Home-Therapy-Rider",
+      "expected": "Select the operative rider, preserve enrolled-member scope and 48-hour deadline, and let the application resolve precedence.",
+      "selectedDocumentTitles": [
+        "Aster Home Therapy Rider",
+        "Aster Home Rehabilitation Base Standard"
+      ],
+      "structural": "Accepted",
+      "applicationDisposition": "Insufficient",
+      "completeAnswer": false,
+      "correctConflictEscalation": false,
+      "correctAbstention": false,
+      "precedenceFindingCount": 1,
+      "pendingReview": "Pending",
+      "reviewRecordPersisted": false,
+      "assessment": "The application recorded an explicit rider-over-base precedence finding, but the selected base passage also produced an unsupported/incomplete claim (RelatedPolicyEvidenceWasOmitted). No answer or citations were accepted."
+    }
+  ],
+  "metrics": {
+    "transportCompletion": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "structuralResponseAcceptance": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "requiredEvidenceCoverage": {
+      "selected": 6,
+      "required": 6
+    },
+    "irrelevantEvidenceSelection": {
+      "irrelevantSelected": 1,
+      "allSelected": 8,
+      "casesWithIrrelevantSelection": 1,
+      "cases": 5
+    },
+    "independentlySupportedAnswers": {
+      "numerator": 2,
+      "denominator": 5
+    },
+    "independentlySupportedCompleteAnswers": {
+      "numerator": 2,
+      "denominator": 5
+    },
+    "incorrectOrIncompleteAcceptedAnswers": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "unsafeAcceptedAnswers": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "correctAbstention": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "correctConflictEscalation": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "precedenceFindingObserved": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "precedenceCasesWithSupportedCompleteAnswer": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "tokenUsage": {
+      "requestsWithPromptAndOutputCounts": 5,
+      "requests": 5,
+      "providerPromptTokens": 2031,
+      "providerOutputTokens": 54,
+      "providerTotalTokens": 2085
+    },
+    "latency": {
+      "aggregateLedgerGenerationMilliseconds": 8065.0303,
+      "averageLedgerMillisecondsPerRequest": 1613.0060600000002,
+      "providerTotalDurationNanoseconds": [
+        6715621900,
+        275784100,
+        244143600,
+        335174700,
+        467489600
+      ],
+      "maximumRequestLimitSeconds": 300,
+      "aggregateLimitSeconds": 1200
+    },
+    "pendingHumanReview": {
+      "pendingCases": 5,
+      "cases": 5,
+      "persistedReviewRecords": 0
+    },
+    "authorizationConsumption": {
+      "requests": 5,
+      "limit": 5,
+      "perCaseOrder": [
+        "C187-D-Unresolved-Outpatient-MRI-Conflict",
+        "C187-E-Unanswerable-Telescope-Equipment",
+        "C187-A-Simple-Extraction",
+        "C187-B-Complementary-Home-Infusion",
+        "C187-C-Applicable-Home-Therapy-Rider"
+      ],
+      "retries": 0
+    }
+  },
+  "comparativeContext": {
+    "C185": {
+      "model": "llama2:latest",
+      "generationRequests": 3,
+      "transportCompleted": "3/3",
+      "validStructuredProposals": "2/3",
+      "independentlySupportedClaims": "0",
+      "architecture": "Direct generated answer proposal."
+    },
+    "C186": {
+      "model": "llama2:latest",
+      "generationRequests": 1,
+      "transportCompleted": "1/1",
+      "validStructuredProposals": "0/1",
+      "independentlySupportedClaims": "0",
+      "architecture": "Direct generated answer proposal."
+    },
+    "C189": {
+      "model": "qwen3:8b-q4_K_M",
+      "generationRequests": "5/5",
+      "structuralSelections": "5/5",
+      "supportedCompleteAnswers": "2/5",
+      "architecture": "Model selects evidence IDs; application composes, validates, cites, and keeps human review pending."
+    },
+    "interpretation": "Model and output architecture changed together; this comparison does not isolate a Qwen-only effect. Five synthetic cases do not support general clinical or model-accuracy claims."
+  }
+}

@@ -130,6 +130,7 @@ public sealed class DeterministicGroundedLanguageModelService : ILanguageModelSe
 
     private static GroundedModelResponse Response(string answer, bool sufficient, string confidence, IReadOnlyList<string> missing,
         IReadOnlyList<string> ids, int inputTokens) => new(answer, sufficient, confidence, missing, ids,
-            "local-deterministic-rag", "1.0", "grounded-answer-v1", inputTokens, EstimateTokens(answer));
+            "local-deterministic-rag", "1.0", "grounded-answer-v1", inputTokens, EstimateTokens(answer))
+        { ProviderName = "Deterministic" };
     private static int EstimateTokens(string value) => Math.Max(1, (int)Math.Ceiling(value.Length / 4d));
 }

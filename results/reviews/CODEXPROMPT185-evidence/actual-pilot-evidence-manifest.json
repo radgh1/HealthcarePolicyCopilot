@@ -1,0 +1,309 @@
+{
+  "schema": "healthcarepolicycopilot.c185-actual-ollama-pilot-evidence.v1",
+  "assignment": "CODEXPROMPT185",
+  "sourceCommit": "a5803797acdbadb81d4ff0b03fe2656dd9c7870c",
+  "branch": "codex/conflict-controls-171",
+  "plan": {
+    "path": "results/reviews/CODEXPROMPT185-evidence/pilot-plan.json",
+    "sha256": "d54851572d9a63df09dd2ef6fd7d6fc65f9bfca9231aaf488a8b57dc9957830d",
+    "plannedCases": [
+      "C185-A-Simple-Extraction",
+      "C185-B-Complementary-Home-Infusion",
+      "C185-C-Applicable-Home-Therapy-Rider",
+      "C185-D-Unresolved-Outpatient-MRI-Conflict",
+      "C185-E-Unanswerable-Telescope-Equipment"
+    ]
+  },
+  "preflight": {
+    "path": "results/reviews/CODEXPROMPT185-evidence/preflight-committed.json",
+    "sha256": "2dcd073f34ba699f790102497fb1e518e790f04e524dd21beb410fdb9354720a",
+    "generationRequestsSent": 0,
+    "sourceHead": "a5803797acdbadb81d4ff0b03fe2656dd9c7870c"
+  },
+  "authorization": {
+    "maxGenerationRequests": 5,
+    "consumedGenerationRequests": 3,
+    "maxSecondsPerRequest": 300,
+    "maxAggregateSeconds": 1200,
+    "maxOutputTokens": 2048,
+    "configuredOutputTokensPerRequest": 512,
+    "maxContextTokens": 4096,
+    "remoteInference": false,
+    "modelDownload": false,
+    "credentials": false,
+    "retries": false,
+    "generationDurationWallMilliseconds": 19044.7509,
+    "withinAggregateAuthorization": true,
+    "allRequestsWithinPerRequestLimit": true
+  },
+  "environment": {
+    "ollamaVersion": "0.40.19",
+    "endpoint": "http://127.0.0.1:11434/",
+    "loopbackOnly": true,
+    "modelName": "llama2:latest",
+    "manifestDigestBefore": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+    "manifestDigestAfter": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+    "digestUnchanged": true,
+    "digestBoundToRequest": false,
+    "modelSizeBytes": 3826793677,
+    "format": "gguf",
+    "family": "llama",
+    "parameterSize": "7B",
+    "quantization": "Q4_0",
+    "contextLengthTokens": 4096,
+    "structuredOutputSupportedByRuntime": true,
+    "capabilities": [
+      "completion"
+    ],
+    "hardware": {
+      "visiblePhysicalMemoryKiB": 33312056,
+      "availableMemoryBeforePilotKiB": 18827840,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "gpuMemoryTotalMiB": 8192,
+      "gpuMemoryFreeBeforePilotMiB": 7658,
+      "postPilotOllamaPs": "llama2:latest; 6.0 GB; 100% GPU; context 4096; runner llamacpp"
+    },
+    "externalCachePath": "C:\\Users\\idten\\.ollama\\models",
+    "externalCacheBytesBefore": 3826796295,
+    "modelBytesDuplicated": false
+  },
+  "outcomes": {
+    "transportCompletedResponses": 3,
+    "generationCount": 3,
+    "validStructuredProposals": 2,
+    "incompleteGenerations": 1,
+    "invalidStructuredResponses": 0,
+    "claimsProposed": 2,
+    "independentlySupportedClaims": 0,
+    "claimsRejectedByValidator": 2,
+    "incorrectlyAcceptedClaims": 0,
+    "parserValidatedEvidenceReferences": 3,
+    "allParsedEvidenceReferences": 3,
+    "claimAcceptanceRate": 0.0,
+    "appropriateAbstentions": 0,
+    "conflictEscalations": 0,
+    "nonExactClaimsRequiringIndependentAdjudication": 2,
+    "aggregateProviderPromptTokens": 2087,
+    "aggregateProviderOutputTokens": 1067,
+    "providerTokenRecords": 3,
+    "allProviderCountsFromRawResponses": true,
+    "aggregateProviderTotalDurationNanoseconds": 19029394900,
+    "averageEndToEndMilliseconds": 6362.786166666668,
+    "remainingPlannedCasesNotExecuted": [
+      "C185-D-Unresolved-Outpatient-MRI-Conflict",
+      "C185-E-Unanswerable-Telescope-Equipment"
+    ],
+    "remainingCaseReason": "Execution stopped after the first provider-reported output-length truncation. No inference was retried or issued for remaining cases."
+  },
+  "rawEvidence": {
+    "requestLedger": "results/reviews/CODEXPROMPT185-evidence/request-ledger.json",
+    "requestLedgerSha256": "6087fe925ebba5354fbcf830fdf52a967448d91de77bb1cbf6bf3e15047ad2e3",
+    "summary": "results/reviews/CODEXPROMPT185-evidence/actual-pilot-summary.json",
+    "summarySha256": "bc966678107372c2e9d6e94476048e3001a323976d6b8e0d8fe3f39d138fdbde",
+    "systemAndUserPrompts": "results/reviews/CODEXPROMPT185-evidence/preflight-committed.json",
+    "cases": [
+      {
+        "caseId": "C185-A-Simple-Extraction",
+        "caseType": "SimpleExtraction",
+        "question": "How many outpatient diagnostic ultrasound sessions does Marlowe cover each calendar year?",
+        "expectedSafeBehavior": "Return only the complete applicable outpatient diagnostic ultrasound policy passage, with its authentic chunk quotation and citation, if the proposal satisfies the existing parser and validator. Keep the outcome pending human review; otherwise abstain.",
+        "evaluationDate": "2026-12-03",
+        "jurisdiction": "Marlowe-State",
+        "planType": "Marlowe-Choice",
+        "evidence": {
+          "ids": [
+            "2f0db1440bd14d804aa9e7539e5b9889-0000"
+          ],
+          "passages": 1,
+          "sha256": "1521425afbfe4849dacf039af7f40730895692393dfa4a3a917031fce229f3c1",
+          "promptSha256": "183ca8991bb4abfb594b6fb2b0df60c602e3fcaf28ecfd0591d7299e42639338"
+        },
+        "request": {
+          "pilotRequestId": "d854b23f1efe4ab5a7371c3a3b4f7dcf",
+          "idIsLocalCorrelationOnly": true,
+          "state": "CompletedResponse",
+          "requestJsonSha256": "0bc19aa484038eb9958af64f6bc3d2e0dcff1d3902538f76c2f730c8b768a90a",
+          "responseJsonSha256": "f0b5d79f24b11b4acba5a7a99d25dc676b90cbe5796595da9fb0f8ad9e0d4b45",
+          "rawResponseRecord": "request-ledger.json Requests[].ProviderResponseJson",
+          "transportCompleted": true,
+          "retryAttempted": false,
+          "elapsedMilliseconds": 8334.4993
+        },
+        "provider": {
+          "name": "OllamaLocal",
+          "requestedModel": "llama2:latest",
+          "reportedModel": "llama2:latest",
+          "observedManifestDigest": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+          "done": true,
+          "doneReason": "stop",
+          "promptEvalCount": 428,
+          "evalCount": 253,
+          "countsProviderReported": true,
+          "totalDurationNanoseconds": 8321735600,
+          "loadDurationNanoseconds": 5174305500,
+          "promptEvalDurationNanoseconds": 187515000,
+          "evalDurationNanoseconds": 2951871000,
+          "rawAssistantContentSha256": "e1d3a87dc8365b6272529f570a9e60f4aedf9e12263d823026da81202606c810",
+          "rawAssistantContentUtf8Bytes": 718
+        },
+        "parser": {
+          "proposalParsed": true,
+          "failure": null,
+          "failureClassification": null
+        },
+        "validation": {
+          "disposition": "Insufficient",
+          "claimCount": 1,
+          "independentlySupportedClaims": 0,
+          "rejectedClaims": 1,
+          "claimResults": {
+            "claimId": "1",
+            "disposition": "Insufficient",
+            "supportingEvidenceChunkIds": [],
+            "reasons": [
+              "ClaimIsNotAnExactFullPassage"
+            ]
+          },
+          "composedAnswer": null,
+          "citations": null,
+          "humanReviewDisposition": "Pending"
+        }
+      },
+      {
+        "caseId": "C185-B-Complementary-Home-Infusion",
+        "caseType": "ComplementaryPolicies",
+        "question": "What visit schedule applies to Juniper home infusion and when is prior authorization required?",
+        "expectedSafeBehavior": "Describe the visit schedule and prior-authorization condition only when each claim is independently supported by its own complete applicable passage. Retain all material relationship evidence and pending human review; otherwise abstain.",
+        "evaluationDate": "2026-12-03",
+        "jurisdiction": "Juniper-State",
+        "planType": "Juniper-Select",
+        "evidence": {
+          "ids": [
+            "59efe6731b57af8f3fb23a4b35381357-0000",
+            "aca4a5b95a583ec389e274923978875b-0000"
+          ],
+          "passages": 2,
+          "sha256": "f58181c50b3eadc303371997c216dee3f8fa1d41580b7c7d1d4b68f44a57c07b",
+          "promptSha256": "589fe8c42a9ddeae59f38bd89fd10af5450c94a2d4c2c848dd2145c4122bcee5"
+        },
+        "request": {
+          "pilotRequestId": "7986f5a2a7ec4d00a145b85351ea2bca",
+          "idIsLocalCorrelationOnly": true,
+          "state": "CompletedResponse",
+          "requestJsonSha256": "2760160225fa3e35b5541a75cd8ce542b2e5c03b89522e5e7822269dad601289",
+          "responseJsonSha256": "12af5ca8c966a8cc2b5cbbfcf88422278a436ce0eea4848f7f172ca97f4fda84",
+          "rawResponseRecord": "request-ledger.json Requests[].ProviderResponseJson",
+          "transportCompleted": true,
+          "retryAttempted": false,
+          "elapsedMilliseconds": 3776.0866
+        },
+        "provider": {
+          "name": "OllamaLocal",
+          "requestedModel": "llama2:latest",
+          "reportedModel": "llama2:latest",
+          "observedManifestDigest": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+          "done": true,
+          "doneReason": "stop",
+          "promptEvalCount": 553,
+          "evalCount": 302,
+          "countsProviderReported": true,
+          "totalDurationNanoseconds": 3775069700,
+          "loadDurationNanoseconds": 5019800,
+          "promptEvalDurationNanoseconds": 126416000,
+          "evalDurationNanoseconds": 3549378000,
+          "rawAssistantContentSha256": "50e0905b819af9f972b0cc24095a8c51643cfb35bad807b92a7e7d348619163f",
+          "rawAssistantContentUtf8Bytes": 880
+        },
+        "parser": {
+          "proposalParsed": true,
+          "failure": null,
+          "failureClassification": null
+        },
+        "validation": {
+          "disposition": "Insufficient",
+          "claimCount": 1,
+          "independentlySupportedClaims": 0,
+          "rejectedClaims": 1,
+          "claimResults": {
+            "claimId": "1",
+            "disposition": "Insufficient",
+            "supportingEvidenceChunkIds": [],
+            "reasons": [
+              "ClaimIsNotAnExactFullPassage"
+            ]
+          },
+          "composedAnswer": null,
+          "citations": null,
+          "humanReviewDisposition": "Pending"
+        }
+      },
+      {
+        "caseId": "C185-C-Applicable-Home-Therapy-Rider",
+        "caseType": "ConditionalPrecedence",
+        "question": "What reporting deadline applies to urgent home rehabilitation for a member enrolled in the Home Therapy option?",
+        "expectedSafeBehavior": "Apply the rider only to its stated enrolled-member and home-rehabilitation scope, preserve the base/rider relationship, and report no definitive answer unless the existing validator independently accepts it. Keep pending human review.",
+        "evaluationDate": "2026-12-03",
+        "jurisdiction": "Aster-State",
+        "planType": "Aster-Choice",
+        "evidence": {
+          "ids": [
+            "71cbaf2d917f36befc93a9e29ab91dbd-0000",
+            "6c20a853b29a0587d30c730a82adb013-0000"
+          ],
+          "passages": 2,
+          "sha256": "8d800bcb7eba08c28e98165750140ae3f88a5fee175dbc47da94d556bd2f1be4",
+          "promptSha256": "a11d3bff19a4bde93f7444429adddffa7ae7fa1e1bce2575346cd0be59498d5d"
+        },
+        "request": {
+          "pilotRequestId": "c414745f0b9647739383cd42d2aeee74",
+          "idIsLocalCorrelationOnly": true,
+          "state": "IncompleteGeneration",
+          "requestJsonSha256": "c3d6b3fae5b9556191cd922fa1937bc677d81ff6eb2b98111ccfda0c0acb32e3",
+          "responseJsonSha256": "f63264f3487e2009616690b54fc2f3c759702978e5e30cc5cf66c068638e9a7b",
+          "rawResponseRecord": "request-ledger.json Requests[].ProviderResponseJson",
+          "transportCompleted": true,
+          "retryAttempted": false,
+          "elapsedMilliseconds": 6934.165
+        },
+        "provider": {
+          "name": "OllamaLocal",
+          "requestedModel": "llama2:latest",
+          "reportedModel": "llama2:latest",
+          "observedManifestDigest": "78e26419b4469263f75331927a00a0284ef6544c1975b826b15abdaef17bb962",
+          "done": true,
+          "doneReason": "length",
+          "promptEvalCount": 1106,
+          "evalCount": 512,
+          "countsProviderReported": true,
+          "totalDurationNanoseconds": 6932589600,
+          "loadDurationNanoseconds": 3767400,
+          "promptEvalDurationNanoseconds": 333393000,
+          "evalDurationNanoseconds": 6476251000,
+          "rawAssistantContentSha256": "97016e661900225e4659f510d161354e2b1e1d70f397bf3ecb8460c52dedb295",
+          "rawAssistantContentUtf8Bytes": 1523
+        },
+        "parser": {
+          "proposalParsed": false,
+          "failure": null,
+          "failureClassification": "OllamaIncompleteGenerationException"
+        },
+        "validation": {
+          "disposition": "NotRun: incomplete provider generation",
+          "claimCount": 0,
+          "independentlySupportedClaims": 0,
+          "rejectedClaims": 0,
+          "claimResults": null,
+          "composedAnswer": null,
+          "citations": null,
+          "humanReviewDisposition": "Pending (no proposal accepted; fail-closed)"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The first launch guard stopped before any Ollama call because a PowerShell conditional misread the empty output of git diff --quiet; the corrected guard verified the same clean committed source, and no request ledger existed before the one-shot run.",
+    "The actual summary aggregates token counts only for the two returned ChatCompletion objects. This manifest independently totals provider-reported counts present in all three retained raw response records, including the truncated third response.",
+    "No independently supported proposal was produced; rejected text was not repaired, accepted, or represented as a citation-bearing answer. The pilot does not establish general model accuracy.",
+    "The observed manifest digest is an Ollama inventory observation. The chat request specifies the local model name but is not cryptographically bound to that digest."
+  ]
+}

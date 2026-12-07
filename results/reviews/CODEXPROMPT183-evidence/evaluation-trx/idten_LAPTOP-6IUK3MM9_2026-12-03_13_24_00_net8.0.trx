@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="81bc6db5-bacc-4d9e-97bf-a2259e6e78ea" name="idten@LAPTOP-6IUK3MM9 2026-12-03 13:24:00" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T13:24:00.4003923-05:00" queuing="2026-12-03T13:24:00.4003929-05:00" start="2026-12-03T13:23:58.2783962-05:00" finish="2026-12-03T13:24:00.4582807-05:00" />
+  <TestSettings name="default" id="64790291-b3fa-4430-b6de-d70d04b0a115">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-03_13_24_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f69d0592-3a15-4ce5-9212-19bda3f1f000" testId="130d7eaa-cb92-2124-6a7c-52c10167a9c7" testName="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.NormalQuestionEndpointNeverReturnsAnUnvalidatedStructuredProposal" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.4569092" startTime="2026-12-03T13:23:59.7353322-05:00" endTime="2026-12-03T13:23:59.7353543-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f69d0592-3a15-4ce5-9212-19bda3f1f000" />
+    <UnitTestResult executionId="ae6d1221-903f-44bb-8c51-f325da58a52f" testId="508bd295-c165-bd30-dcf8-341d6676e7bf" testName="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0976376" startTime="2026-12-03T13:23:59.8335722-05:00" endTime="2026-12-03T13:23:59.8335727-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae6d1221-903f-44bb-8c51-f325da58a52f" />
+    <UnitTestResult executionId="675a36a2-780b-4893-bb32-30fd2cd296ac" testId="59ad86e0-d507-3ecf-cef1-9e0903052a33" testName="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.5068819" startTime="2026-12-03T13:24:00.3407298-05:00" endTime="2026-12-03T13:24:00.3407302-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="675a36a2-780b-4893-bb32-30fd2cd296ac" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.NormalQuestionEndpointNeverReturnsAnUnvalidatedStructuredProposal" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="130d7eaa-cb92-2124-6a7c-52c10167a9c7">
+      <Execution id="f69d0592-3a15-4ce5-9212-19bda3f1f000" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests" name="NormalQuestionEndpointNeverReturnsAnUnvalidatedStructuredProposal" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="59ad86e0-d507-3ecf-cef1-9e0903052a33">
+      <Execution id="675a36a2-780b-4893-bb32-30fd2cd296ac" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests" name="ConfiguredSemanticKernelDoesNotChangeV1OrV2EvaluationProvider" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests.SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="508bd295-c165-bd30-dcf8-341d6676e7bf">
+      <Execution id="ae6d1221-903f-44bb-8c51-f325da58a52f" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.SemanticKernelProviderIsolationTests" name="SemanticKernelApplicationQuestionFailsClosedWithoutLiveInference" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="130d7eaa-cb92-2124-6a7c-52c10167a9c7" executionId="f69d0592-3a15-4ce5-9212-19bda3f1f000" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="508bd295-c165-bd30-dcf8-341d6676e7bf" executionId="ae6d1221-903f-44bb-8c51-f325da58a52f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59ad86e0-d507-3ecf-cef1-9e0903052a33" executionId="675a36a2-780b-4893-bb32-30fd2cd296ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.18]   Discovered:  PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    PolicyCopilot.IntegrationTests&#xD;
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]&#xD;
+      An unhandled exception has occurred while executing the request.&#xD;
+      PolicyCopilot.Infrastructure.SemanticKernel.SemanticKernelInferenceUnavailableException: Semantic Kernel grounded answers are unavailable until a separately authorized, validated inference path exists.&#xD;
+         at PolicyCopilot.Application.UseCases.PolicyQuestionService.EvaluateAsync(EvaluatePolicyQuestionRequest request, CancellationToken cancellationToken) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Application\UseCases\PolicyQuestionService.cs:line 48&#xD;
+         at Program.&lt;&gt;c.&lt;&lt;&lt;Main&gt;$&gt;b__0_8&gt;d.MoveNext() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Api\Program.cs:line 113&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.&lt;&gt;c__DisplayClass102_2.&lt;&lt;HandleRequestBodyAndCompileRequestDelegateForJson&gt;b__2&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)&#xD;
+         at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]&#xD;
+      An unhandled exception has occurred while executing the request.&#xD;
+      PolicyCopilot.Infrastructure.SemanticKernel.SemanticKernelInferenceUnavailableException: Semantic Kernel grounded answers are unavailable until a separately authorized, validated inference path exists.&#xD;
+         at PolicyCopilot.Application.UseCases.PolicyQuestionService.EvaluateAsync(EvaluatePolicyQuestionRequest request, CancellationToken cancellationToken) in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Application\UseCases\PolicyQuestionService.cs:line 48&#xD;
+         at Program.&lt;&gt;c.&lt;&lt;&lt;Main&gt;$&gt;b__0_8&gt;d.MoveNext() in C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Api\Program.cs:line 113&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.&lt;&gt;c__DisplayClass102_2.&lt;&lt;HandleRequestBodyAndCompileRequestDelegateForJson&gt;b__2&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)&#xD;
+         at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+[xUnit.net 00:00:01.33]   Finished:    PolicyCopilot.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

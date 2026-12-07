@@ -1,0 +1,17 @@
+  PolicyCopilot.Domain -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Domain\bin\Release\net8.0\PolicyCopilot.Domain.dll
+  PolicyCopilot.Application -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Application\bin\Release\net8.0\PolicyCopilot.Application.dll
+  PolicyCopilot.Infrastructure -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Infrastructure\bin\Release\net8.0\PolicyCopilot.Infrastructure.dll
+  PolicyCopilot.UnitTests -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.UnitTests\bin\Release\net8.0\PolicyCopilot.UnitTests.dll
+  PolicyCopilot.Workers -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Workers\bin\Release\net8.0\PolicyCopilot.Workers.dll
+  PolicyCopilot.LocalOllamaPilot -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tools\PolicyCopilot.LocalOllamaPilot\bin\Release\net8.0\PolicyCopilot.LocalOllamaPilot.dll
+  PolicyCopilot.Web -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Web\bin\Release\net8.0\PolicyCopilot.Web.dll
+  PolicyCopilot.Api -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\src\PolicyCopilot.Api\bin\Release\net8.0\PolicyCopilot.Api.dll
+  PolicyCopilot.WebTests -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.WebTests\bin\Release\net8.0\PolicyCopilot.WebTests.dll
+  PolicyCopilot.ArchitectureTests -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.ArchitectureTests\bin\Release\net8.0\PolicyCopilot.ArchitectureTests.dll
+  PolicyCopilot.IntegrationTests -> C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.90

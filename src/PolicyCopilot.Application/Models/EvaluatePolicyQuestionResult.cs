@@ -6,4 +6,7 @@ public sealed record EvaluatePolicyQuestionResult(
     PolicyQuestion Question,
     GroundedAnswer GroundedAnswer,
     AuthorizationRecommendation? Recommendation,
-    UsageTelemetry UsageTelemetry);
+    UsageTelemetry UsageTelemetry)
+{
+    public EvidenceSelectionApplicationTrace? EvidenceSelectionTrace { get; init; }
+}

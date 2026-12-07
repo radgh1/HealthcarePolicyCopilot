@@ -1,0 +1,43 @@
+CODEXPROMPT191A — HCP Live AI Application Demonstration
+
+Status: BLOCKED
+Final disposition: BLOCKED
+Repository/branch: radgh1/HealthcarePolicyCopilot — codex/conflict-controls-171
+Approved HCP source commit: 4b2d981cce1b2db94dc7704e95f282a7125099f3
+
+Decision
+The h171 lifecycle target, committed source, Release build, model identity, frozen synthetic plan and process preflight were verified. The supported lifecycle Start invocation for HcpApi was rejected by the execution tool policy before process creation. The reported reason was “blocked by policy.” No alternate launcher or process-management path was used. Consequently, the live HCP demonstration could not safely proceed.
+
+Lifecycle target and source
+- Reviewed OrbWeaver lifecycle implementation: 8f6b8e77086e5b5cf2ef6d1fcd911eeae52267ab.
+- Integrated the approved target override and content-root behavior in OrbWeaver commit 7dca38e4f9fac274b5523f52e18c37b6eca3941b on codex/codexprompt166b-lifecycle; the commit is synchronized to origin.
+- Added h171 at .worktrees/h171 pinned to 4b2d981cce1b2db94dc7704e95f282a7125099f3. Kept g166 as the default and did not modify its worktree.
+- The h171 root resolves to the registered HealthcarePolicyCopilot worktree, the origin URL is the approved repository, HEAD matches the pinned commit, and the HCP source paths were clean. No HCP production source was changed.
+- The lifecycle manager passes the HCP repository root as API content root while launching the Release assembly from its output directory. The API and Web endpoints remain literal loopback addresses.
+
+Authorization and model preflight
+- The retained C191 report remains BLOCKED historical evidence and says 0/5 requests and no ledger. Its original plan, prompt hash and C189 actual responses were not modified or replayed.
+- Staged one new C191-schema run plan, run ID C191-876e8b42f0874f92ba0a614a097a72b9, SHA-256 4641f685b13689e43701145611135c962fe1e194f342d7e827a2f2583814b204. It binds to the original CODEXPROMPT191 prompt hash, exact HCP source commit, five C189 frozen cases in retained order, and eight document hashes derived from the frozen passages. The plan path and hash are recorded in CODEXPROMPT191A-evidence/preflight-blocker.json.
+- The exclusive C191A ledger file was absent before and after the rejected start. It was never instantiated. No request authorization slot was consumed: actual generation requests 0/5, provider requests 0, retries 0.
+- `ollama list` and the local manifest were checked before and after. The only approved model remains qwen3:8b-q4_K_M; observed descriptor was sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41. The model cache size was unchanged at 9,052,195,323 bytes. No model was downloaded, changed, or used for inference.
+
+Process and application verification
+- Before the attempted start, the supported lifecycle status showed HcpApi and HcpUi untracked, with no process IDs or listeners. Ports 5154 and 5174 were free. The only listener among the inspected ports was the pre-existing Ollama process, PID 33392, at 127.0.0.1:11434.
+- The attempted action was the approved manage-applications.ps1 -Action Start -App HcpApi invocation with the exact h171 target and process-scoped Development/evidence-selection configuration. The command tool rejected it before the lifecycle utility could create a process. A follow-up listener check confirmed API and Web ports remained free; no ledger or writing reservation appeared.
+- No documents were uploaded, questions submitted, review records or traces created, screenshots captured, or Web UI interaction performed. The five historical selections were not replayed. The Web interface, application answers, citations, review handling, and live traces remain unverified.
+- The existing app lifecycle utility was the only proposed process-control path. No HCP or OrbWeaver process was stopped or restarted. The pre-existing Ollama process was left untouched.
+
+Verification
+- Fresh at the approved HCP commit: `dotnet build HealthcarePolicyCopilot.sln --configuration Release --no-restore --verbosity minimal --maxcpucount:1` — succeeded with 0 warnings and 0 errors.
+- Fresh: existing lifecycle target tests — `APPLICATION_LIFECYCLE_TARGET_TESTS_PASS cases=10`.
+- Reused from authenticated C191 evidence because no HCP source changed: solution tests 272/272, deterministic V1 6/6 and V2 10/10. No new test identities were added. The Release outputs were cleaned after the start was rejected.
+- No live or remote inference occurred. No routine test or deterministic evaluation invoked a provider.
+
+Storage and cleanup
+- Owner-reported starting primary workspace: 1,177,522,586 bytes; starting aggregate: 1,497,236,959 bytes; external model cache: 9,052,192,767 bytes.
+- Primary workspace after Release cleanup and retained C191A evidence: 1,177,563,297 bytes. Legacy sibling: 319,731,043 bytes. Aggregate: 1,497,294,340 bytes. Primary headroom beyond the 500,000,000-byte reserve under the 3,000,000,000-byte ceiling: 1,322,436,703 bytes.
+- Release bin/obj output peaked at 70,654,387 bytes after build and is 3,201,240 bytes after `dotnet clean`. Measured reclaimed output: 67,453,147 bytes. Retained output is build metadata/artifacts; no broad cleanup was performed.
+- HCP production-source growth: 0 bytes. The OrbWeaver lifecycle integration was committed separately as 304 insertions and 9 deletions across 5 files. Retained C191A corpus and blocker record are 4,359 bytes; the separately bounded plan is 4,766 bytes, prompt 10,520 bytes, and this review 6,208 bytes (25,853 bytes combined). External model cache change: 0 bytes from the measured preflight value.
+
+Disposition and remaining work
+BLOCKED — the command execution policy prevented the specifically authorized supported lifecycle Start action. The expected application outcomes, process-local Pending review records, trace retrieval and rendered Web experience were not demonstrated. No live inference occurred. Keep the staged plan and frozen corpus as preflight evidence; no ledger exists and this assignment stops here for owner review. Following workflow-impact auditing, the C191A prompt, review, plan and compact synthetic-corpus evidence are synchronized only to the existing HCP topic branch. No HCP application source, main branch, milestone tag, PR, Actions workflow, or deployment was changed. The plan is an archival preflight record bound to 4b2d981cce1b2db94dc7704e95f282a7125099f3; any HEAD advance invalidates it for execution, and a future run requires a newly reviewed source-bound plan and owner review.

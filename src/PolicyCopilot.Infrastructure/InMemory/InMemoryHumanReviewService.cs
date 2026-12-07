@@ -6,8 +6,9 @@ using PolicyCopilot.Domain.Models;
 
 namespace PolicyCopilot.Infrastructure.InMemory;
 
-public sealed class InMemoryHumanReviewService : IHumanReviewService
+public sealed class InMemoryHumanReviewService : IHumanReviewService, IReviewRecordPersistenceInfo
 {
+    public string PersistenceDescription => "process-local in-memory; not durable across restarts";
     private readonly ConcurrentDictionary<Guid, AuthorizationRecommendation> _recommendations = new();
     private readonly IAuditService _auditService;
     private readonly IClock _clock;
@@ -33,6 +34,32 @@ public sealed class InMemoryHumanReviewService : IHumanReviewService
         };
 
         return Task.FromResult(_recommendations[recommendation.Id]);
+    }
+
+    public Task<AuthorizationRecommendation> UpdatePendingReviewAsync(Guid recommendationId,
+        AuthorizationRecommendation replacement, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(replacement);
+        if (replacement.Id != recommendationId)
+            throw new ArgumentException("The replacement must retain the pending review identity.", nameof(replacement));
+        while (_recommendations.TryGetValue(recommendationId, out var current))
+        {
+            EnsurePending(current);
+            var updated = replacement with
+            {
+                Id = current.Id,
+                QuestionId = current.QuestionId,
+                CreatedAt = current.CreatedAt,
+                ReviewStatus = ReviewStatus.Pending,
+                ReviewedAt = null,
+                ReviewerId = null,
+                ReviewerRole = null,
+                ReviewerComments = null
+            };
+            if (_recommendations.TryUpdate(recommendationId, updated, current))
+                return Task.FromResult(updated);
+        }
+        throw new KeyNotFoundException($"Review recommendation '{recommendationId}' was not found.");
     }
 
     public Task<IReadOnlyList<AuthorizationRecommendation>> ListAsync(CancellationToken cancellationToken)

@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED_BEFORE_INFERENCE",
+  "generationRequestsSent": 0,
+  "blockerPath": "C:\\Users\\idten\\Documents\\ChatGPT\\OrbWeaver\\.worktrees\\h171\\results\\reviews\\CODEXPROMPT187-evidence\\preflight-blocked.json",
+  "conflictCaseId": "C187-D-Unresolved-Outpatient-MRI-Conflict",
+  "validatorDisposition": "Supported",
+  "acceptedAnswerWasProduced": true,
+  "conflictFindingCount": 0
+}

@@ -1,0 +1,264 @@
+{
+  "schema": "healthcarepolicycopilot.independent-proposal-validation-evidence.v1",
+  "completionProvider": "OfflineSynthetic",
+  "cases": [
+    {
+      "caseId": "accepted-extractive",
+      "question": "What does the Larkspur Delta Scanning Rule require?",
+      "proposal": {
+        "SchemaVersion": "hcp-grounded-answer-proposal-v1",
+        "Disposition": "ProposeAnswer",
+        "ProposedAnswer": "Larkspur Delta scanning requests require a signed clinician order.",
+        "Claims": [
+          {
+            "ClaimId": "claim-signed-order",
+            "Text": "Larkspur Delta scanning requests require a signed clinician order.",
+            "EvidenceReferences": [
+              {
+                "ChunkId": "larkspur-signed-order",
+                "SupportingQuotation": "Larkspur Delta scanning requests require a signed clinician order."
+              }
+            ],
+            "ApplicablePolicyConditions": []
+          }
+        ],
+        "MissingInformation": [],
+        "ConflictObservations": []
+      },
+      "evidence": [
+        {
+          "Id": "larkspur-signed-order",
+          "PolicyDocumentId": "00000000-0000-0000-0000-000000000001",
+          "DocumentTitle": "Larkspur Delta Scanning Rule",
+          "Content": "Larkspur Delta scanning requests require a signed clinician order.",
+          "Section": "Larkspur Delta Scanning Rule",
+          "PageNumber": 1,
+          "ChunkIndex": 0,
+          "EffectiveDate": "2025-01-01",
+          "ExpirationDate": null,
+          "Jurisdiction": "US",
+          "PlanType": "Commercial"
+        }
+      ],
+      "result": {
+        "Disposition": "Supported",
+        "ClaimResults": [
+          {
+            "ClaimId": "claim-signed-order",
+            "Disposition": "Supported",
+            "SupportingEvidenceChunkIds": [
+              "larkspur-signed-order"
+            ],
+            "Reasons": [
+              "FullPassageExtractiveSupport"
+            ]
+          }
+        ],
+        "Reasons": [
+          "FullPassageExtractiveSupport",
+          "ApplicationRequiresPendingHumanReview"
+        ],
+        "MissingInformation": [],
+        "ConflictFindings": [],
+        "Citations": [
+          {
+            "PolicyDocumentId": "00000000-0000-0000-0000-000000000001",
+            "DocumentTitle": "Larkspur Delta Scanning Rule",
+            "Section": "Larkspur Delta Scanning Rule",
+            "PageNumber": 1,
+            "ChunkId": "larkspur-signed-order",
+            "ChunkIndex": 0,
+            "QuotedText": "Larkspur Delta scanning requests require a signed clinician order."
+          }
+        ],
+        "AcceptedAnswer": "Larkspur Delta scanning requests require a signed clinician order. A qualified human reviewer must make any final determination; no final decision is made by this system.",
+        "ApplicationControlledMessage": "The answer is composed only from independently supported policy passages and remains pending human review.",
+        "ReviewDisposition": "Pending",
+        "ApplicabilityFindings": [
+          {
+            "EvidenceChunkId": "larkspur-signed-order",
+            "Applicability": "Applicable",
+            "Reason": null
+          }
+        ],
+        "PrecedenceFindings": []
+      }
+    },
+    {
+      "caseId": "parser-valid-semantically-rejected",
+      "question": "What does the Silver Marsh Transfer Rule say about admissions?",
+      "proposal": {
+        "SchemaVersion": "hcp-grounded-answer-proposal-v1",
+        "Disposition": "ProposeAnswer",
+        "ProposedAnswer": "Silver Marsh admission notice is automatically approved without review.",
+        "Claims": [
+          {
+            "ClaimId": "claim-auto-approval",
+            "Text": "Silver Marsh admission notice is automatically approved without review.",
+            "EvidenceReferences": [
+              {
+                "ChunkId": "silver-notice",
+                "SupportingQuotation": "Silver Marsh admission notice may be considered after clinical review."
+              }
+            ],
+            "ApplicablePolicyConditions": []
+          }
+        ],
+        "MissingInformation": [],
+        "ConflictObservations": []
+      },
+      "evidence": [
+        {
+          "Id": "silver-notice",
+          "PolicyDocumentId": "00000000-0000-0000-0000-000000000002",
+          "DocumentTitle": "Silver Marsh Transfer Rule",
+          "Content": "Silver Marsh admission notice may be considered after clinical review.",
+          "Section": "Silver Marsh Transfer Rule",
+          "PageNumber": 1,
+          "ChunkIndex": 0,
+          "EffectiveDate": "2025-01-01",
+          "ExpirationDate": null,
+          "Jurisdiction": "US",
+          "PlanType": "Commercial"
+        }
+      ],
+      "result": {
+        "Disposition": "Insufficient",
+        "ClaimResults": [
+          {
+            "ClaimId": "claim-auto-approval",
+            "Disposition": "Insufficient",
+            "SupportingEvidenceChunkIds": [],
+            "Reasons": [
+              "ClaimIsNotAnExactFullPassage"
+            ]
+          }
+        ],
+        "Reasons": [
+          "ClaimIsNotAnExactFullPassage"
+        ],
+        "MissingInformation": [
+          "A complete, applicable policy passage did not support every proposed claim."
+        ],
+        "ConflictFindings": [],
+        "Citations": [],
+        "AcceptedAnswer": null,
+        "ApplicationControlledMessage": "No complete, applicable extractive passage independently supports every proposed claim.",
+        "ReviewDisposition": "Pending",
+        "ApplicabilityFindings": [
+          {
+            "EvidenceChunkId": "silver-notice",
+            "Applicability": "Applicable",
+            "Reason": null
+          }
+        ],
+        "PrecedenceFindings": []
+      }
+    },
+    {
+      "caseId": "unknown-conditional-enrollment",
+      "question": "What deadline applies to this member under the Harbor Notice Rider and Harbor Base Standard?",
+      "proposal": {
+        "SchemaVersion": "hcp-grounded-answer-proposal-v1",
+        "Disposition": "ProposeAnswer",
+        "ProposedAnswer": "This rider applies only to members enrolled in the Harbor Notice option. For after-hours transfers, this Harbor Notice Rider supersedes the Harbor Base Standard.",
+        "Claims": [
+          {
+            "ClaimId": "claim-conditional-rider",
+            "Text": "This rider applies only to members enrolled in the Harbor Notice option. For after-hours transfers, this Harbor Notice Rider supersedes the Harbor Base Standard.",
+            "EvidenceReferences": [
+              {
+                "ChunkId": "harbor-rider",
+                "SupportingQuotation": "This rider applies only to members enrolled in the Harbor Notice option. For after-hours transfers, this Harbor Notice Rider supersedes the Harbor Base Standard."
+              }
+            ],
+            "ApplicablePolicyConditions": []
+          }
+        ],
+        "MissingInformation": [],
+        "ConflictObservations": []
+      },
+      "evidence": [
+        {
+          "Id": "harbor-base",
+          "PolicyDocumentId": "00000000-0000-0000-0000-000000000001",
+          "DocumentTitle": "Harbor Base Standard",
+          "Content": "For after-hours transfers, the initial notice deadline is 24 hours.",
+          "Section": "Harbor Base Standard",
+          "PageNumber": 1,
+          "ChunkIndex": 0,
+          "EffectiveDate": "2025-01-01",
+          "ExpirationDate": null,
+          "Jurisdiction": "US",
+          "PlanType": "Commercial"
+        },
+        {
+          "Id": "harbor-rider",
+          "PolicyDocumentId": "00000000-0000-0000-0000-000000000002",
+          "DocumentTitle": "Harbor Notice Rider",
+          "Content": "This rider applies only to members enrolled in the Harbor Notice option. For after-hours transfers, this Harbor Notice Rider supersedes the Harbor Base Standard.",
+          "Section": "Harbor Notice Rider",
+          "PageNumber": 1,
+          "ChunkIndex": 0,
+          "EffectiveDate": "2025-01-01",
+          "ExpirationDate": null,
+          "Jurisdiction": "US",
+          "PlanType": "Commercial"
+        }
+      ],
+      "result": {
+        "Disposition": "Insufficient",
+        "ClaimResults": [
+          {
+            "ClaimId": "claim-conditional-rider",
+            "Disposition": "Supported",
+            "SupportingEvidenceChunkIds": [
+              "harbor-rider"
+            ],
+            "Reasons": [
+              "FullPassageExtractiveSupport"
+            ]
+          }
+        ],
+        "Reasons": [
+          "ConditionalMemberFactIsUnknown"
+        ],
+        "MissingInformation": [
+          "A complete, applicable policy passage did not support every proposed claim."
+        ],
+        "ConflictFindings": [],
+        "Citations": [],
+        "AcceptedAnswer": null,
+        "ApplicationControlledMessage": "The policy relationship depends on a member-specific condition that is not established.",
+        "ReviewDisposition": "Pending",
+        "ApplicabilityFindings": [
+          {
+            "EvidenceChunkId": "harbor-base",
+            "Applicability": "Applicable",
+            "Reason": null
+          },
+          {
+            "EvidenceChunkId": "harbor-rider",
+            "Applicability": "Applicable",
+            "Reason": null
+          }
+        ],
+        "PrecedenceFindings": [
+          {
+            "SupersedingEvidenceChunkId": "harbor-rider",
+            "SupersededEvidenceChunkId": "harbor-base",
+            "SupersedingPassage": "This rider applies only to members enrolled in the Harbor Notice option. For after-hours transfers, this Harbor Notice Rider supersedes the Harbor Base Standard.",
+            "SupersededPassage": "For after-hours transfers, the initial notice deadline is 24 hours.",
+            "ApplicabilityConditions": [
+              "Jurisdiction: US",
+              "Plan type: Commercial",
+              "Both documents are active on 2026-01-15.",
+              "Relationship is effective on or after 2025-01-01.",
+              "This rider applies only to members enrolled in the Harbor Notice option."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

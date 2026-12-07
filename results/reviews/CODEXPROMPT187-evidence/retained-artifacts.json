@@ -1,0 +1,375 @@
+{
+  "schema": "healthcarepolicycopilot.c187-retained-artifacts.v1",
+  "assignment": "CODEXPROMPT187",
+  "finalDisposition": "BLOCKED",
+  "sourceCommitAtPreflight": "40af23e0ccf3e1b89fea7b1ab5f3a6507e63d08e",
+  "c187Evidence": {
+    "root": "results/reviews/CODEXPROMPT187-evidence",
+    "fileCount": 16,
+    "bytes": 627195,
+    "files": [
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/c185-c186-c187-comparison.md",
+        "bytes": 5818,
+        "sha256": "3945321c417707d7e207e828e1517bfcfc4740cbaa1019aece69c9289b06fe7b",
+        "reasonRetained": "Comparative historical and C187 evidence report."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/c187-pilot-plan.json",
+        "bytes": 8386,
+        "sha256": "2385f46b3bd0d67b3178c183b84400d6e357aac09e1dc669f68ecfc68e8f2a10",
+        "reasonRetained": "Frozen run identity, authorization and synthetic case plan."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/clean-receipt.json",
+        "bytes": 1709,
+        "sha256": "14be7691b3425b57108c4460e524ab76e5465ebf6b3739714a55c9402cc2b7af",
+        "reasonRetained": "Standard dotnet clean result, measured reclaimed bytes, remaining outputs and storage."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/deterministic-evaluations-manifest.json",
+        "bytes": 1493,
+        "sha256": "63c88d6b6e7e5242c1afa6c3cce2467d3869b24bf91c9fca5d0af2fc891926ae",
+        "reasonRetained": "Deterministic benchmark metrics, provider attribution and response hashes."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/expanded-test-inventory.json",
+        "bytes": 39598,
+        "sha256": "220e5c65b359ba3e535a8e09b247590a02c6a277a722c0cdb10f5a6696e97768",
+        "reasonRetained": "Original identity preservation and expanded test inventory/digest."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/preflight-blocked.json",
+        "bytes": 32402,
+        "sha256": "7af2be191600852ea7e751fb11e3c87e3bdc649d09db09d17e1306a61246786c",
+        "reasonRetained": "Authoritative zero-request safety blocker with local model identity and full-evidence validator result."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/preflight-output.txt",
+        "bytes": 406,
+        "sha256": "12a221e2cb309dde06b31d6a87b8182d7ff9422182ee38af1114259f36aed9e2",
+        "reasonRetained": "Isolated metadata-preflight command result and exit status."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/preregistered-rubric.json",
+        "bytes": 5340,
+        "sha256": "b33b118cb3beea1d04e0e8889fdfa63e171e463ede6369cbfaf2b76ba7a2b64b",
+        "reasonRetained": "Independent case-level rubric frozen before generation."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-build-output.txt",
+        "bytes": 1929,
+        "sha256": "8bbf3b8bb0aaafa7914951dd58fa8081c1649ef5e742512cf0dbd1e25d58e113",
+        "reasonRetained": "Release build output proving zero warnings and errors."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-test-output.txt",
+        "bytes": 4096,
+        "sha256": "1641e1770f76554aa8bc4d7e6a7e27f021d657746b93e0f1e3b7808f26901109",
+        "reasonRetained": "Serialized full-suite result and failure diagnostic."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/deterministic-evaluations/v1-response.json",
+        "bytes": 29053,
+        "sha256": "a34b0884d05d0f820b65b55ea3bd61a91a908ca2650eac6d1c16a82a5ebede4c",
+        "reasonRetained": "Actual deterministic product evaluation response body; kept separate from local-model outcomes."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/deterministic-evaluations/v2-response.json",
+        "bytes": 75375,
+        "sha256": "a1043f8a0af5c82db51efbacc1f35077050646e23ef41351727bc01f69b05eb6",
+        "reasonRetained": "Actual deterministic product evaluation response body; kept separate from local-model outcomes."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_23_44_58_net8.0.trx",
+        "bytes": 289959,
+        "sha256": "de8af5b63d93f4253a97a47d3b79e627d90188108cc3951eb15cc59a03747d19",
+        "reasonRetained": "Authenticated full-suite TRX, including the retained ledger-persistence failure."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_00_net8.0.trx",
+        "bytes": 90338,
+        "sha256": "a00927b9ad77da29af65501a3315fe9145a0b8a802cd29d1d3b02a84a63d9c1c",
+        "reasonRetained": "Authenticated full-suite TRX, including the retained ledger-persistence failure."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_02_net8.0.trx",
+        "bytes": 4017,
+        "sha256": "a28824c659c06789dacd12a81135910caaf4e9a81077ff77f3b779ca488d1c90",
+        "reasonRetained": "Authenticated full-suite TRX, including the retained ledger-persistence failure."
+      },
+      {
+        "path": "results/reviews/CODEXPROMPT187-evidence/release-trx-authoritative/idten_LAPTOP-6IUK3MM9_2026-12-03_23_45_03_net8.0.trx",
+        "bytes": 37276,
+        "sha256": "a5db6eb9832cba05df946d32634f67164e867037d04595a3c09dd308e2d4c3b7",
+        "reasonRetained": "Authenticated full-suite TRX, including the retained ledger-persistence failure."
+      }
+    ],
+    "reasonRetained": "Contains the frozen plan/rubric, zero-request preflight blocker, authenticated tests, actual deterministic evaluation responses and comparison required to review why local generation was blocked.",
+    "manifestExcludedFromItsOwnInventory": true
+  },
+  "ownerReview": {
+    "path": "results/reviews/CODEXPROMPT187-review.txt",
+    "bytes": 12362,
+    "sha256": "a4eb11c3ca6fbc061b49098ea0d7b55eea90296ccacc8c0e3bb093121f9bad81",
+    "reasonRetained": "Requested final review and disposition."
+  },
+  "prompt": {
+    "path": "docs/prompts/CODEXPROMPT187.md",
+    "bytes": 10411,
+    "sha256": "f1cce8d8333efc4afe3013749ee1778d5c8c2ba3377feeb72114baeeb575946d",
+    "reasonRetained": "Owner-provided assignment instructions saved at the mandated prompt path."
+  },
+  "priorEvidence": {
+    "rootBytesCombined": 6043202.0,
+    "assignmentRoots": [
+      {
+        "assignment": "CODEXPROMPT184",
+        "root": "results/reviews/CODEXPROMPT184-evidence",
+        "rootBytes": 2157914,
+        "rootFiles": 31,
+        "rootIncludesChildDirectories": true,
+        "childDirectories": [
+          {
+            "name": "evaluations",
+            "bytes": 104439,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-evaluations",
+            "bytes": 104439,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-evaluations-02",
+            "bytes": 104448,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-evaluations-authoritative",
+            "bytes": 104437,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx",
+            "bytes": 357208,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx-02",
+            "bytes": 360291,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx-03",
+            "bytes": 360640,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx-authoritative",
+            "bytes": 360640,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "targeted-trx",
+            "bytes": 202704,
+            "files": 3,
+            "enumerationErrors": 0
+          }
+        ],
+        "reasonRetained": "Pre-existing historical verification evidence. C185/C186 ledgers, raw responses, authorizations and dispositions are preserved; previously denied cleanup was not retried. These directories were not changed or staged by C187."
+      },
+      {
+        "assignment": "CODEXPROMPT185",
+        "root": "results/reviews/CODEXPROMPT185-evidence",
+        "rootBytes": 2426185,
+        "rootFiles": 39,
+        "rootIncludesChildDirectories": true,
+        "childDirectories": [
+          {
+            "name": "committed-release-evaluations",
+            "bytes": 104440,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "committed-release-trx",
+            "bytes": 393899,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "connector-trx",
+            "bytes": 32005,
+            "files": 1,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "connector-trx-02",
+            "bytes": 30311,
+            "files": 1,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "connector-trx-03",
+            "bytes": 33403,
+            "files": 1,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "connector-trx-authoritative",
+            "bytes": 34907,
+            "files": 1,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "deterministic-evaluations",
+            "bytes": 104428,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "deterministic-evaluations-authoritative",
+            "bytes": 104449,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "deterministic-evaluations-release-authoritative",
+            "bytes": 104438,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx",
+            "bytes": 394019,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx-authoritative",
+            "bytes": 392395,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "final-trx-release-authoritative",
+            "bytes": 393899,
+            "files": 4,
+            "enumerationErrors": 0
+          }
+        ],
+        "reasonRetained": "Pre-existing historical verification evidence. C185/C186 ledgers, raw responses, authorizations and dispositions are preserved; previously denied cleanup was not retried. These directories were not changed or staged by C187."
+      },
+      {
+        "assignment": "CODEXPROMPT186",
+        "root": "results/reviews/CODEXPROMPT186-evidence",
+        "rootBytes": 1459103,
+        "rootFiles": 26,
+        "rootIncludesChildDirectories": true,
+        "childDirectories": [
+          {
+            "name": "deterministic-evaluations",
+            "bytes": 104448,
+            "files": 2,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "ledger-persist-isolated-trx",
+            "bytes": 3137,
+            "files": 1,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "release-trx-authoritative",
+            "bytes": 395424,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "release-trx-final",
+            "bytes": 398709,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "release-trx-verified-final",
+            "bytes": 399151,
+            "files": 4,
+            "enumerationErrors": 0
+          },
+          {
+            "name": "rider-prompt-trx-final",
+            "bytes": 3245,
+            "files": 1,
+            "enumerationErrors": 0
+          }
+        ],
+        "reasonRetained": "Pre-existing historical verification evidence. C185/C186 ledgers, raw responses, authorizations and dispositions are preserved; previously denied cleanup was not retried. These directories were not changed or staged by C187."
+      }
+    ],
+    "note": "Assignment root totals include their listed child directories and must not be summed again with them."
+  },
+  "terminalLogs": {
+    "root": "results/chatgpt",
+    "ignoredByGit": true,
+    "files": [
+      {
+        "path": "results/chatgpt/CODEXPROMPT187-build-final.txt",
+        "bytes": 1929,
+        "sha256": "8bbf3b8bb0aaafa7914951dd58fa8081c1649ef5e742512cf0dbd1e25d58e113",
+        "reasonRetained": "Ad hoc terminal output is kept in the ignored results/chatgpt directory as requested; authoritative final build/test outputs are also in CODEXPROMPT187-evidence."
+      },
+      {
+        "path": "results/chatgpt/CODEXPROMPT187-build-initial.txt",
+        "bytes": 1929,
+        "sha256": "8e97a74cd3bf07812d2e81743f4fa48d9a05239d37fc22889f5c0639247ac7ce",
+        "reasonRetained": "Ad hoc terminal output is kept in the ignored results/chatgpt directory as requested; authoritative final build/test outputs are also in CODEXPROMPT187-evidence."
+      },
+      {
+        "path": "results/chatgpt/CODEXPROMPT187-release-tests.txt",
+        "bytes": 4096,
+        "sha256": "1641e1770f76554aa8bc4d7e6a7e27f021d657746b93e0f1e3b7808f26901109",
+        "reasonRetained": "Ad hoc terminal output is kept in the ignored results/chatgpt directory as requested; authoritative final build/test outputs are also in CODEXPROMPT187-evidence."
+      },
+      {
+        "path": "results/chatgpt/CODEXPROMPT187-targeted-tests.txt",
+        "bytes": 362,
+        "sha256": "d338a083b9f3e5b7405bbc580a3b31d462d0f3837d26ea21110e788ac66749dc",
+        "reasonRetained": "Ad hoc terminal output is kept in the ignored results/chatgpt directory as requested; authoritative final build/test outputs are also in CODEXPROMPT187-evidence."
+      }
+    ]
+  },
+  "remainingBuildOutput": {
+    "binBytes": 16814,
+    "binFiles": 6,
+    "objBytes": 3184426,
+    "objFiles": 178,
+    "reasonRetained": "Standard dotnet clean left normal restore/build metadata; no alternate or recursive deletion was used."
+  },
+  "externalModelCache": {
+    "path": "C:\\Users\\idten\\.ollama\\models",
+    "bytes": 3826796295,
+    "beforeBytes": 3826796295,
+    "afterBytes": 3826796295,
+    "reasonRetained": "Pre-existing shared local Ollama weights; no duplicate model cache was created or modified."
+  },
+  "newWorkspaceArtifacts": {
+    "newWorktrees": 0,
+    "newSiblingDirectories": 0,
+    "newRepositoryClones": 0,
+    "newPackageCaches": 0,
+    "newModelCaches": 0,
+    "c187TemporaryTestLedgersRemaining": 0,
+    "activeBuildServerDiagnosticsRemoved": 0
+  },
+  "disposalReview": "The existing h171 worktree is retained for its source, review package and preserved C185/C186 history. C187 build output was cleaned with dotnet clean; remaining obj/bin data are standard outputs. C184-C186 historical evidence directories remain untouched."
+}

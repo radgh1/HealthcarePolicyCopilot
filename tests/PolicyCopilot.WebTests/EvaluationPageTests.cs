@@ -219,7 +219,7 @@ public sealed class EvaluationPageTests : TestContext
         public Task<ApiResult<DashboardSummary>> DashboardAsync(CancellationToken ct = default) => Failure<DashboardSummary>();
         public Task<ApiResult<DocumentItem[]>> DocumentsAsync(CancellationToken ct = default) => Failure<DocumentItem[]>();
         public Task<ApiResult<System.Text.Json.JsonElement>> DocumentAsync(Guid id, CancellationToken ct = default) => Failure<System.Text.Json.JsonElement>();
-        public Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction, string planType, DateOnly? effective, DateOnly? expiration, string correlationId, CancellationToken ct = default) => Failure<UploadResult>();
+        public Task<ApiResult<UploadResult>> UploadAsync(Stream file, string fileName, string title, string jurisdiction, string planType, DateOnly? effective, DateOnly? expiration, string correlationId, CancellationToken ct = default, bool syntheticForDevelopment = false) => Failure<UploadResult>();
         public Task<ApiResult<QuestionResponse>> AskAsync(AskRequest request, CancellationToken ct = default) => Failure<QuestionResponse>();
         public Task<ApiResult<System.Text.Json.JsonElement>> QuestionAsync(Guid id, CancellationToken ct = default) => Failure<System.Text.Json.JsonElement>();
         public Task<ApiResult<ReviewItem[]>> ReviewsAsync(CancellationToken ct = default) => Failure<ReviewItem[]>();

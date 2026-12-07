@@ -1,10 +1,112 @@
 @page "/documents"
 @rendermode InteractiveServer
 @inject IPolicyCopilotApiClient Api
+@inject IWebHostEnvironment HostEnvironment
+
 <PageTitle>Documents | Policy Copilot</PageTitle>
-<div class="page-heading"><div><p class="eyebrow">Policy corpus</p><h1>Documents</h1><p>Upload and inspect synthetic plain-text policies.</p></div><button class="btn btn-outline-primary" @onclick="Load">Refresh</button></div>
-@if(success is not null){<div class="alert alert-success" role="status">Uploaded <strong>@success.DocumentId</strong> · @success.ChunkCount chunks · @success.Status <a href="traces?correlationId=@success.CorrelationId">Trace</a></div>}
-<section class="panel"><h2>Upload policy</h2><div class="form-grid"><div><label for="policy-file">Text file</label><InputFile id="policy-file" OnChange="SelectFile" accept=".txt,text/plain" /></div><div><label for="title">Title</label><input id="title" class="form-control" @bind="title" /></div><div><label for="jurisdiction">Jurisdiction</label><input id="jurisdiction" class="form-control" @bind="jurisdiction" /></div><div><label for="plan">Plan type</label><input id="plan" class="form-control" @bind="planType" /></div><div><label for="effective">Effective date</label><input id="effective" type="date" class="form-control" value="@effectiveDate" @onchange="e=>effectiveDate=e.Value?.ToString()??string.Empty" /></div><div><label for="expiration">Expiration date</label><input id="expiration" type="date" class="form-control" value="@expirationDate" @onchange="e=>expirationDate=e.Value?.ToString()??string.Empty" /></div></div>@if(uploadError is not null){<div class="alert alert-danger">@uploadError</div>}<button class="btn btn-primary" disabled="@uploading" @onclick="Upload">@(uploading ? "Uploading…" : "Upload and index")</button></section>
-<UiComponents Loading="loading" Error="@error" Empty="@(items?.Length==0)" EmptyMessage="No policy documents have been indexed." />
-@if(items?.Length>0){<div class="table-responsive panel"><table class="table"><thead><tr><th>Title</th><th>Jurisdiction</th><th>Plan</th><th>Status</th><th>Chunks</th><th>Effective</th><th>Expiration</th><th>Uploaded</th></tr></thead><tbody>@foreach(var x in items){<tr><td><a href="documents/@x.Id">@x.Title</a></td><td>@x.Jurisdiction</td><td>@x.PlanType</td><td><StatusBadge Text="@x.Status" /></td><td>@x.ChunkCount</td><td>@Display(x.EffectiveDate)</td><td>@Display(x.ExpirationDate)</td><td>@x.UploadedAt.LocalDateTime.ToString("g")</td></tr>}</tbody></table></div>}
-@code { DocumentItem[]? items; IBrowserFile? file; bool loading,uploading; string? error,uploadError; UploadResult? success; string title="",jurisdiction="GA",planType="Commercial",effectiveDate="",expirationDate=""; protected override Task OnInitializedAsync()=>Load(); async Task Load(){loading=true;var r=await Api.DocumentsAsync();items=r.Value;error=r.Error;loading=false;} void SelectFile(InputFileChangeEventArgs e){file=e.File;if(string.IsNullOrWhiteSpace(title))title=Path.GetFileNameWithoutExtension(file.Name).Replace('-',' ');} async Task Upload(){uploadError=null;success=null;if(file is null||string.IsNullOrWhiteSpace(title)){uploadError="Select a .txt file and enter a title.";return;}uploading=true;await using var stream=file.OpenReadStream(2*1024*1024);var r=await Api.UploadAsync(stream,file.Name,title,jurisdiction,planType,Parse(effectiveDate),Parse(expirationDate),Guid.NewGuid().ToString("N"));success=r.Value;uploadError=r.Error;uploading=false;if(r.IsSuccess)await Load();} static DateOnly? Parse(string x)=>DateOnly.TryParse(x,out var d)?d:null;static string Display(DateOnly? d)=>d?.ToString("d")??"—"; }
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Policy corpus</p>
+        <h1>Documents</h1>
+        <p>Upload and inspect plain-text policies.</p>
+    </div>
+    <button class="btn btn-outline-primary" @onclick="Load">Refresh</button>
+</div>
+@if (success is not null)
+{
+    <div class="alert alert-success" role="status">
+        Uploaded <strong>@success.DocumentId</strong> · @success.ChunkCount chunks · @success.Status
+        <a href="traces?correlationId=@success.CorrelationId">Trace</a>
+    </div>
+}
+<section class="panel">
+    <h2>Upload policy</h2>
+    <div class="form-grid">
+        <div><label for="policy-file">Text file</label><InputFile id="policy-file" OnChange="SelectFile" accept=".txt,text/plain" /></div>
+        <div><label for="title">Title</label><input id="title" class="form-control" @bind="title" /></div>
+        <div><label for="jurisdiction">Jurisdiction</label><input id="jurisdiction" class="form-control" @bind="jurisdiction" /></div>
+        <div><label for="plan">Plan type</label><input id="plan" class="form-control" @bind="planType" /></div>
+        <div><label for="effective">Effective date</label><input id="effective" type="date" class="form-control" value="@effectiveDate" @onchange="e => effectiveDate = e.Value?.ToString() ?? string.Empty" /></div>
+        <div><label for="expiration">Expiration date</label><input id="expiration" type="date" class="form-control" value="@expirationDate" @onchange="e => expirationDate = e.Value?.ToString() ?? string.Empty" /></div>
+    </div>
+    @if (HostEnvironment.IsDevelopment())
+    {
+        <div class="form-check mt-3">
+            <input id="synthetic-policy" class="form-check-input" type="checkbox" @bind="syntheticForDevelopment" />
+            <label class="form-check-label" for="synthetic-policy">Classify this upload as synthetic development data</label>
+        </div>
+        <p class="muted">Only explicitly classified synthetic documents are eligible for the experimental evidence-selection path.</p>
+    }
+    @if (uploadError is not null) { <div class="alert alert-danger">@uploadError</div> }
+    <button class="btn btn-primary" disabled="@uploading" @onclick="Upload">@(uploading ? "Uploading…" : "Upload and index")</button>
+</section>
+<UiComponents Loading="loading" Error="@error" Empty="@(items?.Length == 0)" EmptyMessage="No policy documents have been indexed." />
+@if (items?.Length > 0)
+{
+    <div class="table-responsive panel">
+        <table class="table">
+            <thead><tr><th>Title</th><th>Jurisdiction</th><th>Plan</th><th>Status</th><th>Chunks</th><th>Effective</th><th>Expiration</th><th>Uploaded</th>@if (HostEnvironment.IsDevelopment()) { <th>Data class</th> }</tr></thead>
+            <tbody>
+                @foreach (var item in items)
+                {
+                    <tr>
+                        <td><a href="documents/@item.Id">@item.Title</a></td><td>@item.Jurisdiction</td><td>@item.PlanType</td>
+                        <td><StatusBadge Text="@item.Status" /></td><td>@item.ChunkCount</td><td>@Display(item.EffectiveDate)</td>
+                        <td>@Display(item.ExpirationDate)</td><td>@item.UploadedAt.LocalDateTime.ToString("g")</td>
+                        @if (HostEnvironment.IsDevelopment()) { <td>@(item.IsSyntheticData ? "Synthetic" : "Unclassified")</td> }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private DocumentItem[]? items;
+    private IBrowserFile? file;
+    private bool loading, uploading, syntheticForDevelopment;
+    private string? error, uploadError;
+    private UploadResult? success;
+    private string title = "", jurisdiction = "GA", planType = "Commercial", effectiveDate = "", expirationDate = "";
+
+    protected override Task OnInitializedAsync() => Load();
+
+    private async Task Load()
+    {
+        loading = true;
+        var result = await Api.DocumentsAsync();
+        items = result.Value;
+        error = result.Error;
+        loading = false;
+    }
+
+    private void SelectFile(InputFileChangeEventArgs args)
+    {
+        file = args.File;
+        if (string.IsNullOrWhiteSpace(title)) title = Path.GetFileNameWithoutExtension(file.Name).Replace('-', ' ');
+    }
+
+    private async Task Upload()
+    {
+        uploadError = null;
+        success = null;
+        if (file is null || string.IsNullOrWhiteSpace(title))
+        {
+            uploadError = "Select a .txt file and enter a title.";
+            return;
+        }
+
+        uploading = true;
+        await using var stream = file.OpenReadStream(2 * 1024 * 1024);
+        var result = await Api.UploadAsync(stream, file.Name, title, jurisdiction, planType,
+            Parse(effectiveDate), Parse(expirationDate), Guid.NewGuid().ToString("N"),
+            syntheticForDevelopment: HostEnvironment.IsDevelopment() && syntheticForDevelopment);
+        success = result.Value;
+        uploadError = result.Error;
+        uploading = false;
+        if (result.IsSuccess) await Load();
+    }
+
+    private static DateOnly? Parse(string value) => DateOnly.TryParse(value, out var date) ? date : null;
+    private static string Display(DateOnly? value) => value?.ToString("d") ?? "—";
+}

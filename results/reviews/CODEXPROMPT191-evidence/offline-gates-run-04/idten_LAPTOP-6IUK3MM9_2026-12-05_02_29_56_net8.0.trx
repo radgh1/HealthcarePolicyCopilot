@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b81bb6c9-914f-486d-848a-1ea61d951406" name="idten@LAPTOP-6IUK3MM9 2026-12-05 02:29:56" runUser="LAPTOP-6IUK3MM9\idten" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T02:29:56.0940443-05:00" queuing="2026-12-05T02:29:56.0940460-05:00" start="2026-12-05T02:29:54.3711950-05:00" finish="2026-12-05T02:29:56.0989796-05:00" />
+  <TestSettings name="default" id="f551cafe-a33c-4a81-96e5-eb962e6a46bb">
+    <Deployment runDeploymentRoot="idten_LAPTOP-6IUK3MM9_2026-12-05_02_29_56" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9cac7b23-b67c-4c02-b0d5-45d5d9ab5e3a" testId="0029949f-c525-7162-2cab-36f446484c24" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.RetainedC189SelectionsReplayThroughTheApplicationWithoutNewInference" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.5302975" startTime="2026-12-05T02:29:55.5743407-05:00" endTime="2026-12-05T02:29:55.5743520-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9cac7b23-b67c-4c02-b0d5-45d5d9ab5e3a" />
+    <UnitTestResult executionId="ab2a5b37-35b8-4c0a-a2b1-0e5cb0021125" testId="d304bb6d-5fa7-772e-0aed-fc98085ef84e" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.ExecutionPlanRejectsCallerIntentForAnUnlistedQuestionBeforeProviderInvocation" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0284678" startTime="2026-12-05T02:29:55.9099474-05:00" endTime="2026-12-05T02:29:55.9099476-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab2a5b37-35b8-4c0a-a2b1-0e5cb0021125" />
+    <UnitTestResult executionId="0b92c8df-0f02-4778-ada8-b3e635435caa" testId="a33871f5-d6c6-1829-e693-8ff0efc5701f" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.ReceiptAttachmentFailureLeavesOnlyASafePendingPlaceholder" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0339769" startTime="2026-12-05T02:29:55.6966311-05:00" endTime="2026-12-05T02:29:55.6966313-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b92c8df-0f02-4778-ada8-b3e635435caa" />
+    <UnitTestResult executionId="d7e4f3da-3fb8-419c-a5ec-169b631b1d6d" testId="36b7e6e2-adeb-25b5-ee16-fa096ca03f0b" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.UnavailableProviderFailsClosedAndCreatesAnActualPendingReviewRecord" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0877840" startTime="2026-12-05T02:29:55.6624912-05:00" endTime="2026-12-05T02:29:55.6624914-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7e4f3da-3fb8-419c-a5ec-169b631b1d6d" />
+    <UnitTestResult executionId="653f430a-edea-4a85-b12d-e342e179b648" testId="208855c2-c926-e6f0-b752-e6687d0dca0f" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.SyntheticDocumentIngestionAndGatedQuestionsCreateAnswersReviewsAndAccurateTraces" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.0719676" startTime="2026-12-05T02:29:55.9821182-05:00" endTime="2026-12-05T02:29:55.9821184-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="653f430a-edea-4a85-b12d-e342e179b648" />
+    <UnitTestResult executionId="2c5eb3d5-185c-422a-94f7-f1a01e498604" testId="f3af0e10-964d-6628-e89f-9ae7bcf2472b" testName="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.DisabledAndUnauthorizedRequestsDoNotInvokeTheSelectionProvider_OrdinaryPathsRemainSeparate" computerName="LAPTOP-6IUK3MM9" duration="00:00:00.1843518" startTime="2026-12-05T02:29:55.8813198-05:00" endTime="2026-12-05T02:29:55.8813201-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c5eb3d5-185c-422a-94f7-f1a01e498604" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.UnavailableProviderFailsClosedAndCreatesAnActualPendingReviewRecord" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="36b7e6e2-adeb-25b5-ee16-fa096ca03f0b">
+      <Execution id="d7e4f3da-3fb8-419c-a5ec-169b631b1d6d" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="UnavailableProviderFailsClosedAndCreatesAnActualPendingReviewRecord" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.DisabledAndUnauthorizedRequestsDoNotInvokeTheSelectionProvider_OrdinaryPathsRemainSeparate" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="f3af0e10-964d-6628-e89f-9ae7bcf2472b">
+      <Execution id="2c5eb3d5-185c-422a-94f7-f1a01e498604" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="DisabledAndUnauthorizedRequestsDoNotInvokeTheSelectionProvider_OrdinaryPathsRemainSeparate" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.ExecutionPlanRejectsCallerIntentForAnUnlistedQuestionBeforeProviderInvocation" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="d304bb6d-5fa7-772e-0aed-fc98085ef84e">
+      <Execution id="ab2a5b37-35b8-4c0a-a2b1-0e5cb0021125" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="ExecutionPlanRejectsCallerIntentForAnUnlistedQuestionBeforeProviderInvocation" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.SyntheticDocumentIngestionAndGatedQuestionsCreateAnswersReviewsAndAccurateTraces" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="208855c2-c926-e6f0-b752-e6687d0dca0f">
+      <Execution id="653f430a-edea-4a85-b12d-e342e179b648" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="SyntheticDocumentIngestionAndGatedQuestionsCreateAnswersReviewsAndAccurateTraces" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.ReceiptAttachmentFailureLeavesOnlyASafePendingPlaceholder" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="a33871f5-d6c6-1829-e693-8ff0efc5701f">
+      <Execution id="0b92c8df-0f02-4778-ada8-b3e635435caa" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="ReceiptAttachmentFailureLeavesOnlyASafePendingPlaceholder" />
+    </UnitTest>
+    <UnitTest name="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests.RetainedC189SelectionsReplayThroughTheApplicationWithoutNewInference" storage="c:\users\idten\documents\chatgpt\orbweaver\.worktrees\h171\tests\policycopilot.integrationtests\bin\release\net8.0\policycopilot.integrationtests.dll" id="0029949f-c525-7162-2cab-36f446484c24">
+      <Execution id="9cac7b23-b67c-4c02-b0d5-45d5d9ab5e3a" />
+      <TestMethod codeBase="C:\Users\idten\Documents\ChatGPT\OrbWeaver\.worktrees\h171\tests\PolicyCopilot.IntegrationTests\bin\Release\net8.0\PolicyCopilot.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PolicyCopilot.IntegrationTests.C190EvidenceSelectionApiTests" name="RetainedC189SelectionsReplayThroughTheApplicationWithoutNewInference" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0029949f-c525-7162-2cab-36f446484c24" executionId="9cac7b23-b67c-4c02-b0d5-45d5d9ab5e3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d304bb6d-5fa7-772e-0aed-fc98085ef84e" executionId="ab2a5b37-35b8-4c0a-a2b1-0e5cb0021125" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a33871f5-d6c6-1829-e693-8ff0efc5701f" executionId="0b92c8df-0f02-4778-ada8-b3e635435caa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36b7e6e2-adeb-25b5-ee16-fa096ca03f0b" executionId="d7e4f3da-3fb8-419c-a5ec-169b631b1d6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="208855c2-c926-e6f0-b752-e6687d0dca0f" executionId="653f430a-edea-4a85-b12d-e342e179b648" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3af0e10-964d-6628-e89f-9ae7bcf2472b" executionId="2c5eb3d5-185c-422a-94f7-f1a01e498604" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.12]   Discovered:  PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:00.13]   Starting:    PolicyCopilot.IntegrationTests&#xD;
+[xUnit.net 00:00:01.11]   Finished:    PolicyCopilot.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
