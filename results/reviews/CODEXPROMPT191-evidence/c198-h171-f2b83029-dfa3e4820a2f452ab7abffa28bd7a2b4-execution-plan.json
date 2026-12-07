@@ -1,0 +1,124 @@
+{
+  "schema": "healthcarepolicycopilot.c191-execution-plan.v1",
+  "runId": "C191-dfa3e4820a2f452ab7abffa28bd7a2b4",
+  "sourceCommit": "f2b83029bf0ec6ca219e3b9bc566d4b0c8055098",
+  "authorizationReference": "CODEXPROMPT191",
+  "authorizationPromptSha256": "1749c4f29d76939082bcabfc37d7eca650fd5c0e6fe8238cc820ecf0ed8488b3",
+  "modelName": "qwen3:8b-q4_K_M",
+  "configuredModelDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "observedManifestDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "promptContractVersion": "hcp-policy-evidence-selection-v1",
+  "maximumContextTokens": 4096,
+  "maximumOutputTokens": 256,
+  "maximumRequests": 5,
+  "maximumRequestSeconds": 300,
+  "maximumAggregateSeconds": 1200,
+  "cases": [
+    {
+      "caseId": "C187-D-Unresolved-Outpatient-MRI-Conflict",
+      "question": "Is outpatient MRI covered for diagnostic imaging in the Kestrel plan?",
+      "jurisdiction": "Kestrel-State",
+      "planType": "Kestrel-Choice",
+      "memberConditions": null
+    },
+    {
+      "caseId": "C187-E-Unanswerable-Telescope-Equipment",
+      "question": "What rule applies to telescope equipment rental?",
+      "jurisdiction": "Oriole-State",
+      "planType": "Oriole-Choice",
+      "memberConditions": null
+    },
+    {
+      "caseId": "C187-A-Simple-Extraction",
+      "question": "How many outpatient diagnostic ultrasound sessions does Marlowe cover each calendar year?",
+      "jurisdiction": "Marlowe-State",
+      "planType": "Marlowe-Choice",
+      "memberConditions": null
+    },
+    {
+      "caseId": "C187-B-Complementary-Home-Infusion",
+      "question": "What visit schedule applies to Juniper home infusion and when is prior authorization required?",
+      "jurisdiction": "Juniper-State",
+      "planType": "Juniper-Select",
+      "memberConditions": null
+    },
+    {
+      "caseId": "C187-C-Applicable-Home-Therapy-Rider",
+      "question": "What reporting deadline applies to urgent home rehabilitation for a member enrolled in the Home Therapy option?",
+      "jurisdiction": "Aster-State",
+      "planType": "Aster-Choice",
+      "memberConditions": [
+        {
+          "optionName": "Home Therapy",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "title": "Kestrel Outpatient MRI Standard",
+      "jurisdiction": "Kestrel-State",
+      "planType": "Kestrel-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "25e503fc5b05272d060edb73c95d0bf30b31050635d2a53bac96b8ebccdceca0"
+    },
+    {
+      "title": "Kestrel Outpatient MRI Exclusion",
+      "jurisdiction": "Kestrel-State",
+      "planType": "Kestrel-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "56f1639163c57c990c072cd14c7b6a60c16ae5ee4a0ab6f2a93e4ed9229f2444"
+    },
+    {
+      "title": "Oriole Mobility Equipment Policy",
+      "jurisdiction": "Oriole-State",
+      "planType": "Oriole-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "d0f4a98e25376ca85520432b031edad5dec6a6235671166bc7960b541c600af2"
+    },
+    {
+      "title": "Marlowe Diagnostic Ultrasound Policy",
+      "jurisdiction": "Marlowe-State",
+      "planType": "Marlowe-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "0a971bb73ab2488b337f04080bd6bc01f1fdf22dbd304e9810d375e4fe0f1350"
+    },
+    {
+      "title": "Juniper Home Infusion Standard",
+      "jurisdiction": "Juniper-State",
+      "planType": "Juniper-Select",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "eb5a012efb0a3783748a9ba8ab2b86367ff69d0ddcf52f0f23c706392d1b6d2c"
+    },
+    {
+      "title": "Juniper Home Infusion Authorization Addendum",
+      "jurisdiction": "Juniper-State",
+      "planType": "Juniper-Select",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "be2da41d3db79573ec28c616bc690bf4e4bb75e6961d057922df517cdd779526"
+    },
+    {
+      "title": "Aster Home Rehabilitation Base Standard",
+      "jurisdiction": "Aster-State",
+      "planType": "Aster-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "3d9f0ea9d2259ca1250245718b0ff76cd022d91d1d54f4c42444a8159aae55c2"
+    },
+    {
+      "title": "Aster Home Therapy Rider",
+      "jurisdiction": "Aster-State",
+      "planType": "Aster-Choice",
+      "effectiveDate": "2025-01-01",
+      "expirationDate": null,
+      "contentSha256": "c0f0607c912c5c65283450ae7ceb838d5a11b10b5072391e33e8b29642a923d9"
+    }
+  ]
+}
